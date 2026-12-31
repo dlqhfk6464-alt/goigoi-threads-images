@@ -14,7 +14,15 @@ const CORE = [
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (c) {
+      /* HTTP 캐시(GitHub Pages 10분)를 건너뛰고 새 파일을 받아 옛 data.js가 섞이지 않게 */
+      return Promise.all(CORE.map(function (u) {
+        return fetch(new Request(u, { cache: 'reload' })).then(function (res) {
+          if (!res || !res.ok) throw new Error('precache failed: ' + u);
+          return c.put(u, res);
+        });
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 

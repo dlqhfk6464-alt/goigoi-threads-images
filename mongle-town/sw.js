@@ -1,0 +1,59 @@
+/* 몽글몽글타운 service worker — 한 번 연 뒤에는 인터넷이 없어도 열리게 */
+const CACHE = 'mongle-town-v1';
+const CORE = [
+  './', 'index.html', 'app.js', 'data.js', 'manifest.json',
+  'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  'av_bora.jpg', 'av_robin.jpg',
+  'img_day.jpg', 'img_night.jpg', 'img_dance.jpg', 'img_lookbook.jpg',
+  'look1.jpg', 'look2.jpg', 'look3.jpg', 'look4.jpg',
+  'look5.jpg', 'look6.jpg', 'look7.jpg', 'look8.jpg',
+  'pet_cat.jpg', 'pet_fish.jpg', 'pet_leaf.jpg', 'pet_phoenix.jpg', 'pet_wolf.jpg',
+  'veh_bike.jpg', 'veh_board.jpg', 'veh_car.jpg', 'veh_scooter.jpg',
+  'bgm_calm.mp3', 'bgm_healing.mp3', 'bunny_voice.mp3', 'rpd_beat.mp3'
+];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (e) {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  if (new URL(req.url).origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (r) { return r || caches.match('./'); });
+      })
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      });
+    })
+  );
+});

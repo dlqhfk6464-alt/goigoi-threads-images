@@ -2465,18 +2465,22 @@ function roomTick(dt){
   }
 }
 
-/* 가족방 UI 이벤트 */
+/* 가족방 UI 이벤트 (모바일 탭을 막을 수 있는 preventDefault 는 걸지 않는다) */
 if(btnRoom) btnRoom.addEventListener('click', function(e){
-  e.preventDefault(); e.stopPropagation();
+  e.stopPropagation();
   if(roomModal && !roomModal.classList.contains('hidden')) closeRoom(); else openRoom();
 });
-if(roomClose) roomClose.addEventListener('click', function(e){ e.preventDefault(); closeRoom(); });
+if(roomClose) roomClose.addEventListener('click', function(){ closeRoom(); });
 if(roomModal) roomModal.addEventListener('click', function(e){ if(e.target === roomModal) closeRoom(); });
-if(roomJoin) roomJoin.addEventListener('click', function(e){ e.preventDefault(); roomJoinNow(); });
-if(roomLeave) roomLeave.addEventListener('click', function(e){ e.preventDefault(); roomLeaveNow(); });
+if(roomJoin) roomJoin.addEventListener('click', function(){ roomJoinNow(); });
+if(roomLeave) roomLeave.addEventListener('click', function(){ roomLeaveNow(); });
 if(roomCodeEl){
   roomCodeEl.addEventListener('input', function(){ var v = roomNorm(roomCodeEl.value); if(roomCodeEl.value !== v) roomCodeEl.value = v; });
   roomCodeEl.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); roomJoinNow(); } });
+  /* 가로 모드에서 소프트 키보드가 올라와도 코드 입력창이 가려지지 않게 */
+  roomCodeEl.addEventListener('focus', function(){
+    setTimeout(function(){ try{ roomCodeEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(err){} }, 280);
+  });
 }
 window.addEventListener('pagehide', function(){ if(ROOM.joined && W.active) roomDelete(ROOM.code, true); });
 document.addEventListener('visibilitychange', function(){

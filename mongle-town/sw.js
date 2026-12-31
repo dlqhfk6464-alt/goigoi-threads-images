@@ -1,7 +1,7 @@
 /* 몽글몽글타운 service worker — 한 번 연 뒤에는 인터넷이 없어도 열리게 */
-const CACHE = 'mongle-town-v5';
+const CACHE = 'mongle-town-v6';
 const CORE = [
-  './', 'index.html', 'style.css', 'app.js', 'world.js', 'data.js', 'manifest.json',
+  './', 'index.html', 'style.css?v=6', 'app.js?v=6', 'world.js?v=6', 'data.js?v=6', 'manifest.json', 'manifest.json?v=6',
   'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'av_bora.jpg', 'av_robin.jpg', 'sprite_bora.png', 'sprite_robin.png',
   'img_day.jpg', 'img_night.jpg', 'img_dance.jpg', 'img_lookbook.jpg',

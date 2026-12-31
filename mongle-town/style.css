@@ -175,11 +175,16 @@ body.night .round.room-btn.in-room{background:linear-gradient(180deg,#2c5764,#1f
   display:grid; place-items:center; font-family:Jua,sans-serif; font-size:10.5px; line-height:1; color:#fff;
   background:linear-gradient(180deg,#4be0ad,#22b98a); border:1.5px solid #fff; box-shadow:0 2px 5px rgba(20,120,90,.35);}
 body.night .room-badge{border-color:#1c2a55;}
-.room-modal{position:fixed; inset:0; z-index:76; display:grid; place-items:center; padding:16px;
+.room-modal{position:fixed; inset:0; z-index:76; display:grid; place-items:start center;
+  overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);
   background:rgba(24,28,72,.44); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); animation:wpFade .18s ease;}
-.room-card{width:min(380px, 100%); max-height:100%; overflow:auto; border-radius:26px; padding:16px 16px 14px;
+.room-card{width:min(380px, 100%); margin:auto 0; max-height:none; overflow:visible; border-radius:26px; padding:16px 16px 14px;
   background:linear-gradient(180deg,#ffffff,#f2fff9); border:3px solid #a8eed6; box-shadow:0 16px 40px rgba(40,40,110,.35);
   animation:wpPop .28s cubic-bezier(.2,1.4,.4,1);}
+/* 가족방 코드 입력: 모바일 터치·선택·키보드가 어떤 전역 스타일에도 막히지 않게 */
+#roomModal, #roomModal *{pointer-events:auto;}
+#roomCode{pointer-events:auto; touch-action:auto; user-select:text; -webkit-user-select:text; -webkit-touch-callout:default;}
 body.night .room-card{background:linear-gradient(180deg,#2f3a86,#232a63); border-color:#5fd3b0;}
 .room-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
 .room-title{font-family:Jua,sans-serif; font-size:19px; color:var(--title);}
@@ -204,6 +209,22 @@ body.night .room-now-head b{color:#7ff0cb;}
 .room-leave{width:100%; min-height:44px; padding:9px 14px; font-size:15px;}
 .room-foot{margin:9px 0 0; font-size:11.5px; color:var(--ink-soft); text-align:center; line-height:1.4;}
 
+/* ── v6: 📲 앱 설치 · ⛶ 전체화면 · 버전 표시 ── */
+.install-btn{border:0; border-radius:999px; padding:12px 20px; min-height:46px; font-family:Jua,sans-serif; font-size:16px;
+  color:#fff; background:linear-gradient(180deg,#ff9cc4,#ff6fa6); box-shadow:0 4px 0 #e0548e, 0 8px 16px rgba(255,110,170,.3);}
+.install-btn:active{transform:translateY(2px); box-shadow:0 2px 0 #e0548e;}
+.install-btn.ghost{color:var(--ink); border:2px solid var(--line); background:var(--chip); box-shadow:none;}
+.install-btn.ghost:active{transform:scale(.97); box-shadow:none;}
+.install-row{text-align:center; margin-top:14px;}
+.install-hint{font-size:12.5px; margin:8px 0 0; color:#fff; text-shadow:0 1px 6px rgba(60,70,140,.6);}
+body.night .install-hint{color:#eef0ff;}
+.wm-install{display:flex; gap:6px; margin:4px 0 2px; flex-wrap:wrap;}
+.wm-install .install-btn{flex:1 1 150px; border-radius:14px; padding:8px 12px; min-height:46px; font-size:15px; box-shadow:0 3px 0 #e0548e;}
+.wm-install .install-btn.ghost{flex:0 1 auto; box-shadow:none;}
+.wm-ver{text-align:center; font-family:Jua,sans-serif; font-size:11.5px; color:var(--ink-soft); opacity:.75; margin-top:8px; letter-spacing:.4px;}
+.install-card{max-width:330px;}
+.install-card p{word-break:keep-all; font-size:15px;}
+
 /* ── 작은 화면(가로 폰 등) 다듬기 ── */
 @media(max-width:430px){
   body.in-world #hudTag .ct-deco{display:none;}
@@ -223,7 +244,12 @@ body.night .room-now-head b{color:#7ff0cb;}
   .world-jump{width:60px; height:60px;}
   /* 가로 폰에서는 ☰ 메뉴가 스크롤 없이 한 화면에 들어오게 */
   .world-menu{padding-top:calc(env(safe-area-inset-top,0px) + 6px);}
-  .wm-card{width:min(560px, 100%); padding:10px 12px;}
+  .wm-card{width:min(560px, 100%); padding:9px 12px 8px;}
+  .wm-install{margin:2px 0 0;}
+  .wm-install .install-btn{min-height:42px; padding:7px 10px; font-size:13.5px;}
+  .wm-ver{margin-top:4px;}
+  .room-modal{padding-top:calc(env(safe-area-inset-top,0px) + 8px);}
+  .room-card{padding:12px 14px 10px;}
   .wm-head{margin-bottom:2px;}
   .wm-title{font-size:17px;}
   .wm-x{width:34px; height:34px;}

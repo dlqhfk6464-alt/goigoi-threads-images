@@ -71,6 +71,8 @@ function initDayTime(force){
 
 function logGet(m){ const v = parseInt(LS.get('mt2.log.' + TODAY + '.' + m, '0'), 10); return isNaN(v) ? 0 : v; }
 function logAdd(m, n){ LS.set('mt2.log.' + TODAY + '.' + m, String(logGet(m) + (n || 1))); }
+/* 공부 활동을 완료하면 마을의 공부 알림 타이머를 다시 시작 */
+function studyNote(){ if(window.MT2World && MT2World.studyDone) MT2World.studyDone(); }
 
 /* ───────── 토스트·모달 ───────── */
 let toastTimer = null; const toastQ = [];
@@ -208,19 +210,16 @@ function applyTheme(t){
 }
 function updateAvatar(){
   const nm = S.nick || (S.char === 'robin' ? '로빈' : '보라');
-  $('#heroImg').src = S.char === 'robin' ? 'av_robin.jpg' : 'av_bora.jpg';
-  $('#heroName').textContent = nm;
-  $('#heroHi').textContent = nm;
   $('#hudName').textContent = nm;
-  let badge = '🤍 기본 코디', ho = '';
+  let ho = '';
   if(S.wear && S.wear !== 'base'){
     const o = OUTFITS.find(x => x.id === S.wear);
-    if(o && LS.get('mt2.outfit.' + o.id, '0') === '1'){ badge = o.emoji + ' ' + o.name; ho = o.emoji; }
+    if(o && LS.get('mt2.outfit.' + o.id, '0') === '1'){ ho = o.emoji; }
   }
-  $('#outfitBadge').textContent = badge;
   const hEl = $('#hudOutfit'); hEl.textContent = ho; hEl.classList.toggle('hidden', !ho);
   const da = $('#danceAvatar'); if(da) da.textContent = S.char === 'robin' ? '🕺' : '💃';
   renderCompanion();
+  if(window.MT2World && MT2World.refresh) MT2World.refresh();
 }
 
 /* ───────── 펫·탈것 (독립 저장 키: mt2.ownedPets / mt2.eqPet / mt2.ownedVehs / mt2.eqVeh) ───────── */
@@ -261,25 +260,13 @@ function fillCompanionThumb(el, item, kind){
 function renderCompanion(){
   const pet = getEquippedCompanion('pet'), veh = getEquippedCompanion('veh');
   const petStrong = isStrongCompanion('pet', pet), vehStrong = isStrongCompanion('veh', veh);
-  const petEl = $('#heroPet'), vehEl = $('#heroVeh');
-  if(petEl){
-    petEl.classList.toggle('hidden', !pet);
-    petEl.classList.toggle('strong', !!(pet && petStrong));
-    if(pet) fillCompanionThumb($('#heroPetThumb'), pet, 'pet');
-  }
-  if(vehEl){
-    vehEl.classList.toggle('hidden', !veh);
-    vehEl.classList.toggle('strong', !!(veh && vehStrong));
-    if(veh) fillCompanionThumb($('#heroVehThumb'), veh, 'veh');
-  }
   const strong = petStrong || vehStrong, any = !!(pet || veh);
-  ['#heroCrown', '#hudCrown'].forEach(function(sel){
+  ['#hudCrown'].forEach(function(sel){
     const el = $(sel); if(!el) return;
     el.classList.toggle('hidden', !any);
     el.classList.toggle('strong', any && strong);
     if(any) el.textContent = strong ? '👑' : '✨';
   });
-  const hero = $('.hero'); if(hero) hero.classList.toggle('royal-hero', strong);
 }
 function updateHud(){
   const f = fmtTime(S.left);
@@ -288,16 +275,13 @@ function updateHud(){
   const tp = $('#hudTime').parentElement;
   tp.classList.toggle('low', S.left > 0 && S.left <= 60);
   tp.classList.toggle('zero', S.left <= 0);
-  $('#heroCoin').textContent = S.coins; $('#heroTime').textContent = f;
   $('#wardCoin').textContent = S.coins;
-  $('#heroHeart').textContent = logGet('hf');
-  $('#heroCourage').textContent = logGet('hs');
   $('#repLeft').textContent = f;
   $('#repLimit').textContent = S.limit + '분';
 }
 
 /* ───────── 화면 전환 ───────── */
-const SCREENS = ['setup', 'home', 'quiz', 'write', 'space', 'talk', 'talkplay', 'story', 'dance', 'wardrobe', 'report'];
+const SCREENS = ['setup', 'home', 'quiz', 'write', 'space', 'talk', 'talkplay', 'story', 'dance', 'wardrobe', 'report', 'habits'];
 let current = '';
 const leaveHooks = {};
 const enterHooks = {
@@ -309,7 +293,8 @@ const enterHooks = {
   story: renderStoryList,
   dance: enterDance,
   wardrobe: renderWardrobe,
-  report: enterReport
+  report: enterReport,
+  habits: renderHabits
 };
 function show(id){
   if(!SCREENS.includes(id)) id = 'home';
@@ -317,8 +302,10 @@ function show(id){
   current = id;
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + id));
   document.body.classList.toggle('in-setup', id === 'setup');
+  document.body.classList.toggle('in-world', id === 'home');
   SS.set('mt2.tab', id);
   window.scrollTo(0, 0);
+  if(window.MT2World){ try{ if(id === 'home') MT2World.enter(); else MT2World.leave(id); }catch(e){} }
   if(enterHooks[id]) enterHooks[id]();
   updateHud();
 }
@@ -358,9 +345,6 @@ function renderHome(){
   renderHabits();
   updateAvatar();
   updateHud();
-  const total = logGet('quiz') + logGet('talk') + logGet('story');
-  $('#heroSub').textContent = total === 0 ? '오늘 마을에서 뭐 하고 놀까?'
-    : '오늘 푼 문제 ' + logGet('quiz') + ' · 수다 ' + logGet('talk') + ' · 동화 ' + logGet('story');
 }
 
 /* ───────── 생활습관 체크 ───────── */
@@ -497,6 +481,7 @@ function finishQuiz(){
   $('#quizEndBody').innerHTML = '맞힌 문제 <b>' + c + ' / ' + total + '</b><br>오늘 푼 문제 ' + logGet('quiz') + '개 · 내 코인 🪙 ' + S.coins;
   logAdd('quizRound', 1);
   addTime(ECON.timeBonus);
+  studyNote();
   sfx('ok');
 }
 
@@ -614,6 +599,7 @@ function bindWriteCanvas(){
 function writeDoneClick(){
   if(!wr.drawn || wr.len < 24){ toast('반짝이는 글씨를 먼저 따라 써 보세요! ✍️'); return; }
   logAdd('write', 1);
+  studyNote();
   const key = 'mt2.write.' + wr.cat + '.' + wr.idx;
   if(LS.get(key, '') !== TODAY){
     LS.set(key, TODAY);
@@ -720,6 +706,7 @@ function checkSpace(){
     msg.className = 'space-msg good';
     msg.textContent = '🎉 정확해요! “' + item.a + '”';
     logAdd('space', 1);
+    studyNote();
     const key = 'mt2.space.' + sp.level + '.' + item.oi;
     if(LS.get(key, '') !== TODAY){
       LS.set(key, TODAY);
@@ -859,6 +846,7 @@ function rewardTalk(kind){
     else if(kind !== 'ignore'){ addHeart('friend', it.track === 'C' ? 2 : 1); LS.set(kHeart, '1'); }
   }
   logAdd('talk', 1);
+  studyNote();
   const t = it[talk.taste] || it.mild;
   talk.result = (kind === 'ignore') ? it.ignorePal : t.pal;
   addCoins(coins, label);
@@ -910,6 +898,7 @@ function finishStory(){
   $('#stPage').classList.add('hidden'); $('#stKr').classList.add('hidden'); $('.story-foot').classList.add('hidden');
   $('#stEnd').classList.remove('hidden');
   logAdd('story', 1);
+  studyNote();
   const key = 'mt2.story.' + s.id;
   if(LS.get(key, '') !== TODAY){
     LS.set(key, TODAY);
@@ -1370,7 +1359,7 @@ function bindStatic(){
     updateBgmBtn(); if(S.bgm) startBgm(); else stopBgm();
     syncSetup();
   });
-  $('#btnEditProfile').addEventListener('click', function(){ openSetup(true); });
+  const editBtn = $('#btnEditProfile'); if(editBtn) editBtn.addEventListener('click', function(){ openSetup(true); });
 
   /* 화면 이동 버튼 */
   $$('[data-back]').forEach(function(b){ b.addEventListener('click', function(){ show('home'); }); });
@@ -1499,6 +1488,20 @@ setInterval(function(){
   }
 }, 1000);
 
+/* ───────── world.js(걸어 다니는 마을)와의 연결 ───────── */
+window.MT2 = {
+  state: S,
+  show: show,
+  addCoins: addCoins,
+  toast: toast,
+  sfx: sfx,
+  openSetup: openSetup,
+  updateAvatar: updateAvatar,
+  updateHud: updateHud,
+  getEquippedCompanion: getEquippedCompanion,
+  isStrongCompanion: isStrongCompanion
+};
+
 /* ───────── 시작 ───────── */
 function init(){
   TODAY = dstr();
@@ -1511,7 +1514,7 @@ function init(){
     openSetup(false);
   } else {
     const tab = SS.get('mt2.tab', 'home');
-    const okTabs = ['home', 'quiz', 'write', 'space', 'talk', 'story', 'dance', 'wardrobe', 'report'];
+    const okTabs = ['home', 'quiz', 'write', 'space', 'talk', 'story', 'dance', 'wardrobe', 'report', 'habits'];
     show(okTabs.includes(tab) ? tab : 'home');
   }
   updateHud();

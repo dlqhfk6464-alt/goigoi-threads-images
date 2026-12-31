@@ -515,6 +515,7 @@ body.night .cus-del{color:#ff9d9d;}
   .cloudtag{font-size:13px; padding:4px 8px;}
 }
 </style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body class="day">
 <div id="bgDay" class="bg"></div>
@@ -531,6 +532,7 @@ body.night .cus-del{color:#ff9d9d;}
     <span class="pill time" title="남은 놀이 시간">⏱ <b id="hudTime">20:00</b></span>
     <button id="btnTheme" class="round" type="button" aria-label="낮과 밤 바꾸기">☀️</button>
     <button id="btnBgm" class="round" type="button" aria-label="음악 켜기 끄기">🎵</button>
+    <button id="btnMenu" class="round" type="button" aria-label="마을 메뉴 열기">☰</button>
   </div>
 </header>
 
@@ -582,51 +584,39 @@ body.night .cus-del{color:#ff9d9d;}
     </div>
   </section>
 
-  <!-- ───────── 홈 마을 ───────── -->
-  <section id="scr-home" class="screen">
-    <div class="wrap">
-      <div class="hero">
-        <div class="hero-avatar">
-          <span class="cloudtag hero-tag"><span class="ct-ico">☁️</span><b id="heroName">보라</b><span class="ct-deco">💗⭐</span><span id="heroCrown" class="name-crown hidden" aria-hidden="true">✨</span></span>
-          <img id="heroImg" src="av_bora.jpg" alt="내 캐릭터">
-          <div id="heroPet" class="companion companion-pet hidden" aria-hidden="true">
-            <span class="c-spark s1">✦</span><span class="c-spark s2">✧</span><span class="c-spark s3">✦</span>
-            <div class="companion-thumb" id="heroPetThumb"></div>
-          </div>
-          <div id="heroVeh" class="companion companion-veh hidden" aria-hidden="true">
-            <span class="c-spark s1">✦</span><span class="c-spark s2">✧</span>
-            <div class="companion-thumb" id="heroVehThumb"></div>
+  <!-- ───────── 걸어 다니는 마을 (홈) ───────── -->
+  <section id="scr-home" class="screen world-screen">
+    <div id="worldWrap" class="world-wrap">
+      <canvas id="worldCanvas" class="world-canvas" aria-label="몽글몽글 마을 지도"></canvas>
+
+      <canvas id="worldMini" class="world-mini" width="240" height="164" aria-label="마을 미니맵 (누르면 길 안내)"></canvas>
+
+      <div id="worldJoy" class="world-joy" aria-label="조이스틱: 끌어서 걸어요">
+        <div id="worldJoyKnob" class="world-joy-knob"></div>
+      </div>
+
+      <button id="worldJump" class="world-jump" type="button" aria-label="뿅 뛰기">🦘</button>
+
+      <button id="worldEnter" class="world-enter hidden" type="button"></button>
+
+      <div id="worldPopup" class="world-popup hidden" role="dialog" aria-modal="true" aria-labelledby="wpTitle">
+        <div class="wp-card">
+          <div class="wp-bunny" aria-hidden="true">🐰</div>
+          <h3 id="wpTitle">🐰 잠깐, 보라야!</h3>
+          <p id="wpBody">지금 마을에서 신나게 놀고 있네! 비눗방울 퀴즈 1판만 같이 하고 올래? (+3코인!)</p>
+          <div class="wp-btns">
+            <button id="wpGo" class="btn-primary" type="button">좋아, 가자!</button>
+            <button id="wpLater" class="btn-secondary" type="button">조금만 더 걸을래</button>
           </div>
         </div>
-        <div class="hero-info">
-          <div class="hero-hi">안녕, <b id="heroHi">보라</b>야! <span>🐰</span></div>
-          <div class="hero-sub" id="heroSub">오늘 마을에서 뭐 하고 놀까?</div>
-          <div class="hero-chips">
-            <span class="chip coin">🪙 <b id="heroCoin">30</b></span>
-            <span class="chip time">⏱ <b id="heroTime">20:00</b></span>
-            <span class="chip heart">💗 <b id="heroHeart">0</b></span>
-            <span class="chip courage">🦁 <b id="heroCourage">0</b></span>
-          </div>
-          <div class="outfit-line"><span id="outfitBadge" class="outfit-badge">🤍 기본 코디</span></div>
-        </div>
-        <button id="btnEditProfile" class="profile-btn" type="button" aria-label="내 모습 바꾸기" title="내 모습 바꾸기">⚙️</button>
       </div>
+    </div>
+  </section>
 
-      <div class="section-title">🎠 오늘 뭐 하고 놀까?</div>
-      <div class="grid6" id="homeGrid">
-        <button class="play-card c1" type="button" data-go="quiz"><span class="em">🫧</span><span class="tt">비눗방울 퀴즈</span><span class="ds">뽀글뽀글 문제를 톡! 터뜨려요</span></button>
-        <button class="play-card c2" type="button" data-go="write"><span class="em">✍️</span><span class="tt">반짝이 글씨 쓰기</span><span class="ds">반짝반짝 글씨를 따라 써요</span></button>
-        <button class="play-card c3" type="button" data-go="space"><span class="em">✂️</span><span class="tt">띄어쓰기 톡톡</span><span class="ds">글자 사이를 톡! 톡! 눌러요</span></button>
-        <button class="play-card c4" type="button" data-go="talk"><span class="em">💬</span><span class="tt">몽글이랑 수다</span><span class="ds">18가지 상황, 짧고 쿨하게!</span></button>
-        <button class="play-card c5" type="button" data-go="story"><span class="em">📖</span><span class="tt">도서관 1분 미니 동화</span><span class="ds">1분이면 끝나는 이야기 3편</span></button>
-        <button class="play-card c6" type="button" data-go="dance"><span class="em">💃</span><span class="tt">별빛 랜플댄 광장</span><span class="ds">3-2-1! 같이 춤춰요</span></button>
-      </div>
-
-      <div class="row2">
-        <button class="wide-btn wardrobe" type="button" data-go="wardrobe">🛍️ 트렌디 코인 상점 <small>옷장 · 펫 · 탈것</small></button>
-        <button class="wide-btn report" type="button" data-go="report">👩‍👧 엄마 리포트 <small>곱셈 잠금 · 도장 쾅!</small></button>
-      </div>
-
+  <!-- ───────── 우리 집 · 생활습관 ───────── -->
+  <section id="scr-habits" class="screen">
+    <div class="wrap narrow">
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>🏠 우리 집 · 생활습관</h2></div>
       <div class="panel habits-panel">
         <div class="habits-head">
           <div class="section-title in">🏠 오늘의 생활습관 체크</div>
@@ -634,7 +624,9 @@ body.night .cus-del{color:#ff9d9d;}
         </div>
         <div id="habitList" class="habit-list"></div>
       </div>
-
+      <div class="row2">
+        <button class="wide-btn report" type="button" data-go="report">👩‍👧 엄마 리포트 <small>곱셈 잠금 · 도장 쾅!</small></button>
+      </div>
       <div class="foot-tip">🫧 퀴즈 한 판 · ✍️ 글씨 · ✂️ 띄어쓰기 · 📖 동화를 끝내면 놀이 시간이 +3분 충전돼요!</div>
     </div>
   </section>
@@ -642,7 +634,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 비눗방울 퀴즈 ───────── -->
   <section id="scr-quiz" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>🫧 비눗방울 퀴즈</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>🫧 비눗방울 퀴즈</h2></div>
       <div id="quizStart" class="panel">
         <p class="lead">어떤 비눗방울을 터뜨려 볼까요?</p>
         <div id="quizLevels" class="level-pick"></div>
@@ -671,7 +663,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 반짝이 글씨 쓰기 ───────── -->
   <section id="scr-write" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>✍️ 반짝이 글씨 쓰기</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>✍️ 반짝이 글씨 쓰기</h2></div>
       <div class="seg" id="writeTabs" style="margin-bottom:10px"></div>
       <div class="panel write-stage">
         <div class="write-char" id="writeCharLbl">ㄱ</div>
@@ -692,7 +684,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 띄어쓰기 톡톡 ───────── -->
   <section id="scr-space" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>✂️ 띄어쓰기 톡톡</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>✂️ 띄어쓰기 톡톡</h2></div>
       <div class="seg" id="spaceLevels" style="margin-bottom:10px"></div>
       <div class="panel space-panel">
         <p class="lead">글자 사이를 손가락으로 <b>톡!</b> 눌러 띄어쓰기를 표시해요.</p>
@@ -711,7 +703,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 몽글이랑 수다 (목록) ───────── -->
   <section id="scr-talk" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>💬 몽글이랑 수다</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>💬 몽글이랑 수다</h2></div>
       <div class="talk-head">
         <div class="seg" id="talkTaste">
           <button type="button" data-t="mild" class="on">🍬 순한맛</button>
@@ -749,7 +741,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 도서관 1분 미니 동화 ───────── -->
   <section id="scr-story" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>📖 도서관 1분 미니 동화</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>📖 도서관 1분 미니 동화</h2></div>
       <div id="storyList" class="story-list"></div>
       <div id="storyRead" class="panel story-read hidden">
         <div class="story-cover" id="stCover">🌱</div>
@@ -778,7 +770,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 별빛 랜플댄 광장 ───────── -->
   <section id="scr-dance" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>💃 별빛 랜플댄 광장</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>💃 별빛 랜플댄 광장</h2></div>
       <div class="dance-banner"><img src="img_dance.jpg" alt="별빛 랜플댄 광장"><div class="banner-title">별빛 랜플댄 광장 ✨</div></div>
       <div class="panel">
         <div class="dance-timer-row">
@@ -822,7 +814,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 트렌디 코인 옷장 ───────── -->
   <section id="scr-wardrobe" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>🛍️ 트렌디 코인 상점</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>🛍️ 트렌디 코인 상점</h2></div>
       <div class="seg ward-tabs" id="wardTabs" aria-label="상점 분류">
         <button type="button" data-tab="outfit" class="on" aria-pressed="true">👗 옷장</button>
         <button type="button" data-tab="pets" aria-pressed="false">🐾 펫</button>
@@ -837,7 +829,7 @@ body.night .cus-del{color:#ff9d9d;}
   <!-- ───────── 엄마 리포트 ───────── -->
   <section id="scr-report" class="screen">
     <div class="wrap narrow">
-      <div class="topbar"><button class="back" type="button" data-back>← 마을</button><h2>👩‍👧 엄마 리포트</h2></div>
+      <div class="topbar"><button class="back" type="button" data-back>← 마을로</button><h2>👩‍👧 엄마 리포트</h2></div>
       <div id="repLock" class="panel">
         <p class="lead">어른 확인이 필요해요. 곱셈 문제를 풀어 주세요.</p>
         <div class="math-q" id="repMathQ">3 × 4 = ?</div>
@@ -887,6 +879,23 @@ body.night .cus-del{color:#ff9d9d;}
   </section>
 </main>
 
+<div id="worldMenu" class="world-menu hidden" role="dialog" aria-modal="true" aria-label="마을 메뉴">
+  <div class="wm-card">
+    <div class="wm-head">
+      <span class="wm-title">☰ 마을 메뉴</span>
+      <button id="wmClose" class="wm-x" type="button" aria-label="메뉴 닫기">✕</button>
+    </div>
+    <div class="wm-sub">🎠 전체 활동</div>
+    <div class="wm-grid" id="wmActivities"></div>
+    <div class="wm-sub">⚡ 빠른 이동</div>
+    <div class="wm-quick">
+      <button class="wm-q" type="button" data-wm="report">👩‍👧 엄마 리포트</button>
+      <button class="wm-q" type="button" data-wm="setup">⚙️ 내 모습·설정</button>
+      <button class="wm-q" type="button" data-wm="home">🏡 마을로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" aria-live="polite"></div>
 <div id="modal" class="modal hidden">
   <div class="modal-card">
@@ -904,6 +913,7 @@ body.night .cus-del{color:#ff9d9d;}
 
 <audio id="bgmAudio" src="bgm_healing.mp3" loop preload="auto"></audio>
 <script src="data.js"></script>
+<script src="world.js"></script>
 <script src="app.js"></script>
 <script>
 if('serviceWorker' in navigator){

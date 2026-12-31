@@ -197,6 +197,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script src="GLTFLoader.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=THREE,PI=Math.PI,R=Math.random;
@@ -762,6 +763,98 @@ let td=0,lx=0,lz=0;function trail(t,dt){const k=S&&P.g?(tryL||S.look).tr:4,d=Mat
  for(let i=0;i<GN;i++){const g=gv[i];if(g.l<=0){ga.s[i]=0;continue}g.l-=dt;const q=g.l/g.L;ga.p[i*3+1]+=g.vy*dt;ga.c[i*4+3]=g.l<=0?0:g.a*Math.min(1,q*2.2)*Math.min(1,(1-q)*9)*(g.sz<0?1:.72+.28*Math.sin(t*9+g.t));ga.s[i]=g.sz*(g.sz<0?1+(1-q)*.6:.6+q*.5)}
  gg.attributes.position.needsUpdate=gg.attributes.col.needsUpdate=gg.attributes.sz.needsUpdate=true}
 
+
+/* ---------- Petalwick Fairy Village (CC0 1.0 · Carve, getcarve.app/assets/collections/petalwick) ---------- */
+const PV={loaded:0,total:0,anims:[],names:[],fail:[],box:[]};window.gltfLoadedCount=0;
+const petalMixers=[];
+function petalTick(dt){for(let i=0;i<petalMixers.length;i++)petalMixers[i].update(dt)}
+try{Object.defineProperties(window.__mg,{gltfLoadedCount:{get:()=>PV.loaded},petal:{get:()=>({loaded:PV.loaded,total:PV.total,anims:PV.anims.slice(),names:PV.names.slice(),fail:PV.fail.slice(),box:PV.box.slice()})},audio:{get:()=>({cur:bgmCur,healing:!!(bgmSrc.healing&&bgmSrc.healing.s),calm:!!(bgmSrc.calm&&bgmSrc.calm.s),healingGain:bgmSrc.healing?+bgmSrc.healing.g.gain.value.toFixed(3):null,calmGain:bgmSrc.calm?+bgmSrc.calm.g.gain.value.toFixed(3):null,voice:!!bvBuf,voiceDur:bvBuf?+bvBuf.duration.toFixed(2):0,voicePlays:bvCount,ac:ac?ac.state:null,mute:mute})}})}catch{}
+(function(){
+  const L=(T.GLTFLoader)?new T.GLTFLoader():null;
+  if(!L){PV.fail.push('GLTFLoader 없음');return}
+  const A='assets/';
+  // 건물·큰 소품: f=파일들(버섯 집은 몸통+지붕), y=파일별 추가 높이(모델 단위), x/z=자리, r=회전, s=크기, b=[반폭x,반폭z,높이] 충돌박스
+  const PL=[
+    {f:['petalwick-pinecone-tower.glb'],x:-11.2,z:-8.6,r:.92,s:.85,b:[1.35,1.35,4.5]},               // 솔방울 요정 탑 — 분수대 뒤 왼쪽
+    {f:['petalwick-petal-windmill.glb'],x:-6.4,z:-16.6,r:.3,s:.85,b:[1.1,1.1,4.5]},                 // 꽃잎 풍차 — 북쪽 아치 뒤 왼쪽
+    {f:['petalwick-teapot-house.glb'],x:-14.6,z:1.2,r:1.42,s:.8,b:[2.5,2.2,3.2]},                    // 찻주전자 집 — 광장 왼쪽
+    {f:['petalwick-acorn-house.glb'],x:11.2,z:-2.4,r:-1.12,s:.9,b:[1.9,1.9,4.2]},                    // 도토리 집 — 광장 오른쪽
+    {f:['petalwick-leaf-watermill.glb'],x:16.4,z:.6,r:-1.35,s:.8,b:[1.9,2.3,3.4]},                   // 물레방아 — 광장 동쪽 길가
+    {f:['petalwick-stem-door.glb','petalwick-cap-wide.glb'],y:[0,2.8],x:-7.6,z:13.6,r:2.47,s:.8,b:[1.45,1.45,3.5]}, // 버섯 집 — 남서쪽 길가(몸통 위에 지붕: 지붕 원점이 링 중앙이라 y=2.8)
+    {f:['petalwick-petal-bridge.glb'],x:-4.5,z:9.5,r:-.64,s:.9,b:[.95,1.35,.7]}                      // 꽃잎 다리 — 남서쪽 길가
+  ];
+  // 꽃 소품: 파일 하나를 불러 여러 그루로 복제 배치 [x,z,회전,크기]
+  const FL={
+    'petalwick-foxglove.glb':[[-9.9,-6.2,.6,1],[-13.8,-10.6,1.7,.9],[-11.3,-1.6,2.4,1],[-9.7,11.0,.3,.85],[-6.0,15.6,1.2,1]],
+    'petalwick-bluebells.glb':[[-6.1,-11.8,.9,1],[-8.3,-14.4,1.4,.9],[-5.9,11.7,2.2,1],[-10.4,15.0,.2,.9],[11.2,8.9,.5,1],[18.8,4.2,1.8,.95]]
+  };
+  const cache={};
+  const get=u=>cache[u]||(cache[u]=new Promise((res,rej)=>L.load(A+u,res,undefined,rej)));
+  const prep=gltf=>{
+    const root=gltf.scene||gltf.scenes[0],mm=new Map();
+    const cv=m0=>{if(mm.has(m0))return mm.get(m0);
+      const vc=!!(m0.vertexColors||(m0.color&&m0.vertexColors));
+      const m=new T.MeshLambertMaterial({color:m0.color?m0.color.getHex():0xffffff,vertexColors:!!m0.vertexColors,emissive:m0.emissive?m0.emissive.getHex():0x000000});
+      mm.set(m0,m);return m};
+    root.traverse(o=>{
+      if(!o.isMesh)return;
+      o.castShadow=true;o.receiveShadow=true;
+      if(Array.isArray(o.material))o.material=o.material.map(cv);else if(o.material)o.material=cv(o.material);
+    });
+    return root;
+  };
+  const place=(obj,x,z,r,s,extraY)=>{
+    const G=new T.Group();G.add(obj);
+    G.rotation.y=r||0;G.scale.setScalar(s||1);G.position.set(x,0,z);G.updateMatrixWorld(true);
+    const bb=new T.Box3().setFromObject(G);                 // Box3로 바닥을 정확히 y=0에
+    G.position.y-=(isFinite(bb.min.y)?bb.min.y:0);
+    sc.add(G);{const b2=new T.Box3().setFromObject(G);PV.box.push([+b2.min.y.toFixed(2),+b2.max.y.toFixed(2),+(b2.max.x-b2.min.x).toFixed(2),+(b2.max.z-b2.min.z).toFixed(2)])}
+    return G;
+  };
+  PL.forEach(p=>{
+    PV.total++;
+    Promise.all(p.f.map(get)).then(gs=>{
+      let G=null;
+      gs.forEach((g,i)=>{
+        const root=prep(g);
+        if(p.y&&p.y[i])root.position.y=p.y[i];
+        if(i==0){
+          G=new T.Group();G.add(root);
+          if(p.y)root.position.y=p.y[0];
+        }else G.add(root);
+        if(g.animations&&g.animations.length){
+          const mx=new T.AnimationMixer(root);let any=0;
+          g.animations.forEach(c=>{
+            const n=(c.name||'').toLowerCase();if(n.indexOf('open')==0)return;   // 문 열림(Open)은 제외, 풍차·물레방아(Turn)·찻주전자 김(Steam)은 계속 재생
+            const a=mx.clipAction(c);a.setLoop(T.LoopRepeat,Infinity);a.play();any=1;
+            PV.anims.push(p.f[i].replace('petalwick-','').replace('.glb','')+':'+c.name);
+          });
+          if(any)petalMixers.push(mx);
+        }
+      });
+      G.rotation.y=p.r||0;G.scale.setScalar(p.s||1);G.position.set(p.x,0,p.z);G.updateMatrixWorld(true);
+      const bb=new T.Box3().setFromObject(G);
+      G.position.y-=(isFinite(bb.min.y)?bb.min.y:0);
+      sc.add(G);
+      {const b2=new T.Box3().setFromObject(G);PV.box.push([+b2.min.y.toFixed(2),+b2.max.y.toFixed(2),+(b2.max.x-b2.min.x).toFixed(2),+(b2.max.z-b2.min.z).toFixed(2)])}
+      if(p.b)solid(p.x,p.z,p.b[0],p.b[1],p.b[2]);
+      PV.loaded++;PV.names.push(p.f.map(f=>f.replace('petalwick-','').replace('.glb','')).join('+'));window.gltfLoadedCount=PV.loaded;
+    }).catch(e=>{PV.fail.push(p.f.join('+')+' '+((e&&e.message)||e))});
+  });
+  Object.keys(FL).forEach(u=>{
+    get(u).then(g=>{
+      const base=prep(g);
+      FL[u].forEach((q,k)=>{
+        PV.total++;
+        const obj=(k==0)?base:base.clone(true);
+        place(obj,q[0],q[1],q[2],q[3]);
+        PV.loaded++;window.gltfLoadedCount=PV.loaded;
+      });
+      PV.names.push(u.replace('petalwick-','').replace('.glb','')+' x'+FL[u].length);
+    }).catch(e=>{PV.fail.push(u+' '+((e&&e.message)||e))});
+  });
+})();
+
 /* ---------- 소리 ---------- */
 let ac,mute=false,mst;try{mute=localStorage.getItem('mg-mute')=='1'}catch{}
 function wake(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();mst=ac.createGain();mst.connect(ac.destination);mst.gain.value=mute?0:.6}if(ac.state=='suspended')ac.resume()}catch{}}
@@ -769,9 +862,25 @@ addEventListener('pointerdown',wake,true);
 function tone(f,t=0,d=.18,ty='sine',v=.2,f2){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t+.035,at=Math.min(.03,d*.3);o.type=ty;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+at);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(mst);o.start(n);o.stop(n+d+.03)}
 function noise(t,d,fr,v){if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*d|0,ac.sampleRate),a=b.getChannelData(0);const fi=Math.max(40,Math.min(ac.sampleRate*.25,a.length*(d>1?.35:.12)));for(let i=0;i<a.length;i++)a[i]=(R()*2-1)*Math.pow(1-i/a.length,2)*.62*Math.min(1,i/fi);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fr;f.Q.value=.8;g.gain.value=v;s.connect(f).connect(g).connect(mst);s.start(ac.currentTime+t+.03)}
 function snd(k){if(k=='jump')tone(320,0,.16,'sine',.16,640);if(k=='get'){tone(660,0,.12);tone(990,.08,.2)}if(k=='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.3,'triangle',.2));if(k=='put')tone(180,0,.12,'triangle',.4,90);if(k=='tap')tone(520,0,.07,'triangle',.12);if(k=='splash')noise(0,.35,900,.7);if(k=='boom'){noise(0,.7,220,1.2);noise(.15,.6,3200,.2)}if(k=='eat')yumS(pick(['c','m','s']));if(k=='no')tone(200,0,.2,'triangle',.2,150);if(k=='boing')tone(160,0,.35,'sine',.35,620);if(k=='step')tone(92+R()*14,0,.11,'sine',.045,66);if(k=='meow')tone(760,0,.28,'triangle',.14,1100)}
-let bgS=null,bgG=null,bgW=0;function bgm(){if(bgW||!ac||!S)return;bgW=1;fetch('bgm.mp3').then(q=>q.arrayBuffer()).then(b=>new Promise((a,c)=>ac.decodeAudioData(b,a,c))).then(b=>{bgG=ac.createGain();bgG.gain.value=0;bgG.connect(mst);bgS=ac.createBufferSource();bgS.buffer=b;bgS.loop=true;bgS.loopStart=1;bgS.loopEnd=1+87.2727273;bgS.connect(bgG);bgS.start(ac.currentTime+.1,1);bgG.gain.linearRampToValueAtTime(bgV(),ac.currentTime+4)}).catch(()=>{setTimeout(()=>bgW=0,20000)})}
+/* 힐링 BGM: 낮=bgm_healing.mp3 / 밤=bgm_calm.mp3 — 두 곡을 미리 풀어 두고 isNight()에 따라 부드럽게 교차 페이드 */
+const bgmSrc={};let bgmCur='';
+function bgTrack(k){
+  if(bgmSrc[k])return bgmSrc[k];
+  if(bgmSrc['#'+k])return null;
+  bgmSrc['#'+k]=1;
+  fetch(k=='calm'?'bgm_calm.mp3':'bgm_healing.mp3').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(b=>new Promise((a,c)=>ac.decodeAudioData(b,a,c))).then(buf=>{
+    const g=ac.createGain();g.gain.value=0;g.connect(mst);
+    const s=ac.createBufferSource();s.buffer=buf;s.loop=true;s.connect(g);s.start(ac.currentTime+.05);
+    delete bgmSrc['#'+k];bgmSrc[k]={s,g};
+  }).catch(()=>{setTimeout(()=>{delete bgmSrc['#'+k]},15000)});
+  return null;
+}
+/* 토끼 몽글이의 귀여운 AI 목소리(bunny_voice.mp3): 첫 인사·말 걸기에서 재생 */
+let bvBuf=null,bvP=null,bvS=null,bvCount=0;
+function bvPlay(){if(!ac||mute||!bvBuf)return false;try{bvS&&bvS.stop()}catch{}const s=ac.createBufferSource();s.buffer=bvBuf;s.connect(mst);s.start(ac.currentTime+.04);bvS=s;bvCount++;spE=Math.max(spE,performance.now()+bvBuf.duration*1000);return true}
+function bunnyVoice(){if(mute||!ac)return false;if(bvBuf)return bvPlay();if(!bvP)bvP=fetch('bunny_voice.mp3').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(b=>new Promise((a,c)=>ac.decodeAudioData(b,a,c))).then(b=>{bvBuf=b;bvP=null;bvPlay()}).catch(()=>{bvP=null});return !!bvP}
 const bgV=()=>!S||TKO||document.hidden?0:performance.now()<spE?.22:.62;let spE=0;
-setInterval(()=>{if(ac&&S&&!document.hidden)bgm();if(bgG&&ac)bgG.gain.setTargetAtTime(bgV(),ac.currentTime,.5)},400);document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend&&ac.suspend():ac.resume()});
+setInterval(()=>{if(ac&&S&&!document.hidden){const w=isNight()?'calm':'healing';if(bgmCur!=w&&(bgmSrc[w]||bgTrack(w)))bgmCur=w}if(ac)for(const k in bgmSrc){const o=bgmSrc[k];if(o&&o.g)o.g.gain.setTargetAtTime(k==bgmCur?bgV():0,ac.currentTime,k==bgmCur?.7:1.4)}},400);document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend&&ac.suspend():ac.resume()});
 
 /* ---------- 저장 ---------- */
 let S=null,slot=0;const K=i=>'monggle-'+i;
@@ -1007,7 +1116,7 @@ function lookSheet(first){if(!first)uniOff();look=1;view.enabled=false;P.ry=0;tr
   const me=ljob,Q0=[...b.querySelectorAll('img[data-p]')].map(im=>{const e=im.parentNode,k=e.dataset.k,L=Object.assign({},l,{[k]:+e.dataset.i,tr:0});if(k=='pin'||/hs|fb|es|ls|lp/.test(k)){L.top=6;L.tc=8;L.bt=3;L.sh=1}if(k=='ls'||k=='lp'){L.fb=1}const key=k+JSON.stringify(L);if(LC.has(key)){im.src=LC.get(key);return}return[im,k,L,key]}).filter(Boolean);
   const step=()=>{if(me!=ljob||!Q0.length)return;const[im,k,L,key]=Q0.shift(),u=lookShot(L,k);if(LC.size>160)LC.clear();LC.set(key,u);im.src=u;setTimeout(step,16)};setTimeout(step,60);
   if(first){const n=T0.indexOf(t),lst=n==T0.length-1;$('sx').textContent=lst?'시작!':'다음';$('sx').onclick=()=>{if(t=='입맛'&&S.gr==null)setGrade(0);if(t=='이름'&&!S.name&&!asked){asked=1;snd('no');const e=$('nm');e.placeholder='이름이 비었어요!';e.classList.add('hey');return}snd('tap');if(lst){$('sx').onclick=closeSheet;closeSheet()}else $('tabs').children[n+1].click()};const c=$('tabs').children[n];c&&c.scrollIntoView({block:'nearest',inline:'center'})}};
- sheet('',T0,T0[0],draw,()=>{ljob++;look=0;view.enabled=!!S;tryL=null;dress();$('sheet').style.height='';$('sx').textContent='닫기';$('sx').onclick=closeSheet;$('sx').classList.remove('nx');if(!S.name)S.name='주민';nameTag();save();if(first){if(S.gr==null)setGrade(0);snd('win');burst(P.x,P.y+1.6,P.z,CON,60,6);talk('어서 와요, '+S.name+'!','배고픈 몬스터를 먹여 돈을 벌고, 내 캐릭터를 예쁘게 꾸며 보세요! 배가 고프면 먹고, 돈을 모으면 펫도 데려올 수 있어요.',[['첫 용돈 벌러 가기',()=>quizMenu()],['먼저 둘러볼래요']])}});$('sx').classList.toggle('nx',!!first)}
+ sheet('',T0,T0[0],draw,()=>{ljob++;look=0;view.enabled=!!S;tryL=null;dress();$('sheet').style.height='';$('sx').textContent='닫기';$('sx').onclick=closeSheet;$('sx').classList.remove('nx');if(!S.name)S.name='주민';nameTag();save();if(first){if(S.gr==null)setGrade(0);snd('win');burst(P.x,P.y+1.6,P.z,CON,60,6);talk('어서 와요, '+S.name+'!','배고픈 몬스터를 먹여 돈을 벌고, 내 캐릭터를 예쁘게 꾸며 보세요! 배가 고프면 먹고, 돈을 모으면 펫도 데려올 수 있어요.',[['첫 용돈 벌러 가기',()=>quizMenu()],['먼저 둘러볼래요']]);bunnyVoice()}});$('sx').classList.toggle('nx',!!first)}
 $('mLook').onclick=()=>{snd('tap');if(VIS)return toast('우리 마을에서 갈아입을 수 있어요');getOff();lookSheet()};
 $('mSet').onclick=()=>{snd('tap');sheet('메뉴',['메뉴'],'메뉴',b=>{b.innerHTML='<div style="display:grid;gap:10px"><button class="big" id="sS">학교 가기</button><button class="soft" id="s0">공부 수준 정하기</button><button class="soft" id="s9">내 마을 보관·불러오기</button><button class="soft" id="s1">소리 '+(mute?'켜기':'끄기')+'</button><button class="soft" id="s2">분수대로 순간이동</button><button class="soft" id="s3">우리 집으로 순간이동</button><button class="soft" id="s5">낚시하러 가기</button><button class="soft" id="s6">놀이공원 가기</button><button class="soft" id="s7">텃밭 가기</button><button class="soft" id="s8">카페 가기</button><button class="soft" id="s4">다른 사람으로 바꾸기</button></div>';
  $('sS').onclick=()=>{closeSheet();goSchool()};$('s0').onclick=()=>{snd('tap');quizMenu();$('tabs').children[1].click()};$('s9').onclick=()=>{snd('tap');keepSheet()};$('s1').onclick=()=>{mute=!mute;wake();if(mst)mst.gain.value=mute?0:.6;try{localStorage.setItem('mg-mute',mute?1:0)}catch{}closeSheet()};
@@ -1015,7 +1124,7 @@ $('mSet').onclick=()=>{snd('tap');sheet('메뉴',['메뉴'],'메뉴',b=>{b.inner
 $('quest').onclick=e=>{if(S.qf!==0){S.qf=0;snd('tap');return hud()}S.qf=1;hud();if(e.target.tagName=='S'){snd('tap');return}doQuest()};$('mQst').onclick=()=>{snd('tap');sheet('퀘스트',['퀘스트'],'퀘스트',b=>{const q=curQ();b.innerHTML='<div class="qn"><b></b><p></p></div>'+CH.map(([n,i],c)=>{const e=(CH[c+1]||[0,QS.length])[1];return'<h3 class="'+(S.q<i?'lk':'')+'">'+n+'</h3>'+(S.q<i?'<p class="lk">앞 이야기를 끝내면 열려요</p>':'<ol>'+QS.slice(i,e).map((x,j)=>'<li class="'+(i+j<S.q?'ok':i+j==S.q?'nw':'lk')+'">'+x[2]+'</li>').join('')+'</ol>')}).join('');b.querySelector('.qn b').textContent=q[2]+' ('+S.qp+'/'+q[1]+')';b.querySelector('.qn p').textContent=HINT[q[0]]+' 화면 왼쪽 분홍 버튼을 누르면 바로 데려다줘요.'})};
 function talk(n,s,bt){const pm=$('talk').querySelector('.pm');pm&&pm.remove();$('talk').hidden=false;$('hud').hidden=true;$('talk').children[0].textContent=n;$('talk').children[1].textContent=s;const d=$('talk').children[2];d.innerHTML='';bt.forEach(([t,f],i)=>{const b=document.createElement('button');b.className=i?'soft':'big';b.textContent=t;b.onclick=()=>{snd('tap');$('talk').hidden=true;$('hud').hidden=false;f&&f();hud()};d.append(b)})}
 function nSay(n,t){const o=vox,i=npcs.indexOf(n);vox={p:[1.6,1.25,1.4,.85,1,1.5,1.7][i]||1.2,v:['airy','buttery','glassy','rounded'][Math.max(0,i)%4]};try{speak(t,'ko')}finally{vox=o}}
-function chat(n){if(!n.fol)n.g.rotation.y=Math.atan2(P.x-n.x,P.z-n.z);snd('get');if(S.tk[n.k]!=S.day){S.tk[n.k]=S.day;S.love[n.k]=(S.love[n.k]||0)+1}const lv=S.love[n.k]||0;let s=pick(n.say);if(n.fol)s=pick(['너희 집 분위기 진짜 좋다.','우리 관람차 타러 갈까?','오늘 완전 재밌다!']);if(!S.met[n.k]){s='안녕! 나는 '+n.n+'. '+esc2(S.name)+' 맞지? 우리 친구 하자!';S.met[n.k]=1;nSay(n,'안녕! 나는 '+n.n+'. 우리 친구 하자!')}else nSay(n,s);
+function chat(n){if(!n.fol)n.g.rotation.y=Math.atan2(P.x-n.x,P.z-n.z);snd('get');if(S.tk[n.k]!=S.day){S.tk[n.k]=S.day;S.love[n.k]=(S.love[n.k]||0)+1}const lv=S.love[n.k]||0;let s=pick(n.say);if(n.fol)s=pick(['너희 집 분위기 진짜 좋다.','우리 관람차 타러 갈까?','오늘 완전 재밌다!']);if(!S.met[n.k]){s='안녕! 나는 '+n.n+'. '+esc2(S.name)+' 맞지? 우리 친구 하자!';S.met[n.k]=1;if(!bunnyVoice())nSay(n,'안녕! 나는 '+n.n+'. 우리 친구 하자!')}else nSay(n,s);
  if((S.gv[n.k]||0)<Date.now()&&!n.real){S.gv[n.k]=Date.now()+180000;const k=ngift(n);give(k,2);burst(n.x,1.8,n.z,[TH[k][3],'#fff'],20,3);s+=' 자, 선물! '+TH[k][0]+' 2개야.'}
  const gifts=Object.keys(S.bag).filter(k=>S.bag[k]>0&&TH[k]),bt=[['가위바위보 하자!',()=>rps(n)]];
  if(n.fol)bt.push(['카페 가자!',()=>{warp(CF.x,CF.z+3.4);toast('몽글 카페 도착! 주문해 볼까요?')}],['오늘은 여기까지, 안녕!',()=>{goHome(n);toast(jo(n.n,'이가','가')+' 손 흔들며 돌아갔어요')}]);
@@ -1865,7 +1974,7 @@ function frame(ms){requestAnimationFrame(frame);if(TKO)return;const t=ms/1000,dt
  if(S){nagTick(dt);S.hun=Math.max(0,S.hun-dt/7);if(S.hun<25&&!$('hud').hidden&&(P.hu=(P.hu||0)-dt)<0){P.hu=45;toast('꼬르륵… 배가 고파요. 먹기를 눌러 볼까요?',3200);tone(150,0,.5,'sine',.2,85);tone(120,.45,.4,'sine',.16,70)}$('hun').style.width=S.hun+'%';$('hunb').classList.toggle('low',S.hun<25);S.time=(S.time+dt*(isNight()?.44/300:.56/1200));if(S.time>=1){S.time=0;S.day++}P.buff-=dt;if(!P.ride&&!look){for(let i=0;i<2;i++)move(dt/2)}else P.spd=0}
  for(const o of every()){const u=o.g.userData;if(u.an)u.an(t,P.ride==o);if(u.roof)u.roof.visible=!(S&&Math.abs(P.x-o.p.x)<fp(o.d,o.p.r)[0]/2&&Math.abs(P.z-o.p.z)<fp(o.d,o.p.r)[1]/2&&P.y<2.4||S&&Math.abs(cP.x-o.p.x)<fp(o.d,o.p.r)[0]/2+1&&Math.abs(cP.z-o.p.z)<fp(o.d,o.p.r)[1]/2+1&&cP.y<8);if(u.spray&&R()<.5)part(o.p.x,o.p.y+1.6,o.p.z,(R()-.5)*2.2,3,(R()-.5)*2.2,'#c9f1ff',.9)}
  for(let i=0;i<2;i++)part(0,1.6,0,(R()-.5)*2.4,3.4,(R()-.5)*2.4,'#c9f1ff',.95);
- if(P.g)pose(t,dt);jobTick(t,dt);trail(t,dt);if(P.buff>0&&P.spd>.3&&R()<.4)part(P.x,P.y+.2,P.z,0,1,0,pick(CON),.5,1);
+ if(P.g)pose(t,dt);jobTick(t,dt);trail(t,dt);petalTick(dt);if(P.buff>0&&P.spd>.3&&R()<.4)part(P.x,P.y+.2,P.z,0,1,0,pick(CON),.5,1);
  // 때
  const tm=S?S.time:.42,el=Math.sin((tm-.25)*PI*2),d=clamp(el*3+.55,0,1),dusk=clamp(1-Math.abs(el)*3.2,0,1);sc.background.copy(DAY[2]).lerp(DAY[0],d).lerp(DAY[1],dusk*.55);sc.fog.color.copy(sc.background);sky.material.uniforms.a.value.copy(TOP[2]).lerp(TOP[0],d).lerp(TOP[1],dusk*.5);sky.material.uniforms.b.value.copy(sc.background);sky.position.set(cP.x,0,cP.z);cloudM.color.copy(DAY[2]).lerp(WH,d).lerp(DAY[1],dusk*.5);cloudM.opacity=.25+d*.75;hemi.intensity=.42+d*.2;hemi.color.set(d>.5?'#ffffff':'#aab4ff');sun.intensity=.12+d*.62;sun.color.set(dusk>.4?'#ffc79a':d>.5?'#fff1d6':'#a9b6ff');sea.material.color.copy(SEA[1]).lerp(SEA[0],d);stars.material.opacity=1-d;
  const fx=S?P.x:0,fz=S?P.z:0,fy=S?P.y:0;sun.target.position.set(fx,fy,fz);sun.position.set(fx+14,fy+32,fz+16);

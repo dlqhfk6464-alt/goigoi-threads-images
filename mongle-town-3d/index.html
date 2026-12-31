@@ -855,75 +855,6 @@ try{Object.defineProperties(window.__mg,{gltfLoadedCount:{get:()=>PV.loaded},pet
   });
 })();
 
-
-/* ---------- CC0 1.0 3D 캐릭터 3명 (Kenney Mini Characters 2.0 · kenney.nl/assets/mini-characters · CC0 1.0, 출처 표기 불필요) ---------- */
-const CHR={loaded:0,total:0,names:[],fail:[],box:[],anims:[],list:[]};window.charLoadedCount=0;
-const charMixers=[];
-function chAnim(c,k){const to=k=='walk'?c.walkA:c.idleA,from=k=='walk'?c.idleA:c.walkA;to.reset().fadeIn(.25).play();from.fadeOut(.25)}
-function charTick(dt){
-  for(let i=0;i<charMixers.length;i++)charMixers[i].update(dt);
-  for(let i=0;i<CHR.list.length;i++){const c=CHR.list[i];
-    if(c.st==0){c.t-=dt;if(c.t<=0){c.st=1;chAnim(c,'walk')}}
-    else{c.u+=c.dir*dt*c.spd;
-      if(c.u>=1||c.u<=-1){c.u=c.u>=1?1:-1;c.dir=-c.dir;c.st=0;c.t=2+R()*2.5;chAnim(c,'idle');c.out.rotation.y=c.face}
-      else{c.out.position.set(c.x0+c.dx*c.u,0,c.z0+c.dz*c.u);c.out.rotation.y=Math.atan2(c.dir*c.dx,c.dir*c.dz)}}}
-}
-try{Object.defineProperty(window.__mg,'chars',{get:()=>({loaded:CHR.loaded,total:CHR.total,names:CHR.names.slice(),fail:CHR.fail.slice(),anims:CHR.anims.slice(),box:CHR.box.slice(),live:CHR.list.map(c=>({n:c.name,x:+c.out.position.x.toFixed(2),z:+c.out.position.z.toFixed(2),st:c.st,w:+c.walkA.getEffectiveWeight().toFixed(2),i:+c.idleA.getEffectiveWeight().toFixed(2)}))})})}catch{}
-(function(){
-  const L=(T.GLTFLoader)?new T.GLTFLoader():null;
-  if(!L){CHR.fail.push('GLTFLoader 없음');return}
-  const A='assets/characters/',cache={};
-  const get=u=>cache[u]||(cache[u]=new Promise((res,rej)=>L.load(A+u,res,undefined,rej)));
-  // x/z=마을 광장 자리, dx/dz=산책 반걸음(왕복), TARGET_H=키(m) — 원본은 키 0.72~0.82라 모델마다 Box3로 키를 맞춘다
-  const TARGET_H=1.25;
-  const CL=[
-    {f:'character-female-b.glb',name:'루미',x:5.0,z:-4.4,dx:.5,dz:-.7},     // 광장 동북쪽 — 여아(분홍머리)
-    {f:'character-female-d.glb',name:'소담',x:-6.6,z:-3.2,dx:-.45,dz:.5},  // 광장 서북쪽 — 여아(긴 머리)
-    {f:'character-male-e.glb',name:'하람',x:2.4,z:8.2,dx:-.5,dz:.5}        // 광장 남쪽 — 남아
-  ];
-  const prep=root=>{
-    root.traverse(o=>{
-      if(!o.isMesh)return;
-      o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
-      const m0=o.material;
-      if(m0){o.material=new T.MeshLambertMaterial({map:m0.map||null,color:m0.color?m0.color.getHex():0xffffff,emissive:0x1c1626,skinning:!!(m0.skinning||o.isSkinnedMesh)})}
-    });
-    return root;
-  };
-  CL.forEach(p=>{
-    CHR.total++;
-    get(p.f).then(g=>{
-      const root=prep(g.scene||g.scenes[0]);
-      const cl=n=>g.animations.find(c=>c.name===n);
-      const idleC=cl('idle'),walkC=cl('walk');
-      if(!idleC||!walkC){CHR.fail.push(p.f+' idle/walk 클립 없음');return}
-      const mx=new T.AnimationMixer(root);
-      const idleA=mx.clipAction(idleC),walkA=mx.clipAction(walkC);
-      idleA.setLoop(T.LoopRepeat,Infinity).play();
-      walkA.setLoop(T.LoopRepeat,Infinity).play();walkA.enabled=false;
-      const out=new T.Group();out.position.set(p.x,0,p.z);
-      const G=new T.Group();G.add(root);out.add(G);
-      out.updateMatrixWorld(true);
-      const bb0=new T.Box3().setFromObject(G);                // 원본 키를 재서 TARGET_H로 맞춤
-      G.scale.setScalar(TARGET_H/Math.max(.01,bb0.max.y-bb0.min.y));
-      out.updateMatrixWorld(true);
-      const bb=new T.Box3().setFromObject(G);                 // Box3로 바닥을 정확히 y=0에
-      G.position.y-=(isFinite(bb.min.y)?bb.min.y:0);
-      const tg=tagS(p.name,'#2f8d6a');tg.scale.setScalar(1.9);tg.position.set(0,1.55,0);out.add(tg);
-      out.rotation.y=Math.atan2(-p.x,-p.z);                    // 처음엔 분수대 쪽을 봄
-      sc.add(out);out.updateMatrixWorld(true);
-      const b2=new T.Box3().setFromObject(G);
-      CHR.box.push([+b2.min.y.toFixed(2),+b2.max.y.toFixed(2),+(b2.max.x-b2.min.x).toFixed(2),+(b2.max.z-b2.min.z).toFixed(2)]);
-      solid(p.x,p.z,.36,.36,1.3);
-      const len=Math.hypot(p.dx,p.dz);
-      CHR.list.push({name:p.name,f:p.f,out,G,mx,idleA,walkA,x0:p.x,z0:p.z,dx:p.dx,dz:p.dz,u:0,dir:1,st:0,t:2+R()*5,spd:.75/Math.max(.01,len),face:Math.atan2(-p.x,-p.z)});
-      charMixers.push(mx);
-      CHR.anims.push(p.name+' idle+walk');
-      CHR.names.push(p.name+'('+p.f+')');CHR.loaded++;window.charLoadedCount=CHR.loaded;
-    }).catch(e=>{CHR.fail.push(p.f+' '+((e&&e.message)||e))});
-  });
-})();
-
 /* ---------- 소리 ---------- */
 let ac,mute=false,mst;try{mute=localStorage.getItem('mg-mute')=='1'}catch{}
 function wake(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();mst=ac.createGain();mst.connect(ac.destination);mst.gain.value=mute?0:.6}if(ac.state=='suspended')ac.resume()}catch{}}
@@ -2061,7 +1992,7 @@ function frame(ms){requestAnimationFrame(frame);if(TKO)return;const t=ms/1000,dt
  if(S){nagTick(dt);S.hun=Math.max(0,S.hun-dt/7);if(S.hun<25&&!$('hud').hidden&&(P.hu=(P.hu||0)-dt)<0){P.hu=45;toast('꼬르륵… 배가 고파요. 먹기를 눌러 볼까요?',3200);tone(150,0,.5,'sine',.2,85);tone(120,.45,.4,'sine',.16,70)}$('hun').style.width=S.hun+'%';$('hunb').classList.toggle('low',S.hun<25);S.time=(S.time+dt*(isNight()?.44/300:.56/1200));if(S.time>=1){S.time=0;S.day++}P.buff-=dt;if(!P.ride&&!look){for(let i=0;i<2;i++)move(dt/2)}else P.spd=0}
  for(const o of every()){const u=o.g.userData;if(u.an)u.an(t,P.ride==o);if(u.roof)u.roof.visible=!(S&&Math.abs(P.x-o.p.x)<fp(o.d,o.p.r)[0]/2&&Math.abs(P.z-o.p.z)<fp(o.d,o.p.r)[1]/2&&P.y<2.4||S&&Math.abs(cP.x-o.p.x)<fp(o.d,o.p.r)[0]/2+1&&Math.abs(cP.z-o.p.z)<fp(o.d,o.p.r)[1]/2+1&&cP.y<8);if(u.spray&&R()<.5)part(o.p.x,o.p.y+1.6,o.p.z,(R()-.5)*2.2,3,(R()-.5)*2.2,'#c9f1ff',.9)}
  for(let i=0;i<2;i++)part(0,1.6,0,(R()-.5)*2.4,3.4,(R()-.5)*2.4,'#c9f1ff',.95);
- if(P.g)pose(t,dt);jobTick(t,dt);trail(t,dt);petalTick(t,dt);charTick(dt);if(P.buff>0&&P.spd>.3&&R()<.4)part(P.x,P.y+.2,P.z,0,1,0,pick(CON),.5,1);
+ if(P.g)pose(t,dt);jobTick(t,dt);trail(t,dt);petalTick(dt);if(P.buff>0&&P.spd>.3&&R()<.4)part(P.x,P.y+.2,P.z,0,1,0,pick(CON),.5,1);
  // 때
  const tm=S?S.time:.42,el=Math.sin((tm-.25)*PI*2),d=clamp(el*3+.55,0,1),dusk=clamp(1-Math.abs(el)*3.2,0,1);sc.background.copy(DAY[2]).lerp(DAY[0],d).lerp(DAY[1],dusk*.55);sc.fog.color.copy(sc.background);sky.material.uniforms.a.value.copy(TOP[2]).lerp(TOP[0],d).lerp(TOP[1],dusk*.5);sky.material.uniforms.b.value.copy(sc.background);sky.position.set(cP.x,0,cP.z);cloudM.color.copy(DAY[2]).lerp(WH,d).lerp(DAY[1],dusk*.5);cloudM.opacity=.25+d*.75;hemi.intensity=.42+d*.2;hemi.color.set(d>.5?'#ffffff':'#aab4ff');sun.intensity=.12+d*.62;sun.color.set(dusk>.4?'#ffc79a':d>.5?'#fff1d6':'#a9b6ff');sea.material.color.copy(SEA[1]).lerp(SEA[0],d);stars.material.opacity=1-d;
  const fx=S?P.x:0,fz=S?P.z:0,fy=S?P.y:0;sun.target.position.set(fx,fy,fz);sun.position.set(fx+14,fy+32,fz+16);

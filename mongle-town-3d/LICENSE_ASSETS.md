@@ -49,32 +49,12 @@
 ## 4. 곁들인 작은 파일
 
 - `kid.json` (11 B, `{"x":null}`) — 원본 앱이 찾던 Supertonic 3 단어 음성 사전(`kid.json`/`kid0.mp3`/`kid1.mp3`)이 이 배포본에는 없어서, "음성 사전 없음"을 알리는 최소 스텁만 두었다. 있으면 콘솔 404가 났고, 값이 `null`이면 원본 코드가 자동으로 기존 Web Speech(TTS) 쪽으로 넘어간다(동작 변화 없음).
-- `index.html` — 원본 `work/mongle_inspect/index_src.html`(보라님 소유)에 360도 시점(orbit360) · Petalwick 배치 · BGM · 토끼 목소리만 덧붙인 것. `mongle-town/`(v6)과 원본은 건드리지 않았다.
+- `index.html` — 원본 `work/mongle_inspect/index_src.html`(보라님 소유)에 360도 시점(orbit360) · Petalwick 배치 · BGM · 토끼 목소리 · 공부 목소리 10종만 덧붙인 것. (2026-12-31 4차에서 각진 CC0 휴먼 캐릭터 3명과 `assets/characters/` 4개 파일을 빼냈다 — 캐릭터 관련 코드·에셋 없음.) `mongle-town/`(v6)과 원본은 건드리지 않았다.
 - 여전히 남는 404: `talkpal.js`(몽글이랑 수다 모듈). 이 배포본에는 원래부터 없던 파일이며(직전 배포에서도 404), 이번 작업 범위 밖이라 손대지 않았다.
 
 ---
 
-## 5. Kenney Mini Characters 2.0 — 3D 캐릭터 3명 (상업용 가능 · CC0 1.0 · AI 미사용)
-
-- **팩 이름**: Mini Characters (2.0) — 제작: **Kenney** (www.kenney.nl)
-- **출처**: https://kenney.nl/assets/mini-characters — 다운로드 대화상자의 “Continue without donating…”으로 받은 `kenney_mini-characters.zip`(4,024,187 B, 2026-12-31)에서 **캐릭터 3개만** 선별(원본 ZIP은 `assets/kenney_mini-characters.zip`에 보관, 배포 안 함)
-- **라이선스**: **Creative Commons Zero (CC0 1.0)** — http://creativecommons.org/publicdomain/zero/1.0/
-  - 동봉 `License.txt` 원문: *"License: (Creative Commons Zero, CC0) … You can use this content for personal, educational, and commercial purposes. Support by crediting 'Kenney' or 'www.kenney.nl' (this is not a requirement)"*
-- **상업용 가능 여부**: **가능** (출처 표기 의무 없음 · 수정·재배포·판매 자유). 손으로 만든 로우폴리 팩(생성형 AI 아님)
-- **형식**: glTF 2.0 바이너리(.glb), 팔레트 텍스처 `Textures/colormap.png`(10,852 B, 3명이 공유 · GLB 안에서 상대경로로 참조하므로 `assets/characters/Textures/colormap.png`에 같이 배치), 스킨 2개(body-mesh·head-mesh), 클립 32종 중 **`idle`·`walk`** 만 LoopRepeat로 재생
-- **우리 앱에서 쓴 것(3명 · GLB 합계 741,620 B + colormap 10,852 B ≈ 0.72 MiB)**:
-
-| 파일 | 캐릭터(이름) | 크기(B) | SHA-256(앞 12자) | 배치(광장 좌표 x,z) | 산책(왕복 dx,dz) | 보는 방향 | 애니메이션 |
-|---|---|---:|---|---|---|---|---|
-| `assets/characters/character-female-b.glb` | 루미 (여아 · 분홍머리) | 249,988 | `3a0e6c3e431a` | (5.0, -4.4) 광장 동북쪽 | (+0.5, -0.7) | 분수대 쪽 | `idle` ↔ `walk` |
-| `assets/characters/character-female-d.glb` | 소담 (여아 · 긴 머리) | 255,988 | `788767a12ed8` | (-6.6, -3.2) 광장 서북쪽 | (-0.45, +0.5) | 분수대 쪽 | `idle` ↔ `walk` |
-| `assets/characters/character-male-e.glb` | 하람 (남아) | 235,644 | `7b67dbd3b187` | (2.4, 8.2) 광장 남쪽 | (-0.5, +0.5) | 분수대 쪽 | `idle` ↔ `walk` |
-| `assets/characters/Textures/colormap.png` | 3명 공용 팔레트 | 10,852 | `3aba07b39c13` | — | — | — | — |
-
-- 앱에서의 처리: `GLTFLoader`(r128)로 로드 → 재질을 `MeshLambertMaterial`(+palette map, emissive `#1c1626`, skinning)로 교체 → `Box3`로 **키 1.25m에 맞추고 바닥 y=0 정렬** → `AnimationMixer`로 `idle`·`walk` 반복, 처음엔 2~7초 뒤·산책을 마치면 2~4.5초 쉬었다가 0.75m/s로 자기 자리 주변을 왕복 산책(걸을 때만 `walk` 가중치 1) → 발밑에 `solid(x,z,.36,.36,1.3)` 충돌박스, 머리 위 이름표(`tagS`, `#2f8d6a`).
-- 배치 전 확인: 광장 반경 9.3m 안·기존 `solid()`(분수대 0,0 / 램프 ±6.5,±5 / 노점 -7.6,.5 / 친구 NPC들 / Petalwick 건물 7곳·꽃)과 0.45m 이상 여유, 산책 구간 양 끝점도 겹침 없음, 길 4갈래와 겹치지 않음.
-
-## 6. 공부 목소리 10종 — `voices/01_start.mp3` ~ `voices/10_finish.mp3` (보라님 목소리로 만든 반응 음성)
+## 5. 공부 목소리 10종 — `voices/01_start.mp3` ~ `voices/10_finish.mp3` (보라님 목소리로 만든 반응 음성)
 
 - **출처**: `downloads/mongle_study_voices/`의 10개 MP3를 그대로 복사(같은 폴더 `README_클로드연결.txt`에 파일별 대사·용도가 적혀 있음. 목소리: 보라님 목소리 `--voice self`)
 - **상업용 가능 여부**: **가능** — 보라님 본인 목소리로 이 앱을 위해 만든 자체 음성(제3자 음원·저작물 없음)
@@ -95,6 +75,6 @@
 
 - 앱에서의 처리: 첫 터치로 `AudioContext`가 깨어나면 400ms 인터벌에서 10곡을 미리 `decodeAudioData` → 재생은 `mst`(마스터 gain)로, 재생 중에는 `spE`로 BGM을 0.22로 낮춤(더킹). **음소거·미로드·실패면 0을 돌려주고 기존 `speak()`/효과음이 그대로 이어짐(fallback)**. mp3가 재생된 자리에서는 기존 TTS `speak()`를 건너뛰거나 음성이 끝난 뒤로 미룬다.
 
-## 7. 이번 작업에서 손대지 않은 것
+## 6. 이번 작업에서 손대지 않은 것
 
 - `mongle-town/`(v6), `README.md`, `go/`, `images/`, 원본 `index_src.html` — 수정하지 않음(배포 후 `mongle-town/` 트리 SHA 불변 확인).

@@ -532,6 +532,7 @@ body.night .cus-del{color:#ff9d9d;}
     <span class="pill time" title="남은 놀이 시간">⏱ <b id="hudTime">20:00</b></span>
     <button id="btnTheme" class="round" type="button" aria-label="낮과 밤 바꾸기">☀️</button>
     <button id="btnBgm" class="round" type="button" aria-label="음악 켜기 끄기">🎵</button>
+    <button id="btnRoom" class="round room-btn" type="button" aria-label="가족방 같이 놀기" title="가족방 같이 놀기">👨‍👩‍👧<span id="roomBadge" class="room-badge hidden"></span></button>
     <button id="btnMenu" class="round" type="button" aria-label="마을 메뉴 열기">☰</button>
   </div>
 </header>
@@ -890,9 +891,31 @@ body.night .cus-del{color:#ff9d9d;}
     <div class="wm-sub">⚡ 빠른 이동</div>
     <div class="wm-quick">
       <button class="wm-q" type="button" data-wm="report">👩‍👧 엄마 리포트</button>
+      <button class="wm-q" type="button" data-wm="room">👨‍👩‍👧 가족방 같이 놀기</button>
       <button class="wm-q" type="button" data-wm="setup">⚙️ 내 모습·설정</button>
       <button class="wm-q" type="button" data-wm="home">🏡 마을로 돌아가기</button>
     </div>
+  </div>
+</div>
+
+<div id="roomModal" class="room-modal hidden" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+  <div class="room-card">
+    <div class="room-head">
+      <span class="room-title" id="roomTitle">👨‍👩‍👧 같이 놀기 · 가족방</span>
+      <button id="roomClose" class="wm-x" type="button" aria-label="가족방 닫기">✕</button>
+    </div>
+    <p class="room-lead">같은 방 코드를 넣으면 가족·친구가 마을에서 실시간으로 만나요!</p>
+    <div class="room-join">
+      <input id="roomCode" class="txt room-code" maxlength="6" placeholder="방 코드 (예: 1234)" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="방 코드">
+      <button id="roomJoin" class="btn-primary room-join-btn" type="button">방 들어가기</button>
+    </div>
+    <div id="roomMsg" class="room-msg hidden"></div>
+    <div id="roomNow" class="room-now hidden">
+      <div class="room-now-head"><span class="room-dot"></span>지금 이 방에 있어요 <b id="roomNowCode">1234</b></div>
+      <ul id="roomList" class="room-list"></ul>
+      <button id="roomLeave" class="btn-secondary room-leave" type="button">방 나가기</button>
+    </div>
+    <p class="room-foot">이름·캐릭터·위치만 오가요 (개인정보 없음) · 방을 나가면 연결도 끊겨요</p>
   </div>
 </div>
 

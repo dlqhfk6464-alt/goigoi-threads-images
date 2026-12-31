@@ -167,6 +167,43 @@ body.night .wm-card{background:linear-gradient(180deg, rgba(44,48,116,.98), rgba
 }
 .wm-q:active{transform:scale(.98);}
 
+/* ── 👨‍👩‍👧 가족방 (실시간 멀티플레이) ── */
+.round.room-btn{position:relative; font-size:15px; line-height:1;}
+.round.room-btn.in-room{border-color:#48d6a4; background:linear-gradient(180deg,#f2fff9,#d9fbee); box-shadow:0 0 0 2px rgba(72,214,164,.35), 0 2px 6px rgba(80,90,160,.16);}
+body.night .round.room-btn.in-room{background:linear-gradient(180deg,#2c5764,#1f4250); border-color:#63e6b8; color:#e6fff6;}
+.room-badge{position:absolute; top:-6px; right:-6px; min-width:17px; height:17px; padding:0 4px; border-radius:999px;
+  display:grid; place-items:center; font-family:Jua,sans-serif; font-size:10.5px; line-height:1; color:#fff;
+  background:linear-gradient(180deg,#4be0ad,#22b98a); border:1.5px solid #fff; box-shadow:0 2px 5px rgba(20,120,90,.35);}
+body.night .room-badge{border-color:#1c2a55;}
+.room-modal{position:fixed; inset:0; z-index:76; display:grid; place-items:center; padding:16px;
+  background:rgba(24,28,72,.44); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); animation:wpFade .18s ease;}
+.room-card{width:min(380px, 100%); max-height:100%; overflow:auto; border-radius:26px; padding:16px 16px 14px;
+  background:linear-gradient(180deg,#ffffff,#f2fff9); border:3px solid #a8eed6; box-shadow:0 16px 40px rgba(40,40,110,.35);
+  animation:wpPop .28s cubic-bezier(.2,1.4,.4,1);}
+body.night .room-card{background:linear-gradient(180deg,#2f3a86,#232a63); border-color:#5fd3b0;}
+.room-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.room-title{font-family:Jua,sans-serif; font-size:19px; color:var(--title);}
+.room-lead{font-size:13.5px; line-height:1.5; color:var(--ink-soft); margin:4px 0 10px; word-break:keep-all;}
+.room-join{display:flex; gap:7px; align-items:stretch;}
+.room-code{flex:1; min-width:0; text-transform:uppercase; font-family:Jua,sans-serif; font-size:20px; letter-spacing:2px; text-align:center; padding:10px 8px;}
+.room-join-btn{flex:none; padding:10px 14px; font-size:16px; min-height:48px; white-space:nowrap;}
+.room-msg{margin-top:8px; font-family:Jua,sans-serif; font-size:13px; line-height:1.4; color:#b3366e; background:#ffe6f1; border:1.5px solid #ffc2dc; border-radius:12px; padding:7px 10px;}
+body.night .room-msg{color:#ffd9ec; background:#4a2a55; border-color:#a866a0;}
+.room-now{margin-top:10px; border-radius:18px; border:2px solid #b9f0dc; background:rgba(233,255,247,.75); padding:10px;}
+body.night .room-now{border-color:#4f9c85; background:rgba(30,70,70,.45);}
+.room-now-head{display:flex; align-items:center; gap:6px; font-family:Jua,sans-serif; font-size:14px; color:var(--title); margin-bottom:6px;}
+.room-now-head b{font-size:17px; letter-spacing:1px; color:#1b8f6c;}
+body.night .room-now-head b{color:#7ff0cb;}
+.room-dot{width:9px; height:9px; border-radius:50%; background:#2fd6a2; box-shadow:0 0 0 3px rgba(47,214,162,.25); flex:none;}
+.room-dot.me{background:#ff6fa6; box-shadow:0 0 0 3px rgba(255,111,166,.25);}
+.room-list{list-style:none; margin:0 0 8px; padding:0; display:flex; flex-wrap:wrap; gap:6px;}
+.room-list li{display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:var(--chip); border:1.5px solid var(--line); font-family:Jua,sans-serif; font-size:14px; color:var(--ink);}
+.room-list li b{font-weight:400;}
+.room-list li small{font-size:11px; color:var(--ink-soft);}
+.room-list li.room-empty{background:transparent; border:0; padding:2px 0; font-size:12.5px; color:var(--ink-soft);}
+.room-leave{width:100%; min-height:44px; padding:9px 14px; font-size:15px;}
+.room-foot{margin:9px 0 0; font-size:11.5px; color:var(--ink-soft); text-align:center; line-height:1.4;}
+
 /* ── 작은 화면(가로 폰 등) 다듬기 ── */
 @media(max-width:430px){
   body.in-world #hudTag .ct-deco{display:none;}

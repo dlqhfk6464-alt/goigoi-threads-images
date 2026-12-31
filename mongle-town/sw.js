@@ -1,5 +1,5 @@
 /* 몽글몽글타운 service worker — 한 번 연 뒤에는 인터넷이 없어도 열리게 */
-const CACHE = 'mongle-town-v4';
+const CACHE = 'mongle-town-v5';
 const CORE = [
   './', 'index.html', 'style.css', 'app.js', 'world.js', 'data.js', 'manifest.json',
   'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
@@ -37,7 +37,9 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   const req = e.request;
   if (req.method !== 'GET') return;
-  if (new URL(req.url).origin !== self.location.origin) return;
+  const u = new URL(req.url);
+  if (u.origin !== self.location.origin) return;      /* Firebase 실시간 가족방(RTDB) 등 외부 요청은 건드리지 않는다 = 캐시 안 함 */
+  if (/firebasedatabase\.app$/.test(u.hostname)) return;
 
   if (req.mode === 'navigate') {
     e.respondWith(

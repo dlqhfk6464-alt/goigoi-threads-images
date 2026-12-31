@@ -1,5 +1,5 @@
 /* 몽글몽글타운 service worker — 한 번 연 뒤에는 인터넷이 없어도 열리게 */
-const CACHE = 'mongle-town-v1';
+const CACHE = 'mongle-town-v2';
 const CORE = [
   './', 'index.html', 'app.js', 'data.js', 'manifest.json',
   'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
@@ -7,8 +7,8 @@ const CORE = [
   'img_day.jpg', 'img_night.jpg', 'img_dance.jpg', 'img_lookbook.jpg',
   'look1.jpg', 'look2.jpg', 'look3.jpg', 'look4.jpg',
   'look5.jpg', 'look6.jpg', 'look7.jpg', 'look8.jpg',
-  'pet_cat.jpg', 'pet_fish.jpg', 'pet_leaf.jpg', 'pet_phoenix.jpg', 'pet_wolf.jpg',
-  'veh_bike.jpg', 'veh_board.jpg', 'veh_car.jpg', 'veh_scooter.jpg',
+  'pet_chick.jpg', 'pet_cloud.jpg', 'pet_bunny.jpg', 'pet_puppy.jpg', 'pet_leaf.jpg', 'pet_cat.jpg', 'pet_wolf.jpg', 'pet_fish.jpg', 'pet_phoenix.jpg',
+  'veh_plane.jpg', 'veh_mini_scooter.jpg', 'veh_balloon.jpg', 'veh_board.jpg', 'veh_bike.jpg', 'veh_scooter.jpg', 'veh_car.jpg',
   'bgm_calm.mp3', 'bgm_healing.mp3', 'bunny_voice.mp3', 'rpd_beat.mp3'
 ];
 

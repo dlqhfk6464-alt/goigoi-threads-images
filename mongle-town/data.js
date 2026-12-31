@@ -22,13 +22,12 @@ const ITEM_TIERS = {
   myth: { label: '신화' }
 };
 
-/* ───────── 펫 9종 (저렴한 순) ───────── */
+/* ───────── 펫 8종 (저렴한 순) ───────── */
 const PETS = [
-  { id: 'chick', name: '아기 병아리', emoji: '🐥', tier: 'common', price: 30 },
-  { id: 'cloud', name: '쪼꼬미 구름', emoji: '☁️', tier: 'common', price: 50 },
-  { id: 'bunny', name: '딸기 토끼', emoji: '🐰', tier: 'common', price: 90 },
-  { id: 'puppy', name: '말랑 강아지', emoji: '🐶', tier: 'common', price: 120 },
-  { id: 'leaf', name: '나뭇잎 컵 요정', img: 'pet_leaf.jpg', tier: 'special', price: 350 },
+  { id: 'chick', name: '아기 병아리', img: 'pet_chick.jpg', tier: 'common', price: 30 },
+  { id: 'cloud', name: '쪼꼬미 구름', img: 'pet_cloud.jpg', tier: 'common', price: 50 },
+  { id: 'bunny', name: '딸기 토끼', img: 'pet_bunny.jpg', tier: 'common', price: 90 },
+  { id: 'puppy', name: '말랑 강아지', img: 'pet_puppy.jpg', tier: 'common', price: 120 },
   { id: 'cat', name: '보석 별빛 고양이', img: 'pet_cat.jpg', tier: 'legend', price: 1200 },
   { id: 'wolf', name: '번개 쉐도우 울프', img: 'pet_wolf.jpg', tier: 'legend', price: 1200 },
   { id: 'fish', name: '은하수 하늘 물고기', img: 'pet_fish.jpg', tier: 'myth', price: 1500 },
@@ -37,9 +36,9 @@ const PETS = [
 
 /* ───────── 탈것 7종 (저렴한 순) ───────── */
 const VEHICLES = [
-  { id: 'plane', name: '종이 비행기', emoji: '✈️', tier: 'common', price: 40 },
-  { id: 'scooter', name: '꼬마 킥보드', emoji: '🛴', tier: 'common', price: 80 },
-  { id: 'balloon', name: '구름 풍선', emoji: '🎈', tier: 'common', price: 100 },
+  { id: 'plane', name: '종이 비행기', img: 'veh_plane.jpg', tier: 'common', price: 40 },
+  { id: 'scooter', name: '꼬마 킥보드', img: 'veh_mini_scooter.jpg', tier: 'common', price: 80 },
+  { id: 'balloon', name: '구름 풍선', img: 'veh_balloon.jpg', tier: 'common', price: 100 },
   { id: 'board', name: '네온 호버 보드', img: 'veh_board.jpg', tier: 'rare', price: 250 },
   { id: 'bike', name: '크루저 자전거', img: 'veh_bike.jpg', tier: 'rare', price: 400 },
   { id: 'kick', name: 'LED 전동 킥보드', img: 'veh_scooter.jpg', tier: 'rare', price: 650 },

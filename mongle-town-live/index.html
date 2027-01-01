@@ -21153,9 +21153,10 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       example: () => '<div class="v7sg"><b>예시</b> — 27cm의 2/3 는 몇 cm?</div>' + v7fracbarHTML(27, 3, 2) + '<div class="v7split"><div><span>① 똑같이 자르기</span><b>27 ÷ 3 = 9cm</b></div><div><span>② 한 칸 구하기</span><b>한 칸 = 9cm</b></div><div><span>③ 분자만큼</span><b>9 × 2 = 18cm</b></div><div class="sum"><span>답</span><b>18cm</b></div></div>',
       gen: () => {
         const d = [3, 4, 5][v6rd(0, 2)], n = v6rd(1, d - 1), seg = v6rd(4, 12), L = d * seg, v = seg * n;
-        const w = [seg, v + seg, Math.max(1, v - seg), v + d].filter((x) => x != v);
-        const o = [...new Set(w.map(String))].slice(0, 3);
-        while (o.length < 3) o.push(String(v + o.length + 1));
+        const w = [seg, v + seg, Math.max(1, v - seg), v + d].map(String).filter((x) => x != String(v));
+        const pool = [...new Set([String(v), ...w])].slice(0, 4);
+        while (pool.length < 4) pool.push(String(v + pool.length + 7));
+        const o = mix(pool);
         return {
           q: '<small>분수 머리 자르기</small>' + L + "cm의 " + n + "/" + d + " 는 몇 cm?",
           a: String(v), o, unit: "cm",
@@ -21234,10 +21235,13 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       body = '<div class="v7wrap"><div class="v7q"><small>③ 직접 퀴즈 · ' + U.e + " " + U.n + '</small>' + qHTML + '</div>' +
         (q.beads ? q.beads + '<div class="v7sg" id="v7beadCnt" style="text-align:center">빈 칸을 눌러 채워 보세요! (10칸을 채우면 짝꿍을 확인할 수 있어요)</div>' : "") +
         (st.view ? '<div class="v7con" style="background:#fffbea">' + q.hint + '</div>' : "") +
-        '<div class="v7opts">' + (q.o || []).map((o) => {
-          const ex = st.tried && q.fmt ? q.fmt(o) : (o + (q.unit ? " " + q.unit : ""));
-          return '<button type="button" class="v7opt" data-v7mo="' + v6esc(String(o)) + '">' + v6esc(ex) + '</button>';
-        }).join("") + '</div>' +
+        '<div class="v7opts">' + (function () {
+          const pool = [...new Set([String(q.a), ...((q.o || []).map(String))])].slice(0, 4);
+          return mix(pool).map((o) => {
+            const ex = st.tried && q.fmt ? q.fmt(o) : (o + (q.unit ? " " + q.unit : ""));
+            return '<button type="button" class="v7opt" data-v7mo="' + v6esc(String(o)) + '">' + v6esc(ex) + '</button>';
+          }).join("");
+        })() + '</div>' +
         '<div class="v7fb" id="v7mFb"></div>' +
         '<div class="v7row"><button type="button" class="v7btn" id="v7mTip">' + (st.view ? "🙈 개념·풀이 접기" : "💡 개념·풀이 보기") + '</button><button type="button" class="v7btn" id="v7mNew">새 문제 🔄</button><button type="button" class="v7btn" id="v7mAgain">개념부터 🔁</button></div></div>';
     }

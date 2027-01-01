@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffd6e5">
 <meta name="description" content="톡톡 누르면 영어 요일·날짜·시간·날씨·파닉스를 말랑말랑 놀이하는 초경량 파스텔 학습 앱 — 영어 말랑꾹 시계">
 <title>영어 말랑꾹 시계 🫧</title>
@@ -13,18 +13,29 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="말랑꾹 시계">
+<!-- 동글동글 귀여운 글씨체: Fredoka(영어) + Jua(한글). 인터넷이 막히면 아래 시스템 둥근글꼴로 안전하게 대체 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Jua&display=swap">
 <style>
 :root{
   --ink:#53465a; --ink2:#9b889f; --pink:#ffd0e2; --pink2:#ff8fbb; --mint:#c6f5e4; --mint2:#4fd3ac;
   --butter:#fff1bd; --butter2:#ffc94d; --lav:#e2d6ff; --lav2:#a98cff; --sky:#cdeaff; --sky2:#5fb8ff;
+  --font:'Fredoka','Jua',ui-rounded,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{height:100%}
+html{height:100%;touch-action:manipulation;overscroll-behavior:none}
 body{height:100%;height:100dvh;margin:0;overflow:hidden;display:flex;flex-direction:column;
-  font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  font-family:var(--font);
   color:var(--ink);background:linear-gradient(160deg,#ffe7f1 0%,#f3e7ff 32%,#e4f5ff 62%,#e6fff4 100%);
-  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
-  padding-top:env(safe-area-inset-top)}
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none;
+  /* 안드로이드 엣지투엣지 상태표시줄·3버튼 내비게이션과 아이폰 홈 인디케이터에 절대 겹치지 않게 */
+  padding-top:36px;
+  padding-top:max(env(safe-area-inset-top,0px),36px);
+  padding-bottom:56px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),56px);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px)}
 body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(28px);opacity:.5;pointer-events:none;z-index:0}
 body::before{width:230px;height:230px;background:#ffc7dd;left:-80px;top:70px}
 body::after{width:250px;height:250px;background:#b9ecff;right:-90px;bottom:70px}
@@ -68,15 +79,18 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 /* ---------- squishy ---------- */
 .sq-top{text-align:center;font-weight:800;color:#c15e97;font-size:13.5px;padding:2px 0}
 .sq-top small{color:#b49ab0;font-weight:700;margin-left:4px}
-.sq-stage{position:relative;flex:1 1 auto;min-height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sq-stage{position:relative;flex:1 1 auto;min-height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .jelly-wrap{animation:idleBob 3.2s ease-in-out infinite;will-change:transform}
 .jelly{position:relative;width:152px;height:152px;border-radius:46% 54% 50% 50% / 48% 46% 54% 52%;
   background:radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 44%),
     linear-gradient(150deg,var(--c1),var(--c2) 58%,var(--c3));
   box-shadow:inset -8px -10px 18px rgba(160,90,140,.18),inset 8px 10px 16px rgba(255,255,255,.6),0 14px 24px rgba(220,120,170,.32);
-  touch-action:none;will-change:transform;transition:transform .55s cubic-bezier(.2,1.7,.35,1);cursor:grab;
+  touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;transition:transform .55s cubic-bezier(.2,1.7,.35,1);cursor:grab;
   display:flex;align-items:center;justify-content:center}
 .jelly.grab{cursor:grabbing}
+.jelly.pinch{cursor:grabbing;animation:none}
+.jelly-wrap:has(.jelly.grab),.jelly-wrap:has(.jelly.pinch){animation-play-state:paused}
 .jelly .jface{position:relative;display:flex;gap:15px;align-items:center;pointer-events:none;margin-top:-4px}
 .jelly .jface i{display:block;font-style:normal}
 .jelly .eye{width:13px;height:17px;border-radius:50%;background:#fff;box-shadow:0 2px 3px rgba(180,90,140,.22)}
@@ -189,7 +203,7 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 .tabs button i{font-style:normal;font-size:19px;line-height:1}
 .tabs button span{font-size:11px;font-weight:800}
 .tabs button.on{background:linear-gradient(180deg,#ffe1ee,#ffcfe3);color:#c93f86;transform:translateY(-2px);box-shadow:0 4px 10px rgba(240,130,180,.28)}
-.town{position:relative;z-index:3;flex:0 0 auto;display:block;margin:6px 12px calc(7px + env(safe-area-inset-bottom));text-align:center;
+.town{position:relative;z-index:3;flex:0 0 auto;display:block;margin:6px 12px 4px;text-align:center;
   text-decoration:none;border-radius:16px;padding:8px 10px;font-weight:900;font-size:14px;color:#fff;
   background:linear-gradient(135deg,#7ad9c1,#5bb8f0);box-shadow:0 5px 12px rgba(90,170,220,.3),inset 0 2px 0 rgba(255,255,255,.5)}
 .town:active{transform:scale(.97)}
@@ -215,6 +229,8 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 
 /* ---------- landscape phones ---------- */
 @media (orientation:landscape) and (max-height:540px){
+  body{padding-top:max(env(safe-area-inset-top,0px),10px);padding-bottom:max(env(safe-area-inset-bottom,0px),22px);
+    padding-left:max(env(safe-area-inset-left,0px),44px);padding-right:max(env(safe-area-inset-right,0px),44px)}
   .top{padding:4px 10px 0}
   .pill b{font-size:15px}
   .pill .lab{display:none}
@@ -353,19 +369,22 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 <script>
 /* ============================================================
    영어 말랑꾹 시계 (mongle-clock) — 초경량 파스텔 감각 영어 학습
-   · 실제 녹음 CC0 효과음은 보라님 합격 후 아래 REAL_ASMR에만 연결합니다.
-     (지금은 null → 합성 비프음·가짜 ASMR 소리를 전혀 내지 않습니다.)
+   · 실제 녹음 CC0 효과음은 보라님이 합격한 파일만 아래 REAL_ASMR에 연결합니다.
+     (asmr/*.mp3 — 전부 Freesound CC0 1.0, 합성·가짜 ASMR 소리 0. 출처: downloads/asmr_samples/README_sources.txt)
    · 목소리: speech --voice self 로 미리 뽑은 voice/*.mp3 (233개, 필요할 때만 로드)
    · 그 밖의 임시 문장·음가는 폰의 Web Speech(rate 0.78)로 안전하게 대체
    ============================================================ */
 window.REAL_ASMR = {
-  keycap: null,   // 예: 'asmr/keycap_01.mp3'  (합격한 CC0 파일만!)
-  wax:    null,
-  slime:  null,
-  fart:   null,
-  crunch: null,
-  slurp:  null,
-  gulp:   null
+  keycap:       'asmr/keycap_05_gateron-blue-slow.mp3',   // 기계식 키캡 딸깍(게이트론 청축)
+  wax:          'asmr/wax_03_ice-cracking.mp3',           // 왁뿌볼 얼음 크랙
+  slime:        'asmr/slime_07_slime-jelly-kneading.mp3', // 슬라임 젤리 주무르기
+  slimeAlt:     'asmr/slime_08_slime-squishing.mp3',      // 슬라임 번갈아/늘리기용
+  fart:         'asmr/fart_04_short-definite-fart.mp3',   // 방구(몬스터·심술이 퇴치)
+  bubble:       'asmr/bonus_01_bubble-pop.mp3',           // 버블 팝
+  gulp_soda:    'asmr/eat_11_drink-sip-swallow.mp3',      // 탄산/시원한 음료 "캬~"
+  gulp:         'asmr/eat_12_gulp.mp3',                   // 물·주스 꿀꺽
+  crunch_apple: 'asmr/eat_01_bite-apple.mp3',             // 사과 아삭
+  crunch_chip:  'asmr/eat_06_bite-potato-chips.mp3'       // 감자칩 바삭
 };
 
 (function(){
@@ -461,15 +480,24 @@ var PHON=[
 /* ---------------- state ---------------- */
 var state = { wx:0, sqColor:0, kc:'days', ph:'read', phIdx:2, quiz:0, waxBusy:false, treasure:0, mmSel:null, mmDone:0 };
 
-/* ---------------- audio: approved CC0 SFX slots (empty until Bora approves) ---------------- */
+/* ---------------- audio: approved CC0 SFX slots (실제 녹음 asmr/*.mp3) ---------------- */
 var asmrLast = 0;
+var asmrEls = {};   // 슬롯마다 오디오 1개 재사용(3초 넘는 실제 녹음이 겹쳐 울리지 않게)
 function sfx(slot){
-  var src = window.REAL_ASMR && window.REAL_ASMR[slot];
+  var map = window.REAL_ASMR;
+  var src = map && map[slot];
   if(!src) return false;
+  if(slot === 'slime' && map.slimeAlt && Math.random() < 0.5) src = map.slimeAlt;   // slime_07 ↔ slime_08 번갈아
   var now = Date.now();
+  var a = asmrEls[src];
+  if(a && !a.paused && !a.ended) return false;   // 이미 울리는 중이면 겹치지 않게 패스
   if(now - asmrLast < 70) return false;
   asmrLast = now;
-  try{ var a = new Audio(src); a.volume = 0.85; var p = a.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  try{
+    if(!a){ a = asmrEls[src] = new Audio(src); a.preload = 'auto'; a.volume = 0.85; }
+    a.currentTime = 0;
+    var p = a.play(); if(p && p.catch) p.catch(function(){});
+  }catch(e){}
   return true;
 }
 
@@ -700,29 +728,83 @@ function selectSqColor(i, speak){
 }
 
 var drag = null, slimeSfxAt = 0;
-function jellyDown(e){
-  try{ jelly.setPointerCapture(e.pointerId); }catch(err){}
-  drag = {x:e.clientX, y:e.clientY, t:Date.now(), max:1, w:0};
-  jelly.classList.add('grab');
-  jelly.style.transition = 'none';
+var sqStage = $('#sqStage');
+var sqPts = {};      // 누르고 있는 손가락들(포인터 id → 위치) — 한 손·두 손 늘리기 공용
+var pinch = null;    // 두 손가락 늘리기 상태 {d0, max, w}
+
+function sqIds(){ return Object.keys(sqPts); }
+function sqDist(){
+  var ids = sqIds();
+  if(ids.length < 2) return 1;
+  var a = sqPts[ids[0]], b = sqPts[ids[1]];
+  return Math.sqrt((a.x-b.x)*(a.x-b.x) + (a.y-b.y)*(a.y-b.y)) || 1;
 }
-function jellyMove(e){
-  if(!drag) return;
-  var dx = Math.max(-118, Math.min(118, e.clientX - drag.x));
-  var st = Math.min(1.72, 1 + Math.abs(dx) / 150);
-  if(st > drag.max) drag.max = st;
+function sqForm(st, dx, rot){
+  st = Math.max(0.8, Math.min(2.1, st));   // 최대 약 2.1배까지 쭈우욱
   var sy = 1 / Math.sqrt(st);
-  jelly.style.transform = 'translateX(' + (dx * 0.32) + 'px) scaleX(' + st + ') scaleY(' + sy + ') rotate(' + (dx * 0.025) + 'deg)';
+  jelly.style.transform = 'translateX(' + ((dx||0) * 0.32).toFixed(2) + 'px) scaleX(' + st.toFixed(3) + ') scaleY(' + sy.toFixed(3) + ')' + (rot ? ' rotate(' + rot.toFixed(2) + 'deg)' : '');
+  return st;
+}
+function sqFeedback(st, holder){
   if(st > 1.05){
     var now = Date.now();
     if(now - slimeSfxAt > 260){ slimeSfxAt = now; sfx('slime'); }
-    if(st > 1.28 && drag.w < 1){ drag.w = 1; sqSay('sq_stretch','Stretch!','쭈우욱 늘려!'); }
-    else if(st > 1.52 && drag.w < 2){ drag.w = 2; sqSay('sq_soft','So soft!','말랑말랑~'); }
-    else if(st > 1.72 && drag.w < 3){ drag.w = 3; sqSay('sq_squishy','Squishy!','쫀득쫀득!'); }
+    if(st > 1.28 && holder.w < 1){ holder.w = 1; sqSay('sq_stretch','Stretch!','쭈우욱 늘려!'); }
+    else if(st > 1.52 && holder.w < 2){ holder.w = 2; sqSay('sq_soft','So soft!','말랑말랑~'); }
+    else if(st > 1.72 && holder.w < 3){ holder.w = 3; sqSay('sq_squishy','Squishy!','쫀득쫀득!'); }
   }
 }
-function jellyUp(){
-  if(!drag) return;
+function jellyDown(e){
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  sqPts[e.pointerId] = {x:e.clientX, y:e.clientY};
+  try{ sqStage.setPointerCapture(e.pointerId); }catch(err){}
+  var ids = sqIds();
+  if(ids.length === 1){
+    // 한 손가락: 말랑이를 잡았을 때만 좌우로 쭈우욱
+    if(e.target === jelly || jelly.contains(e.target)){
+      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, t:Date.now(), max:1, w:0};
+      jelly.classList.add('grab');
+      jelly.style.transition = 'none';
+    }
+  } else if(ids.length === 2){
+    // 두 손가락 핀치: 말랑이만 늘어나고 화면은 절대 확대되지 않음
+    drag = null;
+    jelly.classList.remove('grab');
+    jelly.classList.add('pinch');
+    jelly.style.transition = 'none';
+    pinch = {d0: sqDist(), max:1, w:0, t:Date.now()};
+    sfx('slime');
+  }
+}
+function jellyMove(e){
+  if(!sqPts[e.pointerId]) return;
+  sqPts[e.pointerId].x = e.clientX; sqPts[e.pointerId].y = e.clientY;
+  var ids = sqIds();
+  if(pinch && ids.length >= 2){
+    var st = sqForm(sqDist() / pinch.d0, 0, 0);
+    if(st > pinch.max) pinch.max = st;
+    sqFeedback(st, pinch);
+    return;
+  }
+  if(!drag || drag.id !== e.pointerId) return;
+  var dx = Math.max(-118, Math.min(118, e.clientX - drag.x));
+  var st = sqForm(Math.min(1.72, 1 + Math.abs(dx) / 150), dx, dx * 0.025);
+  if(st > drag.max) drag.max = st;
+  sqFeedback(st, drag);
+}
+function jellyUp(e){
+  if(e && e.pointerId != null && sqPts[e.pointerId]) delete sqPts[e.pointerId];
+  if(pinch && sqIds().length < 2){
+    var p = pinch; pinch = null;
+    jelly.classList.remove('pinch');
+    jelly.style.transition = 'transform .55s cubic-bezier(.2,1.7,.35,1)';
+    jelly.style.transform = '';
+    if(p.max >= 1.28) setTimeout(function(){ sqSay('sq_bouncy','Bouncy!','통통!'); }, 380);
+    drag = null;
+    jelly.classList.remove('grab');
+    return;
+  }
+  if(!drag || (e && e.pointerId != null && drag.id !== e.pointerId)) return;
   var d = drag; drag = null;
   jelly.classList.remove('grab');
   jelly.style.transition = 'transform .55s cubic-bezier(.2,1.7,.35,1)';
@@ -739,11 +821,29 @@ function jellyUp(){
     setTimeout(function(){ sqSay('sq_bouncy','Bouncy!','통통!'); }, 380);
   }
 }
-jelly.addEventListener('pointerdown', jellyDown);
-jelly.addEventListener('pointermove', jellyMove);
-jelly.addEventListener('pointerup', jellyUp);
-jelly.addEventListener('pointercancel', jellyUp);
-jelly.addEventListener('lostpointercapture', function(){ if(drag) jellyUp(); });
+sqStage.addEventListener('pointerdown', jellyDown);
+sqStage.addEventListener('pointermove', jellyMove);
+sqStage.addEventListener('pointerup', jellyUp);
+sqStage.addEventListener('pointercancel', jellyUp);
+
+/* 핀치 줌·스크롤 차단: 말랑이 무대에서는 두 손가락으로 벌려도 화면이 커지지 않아요 */
+sqStage.addEventListener('touchstart', function(e){
+  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+}, {passive:false});
+sqStage.addEventListener('touchmove', function(e){
+  if(e.cancelable) e.preventDefault();
+}, {passive:false});
+/* 아이폰 사파리 핀치 줌 차단 */
+['gesturestart','gesturechange','gestureend'].forEach(function(n){
+  document.addEventListener(n, function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
+});
+/* 앱 어디서든 두 손가락 페이지 확대는 금지(한 손가락 스크롤·탭은 그대로) */
+document.addEventListener('touchstart', function(e){
+  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+}, {passive:false});
+document.addEventListener('touchmove', function(e){
+  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+}, {passive:false});
 
 $('#sqSqueeze').addEventListener('click', function(){
   jelly.style.transition = 'transform .1s ease-out';

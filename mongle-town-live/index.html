@@ -22249,7 +22249,10 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     try {
       let e = $("v7land");
       if (!e) { e = document.createElement("div"); e.id = "v7land"; $("app").appendChild(e); }
-      e.innerHTML = '<div class="fl">' + c.f + '</div><div><b>' + v6esc(nat.nat) + '</b><small>' + v6esc(nat.pron) + " · " + v6esc(nat.mean) + '</small><small>' + v6esc(c.n) + " 도착! " + v6esc(c.out) + ' 차림으로 갈아입었어요 ✨</small></div>';
+      e.style.cssText = "position:absolute;left:50%;top:100px;transform:translateX(-50%);z-index:8;display:flex;flex-direction:row;gap:10px;align-items:center;background:linear-gradient(#fffbea,#ffeef6);border:3px solid #fff;border-radius:20px;padding:8px 16px;box-shadow:0 6px 20px rgba(60,30,60,.35);box-sizing:border-box;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit";
+      e.style.maxWidth = "min(94vw,560px)";
+      e.style.height = "auto";
+      e.innerHTML = '<div style="flex:0 0 auto;font-size:40px;line-height:1">' + c.f + '</div><div style="flex:1 1 auto;min-width:0"><b style="display:block;font-weight:400;font-size:22px;line-height:1.15;color:#a02a68">' + v6esc(nat.nat) + '</b><small style="display:block;font-size:13px;line-height:1.25;color:#7a5a70">' + v6esc(nat.pron) + " · " + v6esc(nat.mean) + '</small><small style="display:block;font-size:13px;line-height:1.25;color:#7a5a70">' + v6esc(c.n) + " 도착! " + v6esc(c.out) + ' 차림으로 갈아입었어요 ✨</small></div>';
       e.hidden = false;
       clearTimeout(V7.landT);
       V7.landT = setTimeout(() => { e.hidden = true; }, 5200);

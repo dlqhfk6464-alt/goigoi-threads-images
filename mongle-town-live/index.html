@@ -20383,7 +20383,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   V6CFIT.space = { n: "우주복", e: "🚀", lk: { top: 16, tc: 8, bt: 1, bc: 10, hat: 4, pin: 0, sh: 4, shc: 1 } };
   /* 가족방 시트용(가족방에서 고를 수 있게 v6 슬롯에도 등록) */
   V6FIT.space = { n: "우주복", e: "🚀", lk: V6CFIT.space.lk };
-  const v7KeepFit = () => !!V7.spaceActive || !!(V7.world && V7.world.c);
+  const v7KeepFit = () => !!V7.spaceActive || !!(V7.world && V7.world.c) || !!V7.hisKeep;
   const v7SpaceMode = () => !!V7.spaceActive;
   const v7grav = () => V7.spaceActive ? 19 * 0.35 : 19;
   const v7jumpV = (v) => V7.spaceActive ? v * 1.45 : v;
@@ -20730,6 +20730,9 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     const h = V7HIS.find((x) => x.id == id);
     if (!h) return;
     V7.hisCur = h; V7.hisStep = 1; V7.hisOrderC = null;
+    V7.hisKeep = 1;
+    try { if (!$("sheet").hidden) closeSheet2(); } catch (e) { }
+    try { v6fit("hanbok"); } catch (e) { }
     V7.mdShut = () => { if (V7.hisRedraw) { const f = V7.hisRedraw; V7.hisRedraw = null; try { f(); } catch (e) { } } };
     v7hisDraw();
   }
@@ -22950,6 +22953,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     try { v7HomeTick(t, now, dt); } catch (e) { if (!V7.hErr) { V7.hErr = String(e && e.stack || e); console.warn("v7HomeTick", e); } }
     try { v7trafficTick(t, dt); } catch (e) { if (!V7.trErr) { V7.trErr = String(e && e.stack || e); console.warn("v7trafficTick", e); } }
     try { v7FunTick(t, dt, now); } catch (e) { if (!V7.fnErr) { V7.fnErr = String(e && e.stack || e); console.warn("v7FunTick", e); } }
+    try { if (V7.hisKeep && !V7.md) { V7.hisKeep = 0; try { v6fit(null); } catch (e) { } } } catch (e) { }
     try {
       if (V6.fit && V6.fitLook && !look && (!$("sheet").hidden || v7KeepFit()) && tryL !== V6.fitLook) { tryL = V6.fitLook; dress2(); }
     } catch (e) { }
@@ -23161,7 +23165,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         if (P.g) P.g.scale.setScalar(0.0001);
         names.forEach(([id, nm], i) => {
           const c = makeChar2(Object.assign({}, defLook(), y0[id]));
-          c.position.set(P.x + (i - 1) * 2.05, 0, P.z - 2.2);
+          c.position.set(P.x + (i - 1) * 1.72 + 0.35, 0, P.z - 2.35);
           c.rotation.y = 0;
           const tg = tagS2(nm, "#7a4fd0"); tg.position.set(0, 0.14 + 1.95 * (c.ht || 1), 0); tg.scale.setScalar(1.6);
           c.add(tg); g.add(c);

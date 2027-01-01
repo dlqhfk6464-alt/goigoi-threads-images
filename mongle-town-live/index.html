@@ -2923,6 +2923,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     const n = q.getModuleCount(), k = Math.floor(190 / n);
     c.width = c.height = n * k;
     const g = c.getContext("2d");
+    if (!g) return;
     g.fillStyle = "#fff";
     g.fillRect(0, 0, n * k, n * k);
     g.fillStyle = "#22264a";
@@ -5648,6 +5649,11 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     gl.width = ink.width = 832;
     gl.height = ink.height = 416;
     const G = gl.getContext("2d", { willReadFrequently: true }), I = ink.getContext("2d", { willReadFrequently: true }), cj = /[\u4e00-\u9fff]/.test(txt);
+    if (!x || !G || !I) {
+      P0.textContent = "이 기기에서는 따라쓰기 화면을 열 수 없어요";
+      if (o && o.back) bigBtns(B, [["돌아가기", o.back, "soft"]]);
+      return;
+    }
     let z = 340;
     do {
       G.font = (cj ? "700 " : "") + z + "px " + (cj ? "'Noto Sans KR',sans-serif" : "Jua,'Noto Sans KR',sans-serif");
@@ -9125,7 +9131,9 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
         const c = document.createElement("canvas");
         c.width = 64;
         c.height = 128;
-        const x = c.getContext("2d"), d = x.createImageData(64, 128);
+        const x = c.getContext("2d");
+        if (!x) return c;
+        const d = x.createImageData(64, 128);
         for (let j = 0; j < 128; j++) for (let i = 0; i < 64; i++) {
           const u = Math.sin(i / 63 * PI), v = Math.min(1, (127 - j) / 90) * Math.min(1, j / 8 + 0.3), o = (j * 64 + i) * 4;
           d.data[o] = d.data[o + 1] = d.data[o + 2] = 255 * u * u * v * (0.8 + 0.2 * Math.sin(i * 0.7));
@@ -9459,12 +9467,15 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     const glTex = (() => {
       const cv2 = document.createElement("canvas");
       cv2.width = cv2.height = 128;
-      const x2 = cv2.getContext("2d"), g2 = x2.createRadialGradient(64, 64, 4, 64, 64, 64);
+      const x2 = cv2.getContext("2d");
+      if (x2) {
+      const g2 = x2.createRadialGradient(64, 64, 4, 64, 64, 64);
       g2.addColorStop(0, "rgba(255,255,255,.95)");
       g2.addColorStop(0.35, "rgba(255,255,255,.45)");
       g2.addColorStop(1, "rgba(255,255,255,0)");
       x2.fillStyle = g2;
       x2.fillRect(0, 0, 128, 128);
+      }
       return new T.CanvasTexture(cv2);
     })();
     SNK.c = SEAW.map((w, i) => {
@@ -11722,9 +11733,10 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     const k = curQ()[0];
     return k == "talk" || k == "gift" ? nearest(npcs.filter((n) => !n.fol)) : k == "cafe" ? npcs.some((n) => n.fol) ? { x: CF.x, z: CF.z + 3 } : npcs[1] : k == "ride" ? { x: 15, z: -4.4 } : k == "quiz" ? { x: -15, z: -1 } : k == "fruit" ? nearest(trees.filter((t) => t.ready <= 0)) : k == "fish" ? { x: 4, z: 54 } : k == "bedt" && house1() ? { x: house1().p.x, z: house1().p.z } : k == "plant" || k == "crop" ? { x: 22, z: 15.5 } : k == "bug" ? nearest(bugs) : k == "shell" ? nearest(shl) : k == "flag" || k == "tower" ? { x: 3.6, z: -26.4 } : k == "invite" ? npcs[1].fol ? null : npcs[1] : k == "feed" && pet ? pet : null;
   }, bigMap2 = function() {
-    const c = $("bpic").querySelector("canvas").getContext("2d"), q = (v) => 360 + v * 720 / 108;
+    const _bc = $("bpic").querySelector("canvas"), c = _bc && _bc.getContext("2d"), q = (v) => 360 + v * 720 / 108;
     $("hud").hidden = true;
     $("bmap").hidden = false;
+    if (c) {
     c.fillStyle = "#6cc9e8";
     c.fillRect(0, 0, 720, 720);
     c.fillStyle = "#f6e2b2";
@@ -11739,6 +11751,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     c.restore();
     c.fillStyle = "#d9a573";
     c.fillRect(q(2.7), q(46), 2.6 * 6.667, 8 * 6.667);
+    }
     const h = house1(), L = [[VIS ? VIS.name + "네 집" : "우리 집", h ? h.p.x : -19, h ? h.p.z : 8, ...h ? front(h) : [0, 5], "ih0", () => IT[h ? h.p.i : "h0"][5]()], ["분수대", 0, 0, 0, 5, "ifount", IT.fount[5]], ["카페", CF.x - 1, CF.z + 5, CF.x, CF.z + 3.4, "ocake", () => food2("cake")], ["관람차", -17.5, -28, -17.5, -24, "iwheel", IT.wheel[5]], ["회전목마", 17, -11, 15, -4.3, "icarousel", IT.carousel[5]], ["학교", 25, 47, SC0.x, SC0.z + 5.5, "schl", () => grp(rbox0(3, 1.6, 1.4, "#f6e3c8", 0, 0.8, 0), rbox0(1, 2.4, 1.5, "#fff3df", 0, 1.2, 0), rot(cyl(0, 0.9, 0.7, "#d9738a", 0, 2.7, 0, 4), 0, PI / 4), box(0.5, 0.8, 0.1, "#8a5f48", 0, 0.4, 0.8))], ["도서관", 38, 34, LIB.x - 1.6, LIB.z + 4.4, "lib", () => grp(rbox0(2.4, 1.7, 1.5, "#f3e2c4", 0, 0.85, 0), rot(rbox0(1.6, 0.2, 1.8, "#7a5aa8", -0.65, 2, 0), 0, 0, 0.5), rot(rbox0(1.6, 0.2, 1.8, "#7a5aa8", 0.65, 2, 0), 0, 0, -0.5), rbox0(0.5, 0.9, 0.1, "#8a5a3c", 0, 0.45, 0.76))], ["병원", -22, 47, HOSP.x, HOSP.z - 4.4, "hosp", () => grp(rbox0(2.6, 1.8, 1.4, "#ffffff", 0, 0.9, 0), box(0.9, 0.26, 0.1, "#ff4f6e", 0, 1.2, 0.74), box(0.26, 0.9, 0.1, "#ff4f6e", 0, 1.2, 0.74), rbox0(2.8, 0.2, 1.6, "#7fcfd6", 0, 1.9, 0))], ["동물원", -27, -42, ZOO.x, ZOO.z + 6, "zoo", () => {
       const g = makePet2("panda");
       g.scale.setScalar(1.6);
@@ -13868,11 +13881,16 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
   turnUI2();
   const SC0 = { x: 4, z: 92 }, ZOO = { x: -84, z: -86 }, LIB = { x: 16, z: 70 }, SPA = { x: 12, z: -92 }, DRM = { x: 82, z: -88 }, SKY = { x: -114, z: 104 }, SKD = { x: -9.5, z: -15.5 }, SHP = [["nail", "네일아트", "#ff7fb0", 3, -86], ["hair", "미용실", "#7a9cff", 12, -99], ["mass", "마사지샵", "#5fc4a4", 23, -90], ["air", "몽글 항공", "#3f8fe0", 21, -77], ["bath", "목욕탕 찜질방", "#d98a52", 0, -75]], CAMP = { x: -7, z: 72 }, HOSP = { x: -16, z: 103 }, POOL = { x: -12, z: 86, hx: 5.4, hz: 7.4 }, GOLF = { x: 21, z: 84 }, ISL = 86, SNOW = [], FLK = [], solids = [], TW = { x: 0, z: -31 }, FARM = { x: 22, z: 12 };
   const GC = document.createElement("canvas"), MC = document.createElement("canvas"), MB = document.createElement("canvas");
-  GC.width = GC.height = 2048;
-  GC.getContext("2d").scale(2, 2);
+  /* v7.6 iPhone Safari 캔버스 null(13872) 핫픽스: GC(땅·잔디 바탕)는 iOS에서 2048→1024(16MB→4MB)로 줄이고, 그린 좌표계(1024 기준)는 그대로라 scale(1)이 된다. getContext("2d")가 null이어도 앱이 죽지 않게 가드. MC·MB는 원래 384라 그대로 둔다. */
+  GC.width = GC.height = ISLITE ? 1024 : 2048;
+  {
+    const _gcx = GC.getContext("2d");
+    if (_gcx) _gcx.scale(GC.width / 1024, GC.width / 1024);
+  }
   MC.width = MC.height = MB.width = MB.height = 384;
   {
     const x = GC.getContext("2d"), m = MB.getContext("2d"), q = 384 / 1024, P2 = (v) => 512 + v * 1024 / 96;
+    if (x && m) {
     x.fillStyle = "#5fa53f";
     x.fillRect(0, 0, 1024, 1024);
     for (let i = 0; i < 520; i++) {
@@ -13976,6 +13994,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     }
     x.fillStyle = "#9c7450";
     x.fillRect(P2(FARM.x) - 36, P2(FARM.z) - 36, 72, 72);
+    }
   }
   const gT = new T.CanvasTexture(GC), mT = new T.CanvasTexture(MC);
   gT.anisotropy = 4;
@@ -17530,8 +17549,11 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       return m;
     };
     const GW2 = 76, CV = document.createElement("canvas");
-    CV.width = CV.height = 2048;
+    /* v7.6 iPhone Safari 캔버스 null 핫픽스: CV(여행섬 바닥)는 iOS에서 2048→1024(16MB→4MB)로 줄이고, 그린 좌표계(2048 기준 U·S1)는 scale로 유지. 컨텍스트가 null이면 그리기만 건너뛴다. */
+    CV.width = CV.height = ISLITE ? 1024 : 2048;
     const c = CV.getContext("2d"), U = (v) => (v + GW2 / 2) * 2048 / GW2, OX = 8, OZ = -6, px = (x, z) => [U(x - OX), U(z - OZ)], S1 = 2048 / GW2;
+    if (c && CV.width !== 2048) c.scale(CV.width / 2048, CV.width / 2048);
+    if (c) {
     c.fillStyle = "#86c257";
     c.fillRect(0, 0, 2048, 2048);
     for (let i = 0; i < 900; i++) {
@@ -17601,6 +17623,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     lane([[1, -15.5], [7, -16.5], [13, -17], [20, -17]], 2.2);
     lane([[0, 14], [-2, 18], [0, 22]], 2.2);
     c.fillStyle = "#8f8a63";
+    }
     const TM = new T.CanvasTexture(CV);
     TM.anisotropy = 4;
     const top = new T.MeshLambertMaterial({ map: TM });
@@ -19505,6 +19528,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     const cv = $("mmc");
     if (!cv || !S) return;
     const x = cv.getContext("2d"), n = cv.width, c = n / 2, R2 = n / 2 - 24;
+    if (!x) return;
     x.clearRect(0, 0, n, n);
     x.save();
     x.beginPath();
@@ -19591,6 +19615,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     const cv = $("v6mapc");
     if (!cv || !S) return;
     const x = cv.getContext("2d"), n = cv.width, sc0 = (n - 44) / 110, ox = 22, oy = 22;
+    if (!x) return;
     const M = (wx, wz) => { const q = v6mc(wx, wz); return [ox + (q[0] + 55) * sc0, oy + (q[1] + 52) * sc0]; };
     x.clearRect(0, 0, n, n);
     const g = x.createLinearGradient(0, 0, 0, n);
@@ -19875,12 +19900,12 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         wmHidden: $("v6wm").hidden, wmPill: $("v6rmp") ? $("v6rmp").textContent : "",
         sheetHidden: $("sheet").hidden, sheetTitle: $("sh") ? $("sh").textContent : "",
         portals: V6P.map((p) => ({ id: p.id, n: p.n, x: p.x, z: p.z, d: +tdist(p.x, p.z).toFixed(1), inScene: !!(p.g && p.g.parent) })),
-        mm: (() => { const cv = $("mmc"); if (!cv) return null; const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 40) if (d[i] > 8) n++; return { w: cv.width, painted: n }; })(),
+        mm: (() => { const cv = $("mmc"); if (!cv) return null; const cx = cv.getContext("2d"); if (!cx) return null; const d = cx.getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 40) if (d[i] > 8) n++; return { w: cv.width, painted: n }; })(),
         px: +P.x.toFixed(1), pz: +P.z.toFixed(1), coins: S ? S.coins : 0,
         lm: V6LM.length, lmKey: V6LM.filter((x) => x.k).map((x) => x.n),
         mathSample: (() => { const r = []; try { for (let i = 0; i < 6; i++) { const q = mathQ2(mSt(S.st.수학)); r.push([String(q.q).replace(/\n/g, "|").slice(0, 26), String(q.a), !!q.pic]); } } catch (e) { r.push(["ERR", String(e), 1]); } return r; })(),
         bubbleList: (() => { try { const [sub, L] = wbList2(); return { sub, subj: L.map((w) => w._sub || ""), q: L.map((w) => w.a), opts: L.map((w) => (w.o || []).length) }; } catch (e) { return { err: String(e) }; } })(),
-        mapPainted: (() => { const cv = $("v6mapc"); if (!cv) return 0; const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 8) n++; return n; })(),
+        mapPainted: (() => { const cv = $("v6mapc"); if (!cv) return 0; const cx = cv.getContext("2d"); if (!cx) return 0; const d = cx.getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 8) n++; return n; })(),
         look: S && S.look ? { top: S.look.top, tc: S.look.tc, bt: S.look.bt, bc: S.look.bc, hat: S.look.hat } : null,
         tryL: tryL ? { top: tryL.top, tc: tryL.tc, bt: tryL.bt, bc: tryL.bc, hat: tryL.hat } : null,
         counts: { his: V6HIS.length, cty: V6CTY.length, abc: V6ABC.length, rhea: V6RP.length, rheaPairs: V6RP.filter((x) => x.w).length, qa: V6QA.length, free: V6FREE.length, kor: V6KORB.map((a) => a.length), read: Object.keys(V6READ).map((k) => [k, V6READ[k].length]) },
@@ -23693,8 +23718,10 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       /* 잔디가 전용도로 위로 자라지 않게 마스크도 뚫어 둔다 */
       try {
         const m2 = MB.getContext("2d");
-        m2.strokeStyle = "#000"; m2.lineWidth = 10; m2.beginPath(); m2.arc(192, 192, V71LANE_R * 4, 0, PI * 2); m2.stroke();
-        maskUpd2();
+        if (m2) {
+          m2.strokeStyle = "#000"; m2.lineWidth = 10; m2.beginPath(); m2.arc(192, 192, V71LANE_R * 4, 0, PI * 2); m2.stroke();
+          maskUpd2();
+        }
       } catch (e) { }
       /* 작은 표지판 (자전거·킥보드) 4곳 */
       try {

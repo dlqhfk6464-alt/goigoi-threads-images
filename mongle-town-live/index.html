@@ -23032,15 +23032,17 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
           const N = 220, arr = new Float32Array(N * 3);
           for (let i = 0; i < N; i++) { arr[i * 3] = (R() - 0.5) * 18; arr[i * 3 + 1] = R() * 10; arr[i * 3 + 2] = (R() - 0.5) * 18; }
           const gm = new T.BufferGeometry(); gm.setAttribute("position", new T.BufferAttribute(arr, 3));
-          V7.rainP = new T.Points(gm, new T.PointsMaterial({ color: "#bfe3ff", size: 0.13, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
+          let flk = null;
+          try { flk = canv(32, (x) => { const g = x.createRadialGradient(16, 16, 1, 16, 16, 15); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.55, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.beginPath(); x.arc(16, 16, 15, 0, 7); x.fill(); }); } catch (e) { }
+          V7.rainP = new T.Points(gm, new T.PointsMaterial({ map: flk, color: "#bfe3ff", size: 0.16, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
           V7.rainP.frustumCulled = false; sc.add(V7.rainP);
         } catch (e) { }
       }
       if (V7.rainP) {
         try {
           V7.rainP.material.color.set(snowK ? "#ffffff" : "#bfe3ff");
-          V7.rainP.material.size = snowK ? 0.32 : 0.13;
-          V7.rainP.material.opacity = snowK ? 0.95 : 0.85;
+          V7.rainP.material.size = snowK ? 0.46 : 0.16;
+          V7.rainP.material.opacity = snowK ? 0.98 : 0.85;
         } catch (e) { }
         V7.rainP.visible = vis;
         if (vis) {
@@ -24174,6 +24176,8 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         "button.v79wait{opacity:.6!important;filter:saturate(.6)}" +
         ".v79bagnote{font-size:14px;color:#7a5a70;margin:0 0 8px;line-height:1.35}" +
         ".v79plimg{display:block;width:100%;max-width:320px;height:auto;border-radius:18px;border:3px solid #fff;box-shadow:0 4px 12px rgba(40,40,80,.28);margin:2px auto 4px;background:#0b1030}" +
+        ".land .v79plimg{width:auto!important;max-width:250px!important;max-height:150px!important;margin:0 auto 2px!important}" +
+        ".land #v7mdb .v7dlg{gap:6px!important}.land #v7mdb .v79tmi{font-size:15px!important;padding:6px 12px!important}.land #v7mdb .v7fact{font-size:15px!important;padding:6px 12px!important}.land #v7mdb .v7q{font-size:22px!important;padding:6px 14px!important}" +
         ".v79tmi{background:linear-gradient(#fff7e2,#ffeef6);border-radius:18px;padding:8px 14px;font-size:18px;line-height:1.4;color:#4a2f5a;box-shadow:0 4px 0 #f0dce4;word-break:keep-all;text-align:center}" +
         ".v79star{font-size:13px;color:#a06a8a;text-align:center}";
       document.head.appendChild(st);

@@ -529,6 +529,19 @@ function ttsSpeak(text, rate){
   });
 }
 
+var ttsUnlocked = false;
+function unlockTTS(){
+  if(ttsUnlocked) return; ttsUnlocked = true;
+  try{
+    if('speechSynthesis' in window && window.SpeechSynthesisUtterance){
+      var u = new window.SpeechSynthesisUtterance(' ');
+      u.volume = 0; u.lang = 'en-US';
+      window.speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+document.addEventListener('pointerdown', unlockTTS, { once: true, capture: true });
+
 /* ---------------- say bubble ---------------- */
 var sayTimer = null;
 function showSay(en, ko, extraHtml){
@@ -973,13 +986,15 @@ async function readPh(){
   setPhLock(false);
 }
 
-$('#phPlay').addEventListener('click', function(){ sfx('keycap'); readPh(); });
+$('#phPlay').addEventListener('click', function(){ unlockTTS(); sfx('keycap'); readPh(); });
 $('#phPrev').addEventListener('click', function(){
+  unlockTTS();
   state.phIdx = (state.phIdx + PHON.length - 1) % PHON.length;
   renderPh(); sfx('keycap'); readPh();
 });
 $('#phNext').addEventListener('click', function(){
   if(phLock) return;
+  unlockTTS();
   state.phIdx = (state.phIdx + 1) % PHON.length;
   renderPh(); sfx('keycap'); readPh();
 });
@@ -1161,7 +1176,8 @@ window.__MC = {
   get state(){ return state; },
   get say(){ return {en: $('#sayEn').textContent, ko: $('#sayKo').textContent}; },
   get wx(){ return WX[state.wx]; },
-  get asmr(){ return window.REAL_ASMR; }
+  get realAsmr(){ return window.REAL_ASMR; },
+  get audio(){ return { src: (player.currentSrc || player.src || '').split('/').pop(), readyState: player.readyState, duration: isFinite(player.duration) ? Math.round(player.duration*100)/100 : null, error: player.error ? player.error.code : 0 }; }
 };
 
 /* service worker */

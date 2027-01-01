@@ -47,12 +47,12 @@ self.addEventListener('fetch', (e) => {
 
   const isVoice = /\/voice\/|\/asmr\//.test(u.pathname);
   if (isVoice) {
-    // 소리 파일: 캐시 먼저 → 없으면 받아서 저장
+    // 소리 파일: 캐시 먼저 → 없으면 Range 없는 전체 파일로 받아서 저장(Audio의 206 조각 응답은 캐시 불가)
     e.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res && res.ok) {
+      caches.match(req.url).then((hit) => hit || fetch(new Request(req.url, { cache: 'reload' })).then((res) => {
+        if (res && res.ok && res.status === 200) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          caches.open(CACHE).then((c) => c.put(req.url, copy)).catch(() => {});
         }
         return res;
       }))

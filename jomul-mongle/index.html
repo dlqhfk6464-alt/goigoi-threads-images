@@ -314,6 +314,7 @@ footer{position:fixed;z-index:3;left:0;right:0;bottom:0;transition:opacity .25s}
 #qaPop .qcard{max-height:calc(100vh - 150px)}
 .ph-head{text-align:center;font-size:14px;color:#c15e97;padding:2px 0 0;flex:none;white-space:nowrap}
 .ph-head small{color:#b49ab0;font-size:11.5px;margin-left:5px}
+.phem{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:.92em;vertical-align:-1px}
 #phPanel .beats{display:flex;gap:8px;justify-content:center;padding:12px 0 8px;width:100%;flex:none}
 .beat{position:relative;flex:1 1 0;max-width:118px;min-height:88px;border-radius:18px;border:2px solid #fff;background:rgba(255,255,255,.74);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 10px rgba(190,140,170,.15);transition:transform .2s,box-shadow .2s,background .2s;opacity:.6;padding:16px 2px 4px;text-align:center}
 .beat small{position:absolute;top:5px;left:9px;font-size:10px;color:#b9a3ba;line-height:1}
@@ -395,7 +396,7 @@ footer{position:fixed;z-index:3;left:0;right:0;bottom:0;transition:opacity .25s}
 </section>
 <!-- v8: 3박자 파닉스 -->
 <section id="phPanel" hidden>
-  <div class="ph-head">🔤 3박자 파닉스<small id="phSub">C → /k/ → cat</small></div>
+  <div class="ph-head"><span class="phem">🔤</span> 3박자 파닉스<small id="phSub">C → /k/ → cat</small></div>
   <div class="beats" id="phBeats">
     <div class="beat" data-i="0"><small>1</small><b id="btName">C c</b><span>Letter</span></div>
     <div class="beat" data-i="1"><small>2</small><b id="btSound">/k/ · /k/</b><span>Sound</span></div>

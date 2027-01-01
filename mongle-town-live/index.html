@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="몽글몽글">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <meta name="claude:search" content="3D 마을 꾸미기 게임. 캐릭터를 꾸미고 섬을 돌아다니며 집과 가구, 놀이기구, 블록을 놓고 친구를 집에 초대하고 초대장 코드로 진짜 친구 마을에 놀러 가고 낚시, 벌레 잡기, 농사, 펫 키우기, 옷가게, 몬스터 밥 주기, 카페, 챕터 퀘스트, 자동차, 구름 타워 점프맵, 학교, 병원 로봇 수술, 캠핑, 네일과 미용실, 승무원 회화, 상상의 나라, 읽어 주는 도서관, 동물원, 세계 여행을 즐긴다. 1인칭으로도 볼 수 있다. 낱말과 한자는 먼저 카드로 익히고 손가락으로 써 본다. 풀밭과 숲이 있는 섬에서 하는 가로 화면 생활 시뮬레이션, 타이쿤, 점프맵 느낌의 힐링 게임.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700&amp;display=swap&amp;text=%E4%B8%80%E4%B8%83%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AD%E4%B9%9D%E4%BA%8C%E4%BA%94%E4%BA%BA%E4%BB%A5%E4%BD%9C%E5%82%99%E5%82%B3%E5%85%84%E5%85%88%E5%85%AB%E5%85%AD%E5%86%AC%E5%89%8D%E5%8A%9B%E5%8C%97%E5%8D%81%E5%8D%97%E5%8F%A3%E5%8F%B3%E5%90%8C%E5%90%8D%E5%95%8F%E5%96%84%E5%99%A8%E5%9B%9B%E5%9C%8B%E5%9C%9F%E5%9C%B0%E5%A4%8F%E5%A4%9A%E5%A4%A7%E5%A4%A9%E5%AD%B8%E5%AE%B6%E5%B0%8F%E5%B1%B1%E5%B7%A6%E5%B9%B4%E5%BC%95%E5%BC%9F%E5%BE%8C%E5%BE%97%E5%BF%83%E6%82%A3%E6%88%90%E6%88%91%E6%89%8B%E6%95%85%E6%96%B0%E6%97%A5%E6%98%A5%E6%99%82%E6%99%A9%E6%9C%88%E6%9C%89%E6%9C%A8%E6%9D%B1%E6%9E%97%E6%A0%A1%E6%A5%AD%E6%A8%82%E6%AF%8D%E6%B0%B4%E6%B1%9F%E6%B5%B7%E6%BA%AB%E7%81%AB%E7%84%A1%E7%88%B6%E7%8E%8B%E7%94%9F%E7%94%B0%E7%99%BD%E7%9B%8A%E7%9B%AE%E7%9D%80%E7%9F%A5%E7%9F%B3%E7%A7%8B%E7%AB%8B%E7%AD%94%E8%87%AA%E8%8A%B1%E8%8B%A6%E8%8D%89%E8%A5%BF%E8%A9%B1%E8%B6%B3%E8%BB%8A%E9%81%93%E9%87%91%E9%96%80%E9%A3%9F%E9%B3%A5">
 <style>
@@ -32,7 +32,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #6a5cff;outline-offse
 .rd{background:radial-gradient(circle at 32% 26%,#ffffffb0 0 9%,#ffffff40 24%,#cfe6ff38 62%,#ffd9f24d 84%,#ffffff73 100%)!important;border:2px solid #ffffffd9!important;box-shadow:0 4px 14px #2a5a8a3d,inset 0 -6px 14px #ffffff38;text-shadow:0 1px 3px #28507ae0,0 0 2px #28507a}.rd svg{filter:drop-shadow(0 1px 2px #28507ac0)}.rd:active,#run[aria-pressed=true]{background:radial-gradient(circle at 32% 26%,#fff 0 9%,#ffe2a0 26%,#ffb23fd0 80%)!important}
 #stick{background:radial-gradient(circle,#ffffff2e 0 52%,#cfe6ff42 84%,#ffffff66)!important;border:2px solid #ffffffc0!important;box-shadow:0 4px 16px #2a5a8a33}#stick::before{content:"";position:absolute;inset:7px;border-radius:50%;background:conic-gradient(#0000 0) ;pointer-events:none}#nub{background:radial-gradient(circle at 34% 28%,#fff,#ffffffb8 60%,#dcecffb0)!important;box-shadow:0 3px 10px #2a5a8a40}
 .ic span{border-radius:50%!important;box-shadow:0 4px 12px #2a5a8a4d,inset 0 5px 8px #ffffff80,inset 0 -5px 8px #0000001f!important}
-#stg{position:absolute;inset:0;pointer-events:none;z-index:4}#stg[hidden]{display:none}#stg>b{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-weight:400;font-size:66px;line-height:1;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 0 #fff,0 4px 0 #9a6fe0,0 0 14px #ff8fd0,0 0 30px #7fb8ff;white-space:nowrap;text-align:center}#stg>b small{display:block;font-size:21px;margin-bottom:8px;text-shadow:0 2px 4px #4a3a8a,0 0 3px #4a3a8a}#stg>div{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:16px}#stg>div button{pointer-events:auto;width:92px;height:92px;min-height:0;border-radius:50%;padding:0;color:#fff;font-size:17px;line-height:1.1;text-shadow:0 1px 3px #5a3a8a,0 0 3px #5a3a8a;border:2px solid #fff;background:radial-gradient(circle at 30% 24%,#ffffffd0 0 8%,#ffffff55 24%,#ffc9ea5c 62%,#b9dcff80 86%,#ffffff90);box-shadow:0 6px 18px #5a3a8a40}#stg>div i{display:block;font-style:normal;font-size:33px;line-height:1.1}#stg>div button.on{transform:scale(1.16);background:radial-gradient(circle at 30% 24%,#fff,#ffd6f0 40%,#ff9fd0)}#stg>button{position:absolute;right:16px;top:12px;pointer-events:auto}.gst{margin:6px auto 10px;max-width:520px;text-align:center;font-size:17px;min-height:26px;color:#5a3f8a}.gst.on{font-size:22px;color:#e0457a}</style></head><body>
+#stg{position:absolute;inset:0;pointer-events:none;z-index:4}#stg[hidden]{display:none}#stg>b{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-weight:400;font-size:66px;line-height:1;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 0 #fff,0 4px 0 #9a6fe0,0 0 14px #ff8fd0,0 0 30px #7fb8ff;white-space:nowrap;text-align:center}#stg>b small{display:block;font-size:21px;margin-bottom:8px;text-shadow:0 2px 4px #4a3a8a,0 0 3px #4a3a8a}#stg>div{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:16px}#stg>div button{pointer-events:auto;width:92px;height:92px;min-height:0;border-radius:50%;padding:0;color:#fff;font-size:17px;line-height:1.1;text-shadow:0 1px 3px #5a3a8a,0 0 3px #5a3a8a;border:2px solid #fff;background:radial-gradient(circle at 30% 24%,#ffffffd0 0 8%,#ffffff55 24%,#ffc9ea5c 62%,#b9dcff80 86%,#ffffff90);box-shadow:0 6px 18px #5a3a8a40}#stg>div i{display:block;font-style:normal;font-size:33px;line-height:1.1}#stg>div button.on{transform:scale(1.16);background:radial-gradient(circle at 30% 24%,#fff,#ffd6f0 40%,#ff9fd0)}#stg>button{position:absolute;right:16px;top:12px;pointer-events:auto}.gst{margin:6px auto 10px;max-width:520px;text-align:center;font-size:17px;min-height:26px;color:#5a3f8a}.gst.on{font-size:22px;color:#e0457a}</style><style>
+#rmb{display:flex;align-items:center;gap:4px;font-size:15px;line-height:1;padding:7px 12px;min-height:34px;white-space:nowrap;background:rgba(255,250,245,.95)!important;color:#33407a!important;text-shadow:none!important;box-shadow:0 3px 0 rgba(74,47,79,.18)!important;cursor:pointer}
+#rmb svg{width:17px;height:17px;flex:none}
+#rmb.on{background:#2fb893!important;color:#fff!important;box-shadow:0 3px 0 #1f8a6c!important}
+.frs .rmrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.frs .rmme,.frs .rmp{background:#fff;border-radius:14px;padding:4px 12px;font-size:17px;display:inline-block}
+.frs .rmme{background:#ffe3ee}
+</style></head><body>
 <div id="app">
 <canvas id="cv" aria-label="3D 마을 화면"></canvas>
 
@@ -115,7 +122,7 @@ html:not(.land) #bmap{flex-direction:column}html:not(.land) #bpic{width:min(calc
 <div id="hud" hidden>
  <div id="hunb"><svg viewBox="0 0 48 48"><path d="M12 6v14a6 6 0 0 0 4 6v16h5V26a6 6 0 0 0 4-6V6h-3v12h-2V6h-3v12h-2V6z" fill="#fff"/><path d="M36 6c-6 2-8 10-8 18h4v18h5V6z" fill="#fff"/></svg><i><b id="hun"></b></i></div>
  <div id="dir" hidden><svg viewBox="0 0 48 48"><path d="M24 4 41 42 24 33 7 42z" fill="#ffc21f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span></span></div>
- <div id="top"><div class="pill" id="coin">0</div><div id="clock"></div></div>
+ <div id="top"><div class="pill" id="coin">0</div><div id="clock"></div><button id="rmb" class="pill" type="button" aria-label="가족방"><svg viewBox="0 0 24 24" fill="#ff8b4a"><circle cx="8" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 21c0-9 14-9 14 0zM16.5 21c0-3-.8-5-2-6.4 4-1.6 8.5 1 8.5 6.4z"/></svg><span>가족방</span></button></div>
  <button id="quest"></button><button id="svb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></svg>저장</button>
  <div id="mark" hidden><i></i><span></span></div>
  <div id="side"><button id="mQuiz" class="ic"><span style="background:#ffb52e"><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 6.200C8.700 4.400 5.300 3.800 2 4v14.500c3.300-.2 6.700.4 9 2.200zM13 6.200c2.300-1.800 5.700-2.400 9-2.200v14.500c-3.300-.2-6.700.4-9 2.200z"/></svg></span>공부<em id="mQb">0/5</em></button><button id="sgo" hidden>👆 공부는 여기!</button><button id="mLook" class="ic"><span style="background:#ff6f9f"><svg viewBox="0 0 24 24" fill="#fff"><path d="m8 2-7 5 3 5 2-1v11h12V11l2 1 3-5-7-5a4 4 0 0 1-8 0z"/></svg></span>꾸미기</button><button id="mPet" class="ic"><span style="background:#b58a5f"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5.500" cy="10" r="2.500"/><circle cx="10" cy="5.500" r="2.600"/><circle cx="15" cy="5.500" r="2.600"/><circle cx="19" cy="10" r="2.500"/><path d="M12.200 10.500c-3.500 0-6.700 4-6.700 7 0 4 4 3 6.700 3s6.700 1 6.700-3c0-3-3.200-7-6.700-7z"/></svg></span>펫</button><button id="mEat" class="ic"><span style="background:#ff8b5a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 12c0-3 4-5 9-5s9 2 9 5v2c-1.500 1.500-3 1.500-4.500 0-1.500 1.500-3 1.500-4.500 0-1.500 1.500-3 1.500-4.500 0C6 15.500 4.500 15.500 3 14zM3 17c1.500 1 3 .800 4.500-.300 1.500 1.100 3 1.100 4.500 0 1.500 1.100 3 1.100 4.500 0 1.500 1.100 3 1.300 4.500.300V21H3z"/><circle cx="12" cy="4" r="2.200"/></svg></span>먹기</button><button id="mBag" class="ic"><span style="background:#4fa8dd"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 7a4 4 0 0 1 8 0h3l2 14H3L5 7zm2 0h4a2 2 0 0 0-4 0z"/></svg></span>가방</button><button id="mPhone" class="ic"><span style="background:#8a7a9c"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2.600"/><circle cx="12" cy="12" r="2.600"/><circle cx="19" cy="12" r="2.600"/></svg></span>더보기</button></div>
@@ -2217,14 +2224,9 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
       bub2(P, PSAY[["hi", "heart", "good", "come"][i]], 2600);
     }));
   }, onPal2 = function(t, p, d) {
-    if (t == "ask" || t == "friends" || t == "status" || t == "join" || t == "leave") {
+    if (t == "status" || t == "join" || t == "leave" || t == "look") {
       if (!$("sheet").hidden && meetSheet2.on) meetSheet2.draw();
-    }
-    if (t == "ask" && p) {
-      snd2("get");
-      if ($("hud").hidden || !S) return;
-      const a = p;
-      talk2(a.name, a.name + " 님이 우리 마을에 놀러 오고 싶대요!", [["좋아요!", () => F.answer(a, true)], ["다음에", () => F.answer(a, false)]]);
+      if (typeof rmbUp === "function") rmbUp();
     }
     if (t == "join") {
       snd2("win");
@@ -2238,7 +2240,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
       SIB.length = 0;
       toast2(jo(p.name, "이", "가") + " 마을에 왔어요!", 3500);
       palBar2();
-      if (meetSheet2.on && !$("sheet").hidden) setTimeout(closeSheet2, 600);
+      if (meetSheet2.on && !$("sheet").hidden) setTimeout(closeSheet2, 700);
     }
     if (t == "leave") {
       toast2(jo(p.name, "이", "가") + " 돌아갔어요", 3e3);
@@ -2250,10 +2252,6 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
         sc.remove(h.g);
         PAL.delete(p.id);
       }
-    }
-    if (t == "home") {
-      palClr2();
-      if (d != "left") toast2({ no: "친구가 지금은 안 된대요", full: "자리가 꽉 찼어요. 네 명까지 만나요", none: "친구가 만나기를 꺼 두었어요. 친구 폰에서도 켜 주세요", lost: "연결이 끊겼어요. 다시 불러 볼까요?" }[d] || "", 4500);
     }
     if (t == "msg" && S) {
       const h = PAL.get(p.id);
@@ -2276,8 +2274,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
       if (d.kind == "did") toast2(jo(p.name, "이", "가") + " 문제를 다 풀었어요! 짝짝짝", 2600);
     }
   }, meetSheet2 = function() {
-    if (!F.name && S.name) F.setName(S.name);
-    else if (S.name && F.name != S.name) F.setName(S.name);
+    if (S && S.name) F.setName(S.name);
     FULL = "#dfe8ff";
     sheet2("돈 벌기", ["만나기"], "만나기", () => {
     }, () => {
@@ -2286,7 +2283,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     });
     meetSheet2.on = 1;
     $("tabs").hidden = true;
-    $("sh").textContent = "친구 만나기";
+    $("sh").textContent = "가족·친구 만나기";
     const b = $("body");
     const mk3 = (p, t, f, c) => {
       const e = document.createElement("button");
@@ -2304,84 +2301,103 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
       b.firstChild.append(d);
       return d;
     };
+    let typed = "";
+    const go = () => {
+      const inp = b.querySelector("#rmc");
+      if (!F.join(inp ? inp.value : "")) {
+        snd2("no");
+        toast2("방 코드는 숫자 4자리(또는 영문·숫자 4~6자리)예요. 예: 1234", 3200);
+        return;
+      }
+      typed = "";
+      meetSheet2.draw();
+    };
+    const copyCode = () => {
+      const t = "몽글몽글타운 가족방에서 만나자! 🏡\n1. 게임 열기: https://dlqhfk6464-alt.github.io/goigoi-threads-images/mongle-town-live/\n2. 맨 위 [가족방] 누르고 방 코드 " + F.code + " 넣고 [방 들어가기] 누르기";
+      if (navigator.share) navigator.share({ text: t }).catch(() => {
+      });
+      else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast2("방 코드를 복사했어요")).catch(() => toast2("방 코드: " + F.code, 3e3));
+      else toast2("방 코드: " + F.code, 3e3);
+    };
     meetSheet2.draw = () => {
-      const keep = b.querySelector("input") ? b.querySelector("input").value : "";
+      if (b.querySelector("#rmc")) typed = b.querySelector("#rmc").value;
       b.innerHTML = '<div class="frs"></div>';
-      const st = F.status, on = st == "on";
-      if (st == "off" || st == "taken") {
-        const d = row("bx"), x = document.createElement("span");
-        x.textContent = st == "taken" ? "아직 연결이 안 됐어요. 게임을 완전히 껐다가 켠 다음 다시 눌러 주세요" : "먼저 만나기를 켜요. 친구 폰에서도 똑같이 켜야 해요";
-        d.append(x);
-        mk3(d, "만나기 켜기", () => {
-          F.open();
-          meetSheet2.draw();
-        }, "big");
+      if (!F.joined) {
+        const d0 = row("bx"), s0 = document.createElement("span");
+        s0.innerHTML = "같은 <b>방 코드</b>를 넣으면 3D 마을에서 가족·친구랑 바로 만나요!<br><small>방 코드는 숫자 4자리 (영문·숫자 4~6자리도 돼요) · 예: 1234</small>";
+        d0.append(s0);
+        const d1 = row(), i = document.createElement("input");
+        i.id = "rmc";
+        i.maxLength = 6;
+        i.placeholder = "방 코드 (예: 1234)";
+        i.autocomplete = "off";
+        i.autocapitalize = "characters";
+        i.spellcheck = false;
+        i.enterKeyHint = "go";
+        i.value = typed;
+        i.addEventListener("input", () => {
+          const v = i.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (i.value !== v) i.value = v;
+          typed = v;
+        });
+        i.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            go();
+          }
+        });
+        i.addEventListener("focus", () => {
+          setTimeout(() => {
+            try {
+              i.scrollIntoView({ block: "center", behavior: "smooth" });
+            } catch (err) {
+            }
+          }, 280);
+        });
+        d1.append(i);
+        mk3(d1, "방 들어가기", go, "big");
+        if (F.lastCode && F.lastCode.length >= 4) mk3(row(), "지난번 방 " + F.lastCode + " 다시 들어가기", () => {
+          typed = F.lastCode;
+          go();
+        }, "soft");
       } else {
+        const st = F.status, n = F.peers.size;
         const d = row();
         const c = document.createElement("span");
-        c.textContent = on ? "내 코드" : st == "again" ? "다시 연결하는 중이에요. 이대로 1분만 기다려 주세요" : "연결하는 중…";
+        c.textContent = "우리 방 코드";
         d.append(c);
-        if (on) {
-          const k = document.createElement("span");
-          k.className = "cd";
-          k.textContent = F.code();
-          d.append(k);
-          mk3(d, "코드 보내기", () => {
-            const t = "몽글몽글타운에서 만나자! 내 친구 코드: " + F.code();
-            if (window.App && App.share) App.share(t);
-            else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast2("코드를 복사했어요"));
-          });
+        const k = document.createElement("span");
+        k.className = "cd";
+        k.id = "rmcd";
+        k.textContent = F.code;
+        d.append(k);
+        mk3(d, "복사", copyCode, "soft");
+        const d2 = row("bx"), s2 = document.createElement("span");
+        s2.id = "rmst";
+        s2.textContent = st == "on" ? n ? "연결됐어요! 함께 있는 가족 " + n + "명 — 마을에서 서로 보여요" : "연결됐어요! 아직 아무도 없어요 — 이 방 코드를 가족에게 알려 줘요" : st == "wait" ? "연결이 잘 안 돼요… 인터넷을 확인해 줘요" : "연결하는 중…";
+        d2.append(s2);
+        const d3 = row("rmrow");
+        const me = document.createElement("span");
+        me.className = "rmme";
+        me.textContent = "나 · " + (S && S.name || "나");
+        d3.append(me);
+        for (const p of F.peers.values()) {
+          const e = document.createElement("span");
+          e.className = "rmp";
+          e.textContent = (p.name || "친구") + (p.state ? "" : " (연결 중)");
+          d3.append(e);
         }
-        mk3(d, "끄기", () => {
-          F.close();
+        const d4 = row();
+        mk3(d4, "방 나가기", () => {
+          F.leave();
           palClr2();
+          palBar2();
+          typed = "";
           meetSheet2.draw();
-        });
-        if (on) {
-          const e = row(), i = document.createElement("input");
-          i.maxLength = 12;
-          i.placeholder = "친구 코드 8글자";
-          i.autocapitalize = "characters";
-          i.autocomplete = "off";
-          i.value = keep;
-          e.append(i);
-          mk3(e, "친구 추가", () => {
-            toast2(F.call(i.value) ? "친구를 부르고 있어요…" : "코드 8글자를 확인해 주세요", 3500);
-          }, "big");
-        }
+        }, "soft");
       }
-      F.asks.forEach((a) => {
-        const d = row("bx"), x = document.createElement("span");
-        x.textContent = a.name + " 님이 친구 하고 싶대요";
-        d.append(x);
-        const w = document.createElement("span");
-        d.append(w);
-        mk3(w, "좋아요!", () => {
-          F.answer(a, true);
-          meetSheet2.draw();
-        }, "big");
-        mk3(w, "싫어요", () => {
-          F.answer(a, false);
-          meetSheet2.draw();
-        });
-      });
-      F.friends.forEach((f) => {
-        const d = row("bx"), x = document.createElement("span"), h = F.peers.has(f.id);
-        x.textContent = f.n + (h ? " · 함께 있어요" : "");
-        d.append(x);
-        if (!h && on) mk3(d, "부르기", () => {
-          F.call(f.id);
-          toast2(f.n + " 부르는 중…", 4e3);
-        }, "big");
-      });
       const z = row();
-      if (F.peers.size) mk3(z, "내 마을로 돌아가기", () => {
-        F.leave();
-        palClr2();
-        meetSheet2.draw();
-      });
-      if (window.App && App.lan) mk3(z, "📱 아이폰도 같이 하기", lanSheet2);
-      mk3(z, "초대장 코드", () => palSheet2("진짜 친구"));
+      mk3(z, "초대장 코드로 친구 마을 구경하기", () => palSheet2("진짜 친구"));
     };
     meetSheet2.draw();
   }, lanSheet2 = function() {
@@ -11656,10 +11672,8 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     setPet2();
     sibs2();
     carUi2();
-    if (F && F.friends.length) {
-      if (S.name) F.setName(S.name);
-      F.open();
-    }
+    if (S.name) F.setName(S.name);
+    if (F.joined) F.wake();
     $("title").hidden = true;
     $("hud").hidden = false;
     hud2();
@@ -14215,459 +14229,347 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     sc.add(tg);
     return { k, n, x, z, ry, hx: x, hz: z, g, say, so, w: 0, ph: 0, tg, sz: { mochi: 1.12, dubu: 0.85, peng: 0.95, jelly: 1.2 }[k] || 1 };
   });
-  const { Friends: Fr0, num: fnum } = /* @__PURE__ */ (() => {
-    const KEY = "abcdefghjkmnpqrstuvwxyz23456789", OKID = /^[a-z0-9]{8}$/;
-    const rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => KEY[x % KEY.length]).join("");
-    const txt = (s, n) => String(s ?? "").replace(/[<>&"'`\\\u0000-\u001f]/g, "").slice(0, n);
-    const num = (v, a, b) => {
-      v = +v;
-      return v >= a ? v > b ? b : v : a;
+  /* ───────── 실시간 가족방 (Firebase Realtime Database REST · 방 코드로 만나기) ─────────
+     - 방 코드를 아는 가족·친구끼리 로그인 없이 같은 방에 들어와 3D 마을에서 서로 만난다.
+     - 저장 값은 게임 표시용만: 별명(n)·모습 코드(lk)·위치(x,y,z)·방향(f)·속도(v)·동작(a)·장소(g)·시각(t)·쪽지(m)
+     - 규칙: /rooms/{code} 읽기 허용, /rooms/{code}/players/{pid} 쓰기 허용 (work/mongle_firebase/database.rules.json)
+     - 15초 넘게 갱신이 없는 유령 플레이어는 무시. 나가기 / pagehide / beforeunload / 화면 꺼짐 때 내 노드를 지운다. */
+  const fnum = (v, a, b) => {
+    v = +v;
+    return v >= a ? v > b ? b : v : a;
+  };
+  let F = null;
+  F = (() => {
+    const RTDB = "https://mongle-town-family-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const STALE = 15000, POLL_MS = 350, PUB_MS = 350, HB_MS = 2500, HERE_MS = 6000;
+    const clean = (s, n) => String(s == null ? "" : s).replace(/[<>&"'`\\\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
+    function normCode(v) {
+      return String(v == null ? "" : v).trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    }
+    let pid = "";
+    try {
+      pid = localStorage.getItem("mg-rm-pid") || "";
+    } catch (e) {
+    }
+    if (!/^[a-zA-Z0-9_-]{6,32}$/.test(pid)) {
+      pid = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      try {
+        localStorage.setItem("mg-rm-pid", pid);
+      } catch (e) {
+      }
+    }
+    let name = "", code = "", joined = false, status = "off", connected = false, fail = 0, lastCode = "";
+    try {
+      lastCode = normCode(localStorage.getItem("mg-rm-code") || "");
+    } catch (e) {
+    }
+    const peers = /* @__PURE__ */ new Map();
+    let pollTimer = 0, pubTimer = 0, pollBusy = false, pubBusy = false, lastSig = "", lastSentAt = 0, outMsg = null;
+    const ev = (t, p, d) => {
+      try {
+        onPal2(t, p, d);
+      } catch (e) {
+        console.warn(e);
+      }
     };
-    const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }] };
-    function Friends(opt) {
-      const PRE = opt.app + "-", SRV = opt.server || "wss://0.peerjs.com/peerjs?key=peerjs", MAX = opt.max || 3, SK = opt.app + "_acc";
-      let acc = null;
+    const ui = () => {
+      if (typeof rmbUp === "function") rmbUp();
+    };
+    const listUrl = (c) => RTDB + "/rooms/" + encodeURIComponent(c) + "/players.json";
+    const meUrl = (c) => RTDB + "/rooms/" + encodeURIComponent(c) + "/players/" + encodeURIComponent(pid) + ".json";
+    function del(c, keepalive) {
+      if (!c) return;
       try {
-        acc = JSON.parse(localStorage.getItem(SK));
-      } catch {
+        fetch(meUrl(c), { method: "DELETE", cache: "no-store", keepalive: !!keepalive }).catch(() => {
+        });
+      } catch (e) {
       }
-      if (!acc || !OKID.test(acc.id)) acc = { id: rnd(8), name: "", friends: [] };
-      const save3 = () => {
-        try {
-          localStorage.setItem(SK, JSON.stringify(acc));
-        } catch {
-        }
-      };
-      save3();
-      let tok = "";
+    }
+    function payload(now) {
+      if (!S) return null;
+      let lk = "";
       try {
-        tok = localStorage.getItem(SK + "_tok") || "";
-      } catch {
-      }
-      if (!/^[a-z0-9]{10,30}$/i.test(tok)) {
-        tok = rnd(16);
-        try {
-          localStorage.setItem(SK + "_tok", tok);
-        } catch {
-        }
-      }
-      let tk = 0;
-      const peers = /* @__PURE__ */ new Map(), asks = [], link = /* @__PURE__ */ new Map();
-      let ws = null, q = [], hb = 0, want = false, re = 0, live = false, host2 = true, wait = "", status = "off", at = 0, sw = 0;
-      const ev3 = (t, p, d) => {
-        var _a;
-        try {
-          (_a = opt.on) == null ? void 0 : _a.call(opt, t, p, d);
-        } catch (e) {
-          console.warn(e);
-        }
-      }, st = (s) => {
-        status = s;
-        ev3("status", null, s);
-      };
-      const sig = (o) => {
-        const m = JSON.stringify(o);
-        (ws == null ? void 0 : ws.readyState) === 1 ? ws.send(m) : q.push(m);
-      };
-      function sock() {
-        if (ws && ws.readyState < 2) return;
-        st("wait");
-        const w = ws = new WebSocket(SRV + "&id=" + PRE + acc.id + "&token=" + tok + "&version=1.5.5");
-        const ok = () => {
-          if (ws !== w || status === "on") return;
-          re = tk = 0;
-          st("on");
-          q.splice(0).forEach((m) => w.send(m));
-          clearInterval(hb);
-          hb = setInterval(() => w.readyState === 1 && w.send('{"type":"HEARTBEAT"}'), 5e3);
-        };
-        w.onopen = () => setTimeout(() => w.readyState === 1 && ok(), 2500);
-        w.onmessage = (e) => {
-          var _a;
-          let o;
-          try {
-            o = JSON.parse(e.data);
-          } catch {
-            return;
-          }
-          const c = (o.src || "").replace(PRE, "");
-          if (o.type === "OPEN") ok();
-          else if (o.type === "ID-TAKEN") {
-            if (tk++ < 9) {
-              ws = null;
-              clearInterval(hb);
-              try {
-                w.close();
-              } catch {
-              }
-              st("again");
-              setTimeout(() => want && sock(), 1e4);
-            } else {
-              want = false;
-              st("taken");
-            }
-          } else if (o.type === "EXPIRE" || o.type === "LEAVE") {
-            const x = link.get(c);
-            if (x && !x.up) x.drop();
-          } else if (((_a = o.src) == null ? void 0 : _a.startsWith(PRE)) && OKID.test(c) && o.payload) rtc(o, c);
-        };
-        w.onclose = () => {
-          clearInterval(hb);
-          if (ws !== w) return;
-          ws = null;
-          if (want) {
-            st("wait");
-            setTimeout(() => want && sock(), Math.min(15e3, 1500 * 2 ** re++));
-          }
-        };
-      }
-      function make(c, first) {
-        const pc2 = new RTCPeerConnection(opt.ice || ICE), x = { pc: pc2, c, up: false, cand: [] };
-        link.set(c, x);
-        pc2.onicecandidate = (e) => e.candidate && sig({ type: "CANDIDATE", dst: PRE + c, payload: { c: e.candidate.toJSON() } });
-        x.drop = () => {
-          if (link.get(c) !== x) return;
-          link.delete(c);
-          clearTimeout(x.to);
-          try {
-            pc2.close();
-          } catch {
-          }
-          closed(c, x.up);
-        };
-        pc2.onconnectionstatechange = () => {
-          const s = pc2.connectionState;
-          if (s === "failed" || s === "closed") x.drop();
-          if (s === "disconnected") setTimeout(() => pc2.connectionState === "disconnected" && x.drop(), 7e3);
-        };
-        const dc = (d) => {
-          x.dc = d;
-          d.onopen = () => {
-            var _a;
-            x.up = true;
-            clearTimeout(x.to);
-            if (!host2) put(c, { t: "hi", ...me(), k: (_a = acc.friends.find((f) => f.id === c)) == null ? void 0 : _a.k });
-          };
-          d.onmessage = (e) => typeof e.data === "string" && e.data.length < 4e4 && got(c, e.data);
-          d.onclose = x.drop;
-        };
-        if (first) dc(pc2.createDataChannel("g"));
-        else pc2.ondatachannel = (e) => dc(e.channel);
-        x.to = setTimeout(() => x.up || x.drop(), 25e3);
-        return x;
-      }
-      async function rtc(o, c) {
-        const p = o.payload;
-        let x = link.get(c);
-        try {
-          if (o.type === "OFFER") {
-            if (!host2 || link.size >= MAX + 3) return;
-            if (x) {
-              link.delete(c);
-              x.pc.close();
-            }
-            x = make(c, false);
-            await x.pc.setRemoteDescription(p.d);
-            for (const k of x.cand.splice(0)) await x.pc.addIceCandidate(k);
-            await x.pc.setLocalDescription(await x.pc.createAnswer());
-            sig({ type: "ANSWER", dst: PRE + c, payload: { d: x.pc.localDescription } });
-          } else if (o.type === "ANSWER" && x) {
-            await x.pc.setRemoteDescription(p.d);
-            for (const k of x.cand.splice(0)) await x.pc.addIceCandidate(k);
-          } else if (o.type === "CANDIDATE" && x) x.pc.remoteDescription ? await x.pc.addIceCandidate(p.c) : x.cand.push(p.c);
-        } catch (e) {
-          console.warn("연결", e == null ? void 0 : e.message);
-        }
-      }
-      const put = (c, o) => {
-        const x = link.get(c);
-        if ((x == null ? void 0 : x.up) && x.dc.readyState === "open" && x.dc.bufferedAmount < 6e4) x.dc.send(JSON.stringify(o));
-      };
-      const all = (o, not) => {
-        for (const p of peers.values()) if (host2 ? p.id !== not : p.id === wait0) put(p.id, o);
-      };
-      let wait0 = "";
-      const me = () => {
-        var _a;
-        return { id: acc.id, n: acc.name || "친구", l: (_a = opt.look) == null ? void 0 : _a.call(opt) };
-      };
-      const addPeer = (id, o) => {
-        let p = peers.get(id);
-        if (!p) {
-          if (peers.size >= MAX) return null;
-          p = { id, name: "", look: null, state: null, seen: 0 };
-          peers.set(id, p);
-        }
-        p.name = txt(o.n, 8) || "친구";
-        p.look = opt.cleanLook ? opt.cleanLook(o.l) : null;
-        p.t = Date.now();
-        return p;
-      };
-      const befriend = (id, n, k) => {
-        let f = acc.friends.find((f2) => f2.id === id);
-        if (!f) {
-          acc.friends.push(f = { id });
-          if (acc.friends.length > 30) acc.friends.shift();
-        }
-        f.n = n;
-        if (k) f.k = k;
-        save3();
-        ev3("friends");
-        return f;
-      };
-      const bye = (c, t) => {
-        const x = link.get(c);
-        put(c, { t });
-        setTimeout(() => x == null ? void 0 : x.drop(), 300);
-      };
-      const gone = (id) => {
-        const p = peers.get(id);
-        if (p) {
-          peers.delete(id);
-          ev3("leave", p);
-        }
-      };
-      const accept = (c, o) => {
-        const p = addPeer(c, o);
-        if (!p) {
-          bye(c, "full");
-          return;
-        }
-        const f = befriend(c, p.name);
-        f.k ?? (f.k = rnd(20));
-        save3();
-        put(c, { t: "ok", ...me(), k: f.k, p: [...peers.values()].filter((x) => x !== p).map((x) => ({ id: x.id, n: x.name, l: x.look })) });
-        all({ t: "in", id: c, n: p.name, l: p.look }, c);
-        ev3("join", p);
-      };
-      function got(c, s) {
-        var _a;
-        let o;
-        try {
-          o = JSON.parse(s);
-        } catch {
-          return;
-        }
-        if (!o || typeof o !== "object") return;
-        if (host2) {
-          if (o.t === "hi") {
-            gone(c);
-            const f = acc.friends.find((f2) => f2.id === c);
-            if ((f == null ? void 0 : f.k) && f.k === o.k) return accept(c, o);
-            const i = asks.findIndex((a) => a.id === c);
-            if (i >= 0) asks.splice(i, 1);
-            if (asks.length < 5) {
-              asks.push({ id: c, name: txt(o.n, 8) || "친구", o });
-              ev3("ask", asks.at(-1));
-            }
-            return;
-          }
-          const p = peers.get(c);
-          if (!p) return;
-          o.from = c;
-          if (o.t === "bye") return (_a = link.get(c)) == null ? void 0 : _a.drop();
-          if (o.t !== "s" && o.t !== "m" && o.t !== "look") return;
-          all(o, c);
-          hear(p, o);
-        } else {
-          if (o.t === "ok") {
-            wait0 = c;
-            wait = "";
-            const p2 = addPeer(c, o);
-            if (!p2) return;
-            befriend(c, p2.name, typeof o.k === "string" ? txt(o.k, 40) : "");
-            for (const x of (Array.isArray(o.p) ? o.p : []).slice(0, MAX - 1)) if (OKID.test(x == null ? void 0 : x.id)) addPeer(x.id, x);
-            return ev3("join", p2);
-          }
-          if (o.t === "no" || o.t === "full") return home(o.t);
-          if (c !== wait0) return;
-          if (o.t === "in" && OKID.test(o.id) && o.id !== acc.id) {
-            const p2 = addPeer(o.id, o);
-            return p2 && ev3("join", p2);
-          }
-          if (o.t === "out") return gone(txt(o.id, 8));
-          const p = peers.get(o.from || c);
-          if (p) hear(p, o);
-        }
-      }
-      function hear(p, o) {
-        p.t = Date.now();
-        if (o.t === "s") {
-          p.state = opt.cleanState ? opt.cleanState(o.s) : null;
-          p.place = txt(o.g, 24);
-          p.seen = Date.now();
-        } else if (o.t === "look") {
-          p.name = txt(o.n, 8) || p.name;
-          p.look = opt.cleanLook ? opt.cleanLook(o.l) : null;
-          ev3("look", p);
-        } else if (o.t === "m") ev3("msg", p, { kind: txt(o.k, 16), data: o.d });
-      }
-      function closed(c, up) {
-        if (host2) {
-          const i = asks.findIndex((a) => a.id === c);
-          if (i >= 0) {
-            asks.splice(i, 1);
-            ev3("ask");
-          }
-          if (peers.has(c)) {
-            all({ t: "out", id: c }, c);
-            gone(c);
-          }
-        } else if (c === wait || c === wait0) home(up ? "lost" : "none");
-      }
-      function home(why3) {
-        for (const id of [...peers.keys()]) gone(id);
-        for (const x of [...link.values()]) {
-          link.delete(x.c);
-          clearTimeout(x.to);
-          try {
-            x.pc.close();
-          } catch {
-          }
-        }
-        wait = wait0 = "";
-        host2 = true;
-        if (why3) ev3("home", null, why3);
+        lk = mkCode2({ name: S.name || "주민", look: S.look, placed: [] });
+      } catch (e) {
       }
       return {
-        get id() {
-          return acc.id;
-        },
-        get name() {
-          return acc.name;
-        },
-        get friends() {
-          return acc.friends;
-        },
-        get status() {
-          return status;
-        },
-        get calling() {
-          return !!wait;
-        },
-        peers,
-        asks,
-        code: () => (acc.id.slice(0, 4) + "-" + acc.id.slice(4)).toUpperCase(),
-        setName(n) {
-          acc.name = txt(n, 8).trim();
-          save3();
-          if (peers.size) all({ t: "look", ...me() });
-        },
-        lookChanged() {
-          all({ t: "look", ...me() });
-        },
-        open() {
-          live = want = true;
-          tk = 0;
-          sock();
-        },
-        wake() {
-          if (want && status !== "again" && (!ws || ws.readyState > 1)) sock();
-        },
-        // 만나기 켜기
-        close() {
-          live = want = false;
-          home();
-          const w = ws;
-          ws = null;
-          q = [];
-          clearInterval(hb);
-          try {
-            w == null ? void 0 : w.close();
-          } catch {
-          }
-          st("off");
-        },
-        call(code) {
-          const c = String(code).replace(/[^a-z0-9]/gi, "").toLowerCase();
-          if (!OKID.test(c) || c === acc.id) return false;
-          home();
-          live = want = true;
-          host2 = false;
-          wait = c;
-          sock();
-          const x = make(c, true);
-          x.pc.createOffer().then(async (d) => {
-            await x.pc.setLocalDescription(d);
-            sig({ type: "OFFER", dst: PRE + c, payload: { d: x.pc.localDescription } });
-          });
-          return true;
-        },
-        answer(a, yes) {
-          const i = asks.indexOf(a);
-          if (i < 0) return;
-          asks.splice(i, 1);
-          if (yes) accept(a.id, a.o);
-          else bye(a.id, "no");
-        },
-        leave() {
-          if (!host2 && wait0) put(wait0, { t: "bye" });
-          const L = [...link.values()];
-          link.clear();
-          home("left");
-          setTimeout(() => L.forEach((x) => {
-            clearTimeout(x.to);
-            try {
-              x.pc.close();
-            } catch {
-            }
-          }), 300);
-        },
-        unfriend(id) {
-          var _a;
-          acc.friends = acc.friends.filter((f) => f.id !== id);
-          save3();
-          if (host2) (_a = link.get(id)) == null ? void 0 : _a.drop();
-          ev3("friends");
-        },
-        say(kind, data) {
-          all({ t: "m", k: kind, d: data, from: acc.id });
-        },
-        // 손 흔들기, 같이 카페 가기 등
-        here: (place) => [...peers.values()].filter((p) => p.state && p.place === place && Date.now() - p.seen < 6e3),
-        tick(place) {
-          var _a, _b;
-          const n = Date.now();
-          if (!peers.size) return;
-          if (n - at >= 125) {
-            at = n;
-            all({ t: "s", g: place, s: (_a = opt.state) == null ? void 0 : _a.call(opt) });
-          }
-          if (n - sw > 3e3) {
-            sw = n;
-            for (const p of [...peers.values()]) if (n - p.t > 2e4) {
-              if (host2) (_b = link.get(p.id)) == null ? void 0 : _b.drop();
-              else if (p.id === wait0) home("lost");
-              else gone(p.id);
-            }
-          }
-        },
-        // 휴대폰 바꿀 때: 글자로 꺼내고 넣기
-        exportAccount: () => btoa(unescape(encodeURIComponent(JSON.stringify(acc)))),
-        importAccount(s) {
-          try {
-            const a = JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-            if (!OKID.test(a.id) || !Array.isArray(a.friends)) return false;
-            acc = { id: a.id, name: txt(a.name, 8), friends: a.friends.filter((f) => OKID.test(f == null ? void 0 : f.id)).slice(0, 30).map((f) => ({ id: f.id, n: txt(f.n, 8), k: txt(f.k, 40) })) };
-            save3();
-            return true;
-          } catch {
-            return false;
-          }
-        }
+        n: clean(name || S.name || "친구", 8) || "친구",
+        lk: lk.slice(0, 400),
+        x: +P.x.toFixed(2),
+        y: +P.y.toFixed(2),
+        z: +P.z.toFixed(2),
+        f: +P.ry.toFixed(2),
+        v: +(P.spd || 0).toFixed(2),
+        a: P.swm ? 3 : P.glide ? 2 : P.on ? 0 : 1,
+        g: "town",
+        t: now
       };
     }
-    return { Friends, num };
+    function publish(force) {
+      if (!joined || !code || !S || pubBusy || document.hidden) return;
+      const now = Date.now();
+      const u = payload(now);
+      if (!u) return;
+      if (outMsg && now - outMsg.t < 4000) u.m = outMsg;
+      const sig = [u.n, u.lk, u.x, u.y, u.z, u.f, u.v, u.a, u.m ? u.m.t : ""].join("|");
+      if (!force && sig === lastSig && now - lastSentAt < HB_MS) return;
+      const c = code;
+      lastSig = sig;
+      lastSentAt = now;
+      pubBusy = true;
+      fetch(meUrl(c), { method: "PUT", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(u), cache: "no-store" })
+        .then((r) => {
+          pubBusy = false;
+          if (!r.ok) throw new Error("http " + r.status);
+        }).catch(() => {
+          pubBusy = false;
+        });
+    }
+    function apply(data) {
+      const now = Date.now(), alive = {}, born = [], lost = [], moved = [], spoke = [];
+      if (data && typeof data === "object") {
+        for (const id in data) {
+          if (!Object.prototype.hasOwnProperty.call(data, id) || id === pid) continue;
+          const o = data[id];
+          if (!o || typeof o !== "object") continue;
+          const t = Number(o.t);
+          if (!isFinite(t) || now - t > STALE) continue;
+          alive[id] = 1;
+          let p = peers.get(id);
+          if (!p) {
+            p = { id, name: "", look: null, lk: "", state: null, place: "town", seen: now, t, msgT: 0 };
+            peers.set(id, p);
+            born.push(p);
+          }
+          p.state = {
+            x: fnum(o.x, -140, 140),
+            y: fnum(o.y, 0, 80),
+            z: fnum(o.z, -140, 140),
+            f: fnum(o.f, -9, 9),
+            v: fnum(o.v, 0, 3),
+            a: fnum(o.a, 0, 3) | 0
+          };
+          p.place = clean(o.g || "town", 24) || "town";
+          p.seen = now;
+          p.t = t;
+          const nm = clean(o.n, 8) || "친구";
+          const lk = typeof o.lk === "string" && o.lk.length < 400 ? o.lk : "";
+          if (p.name !== nm || p.lk !== lk) {
+            let look = null;
+            if (lk) {
+              const v = rdCode2(lk);
+              look = v ? v.look : null;
+            }
+            const had = !!p.name;
+            p.name = nm;
+            p.lk = lk;
+            p.look = look || defLook();
+            if (had) moved.push(p);
+          }
+          if (o.m && typeof o.m === "object") {
+            const mt = Number(o.m.t) || 0;
+            if (mt > p.msgT) {
+              p.msgT = mt;
+              if (now - mt < 6000) spoke.push([p, o.m]);
+            }
+          }
+        }
+      }
+      for (const [id, p] of [...peers]) {
+        if (!alive[id]) {
+          peers.delete(id);
+          lost.push(p);
+        }
+      }
+      for (const p of lost) ev("leave", p);
+      for (const p of born) ev("join", p);
+      for (const p of moved) ev("look", p);
+      for (const [p, m] of spoke) ev("msg", p, { kind: clean(m.k, 16), data: typeof m.d === "string" ? m.d.slice(0, 40) : m.d });
+      if (lost.length || born.length) ui();
+    }
+    function poll() {
+      if (!joined || !code || pollBusy || document.hidden) return;
+      const c = code;
+      pollBusy = true;
+      fetch(listUrl(c), { method: "GET", cache: "no-store" })
+        .then((r) => {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        }).then((data) => {
+          pollBusy = false;
+          if (!joined || code !== c) return;
+          fail = 0;
+          if (!connected) {
+            connected = true;
+            if (status !== "on") {
+              status = "on";
+              ev("status");
+              ui();
+            }
+          }
+          apply(data);
+        }).catch(() => {
+          pollBusy = false;
+          if (!joined || code !== c) return;
+          fail++;
+          if (connected && fail >= 3) {
+            connected = false;
+            status = "wait";
+            ev("status");
+            ui();
+          }
+        });
+    }
+    function stopTimers() {
+      if (pollTimer) clearInterval(pollTimer);
+      if (pubTimer) clearInterval(pubTimer);
+      pollTimer = pubTimer = 0;
+    }
+    function startTimers() {
+      stopTimers();
+      pollTimer = setInterval(poll, POLL_MS);
+      pubTimer = setInterval(() => publish(false), PUB_MS);
+    }
+    function join(codeIn) {
+      const c = normCode(codeIn);
+      if (c.length < 4) return false;
+      if (joined && code === c) return true;
+      if (joined) leave();
+      code = c;
+      lastCode = c;
+      try {
+        localStorage.setItem("mg-rm-code", c);
+      } catch (e) {
+      }
+      joined = true;
+      connected = false;
+      fail = 0;
+      status = "joining";
+      lastSig = "";
+      lastSentAt = 0;
+      pollBusy = pubBusy = false;
+      outMsg = null;
+      peers.clear();
+      ev("status");
+      ui();
+      publish(true);
+      poll();
+      startTimers();
+      return true;
+    }
+    function leave() {
+      const was = joined, c = code;
+      joined = false;
+      stopTimers();
+      if (was && c) del(c, false);
+      code = "";
+      connected = false;
+      fail = 0;
+      status = "off";
+      pollBusy = pubBusy = false;
+      lastSig = "";
+      lastSentAt = 0;
+      outMsg = null;
+      peers.clear();
+      ev("status");
+      ui();
+      return was;
+    }
+    function pause() {
+      if (!joined) return;
+      stopTimers();
+      if (code) del(code, true);
+    }
+    function wake() {
+      if (!joined || document.hidden) return;
+      lastSig = "";
+      lastSentAt = 0;
+      pollBusy = pubBusy = false;
+      fail = 0;
+      publish(true);
+      poll();
+      if (!pollTimer) startTimers();
+    }
+    function say(kind, data) {
+      if (!joined || !code) return;
+      outMsg = { k: clean(kind, 16), d: typeof data === "string" ? data.slice(0, 40) : data, t: Date.now() };
+      publish(true);
+    }
+    return {
+      get id() {
+        return pid;
+      },
+      get name() {
+        return name;
+      },
+      get joined() {
+        return joined;
+      },
+      get code() {
+        return code;
+      },
+      get lastCode() {
+        return lastCode;
+      },
+      get status() {
+        return status;
+      },
+      get connected() {
+        return connected;
+      },
+      peers,
+      setName(n) {
+        name = clean(n, 8);
+      },
+      join,
+      leave,
+      close: leave,
+      pause,
+      wake,
+      say,
+      lookChanged() {
+        publish(true);
+      },
+      tick() {
+      },
+      here(place) {
+        const now = Date.now(), out = [];
+        for (const p of peers.values()) if (p.state && p.place === place && now - p.seen < HERE_MS) out.push(p);
+        return out;
+      }
+    };
   })();
+
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && F) setTimeout(() => F.wake(), 600);
+    if (!F) return;
+    if (document.hidden) F.pause();
+    else setTimeout(() => F.wake(), 300);
   });
+  window.addEventListener("pagehide", () => {
+    if (F && F.joined) F.pause();
+  });
+  window.addEventListener("beforeunload", () => {
+    if (F && F.joined) F.pause();
+  });
+
   const LANM = location.protocol == "http:" && window.__APP, PAL = /* @__PURE__ */ new Map();
-  let F = null, lanT = 0;
-  if (window.__APP || window.__PG) F = Fr0({ app: "mongle", max: 3, server: window.__SRV, ice: window.__ICE, look: () => ({ c: S ? mkCode2({ name: S.name, look: S.look, placed: [] }) : "" }), state: () => S ? { x: +P.x.toFixed(2), y: +P.y.toFixed(2), z: +P.z.toFixed(2), f: +P.ry.toFixed(2), v: +(P.spd || 0).toFixed(2), a: P.swm ? 3 : P.glide ? 2 : P.on ? 0 : 1 } : null, cleanLook: (l) => {
-    const v = typeof (l == null ? void 0 : l.c) == "string" && l.c.length < 600 ? rdCode2(l.c) : null;
-    return v ? v.look : defLook();
-  }, cleanState: (q) => ({ x: fnum(q == null ? void 0 : q.x, -140, 140), y: fnum(q == null ? void 0 : q.y, 0, 80), z: fnum(q == null ? void 0 : q.z, -140, 140), f: fnum(q == null ? void 0 : q.f, -9, 9), v: fnum(q == null ? void 0 : q.v, 0, 3), a: fnum(q == null ? void 0 : q.a, 0, 3) | 0 }), on: onPal2 });
+  let lanT = 0;
+  window.__MGMP = () => ({
+    joined: F.joined,
+    code: F.code,
+    lastCode: F.lastCode,
+    status: F.status,
+    connected: F.connected,
+    pid: F.id,
+    name: S && S.name || "",
+    peers: [...F.peers.values()].map((p) => ({ id: p.id, name: p.name, place: p.place, seen: p.seen, t: p.t, state: p.state })),
+    avatars: [...PAL.values()].map((h) => ({
+      id: h.p.id, name: h.p.name,
+      x: +h.x.toFixed(2), y: +h.y.toFixed(2), z: +h.z.toFixed(2),
+      visible: !!h.g.visible, inScene: !!h.g.parent,
+      pos: [+h.g.position.x.toFixed(2), +h.g.position.y.toFixed(2), +h.g.position.z.toFixed(2)]
+    }))
+  });
   const PSAY = { hi: "안녕!", heart: "사랑해!", come: "여기로 와!", good: "최고야!", camp: "캠핑 가자!", school: "같이 공부하자!", zoo: "동물원 가자!", swim: "수영하러 가자!" }, PGO = { camp: () => [CAMP.x, CAMP.z + 3], school: () => [SC0.x, SC0.z + 10], zoo: () => [ZOO.x, ZOO.z + 6], swim: () => [POOL.x + POOL.hx + 2, POOL.z] };
   const palWarp = (k) => {
     const q = PGO[k](), a = R() * PI * 2;
@@ -14941,6 +14843,20 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     snd2("tap");
     F ? meetSheet2() : palSheet2();
   };
+  function rmbUp() {
+    const el = $("rmb");
+    if (!el) return;
+    const on = !!(F && F.joined), n = on ? F.peers.size : 0;
+    const sp = el.querySelector("span");
+    const tx = on && n > 0 ? "가족방 " + (n + 1) : "가족방";
+    if (sp && sp.textContent !== tx) sp.textContent = tx;
+    el.classList.toggle("on", on);
+  }
+  $("rmb").onclick = () => {
+    snd2("tap");
+    meetSheet2();
+  };
+  rmbUp();
   const CARC = ["#ff8fb0", "#8fd3f4", "#ffd766", "#9be0c4", "#b9a2ff", "#ffffff", "#ff6b5e", "#4a4a5c"], VEH = { skate: ["스케이트보드", 350, 8.5], kick: ["킥보드", 700, 9], bike: ["바구니 자전거", 1200, 10], scoot: ["스쿠터", 2400, 12], mini: ["동글 미니카", 4e3, 14], truck: ["딸기 트럭", 6e3, 13], open: ["오픈카", 8e3, 17], camp: ["캠핑카", 11e3, 13], sport: ["번개 스포츠카", 16e3, 21], pump: ["호박 마차", 22e3, 15], cloud: ["무지개 구름차", 3e4, 18] };
   const NEO = { hover: "#4fe9ff", cbike: "#5fe9ff", ekick: "#b46bff", scar: "#6fe0ff" };
   let car = null;

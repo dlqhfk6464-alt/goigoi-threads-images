@@ -130,20 +130,23 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 .key{position:relative;border:0;border-radius:16px;padding:9px 2px 7px;font-weight:900;font-size:20px;color:#6b5873;
   cursor:pointer;overflow:hidden;isolation:isolate;
   background:
-    radial-gradient(125% 80% at 50% -14%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.46) 38%, rgba(255,255,255,0) 62%),
+    radial-gradient(130% 82% at 50% -16%, rgba(255,255,255,1) 0%, rgba(255,255,255,.5) 36%, rgba(255,255,255,0) 60%),
+    radial-gradient(92% 46% at 50% 118%, rgba(255,255,255,.74) 0%, rgba(255,255,255,0) 70%),
     linear-gradient(180deg, var(--k1,#ffffff) 0%, var(--k2,#ffd7e6) 50%, var(--k3,#ffc0d7) 100%);
   box-shadow:
     0 7px 0 var(--k4,#e9a7c6),
     0 12px 16px rgba(190,130,170,.26),
     inset 0 3px 1px rgba(255,255,255,.95),
-    inset 0 -5px 7px rgba(150,90,140,.18),
-    inset 3px 0 4px rgba(255,255,255,.5),
-    inset -3px 0 4px rgba(150,90,140,.12);
+    inset 0 -6px 8px rgba(150,90,140,.18),
+    inset 0 0 0 1.6px rgba(255,255,255,.55),
+    inset 0 -1.5px 0 rgba(255,255,255,.75),
+    inset 4px 0 5px rgba(255,255,255,.55),
+    inset -4px 0 5px rgba(150,90,140,.14);
   transition:transform .06s ease,box-shadow .06s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:52px;line-height:1.05;text-shadow:0 1px 0 rgba(255,255,255,.65)}
-.key::before{content:'';position:absolute;left:9%;right:9%;top:4px;height:34%;border-radius:999px;z-index:0;pointer-events:none;
-  background:linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.25) 62%, rgba(255,255,255,0) 100%)}
-.key::after{content:'';position:absolute;left:13%;top:12%;width:9px;height:34%;border-radius:8px;z-index:0;pointer-events:none;
-  background:rgba(255,255,255,.72);transform:rotate(16deg);filter:blur(.6px)}
+.key::before{content:'';position:absolute;left:8%;right:8%;top:3px;height:38%;border-radius:999px 999px 60% 60% / 999px 999px 100% 100%;z-index:0;pointer-events:none;
+  background:radial-gradient(92% 120% at 30% 8%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.5) 42%, rgba(255,255,255,.08) 72%, rgba(255,255,255,0) 100%)}
+.key::after{content:'';position:absolute;left:14%;top:11%;width:10px;height:36%;border-radius:8px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55));transform:rotate(16deg);filter:blur(.7px)}
 .key>span,.key>small{position:relative;z-index:1}
 .key small{font-size:9px;font-weight:700;color:#a58fa9;letter-spacing:.01em;margin-top:3px}
 .key:active,.key.down{transform:translateY(6px);
@@ -152,32 +155,55 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 .key.thu{--k2:#e2d6ff;--k3:#cfbdff;--k4:#a386ec;color:#5d41b4}
 .kc-hint{text-align:center;font-size:11.5px;color:#a08ea8;font-weight:700;padding:0 0 4px}
 
-/* ---------- 3. wax ball (3-tap crack) ---------- */
+/* ---------- 3. wax ball (3-tap crack) — glossy translucent 3D wax egg ---------- */
 #p-wax{position:relative}
 .wax-stage{position:relative;flex:1 1 auto;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .wax-hint{font-weight:800;color:#b06bb4;font-size:13.5px;margin-bottom:8px;text-align:center;padding:0 8px}
 .wax-wrap{position:relative;display:flex;align-items:center;justify-content:center}
-.waxball{position:relative;width:172px;height:172px;border-radius:50%;touch-action:manipulation;
-  background:radial-gradient(circle at 32% 27%, #fff 0%, rgba(255,255,255,.55) 17%, rgba(255,255,255,0) 42%),
-    radial-gradient(circle at 72% 82%, #ffd2e8 0%, rgba(255,255,255,0) 55%),
-    linear-gradient(150deg,#fff0b8,#ffc7de 55%,#d9c8ff);
-  box-shadow:inset -10px -12px 22px rgba(170,110,160,.22),inset 10px 12px 18px rgba(255,255,255,.75),0 16px 26px rgba(210,130,190,.3);
+.waxball{position:relative;width:172px;height:172px;border-radius:50% 50% 50% 50% / 57% 57% 43% 43%;touch-action:manipulation;
+  background:
+    radial-gradient(ellipse 15% 8% at 33% 22%, rgba(255,255,255,1) 0%, rgba(255,255,255,.95) 45%, rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 40% 21% at 38% 30%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 44% 26% at 73% 82%, rgba(255,242,252,.78) 0%, rgba(255,242,252,0) 100%),
+    radial-gradient(circle at 56% 68%, rgba(255,146,198,.62) 0%, rgba(255,146,198,0) 58%),
+    radial-gradient(circle at 66% 50%, rgba(255,214,150,.5) 0%, rgba(255,214,150,0) 55%),
+    linear-gradient(158deg,#fff7cc 0%,#ffe2a6 20%,#ffc2da 50%,#e2c0ff 78%,#c3aaff 100%);
+  box-shadow:
+    inset -11px -15px 25px rgba(146,84,170,.34),
+    inset 9px 11px 20px rgba(255,255,255,.7),
+    inset 0 0 0 2px rgba(255,255,255,.55),
+    inset 0 -9px 16px rgba(255,226,249,.45),
+    0 16px 26px rgba(205,118,190,.32),
+    0 3px 0 rgba(255,255,255,.5);
   cursor:pointer;animation:waxBob 2.6s ease-in-out infinite;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.waxball span{font-weight:900;color:#fff;font-size:23px;text-shadow:0 2px 6px rgba(190,120,170,.55);pointer-events:none;transition:opacity .2s}
+.waxball::before{content:'';position:absolute;left:13%;top:13%;width:42%;height:19%;border-radius:50%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.38) 65%,rgba(255,255,255,0) 100%);
+  transform:rotate(-26deg);filter:blur(1.1px)}
+.waxball::after{content:'';position:absolute;right:17%;top:20%;width:13%;height:11%;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 72%)}
+.waxball span{position:relative;z-index:4;font-weight:900;color:#fff;font-size:23px;text-shadow:0 2px 6px rgba(190,120,170,.6),0 0 10px rgba(255,255,255,.6);pointer-events:none;transition:opacity .2s}
 .waxball.cracked span{opacity:0}
 .waxball:active{transform:scale(.95)}
 .waxball.hit{animation:waxHit .28s ease-out}
 .waxball.gone{animation:none;transform:scale(.2);opacity:0;pointer-events:none;transition:transform .28s ease-in,opacity .28s}
 @keyframes waxBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 @keyframes waxHit{0%{transform:scale(1)}30%{transform:scale(.93) rotate(-4deg)}62%{transform:scale(1.04) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
-.wax-cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 0 rgba(255,255,255,.85))}
+.wax-cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
 .crack-set{fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
 .crack-set path{fill:none}
 .crack-set.show{opacity:1}
-.c1{stroke:rgba(124,86,142,.72);stroke-width:2.2}
-.c1.show path{stroke-dasharray:240;stroke-dashoffset:240;animation:crackDraw .28s ease-out forwards}
-.c2{stroke:rgba(100,60,124,.86);stroke-width:3}
-.c2.show path{stroke-dasharray:240;stroke-dashoffset:240;animation:crackDraw .32s ease-out forwards}
+/* 프로스티드 슈가 글레이즈 균열: 넓은 흰 글로우 → 복숭아빛 소프트 엣지 → 순백 크리스프 라인 (어두운 색 0) */
+.crack-halo{filter:blur(1.7px);opacity:.8}
+.crack-halo path{stroke:#fff;stroke-width:6.4}
+.crack-shade{filter:blur(.7px);opacity:.95}
+.crack-shade path{stroke:#ffb0cd;stroke-width:4.9}
+.crack-core{filter:drop-shadow(0 1px 0 rgba(255,186,208,.6))}
+.crack-core path{stroke:#fff;stroke-width:2.5}
+.c1 .crack-halo path{stroke-width:4.8}
+.c1 .crack-shade path{stroke-width:3.6}
+.c1 .crack-core path{stroke-width:2.0;opacity:.97}
+.crack-set.show path{stroke-dasharray:300;stroke-dashoffset:300;animation:crackDraw .3s ease-out forwards}
+.c2.show path{animation-duration:.34s}
 .c2.show path:nth-child(2n){animation-delay:.05s}
 .c2.show path:nth-child(3n){animation-delay:.09s}
 @keyframes crackDraw{to{stroke-dashoffset:0}}
@@ -186,7 +212,11 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 .wax-pop.on{animation:popBurst .8s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes popBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(4deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-105%) scale(1.05)}}
 .shards{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
-.shard{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:8px;opacity:0;animation:shardFly .62s ease-out forwards}
+.shard{position:absolute;left:-13px;top:-13px;width:26px;height:26px;opacity:0;
+  clip-path:polygon(50% 0%,100% 36%,80% 100%,16% 88%,0% 30%);
+  background:linear-gradient(135deg,#fff 0%,var(--sh1,#ffd7ec) 46%,var(--sh2,#c9b4ff) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -4px 6px rgba(150,90,160,.3);
+  animation:shardFly .62s ease-out forwards}
 @keyframes shardFly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(.4)}}
 .treasure{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;z-index:5}
 .treasure[hidden]{display:none}
@@ -332,7 +362,7 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
   .pad{gap:5px;padding:0 2px 3px}
   #kcPad{grid-template-columns:repeat(10,minmax(0,1fr)) !important}
   .key{min-height:39px;font-size:16px;padding:5px 2px 4px;border-radius:12px;
-    box-shadow:0 5px 0 var(--k4,#e9a7c6),0 8px 11px rgba(190,130,170,.24),inset 0 2px 1px rgba(255,255,255,.95),inset 0 -4px 5px rgba(150,90,140,.18)}
+    box-shadow:0 5px 0 var(--k4,#e9a7c6),0 8px 11px rgba(190,130,170,.24),inset 0 2px 1px rgba(255,255,255,.95),inset 0 -4px 5px rgba(150,90,140,.18),inset 0 0 0 1.4px rgba(255,255,255,.55),inset 0 -1.2px 0 rgba(255,255,255,.75)}
   .key::before{top:3px;height:30%}
   .key small{font-size:8px;margin-top:1px}
   .key:active,.key.down{transform:translateY(4px);box-shadow:0 1px 0 var(--k4,#e9a7c6),0 2px 4px rgba(190,130,170,.2),inset 0 2px 3px rgba(150,90,140,.22)}
@@ -433,26 +463,8 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
       <div class="wax-wrap">
         <div class="waxball" id="waxBall">
           <svg class="wax-cracks" id="waxCracks" viewBox="0 0 172 172" aria-hidden="true">
-            <g id="crackG1" class="crack-set c1">
-              <path d="M86 8 L83 24 L89 39 L84 52 L90 64"/>
-              <path d="M86 86 L100 74 L112 70 L124 58"/>
-              <path d="M86 86 L72 100 L66 116 L54 126"/>
-              <path d="M86 86 L102 96 L110 112"/>
-              <path d="M90 64 L101 58"/>
-            </g>
-            <g id="crackG2" class="crack-set c2">
-              <path d="M96 33 L112 22 L128 18"/>
-              <path d="M112 70 L128 82 L144 80 L160 88"/>
-              <path d="M110 112 L124 126 L130 144 L128 160"/>
-              <path d="M72 100 L60 88 L46 84 L32 74"/>
-              <path d="M66 116 L74 132 L70 148 L74 162"/>
-              <path d="M90 64 L78 50 L72 34 L60 22"/>
-              <path d="M100 74 L110 56 L108 40"/>
-              <path d="M84 52 Q100 58 112 70"/>
-              <path d="M72 100 Q80 108 102 96"/>
-              <path d="M110 112 Q118 100 124 58"/>
-              <path d="M66 116 Q76 124 124 126"/>
-            </g>
+            <g id="crackG1" class="crack-set c1"></g>
+            <g id="crackG2" class="crack-set c2"></g>
           </svg>
           <span id="waxLabel">톡!</span>
         </div>
@@ -531,7 +543,8 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 
 <script>
 /* ============================================================
-   영어 말랑꾹 시계 v3 (mongle-clock) — 초경량 파스텔 감각 영어 학습
+   영어 말랑꾹 시계 v4 (mongle-clock) — WebGL 유리알·찰방 셰이더 감각 영어 학습
+   · 슬라임: WebGL 하이트필드 액체 마블(촉감 파문·flow 광택·시퀸) / 말랑이: WebGL 3D 젤리 쿠션 — WebGL 불가 시 Canvas2D 폴백
    · 실제 녹음 CC0 효과음은 보라님이 합격한 파일만 아래 REAL_ASMR에 연결합니다.
      (asmr/*.mp3 — 전부 Freesound CC0 1.0, 합성·가짜 ASMR 소리 0)
    · 목소리: speech --voice self 로 미리 뽑은 voice/*.mp3 (v3: 통문장 날짜 365·요일·날씨·원어민 표현 30개 추가)
@@ -964,12 +977,876 @@ function speakTime(){
   });
 }
 
-/* ---------------- 0) 말랑 슬라임 (Marbled Swirl Slime Canvas) ---------------- */
+/* ---------------- 0) 말랑 슬라임 — WebGL 하이트필드 액체 마블 (WebGL 실패 시 Canvas2D 폴백) ---------------- */
 var Slime = (function(){
-  var stage = $('#slimeStage'), cv = $('#slimeCanvas'), ctx = cv.getContext('2d');
+  var stage = $('#slimeStage'), cv = $('#slimeCanvas');
+  var gl = null;
+  try{
+    var glOpt = { alpha:false, antialias:true, depth:false, stencil:false, preserveDrawingBuffer:true, powerPreference:'high-performance' };
+    gl = cv.getContext('webgl', glOpt) || cv.getContext('experimental-webgl', glOpt);
+  }catch(e){ gl = null; }
+  if(!gl) return makeSlime2D(stage, cv);
+
+  var VS = [
+    'attribute vec2 a_pos;',
+    'attribute vec3 a_nh;',      // nx, ny (slope), height
+    'attribute vec2 a_flow;',    // drag-advected flow (uv units)
+    'varying vec2 vUv;',
+    'varying vec3 vN;',
+    'varying float vH;',
+    'varying vec2 vFlow;',
+    'void main(){',
+    '  vUv = a_pos * 0.5 + 0.5;',
+    '  vN = vec3(a_nh.x, a_nh.y, 1.0);',
+    '  vH = a_nh.z;',
+    '  vFlow = a_flow;',
+    '  gl_Position = vec4(a_pos, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  var FS = [
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'varying vec3 vN;',
+    'varying float vH;',
+    'varying vec2 vFlow;',
+    'uniform float uTime;',
+    'uniform float uAspect;',
+    'uniform float uSeed;',
+    'float hash21(vec2 p){',
+    '  p = fract(p * vec2(123.34, 456.21));',
+    '  p += dot(p, p + 45.32);',
+    '  return fract(p.x * p.y);',
+    '}',
+    'vec2 hash22(vec2 p){',
+    '  float n = hash21(p);',
+    '  return vec2(n, hash21(p + n * 17.31));',
+    '}',
+    'float vnoise(vec2 p){',
+    '  vec2 i = floor(p); vec2 f = fract(p);',
+    '  vec2 u = f * f * (3.0 - 2.0 * f);',
+    '  float a = hash21(i);',
+    '  float b = hash21(i + vec2(1.0, 0.0));',
+    '  float c = hash21(i + vec2(0.0, 1.0));',
+    '  float d = hash21(i + vec2(1.0, 1.0));',
+    '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);',
+    '}',
+    'float fbm(vec2 p){',
+    '  float s = 0.0; float a = 0.5;',
+    '  for (int i = 0; i < 4; i++){',
+    '    s += a * vnoise(p);',
+    '    p = p * 2.03 + vec2(17.3, 9.1);',
+    '    a *= 0.5;',
+    '  }',
+    '  return s;',
+    '}',
+    'vec3 pal(float s){',
+    '  s = fract(s);',
+    '  float x = s * 6.0;',
+    '  float i = floor(x);',
+    '  float f = fract(x);',
+    '  f = f * f * (3.0 - 2.0 * f);',
+    '  vec3 c0 = vec3(1.00, 0.47, 0.72);',   // strawberry milk
+    '  vec3 c1 = vec3(0.67, 0.50, 1.00);',   // lavender
+    '  vec3 c2 = vec3(0.33, 0.90, 0.74);',   // mint
+    '  vec3 c3 = vec3(1.00, 0.81, 0.32);',   // butter
+    '  vec3 c4 = vec3(0.45, 0.76, 1.00);',   // baby blue
+    '  vec3 c5 = vec3(1.00, 0.60, 0.79);',   // pink cream
+    '  vec3 ca = c0; vec3 cb = c1;',
+    '  if (i > 0.5) { ca = c1; cb = c2; }',
+    '  if (i > 1.5) { ca = c2; cb = c3; }',
+    '  if (i > 2.5) { ca = c3; cb = c4; }',
+    '  if (i > 3.5) { ca = c4; cb = c5; }',
+    '  if (i > 4.5) { ca = c5; cb = c0; }',
+    '  return mix(ca, cb, f);',
+    '}',
+    'float sdRoundBox(vec2 p, vec2 b, float r){',
+    '  vec2 q = abs(p) - b + r;',
+    '  return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;',
+    '}',
+    'float softbox(vec3 R, vec2 c, vec2 hs, float rot, float blur){',
+    '  float cs = cos(rot); float sn = sin(rot);',
+    '  vec2 q = R.xy - c;',
+    '  q = vec2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y);',
+    '  float d = sdRoundBox(q, hs, min(hs.x, hs.y) * 0.9);',
+    '  return 1.0 - smoothstep(-blur, blur, d);',
+    '}',
+    'void main(){',
+    '  vec2 c2 = (vUv - 0.5) * 2.0;',
+    '  vec3 N = normalize(vN + vec3(c2.x * 0.22, c2.y * 0.22, 0.0));',
+    '  vec3 V = vec3(0.0, 0.0, 1.0);',
+    '  vec2 p = vec2(vUv.x * uAspect, vUv.y);',
+    '  float t = uTime;',
+    '  vec2 fl = vec2(vFlow.x * uAspect, vFlow.y);',
+    '  vec2 q = p + fl + uSeed;',
+
+    // --- domain-warped pastel marble swirls ---
+    '  float n1 = fbm(q * 2.1 + vec2(t * 0.05, -t * 0.035));',
+    '  float n2 = fbm(q * 2.1 + vec2(4.1, 1.7) + vec2(-t * 0.04, t * 0.045));',
+    '  vec2 wq = q + vec2(n1, n2) * 1.35;',
+    '  float s = (fbm(wq * 1.55 + vec2(n2 * 0.7, n1 * 0.7)) - 0.5) * 4.2 + 0.5;',
+    '  s = s + (q.x - q.y) * 0.07 + t * 0.010;',
+    '  vec3 col = pal(s);',
+
+    // creamy white marbling veins
+    '  float vn = fbm(wq * 3.2 + vec2(9.0, 3.0));',
+    '  float vein = smoothstep(0.055, 0.0, abs(vn - 0.52));',
+    '  col = mix(col, vec3(1.0, 0.98, 1.0), vein * 0.30);',
+
+    // height shading: translucent glossy ridges, deep tinted valleys
+    '  float h = clamp(vH, -1.0, 1.0);',
+    '  float ridge = clamp(h, 0.0, 1.0);',
+    '  float valley = clamp(-h, 0.0, 1.0);',
+    '  col *= 1.0 + ridge * 0.14;',
+    '  col = mix(col, col * 0.80 + vec3(0.13, 0.07, 0.24), valley * 0.55);',
+    '  col += ridge * col * 0.18;',
+
+    // studio lights: dual softbox + sharp wet specular
+    '  vec3 L1 = normalize(vec3(-0.48, 0.62, 0.72));',
+    '  vec3 H1 = normalize(L1 + V);',
+    '  float diff = dot(N, L1) * 0.5 + 0.5;',
+    '  float spec1 = pow(max(dot(N, H1), 0.0), 170.0) * 1.5;',
+    '  float spec1b = pow(max(dot(N, H1), 0.0), 24.0) * 0.22;',
+    '  vec3 L2 = normalize(vec3(0.58, 0.30, 0.76));',
+    '  vec3 H2 = normalize(L2 + V);',
+    '  float spec2 = pow(max(dot(N, H2), 0.0), 80.0) * 0.65;',
+    '  vec3 R = reflect(-V, N);',
+    '  float sb1 = softbox(R, vec2(-0.26, 0.36), vec2(0.24, 0.075), 0.44, 0.07);',
+    '  float sb2 = softbox(R, vec2(0.36, 0.06), vec2(0.085, 0.034), -0.5, 0.05);',
+    '  float fres = pow(1.0 - clamp(N.z, 0.0, 1.0), 2.1);',
+
+    '  vec3 outc = col * (0.86 + 0.20 * diff);',
+    '  outc += col * spec1b;',
+    '  outc += vec3(1.0, 0.99, 1.0) * (spec1 + spec2 * 0.9 + sb1 * 0.95 + sb2 * 0.45);',
+    '  outc += vec3(1.0, 0.96, 1.0) * fres * 0.30;',
+
+    // iridescent sequins drifting with flow & ripples
+    '  vec2 g = vec2(vUv.x * uAspect, vUv.y) * vec2(24.0, 17.0) + fl * 22.0 + vec2(0.0, t * 0.015);',
+    '  vec2 ci = floor(g);',
+    '  vec2 cf = fract(g) - 0.5;',
+    '  vec2 rnd = hash22(ci);',
+    '  vec2 off = (rnd - 0.5) * 0.5;',
+    '  float dd = length(cf - off);',
+    '  float sz = mix(0.035, 0.095, hash21(ci + 3.7));',
+    '  float star = smoothstep(sz, sz * 0.3, dd);',
+    '  float tw = 0.55 + 0.45 * sin(t * (1.6 + rnd.x * 2.4) + rnd.y * 6.283);',
+    '  float on = step(0.5, hash21(ci + 11.3));',
+    '  vec3 seqC = mix(vec3(1.0), pal(rnd.x * 0.95 + 0.08), 0.8);',
+    '  outc += seqC * star * tw * on * (0.55 + 0.45 * ridge);',
+
+    // glassy thick rim around the tray
+    '  float ed = min(min(vUv.x, 1.0 - vUv.x) * uAspect, min(vUv.y, 1.0 - vUv.y));',
+    '  float rim = exp(-ed * 26.0);',
+    '  float rim2 = exp(-ed * 75.0);',
+    '  outc *= 1.0 - 0.16 * exp(-ed * 9.0) * (1.0 - rim);',
+    '  outc += vec3(1.0, 0.97, 1.0) * rim * 0.32 + vec3(1.0) * rim2 * 0.35;',
+
+    '  gl_FragColor = vec4(clamp(outc, 0.0, 1.0), 1.0);',
+    '}'
+  ].join('\n');
+
+  var prog = null, loc = {};
+  var posBuf = null, nhBuf = null, flowBuf = null, idxBuf = null, idxCount = 0;
+  var GW = 0, GH = 0, NV = 0;
+  var hArr = null, vArr = null, fxArr = null, fyArr = null, nhData = null, flowData = null;
+  var W = 0, H = 0, dpr = 1, aspect = 1;
+  var active = false, raf = 0, frames = 0, marks = 0;
+  var ptrs = {};
+  var lastSfx = 0, lastSay = 0;
+  var seed = Math.random() * 40;
+  var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  var lost = false, lastT = 0;
+  var HSC = 0.10;            // height → slope scale
+  var BRUSH = 0.16;          // finger brush radius (uv-height units)
+
+  function compile(type, src){
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src); gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  function initGL(){
+    var vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, FS);
+    prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    loc.pos = gl.getAttribLocation(prog, 'a_pos');
+    loc.nh = gl.getAttribLocation(prog, 'a_nh');
+    loc.flow = gl.getAttribLocation(prog, 'a_flow');
+    loc.time = gl.getUniformLocation(prog, 'uTime');
+    loc.aspect = gl.getUniformLocation(prog, 'uAspect');
+    loc.seed = gl.getUniformLocation(prog, 'uSeed');
+    posBuf = gl.createBuffer(); nhBuf = gl.createBuffer(); flowBuf = gl.createBuffer(); idxBuf = gl.createBuffer();
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  }
+  try{ initGL(); }catch(err){
+    // 셰이더 초기화 실패 → 새 캔버스로 갈아끼우고 Canvas2D 폴백
+    try{
+      var nc = cv.cloneNode(false);
+      cv.parentNode.replaceChild(nc, cv);
+    }catch(e2){}
+    return makeSlime2D(stage, stage.querySelector('#slimeCanvas'));
+  }
+
+  function resize(){
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    if(sw < 8 || sh < 8) return;
+    var asp = sw / sh;
+    var cols = Math.round(Math.sqrt(8200 * asp)), rows = Math.round(Math.sqrt(8200 / asp));
+    cols = Math.max(40, Math.min(200, cols)); rows = Math.max(26, Math.min(160, rows));
+    if(W === sw && H === sh && GW === cols && GH === rows && hArr) return;
+    W = sw; H = sh; aspect = asp; GW = cols; GH = rows; NV = GW * GH;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr));
+    gl.viewport(0, 0, cv.width, cv.height);
+
+    hArr = new Float32Array(NV); vArr = new Float32Array(NV);
+    fxArr = new Float32Array(NV); fyArr = new Float32Array(NV);
+    nhData = new Float32Array(NV * 3); flowData = new Float32Array(NV * 2);
+    var pos = new Float32Array(NV * 2);
+    var i, j, k;
+    for(j = 0; j < GH; j++) for(i = 0; i < GW; i++){
+      k = j * GW + i;
+      pos[k * 2] = i / (GW - 1) * 2 - 1; pos[k * 2 + 1] = j / (GH - 1) * 2 - 1;
+      nhData[k * 3] = 0; nhData[k * 3 + 1] = 0; nhData[k * 3 + 2] = 0;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, nhBuf); gl.bufferData(gl.ARRAY_BUFFER, nhData, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, flowBuf); gl.bufferData(gl.ARRAY_BUFFER, flowData, gl.DYNAMIC_DRAW);
+    var idx = new Uint16Array((GW - 1) * (GH - 1) * 6), p = 0;
+    for(j = 0; j < GH - 1; j++) for(i = 0; i < GW - 1; i++){
+      var a = j * GW + i, b = a + 1, c = a + GW, d = c + 1;
+      idx[p++] = a; idx[p++] = b; idx[p++] = d; idx[p++] = a; idx[p++] = d; idx[p++] = c;
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    idxCount = p;
+    ptrs = {};
+  }
+
+  function pos(e){
+    var r = cv.getBoundingClientRect();
+    return { u: (e.clientX - r.left) / r.width, v: 1 - (e.clientY - r.top) / r.height };
+  }
+  function onDown(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(!hArr) resize();
+    if(!hArr) return;
+    var q = pos(e);
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    ptrs[e.pointerId] = { u: q.u, v: q.v, pu: q.u, pv: q.v, press: 1 };
+    marks++;
+    var now = Date.now();
+    if(now - lastSfx > 180){ lastSfx = now; sfx('slime'); }
+    if(now - lastSay > 6000){
+      lastSay = now; newSeq();
+      showSay('Swirl, swirl! 🍥', '손가락으로 슥슥~ 마블 슬라임을 문질러 봐!');
+    }
+  }
+  function onMove(e){
+    var p = ptrs[e.pointerId]; if(!p) return;
+    var q = pos(e);
+    p.u = Math.max(-0.1, Math.min(1.1, q.u));
+    p.v = Math.max(-0.1, Math.min(1.1, q.v));
+    var now = Date.now();
+    if(now - lastSfx > 520){ lastSfx = now; sfx('slime'); }
+  }
+  function onUp(e){ delete ptrs[e.pointerId]; }
+
+  function simStep(dt){
+    var i, j, k, p, id;
+    var fdec = Math.pow(0.9993, dt / 16.7);
+    // 1) finger brushes: dent impulse + groove + flow advection
+    for(id in ptrs){
+      p = ptrs[id];
+      var du = p.u - p.pu, dv = p.v - p.pv;
+      var mag = Math.sqrt(du * du + dv * dv);
+      var moving = mag > 1e-6;
+      var cx = p.u * (GW - 1), cy = p.v * (GH - 1);
+      var rcx = (BRUSH / aspect) * (GW - 1), rcy = BRUSH * (GH - 1);
+      var i0 = Math.max(1, Math.floor(cx - rcx)), i1 = Math.min(GW - 2, Math.ceil(cx + rcx));
+      var j0 = Math.max(1, Math.floor(cy - rcy)), j1 = Math.min(GH - 2, Math.ceil(cy + rcy));
+      var press = p.press; p.press = 0;
+      if(i1 >= i0 && j1 >= j0){
+        var dragAmt = Math.min(0.05, mag);
+        for(j = j0; j <= j1; j++){
+          var ddy = (j - cy) / rcy;
+          for(i = i0; i <= i1; i++){
+            var ddx = (i - cx) / rcx;
+            var d2 = ddx * ddx + ddy * ddy;
+            if(d2 >= 1) continue;
+            var f = Math.exp(-d2 * 3.0) * (1 - d2);
+            k = j * GW + i;
+            if(press){ vArr[k] -= f * 0.30 * press; }
+            if(moving){
+              vArr[k] -= f * dragAmt * 12.0;          // moving finger pushes surface down → wakes & ridges
+              hArr[k] -= f * dragAmt * 3.2;           // immediate groove
+              fxArr[k] += f * du * 1.25;              // marble swirl advects with the finger
+              fyArr[k] += f * dv * 1.25;
+            }
+          }
+        }
+      }
+      p.pu = p.u; p.pv = p.v;
+    }
+
+    // 2) thick wave-equation heightfield: soft ripples that relax slowly
+    var S = 0.13, DAMP = 0.987, HK = 0.9993;
+    for(j = 1; j < GH - 1; j++){
+      var b = j * GW;
+      for(i = 1; i < GW - 1; i++){
+        k = b + i;
+        var lap = hArr[k - 1] + hArr[k + 1] + hArr[k - GW] + hArr[k + GW] - 4 * hArr[k];
+        vArr[k] = (vArr[k] + lap * S) * DAMP;
+      }
+    }
+    for(k = 0; k < NV; k++){
+      var hv = (hArr[k] + vArr[k]) * HK;
+      if(hv > 0.80) hv = 0.80; else if(hv < -0.80) hv = -0.80;
+      hArr[k] = hv;
+      fxArr[k] *= fdec; fyArr[k] *= fdec;
+    }
+  }
+
+  function draw(){
+    if(!hArr || lost) return;
+    var i, j, k;
+    var sx = aspect / (GW - 1), sy = 1 / (GH - 1);
+    for(j = 0; j < GH; j++){
+      var b = j * GW;
+      var jd = j > 0 ? j - 1 : j, ju = j < GH - 1 ? j + 1 : j;
+      for(i = 0; i < GW; i++){
+        k = b + i;
+        var il = i > 0 ? i - 1 : i, ir = i < GW - 1 ? i + 1 : i;
+        var nx = -(hArr[b + ir] - hArr[b + il]) / ((ir - il) * sx) * HSC;
+        var ny = -(hArr[ju * GW + i] - hArr[jd * GW + i]) / ((ju - jd) * sy) * HSC;
+        nhData[k * 3] = nx; nhData[k * 3 + 1] = ny; nhData[k * 3 + 2] = hArr[k];
+        flowData[k * 2] = fxArr[k]; flowData[k * 2 + 1] = fyArr[k];
+      }
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, nhBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, nhData);
+    gl.bindBuffer(gl.ARRAY_BUFFER, flowBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, flowData);
+    gl.useProgram(prog);
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    gl.uniform1f(loc.time, (now - t0) / 1000);
+    gl.uniform1f(loc.aspect, aspect);
+    gl.uniform1f(loc.seed, seed);
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.enableVertexAttribArray(loc.pos); gl.vertexAttribPointer(loc.pos, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, nhBuf);
+    gl.enableVertexAttribArray(loc.nh); gl.vertexAttribPointer(loc.nh, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, flowBuf);
+    gl.enableVertexAttribArray(loc.flow); gl.vertexAttribPointer(loc.flow, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+    gl.drawElements(gl.TRIANGLES, idxCount, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function frame(ts){
+    if(!active) return;
+    raf = requestAnimationFrame(frame);
+    frames++;
+    if(!hArr) return;
+    var dt = lastT ? Math.min(48, ts - lastT) : 16.7;
+    lastT = ts;
+    simStep(dt);
+    draw();
+  }
+
+  function start(){
+    if(active) return;
+    resize();
+    active = true;
+    lastT = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop(){ active = false; if(raf) cancelAnimationFrame(raf); raf = 0; }
+  function resetSwirl(){
+    if(!hArr) resize();
+    if(!hArr) return;
+    hArr.fill(0); vArr.fill(0); fxArr.fill(0); fyArr.fill(0); ptrs = {};
+    seed = Math.random() * 40;
+    sfx('keycap');
+    newSeq();
+    showSay('Marbled again! 🌀', '새로 마블링했어요! 다시 슥슥~ 문질러 봐!');
+  }
+  function debug(){
+    var mag = 0, mx = 0, mn = 0;
+    if(hArr){
+      for(var k = 0; k < NV; k += 5){
+        var a = fxArr[k] * fxArr[k] + fyArr[k] * fyArr[k];
+        if(a > mag) mag = a;
+        if(hArr[k] > mx) mx = hArr[k];
+        if(hArr[k] < mn) mn = hArr[k];
+      }
+    }
+    var renderer = '';
+    try{
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    }catch(e){}
+    return {
+      mode: 'webgl', active: active, frames: frames, W: cv.width, H: cv.height, cssW: W, cssH: H,
+      GW: GW, GH: GH, marks: marks, ptrs: Object.keys(ptrs).length,
+      flowMag: Math.round(Math.sqrt(mag) * 1000) / 1000,
+      maxH: Math.round(mx * 1000) / 1000, minH: Math.round(mn * 1000) / 1000,
+      renderer: String(renderer).slice(0, 90)
+    };
+  }
+
+  cv.addEventListener('pointerdown', onDown);
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerup', onUp);
+  cv.addEventListener('pointercancel', onUp);
+  cv.addEventListener('webglcontextlost', function(e){ if(e && e.preventDefault) e.preventDefault(); lost = true; }, false);
+  cv.addEventListener('webglcontextrestored', function(){
+    lost = false;
+    try{ initGL(); }catch(e){}
+    W = 0; resize();
+  }, false);
+  $('#slReset').addEventListener('click', resetSwirl);
+  window.addEventListener('resize', function(){ if(active) setTimeout(resize, 60); });
+  window.addEventListener('orientationchange', function(){ if(active) setTimeout(resize, 180); });
+  if(window.ResizeObserver){ try{ new ResizeObserver(function(){ if(active) resize(); }).observe(stage); }catch(e){} }
+
+  return { start: start, stop: stop, reset: resetSwirl, resize: resize, debug: debug };
+})();
+
+/* ---------------- 1) 말랑이 (WebGL 3D 젤리 쿠션 — WebGL 실패 시 Canvas2D 폴백) ---------------- */
+var SQ_WORDS = [
+  ['sq_squishy', 'Squishy!', '쫀득쫀득!'],
+  ['sq_soft', 'So soft!', '말랑말랑~'],
+  ['sq_wiggle', 'Wiggle!', '흔들흔들!'],
+  ['sq_happy', 'Happy!', '행복해!'],
+  ['sq_bouncy', 'Bouncy!', '통통 튀어!']
+];
+var sqWordTimer = null;
+function sqSay(key, en, ko){
+  var w = $('#sqWord');
+  w.textContent = en;
+  w.classList.add('on');
+  clearTimeout(sqWordTimer);
+  sqWordTimer = setTimeout(function(){ w.classList.remove('on'); }, 2600);
+  newSeq();
+  playClip(key);
+  showSay(en, ko || '');
+}
+
+var Squishy = (function(){
+  var cv = $('#sqCanvas'), stage = $('#sqStage');
+  var gl = null;
+  try{
+    var glOpt = { alpha:true, antialias:true, depth:false, stencil:false, preserveDrawingBuffer:true, premultipliedAlpha:true };
+    gl = cv.getContext('webgl', glOpt) || cv.getContext('experimental-webgl', glOpt);
+  }catch(e){ gl = null; }
+  if(!gl) return makeSquishy2D(cv, stage);
+
+  var EXT = 1.42;          // p-space range: [-EXT, EXT] over the square canvas (body radius = 1)
+  var VS = [
+    'attribute vec2 a_pos;',
+    'void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }'
+  ].join('\n');
+  var FS = [
+    'precision highp float;',
+    'uniform vec2 uRes;',
+    'uniform float uExt;',
+    'uniform vec3 uC0;',
+    'uniform vec3 uC1;',
+    'uniform vec3 uC2;',
+    'uniform vec3 uDent[6];',
+    'uniform float uSig;',
+    'uniform vec2 uWob;',
+    'uniform float uSqueeze;',
+    'float dome(float rr){ return sqrt(max(0.0, 1.0 - pow(rr, 2.5))); }',
+    'float sdRoundBox(vec2 p, vec2 b, float r){',
+    '  vec2 q = abs(p) - b + r;',
+    '  return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;',
+    '}',
+    'float softbox(vec3 R, vec2 c, vec2 hs, float rot, float blur){',
+    '  float cs = cos(rot); float sn = sin(rot);',
+    '  vec2 q = R.xy - c;',
+    '  q = vec2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y);',
+    '  float d = sdRoundBox(q, hs, min(hs.x, hs.y) * 0.9);',
+    '  return 1.0 - smoothstep(-blur, blur, d);',
+    '}',
+    // sum of spring dimples (+ raised surrounding ring) at p
+    'float dentAt(vec2 p){',
+    '  float s = 0.0;',
+    '  for (int i = 0; i < 6; i++){',
+    '    vec3 dn = uDent[i];',
+    '    vec2 d = p - dn.xy;',
+    '    float r2 = dot(d, d);',
+    '    float g = exp(-r2 / (2.0 * uSig * uSig));',
+    '    float rr = sqrt(r2) + 1e-4;',
+    '    float ring = exp(-pow(rr - uSig * 1.75, 2.0) / (2.0 * uSig * 0.58 * uSig * 0.58));',
+    '    s += dn.z * (g - 0.20 * ring);',
+    '  }',
+    '  return s;',
+    '}',
+    'float bodyR(vec2 p){',
+    '  float ang = atan(p.y + 1e-5, p.x);',
+    '  return 1.0 + uWob.x * cos(2.0 * ang + uWob.y) + uWob.x * 0.4 * cos(3.0 * ang - uWob.y * 0.7);',
+    '}',
+    'float heightAt(vec2 p){',
+    '  float rr = length(p) / bodyR(p);',
+    '  float z = dome(rr) * (1.0 - 0.22 * uSqueeze);',
+    '  return z - dentAt(p);',
+    '}',
+    'void main(){',
+    '  vec2 p = (gl_FragCoord.xy / uRes * 2.0 - 1.0) * uExt;',
+    '  float px = 2.0 * uExt / uRes.y;',
+    '  float Rr = bodyR(p);',
+    '  float rl = length(p);',
+    '  float rr = rl / Rr;',
+    '  float aa = px * 1.4;',
+    '  float body = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, rr);',
+
+    // contact shadow below
+    '  vec2 sp = (p - vec2(0.0, -1.00 + 0.05 * uSqueeze)) / vec2(1.06, 0.27 + 0.03 * uSqueeze);',
+    '  float shadow = exp(-dot(sp, sp) * 2.1) * (0.40 - 0.06 * uSqueeze);',
+
+    // height + normal (finite difference)
+    '  float eps = 0.012;',
+    '  float z0 = heightAt(p);',
+    '  float zx = heightAt(p + vec2(eps, 0.0));',
+    '  float zy = heightAt(p + vec2(0.0, eps));',
+    '  vec3 N = normalize(vec3(clamp(-(zx - z0) / eps, -1.6, 1.6), clamp(-(zy - z0) / eps, -1.6, 1.6), 1.0));',
+    '  vec3 Ns = normalize(mix(N, vec3(0.0, 0.0, 1.0), 0.80));',   // 완만한 반사용 노멀(딤플 벽면 반사 완화)
+    '  float ds = dentAt(p);',
+
+    // jelly body colour (light → mid → deep)
+    '  vec3 base = mix(uC2, uC1, smoothstep(1.02, 0.30, rr));',
+    '  base = mix(base, uC0, smoothstep(0.62, 0.0, rr) * 0.72);',
+    '  float thin = smoothstep(0.66, 1.0, rr);',
+    '  base += uC0 * thin * 0.30;',
+
+    '  vec3 V = vec3(0.0, 0.0, 1.0);',
+    '  vec3 L1 = normalize(vec3(-0.42, 0.58, 0.70));',
+    '  float wrap = dot(N, L1) * 0.5 + 0.5;',
+    '  float nv = clamp(N.z, 0.0, 1.0);',
+    '  float fres = pow(1.0 - clamp(Ns.z, 0.0, 1.0), 2.6);',
+    '  vec3 H1 = normalize(L1 + V);',
+    '  float spec = pow(max(dot(N, H1), 0.0), 150.0) * 1.25;',
+    '  vec3 R = reflect(-V, Ns);',
+    '  float sbA = softbox(R, vec2(-0.32, 0.40), vec2(0.24, 0.085), 0.42, 0.09);',
+    '  float sbB = softbox(R, vec2(0.34, 0.14), vec2(0.08, 0.036), -0.55, 0.05);',
+
+    '  vec3 col = base * (0.58 + 0.64 * wrap);',
+    '  float dcl = clamp(ds / 0.46, 0.0, 1.0);',
+    '  col *= 1.0 - 0.52 * dcl;',                 // dimple depth occlusion
+    '  col += uC1 * 0.30 * dcl;',                 // pastel subsurface glow inside the press
+    '  float datt = 1.0 - 0.90 * dcl;',
+    '  col += vec3(1.0) * (spec * (1.0 - 0.7 * dcl) * 0.9 + (sbA * 0.85 + sbB * 0.4) * datt);',
+    '  col += uC1 * 0.30 * dcl * clamp(dot(N, L1), 0.0, 1.0);',
+    '  col += vec3(1.0, 0.98, 1.0) * fres * 0.45;',
+    '  float edge = smoothstep(0.955, 1.0, rr) * body;',
+    '  col = mix(col, vec3(1.0), edge * 0.38);',
+
+    // face: warps with wobble and gets pulled toward active dimples
+    '  vec2 f = p;',
+    '  float sq = 1.0 + 0.14 * uSqueeze;',
+    '  f.x /= sq; f.y *= sq;',
+    '  for (int i = 0; i < 6; i++){',
+    '    vec3 dn = uDent[i];',
+    '    vec2 d = p - dn.xy;',
+    '    float g = exp(-dot(d, d) / (2.0 * uSig * uSig * 1.6));',
+    '    f += (dn.xy - f) * dn.z * 0.45 * g;',
+    '  }',
+    '  f += vec2(sin(uWob.y), cos(uWob.y * 1.3)) * uWob.x * 0.30;',
+
+    '  float eyeW = 0.086;',
+    '  float eyeH = max(0.03, 0.120 * (1.0 - 0.42 * uSqueeze));',
+    '  float ea = px / min(eyeW, eyeH) * 1.2;',
+    '  float eL = length((f - vec2(-0.30, 0.10)) / vec2(eyeW, eyeH));',
+    '  float eR = length((f - vec2( 0.30, 0.10)) / vec2(eyeW, eyeH));',
+    '  float eyeM = max(1.0 - smoothstep(1.0 - ea, 1.0 + ea, eL), 1.0 - smoothstep(1.0 - ea, 1.0 + ea, eR));',
+    '  float glL = 1.0 - smoothstep(0.5, 0.9, length((f - vec2(-0.325, 0.135)) / vec2(0.028, 0.036)));',
+    '  float glR = 1.0 - smoothstep(0.5, 0.9, length((f - vec2( 0.275, 0.135)) / vec2(0.028, 0.036)));',
+    '  vec3 ink = vec3(0.34, 0.25, 0.39);',
+    '  vec3 eyeCol = mix(ink, vec3(1.0), max(glL, glR) * 0.95);',
+    '  vec2 mq = f - vec2(0.0, -0.04);',
+    '  float mr = length(mq);',
+    '  float mw = 0.028 + 0.010 * uSqueeze;',
+    '  float mrad = 0.195 + 0.05 * uSqueeze;',
+    '  float mouth = (1.0 - smoothstep(mw - px * 1.5, mw + px * 1.5, abs(mr - mrad))) * smoothstep(0.012, -0.012, mq.y);',
+    '  col = mix(col, eyeCol, eyeM);',
+    '  col = mix(col, ink, mouth * (1.0 - eyeM));',
+
+    '  vec3 shCol = vec3(0.44, 0.30, 0.46);',
+    '  vec3 prem = col * body + shCol * shadow * (1.0 - body);',
+    '  float alpha = body + shadow * (1.0 - body);',
+    '  gl_FragColor = vec4(prem, alpha);',
+    '}'
+  ].join('\n');
+
+  var prog = null, UL = {}, quadBuf = null, dpr = 1, W = 240, pxSize = 240;
+  var active = false, raf = 0, frames = 0, lastTs = 0;
+  var dents = [], TMAX = 0.60, SIG = 0.42;
+  var wobAmp = 0, wobPhase = 0, maxDepth = 0, totalPress = 0, pokeN = 0;
+  var dentU = new Float32Array(18);
+  var colors = [0.9, 0.9, 0.9, 0.8, 0.8, 0.8, 0.7, 0.7, 0.7];
+  var lost = false;
+
+  function compile(type, src){
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src); gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  function initGL(){
+    var vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, FS);
+    prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    UL.pos = gl.getAttribLocation(prog, 'a_pos');
+    UL.res = gl.getUniformLocation(prog, 'uRes');
+    UL.ext = gl.getUniformLocation(prog, 'uExt');
+    UL.c0 = gl.getUniformLocation(prog, 'uC0');
+    UL.c1 = gl.getUniformLocation(prog, 'uC1');
+    UL.c2 = gl.getUniformLocation(prog, 'uC2');
+    UL.dent = gl.getUniformLocation(prog, 'uDent[0]');
+    UL.sig = gl.getUniformLocation(prog, 'uSig');
+    UL.wob = gl.getUniformLocation(prog, 'uWob');
+    UL.squeeze = gl.getUniformLocation(prog, 'uSqueeze');
+    quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    gl.clearColor(0, 0, 0, 0);
+  }
+  try{ initGL(); }catch(err){
+    try{
+      var nc = cv.cloneNode(false);
+      cv.parentNode.replaceChild(nc, cv);
+    }catch(e2){}
+    return makeSquishy2D(stage.querySelector('#sqCanvas'), stage);
+  }
+
+  function hex2rgb(h){
+    h = h.replace('#', '');
+    if(h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+  function setColor(i){
+    var g = SQ_COLORS[i].g;
+    var a = hex2rgb(g[0]), b = hex2rgb(g[1]), c = hex2rgb(g[2]);
+    colors = [a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]];
+  }
+  setColor(0);
+
+  function resize(){
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    if(!sw || !sh) return;
+    var size = Math.round(Math.max(150, Math.min(sw * 0.94, sh * 0.98, 290)));
+    if(size === W && cv.width) return;
+    W = size;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    pxSize = Math.min(Math.round(size * dpr), 520);
+    cv.style.width = W + 'px'; cv.style.height = W + 'px';
+    cv.width = pxSize; cv.height = pxSize;
+    gl.viewport(0, 0, pxSize, pxSize);
+  }
+
+  function loc(e){
+    var r = cv.getBoundingClientRect();
+    var u = (e.clientX - r.left) / r.width * 2 - 1;
+    var v = 1 - (e.clientY - r.top) / r.height * 2;
+    return { x: u * EXT, y: v * EXT };
+  }
+  function addDent(id, x, y){
+    var d = Math.sqrt(x * x + y * y);
+    if(d > 1.05) return null;                       // 젤리 몸통을 눌렀을 때만
+    if(d > 0.82){ var k = 0.82 / d; x *= k; y *= k; }
+    if(dents.length >= 6){
+      var cut = -1;
+      for(var q = 0; q < dents.length; q++){ if(!dents[q].hold){ cut = q; break; } }
+      dents.splice(cut >= 0 ? cut : 0, 1);
+    }
+    var dn = { id: id, x: x, y: y, depth: 0, vel: 0, hold: true };
+    dents.push(dn);
+    wobAmp = Math.max(wobAmp, 0.030); wobPhase = 0.6;
+    return dn;
+  }
+
+  cv.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(!cv.width) resize();
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    var p = loc(e);
+    var dn = addDent(e.pointerId, p.x, p.y);
+    if(!dn) return;
+    sfx('slime');
+    var w = pick(SQ_WORDS);
+    sqSay(w[0], w[1], w[2]);
+  });
+  cv.addEventListener('pointermove', function(e){
+    var p = loc(e);
+    for(var i = 0; i < dents.length; i++){
+      if(dents[i].id === e.pointerId && dents[i].hold){
+        var d = Math.sqrt(p.x * p.x + p.y * p.y);
+        if(d > 0.86){ var k = 0.86 / d; p.x *= k; p.y *= k; }
+        dents[i].x = p.x; dents[i].y = p.y;
+      }
+    }
+  });
+  function up(e){
+    for(var i = 0; i < dents.length; i++){
+      if(dents[i].id === e.pointerId && dents[i].hold){ dents[i].hold = false; }
+    }
+    wobAmp = Math.max(wobAmp, 0.022); wobPhase = 0.2;
+  }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+
+  function poke(n){
+    if(!cv.width) resize();
+    for(var i = 0; i < (n || 1); i++){
+      var a = rnd(0, 6.28), d = rnd(0, 0.26);
+      addDent('poke' + (++pokeN), Math.cos(a) * d, Math.sin(a) * d);
+    }
+    wobAmp = Math.max(wobAmp, 0.035); wobPhase = 0.3;
+    setTimeout(function(){
+      for(var i = 0; i < dents.length; i++){ if(String(dents[i].id).indexOf('poke') === 0) dents[i].hold = false; }
+    }, 280);
+  }
+
+  function render(){
+    var i;
+    var pressSum = 0;
+    for(i = 0; i < dents.length; i++) pressSum += Math.max(0, dents[i].depth);
+    var sq = Math.min(1, pressSum / (TMAX * 1.15));
+    for(i = 0; i < 6; i++){
+      if(i < dents.length){ dentU[i * 3] = dents[i].x; dentU[i * 3 + 1] = dents[i].y; dentU[i * 3 + 2] = dents[i].depth; }
+      else { dentU[i * 3] = 0; dentU[i * 3 + 1] = 0; dentU[i * 3 + 2] = 0; }
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+    gl.uniform2f(UL.res, pxSize, pxSize);
+    gl.uniform1f(UL.ext, EXT);
+    gl.uniform3f(UL.c0, colors[0], colors[1], colors[2]);
+    gl.uniform3f(UL.c1, colors[3], colors[4], colors[5]);
+    gl.uniform3f(UL.c2, colors[6], colors[7], colors[8]);
+    gl.uniform3fv(UL.dent, dentU);
+    gl.uniform1f(UL.sig, SIG);
+    gl.uniform2f(UL.wob, wobAmp, wobPhase);
+    gl.uniform1f(UL.squeeze, sq);
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.enableVertexAttribArray(UL.pos);
+    gl.vertexAttribPointer(UL.pos, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function step(ts){
+    if(!active) return;
+    raf = requestAnimationFrame(step);
+    var dt = lastTs ? Math.min(48, ts - lastTs) : 16.7;
+    lastTs = ts;
+    var f = dt / 16.7;
+    frames++;
+    for(var i = dents.length - 1; i >= 0; i--){
+      var dn = dents[i];
+      var target = dn.hold ? TMAX : 0;
+      dn.vel += (target - dn.depth) * 0.24 * f;
+      dn.vel *= Math.pow(0.80, f);
+      dn.depth += dn.vel * f;
+      if(dn.depth > TMAX * 1.15){ dn.depth = TMAX * 1.15; dn.vel *= 0.5; }
+      if(dn.depth > maxDepth) maxDepth = dn.depth;
+      if(dn.depth > 0) totalPress += dn.depth;
+      if(!dn.hold && Math.abs(dn.depth) < 0.006 && Math.abs(dn.vel) < 0.004) dents.splice(i, 1);
+    }
+    wobPhase += 0.24 * f;
+    wobAmp *= Math.pow(0.945, f);
+    if(wobAmp < 0.0004) wobAmp = 0.0004;      // 은은한 숨쉬기 흔들림
+    if(!lost) render();
+  }
+
+  function start(){
+    if(active) return;
+    resize();
+    active = true;
+    lastTs = 0;
+    raf = requestAnimationFrame(step);
+  }
+  function stop(){ active = false; if(raf) cancelAnimationFrame(raf); raf = 0; }
+  function debug(){
+    var renderer = '';
+    try{
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    }catch(e){}
+    return {
+      mode: 'webgl', active: active, frames: frames, W: cv.width, H: cv.height, cssW: W,
+      R: 100, maxDepth: Math.round(maxDepth * 1000) / 1000, wobAmp: Math.round(wobAmp * 1000) / 1000,
+      dents: dents.map(function(d){ return { x: Math.round(d.x * 100) / 100, y: Math.round(d.y * 100) / 100, depth: Math.round(d.depth * 1000) / 1000, hold: d.hold }; }),
+      color: state.sqColor, renderer: String(renderer).slice(0, 90)
+    };
+  }
+
+  cv.addEventListener('webglcontextlost', function(e){ if(e && e.preventDefault) e.preventDefault(); lost = true; }, false);
+  cv.addEventListener('webglcontextrestored', function(){ lost = false; try{ initGL(); }catch(e){} W = 0; resize(); }, false);
+  window.addEventListener('resize', function(){ if(active) setTimeout(resize, 60); });
+  window.addEventListener('orientationchange', function(){ if(active) setTimeout(resize, 180); });
+  return { start: start, stop: stop, resize: resize, poke: poke, debug: debug, setColor: setColor };
+})();
+
+function renderSqColors(){
+  var box = $('#sqColors');
+  box.innerHTML = '';
+  SQ_COLORS.forEach(function(c, i){
+    var b = document.createElement('button');
+    b.className = 'cdot' + (i === state.sqColor ? ' on' : '');
+    b.style.background = 'linear-gradient(150deg,' + c.g[0] + ',' + c.g[1] + ' 60%,' + c.g[2] + ')';
+    b.style.setProperty('--ring', c.ring);
+    b.setAttribute('aria-label', c.en);
+    b.addEventListener('click', function(){ selectSqColor(i, true); });
+    box.appendChild(b);
+  });
+}
+function selectSqColor(i, speak){
+  state.sqColor = i;
+  $$('#sqColors .cdot').forEach(function(el, j){ el.classList.toggle('on', j === i); });
+  if(Squishy.setColor) Squishy.setColor(i);
+  Squishy.poke(1);
+  if(speak){
+    var c = SQ_COLORS[i];
+    sfx('slime');
+    newSeq();
+    playClip('sq_' + c.code);
+    showSay(c.en + '!', c.ko + ' 젤리!');
+  }
+}
+$('#sqSqueeze').addEventListener('click', function(){
+  Squishy.poke(2);
+  sfx('slime');
+  var w = pick(SQ_WORDS);
+  sqSay(w[0], w[1], w[2]);
+});
+
+/* 핀치 줌·스크롤 차단: 무대(말랑이·슬라임)에서는 두 손가락으로 벌려도 화면이 커지지 않아요 */
+['#sqStage', '#slimeStage'].forEach(function(sel){
+  var el = $(sel);
+  el.addEventListener('touchstart', function(e){ if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive:false});
+  el.addEventListener('touchmove', function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
+});
+/* 아이폰 사파리 핀치 줌 차단 */
+['gesturestart','gesturechange','gestureend'].forEach(function(n){
+  document.addEventListener(n, function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
+});
+/* 앱 어디서든 두 손가락 페이지 확대는 금지(한 손가락 스크롤·탭은 그대로) */
+document.addEventListener('touchstart', function(e){
+  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+}, {passive:false});
+document.addEventListener('touchmove', function(e){
+  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+}, {passive:false});
+
+/* ---------------- Canvas2D 폴백 (WebGL 컨텍스트를 못 만들 때만 쓰는 v3 방식) ---------------- */
+function makeSlime2D(stage, cv){
+  var ctx = cv.getContext('2d');
   var work = null, wctx = null, base = null, bctx = null, stamp = null, sctx = null;
   var W = 0, H = 0, active = false, raf = 0, frames = 0, marks = 0;
-  var ptrs = {};          // pointerId -> {x,y,px,py,color,R}
+  var ptrs = {};
   var sparks = [], ripples = [];
   var PAL = ['#cdb8ff','#9fecd2','#ffe27a','#ffa8cd','#a8dcff','#dcb8ff','#ffc2d6'];
   var DABS = ['#c9b4ff','#8fe6cd','#ffd66b','#ff9cc4','#9dd9ff','#ffffff'];
@@ -1013,7 +1890,6 @@ var Slime = (function(){
       rg.addColorStop(0, hexA(c, 0.92)); rg.addColorStop(0.5, hexA(c, 0.62)); rg.addColorStop(1, hexA(c, 0));
       bctx.fillStyle = rg; bctx.beginPath(); bctx.arc(x, y, r, 0, 6.2832); bctx.fill();
     }
-    // marbled ribbons: coloured swirls first, a few thin white gloss swirls on top
     for(var k=0;k<22;k++){
       var c2 = PAL[(k*3+1) % PAL.length];
       bctx.beginPath();
@@ -1053,7 +1929,6 @@ var Slime = (function(){
     wctx.fillStyle = dg; wctx.beginPath(); wctx.arc(x, y, r, 0, 6.2832); wctx.fill();
   }
 
-  /* drag the slime under the finger along (dx, dy): smudge-copy + fresh pastel dab + wet gloss */
   function smudge(p, dx, dy){
     var R = p.R, size = R * 2;
     if(stamp.width !== size){ stamp.width = size; stamp.height = size; }
@@ -1072,7 +1947,6 @@ var Slime = (function(){
       var t = i / steps;
       wctx.drawImage(stamp, p.px - R + dx*t, p.py - R + dy*t);
     }
-    // fresh pastel dab now and then (not every frame, so the colour stays pastel instead of over-saturating)
     p.acc = (p.acc || 0) + dist;
     if(p.acc >= R * 0.6){ p.acc = 0; dab(p.x, p.y, p.color, 0.22, R * 1.15); }
     if(dist > 0.8){
@@ -1120,7 +1994,6 @@ var Slime = (function(){
     raf = requestAnimationFrame(frame);
     frames++;
     if(!work) return;
-    // slow re-marbling: base creeps back over the smears
     wctx.globalAlpha = 0.004;
     wctx.drawImage(base, 0, 0);
     wctx.globalAlpha = 1;
@@ -1178,7 +2051,7 @@ var Slime = (function(){
     showSay('Marbled again! 🌀', '새로 마블링했어요! 다시 슥슥~ 문질러 봐!');
   }
   function debug(){
-    return { active: active, frames: frames, W: W, H: H, marks: marks, ptrs: Object.keys(ptrs).length, sparks: sparks.length };
+    return { mode:'2d', active: active, frames: frames, W: W, H: H, marks: marks, ptrs: Object.keys(ptrs).length, sparks: sparks.length };
   }
 
   cv.addEventListener('pointerdown', onDown);
@@ -1191,30 +2064,10 @@ var Slime = (function(){
   if(window.ResizeObserver){ try{ new ResizeObserver(function(){ if(active) resize(); }).observe(stage); }catch(e){} }
 
   return { start: start, stop: stop, reset: resetSwirl, resize: resize, debug: debug };
-})();
-
-/* ---------------- 1) 말랑이 (Canvas 2D soft-body dimple/dent squishy) ---------------- */
-var SQ_WORDS = [
-  ['sq_squishy', 'Squishy!', '쫀득쫀득!'],
-  ['sq_soft', 'So soft!', '말랑말랑~'],
-  ['sq_wiggle', 'Wiggle!', '흔들흔들!'],
-  ['sq_happy', 'Happy!', '행복해!'],
-  ['sq_bouncy', 'Bouncy!', '통통 튀어!']
-];
-var sqWordTimer = null;
-function sqSay(key, en, ko){
-  var w = $('#sqWord');
-  w.textContent = en;
-  w.classList.add('on');
-  clearTimeout(sqWordTimer);
-  sqWordTimer = setTimeout(function(){ w.classList.remove('on'); }, 2600);
-  newSeq();
-  playClip(key);
-  showSay(en, ko || '');
 }
 
-var Squishy = (function(){
-  var cv = $('#sqCanvas'), ctx = cv.getContext('2d'), stage = $('#sqStage');
+function makeSquishy2D(cv, stage){
+  var ctx = cv.getContext('2d');
   var W = 240, H = 240, dpr = 1, R = 82;
   var active = false, raf = 0;
   var dents = [];
@@ -1229,7 +2082,6 @@ var Squishy = (function(){
     while(d < -Math.PI) d += 6.283185307;
     return d;
   }
-
   function resize(){
     var sw = stage.clientWidth, sh = stage.clientHeight;
     if(!sw || !sh) return;
@@ -1241,7 +2093,6 @@ var Squishy = (function(){
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     R = W * 0.34;
   }
-
   function loc(e){
     var r = cv.getBoundingClientRect();
     return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
@@ -1249,14 +2100,13 @@ var Squishy = (function(){
   function addDent(id, x, y){
     var cx = W / 2, cy = H / 2;
     var dx = x - cx, dy = y - cy, d = Math.sqrt(dx*dx + dy*dy);
-    if(d > R * 1.12) return null;                  // 말랑이 몸통을 눌렀을 때만
+    if(d > R * 1.12) return null;
     if(d > R * 0.86){ var k = R * 0.86 / d; x = cx + dx*k; y = cy + dy*k; }
     var dn = { id: id, x: x, y: y, depth: 0, vel: 0, r: R * 0.46, hold: true };
     dents.push(dn);
     wobAmp = Math.max(wobAmp, R * 0.028); wobPhase = 0.6;
     return dn;
   }
-
   cv.addEventListener('pointerdown', function(e){
     if(e.pointerType === 'mouse' && e.button !== 0) return;
     if(!cv.width) resize();
@@ -1331,8 +2181,6 @@ var Squishy = (function(){
       if(r < R * 0.45) r = R * 0.45;
       pts.push([cx + Math.cos(th) * r, cy + Math.sin(th) * r]);
     }
-
-    // floor shadow
     ctx.save();
     var shY = cy + R * (1.02 - sq * 0.03);
     var sg = ctx.createRadialGradient(cx, shY, 0, cx, shY, R * 1.3);
@@ -1343,13 +2191,11 @@ var Squishy = (function(){
     ctx.beginPath(); ctx.ellipse(cx, shY, R * 1.3, R * 0.21, 0, 0, 6.2832); ctx.fill();
     ctx.restore();
 
-    // 3-tone pastel blob
     tracePath(pts);
     var lg = ctx.createLinearGradient(cx - R*0.75, cy - R*0.8, cx + R*0.75, cy + R*0.85);
     lg.addColorStop(0, g[0]); lg.addColorStop(0.5, g[1]); lg.addColorStop(1, g[2]);
     ctx.fillStyle = lg; ctx.fill();
 
-    // inner shading clipped to the blob
     ctx.save(); tracePath(pts); ctx.clip();
     var hg = ctx.createRadialGradient(cx - R*0.36, cy - R*0.44, 0, cx - R*0.36, cy - R*0.44, R*1.05);
     hg.addColorStop(0, 'rgba(255,255,255,0.82)'); hg.addColorStop(0.42, 'rgba(255,255,255,0.26)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
@@ -1357,7 +2203,6 @@ var Squishy = (function(){
     var bgd = ctx.createRadialGradient(cx + R*0.46, cy + R*0.52, R*0.05, cx + R*0.46, cy + R*0.52, R*1.18);
     bgd.addColorStop(0, 'rgba(116,66,124,0.22)'); bgd.addColorStop(1, 'rgba(116,66,124,0)');
     ctx.fillStyle = bgd; ctx.fillRect(cx - R*1.6, cy - R*1.6, R*3.2, R*3.2);
-    // dents: soft shadow + light-catching rim
     for(var q=0;q<dents.length;q++){
       var dn2 = dents[q];
       var dd = dn2.depth;
@@ -1371,7 +2216,6 @@ var Squishy = (function(){
         dg.addColorStop(0.55, 'rgba(108,60,116,' + (a*0.4).toFixed(3) + ')');
         dg.addColorStop(1, 'rgba(108,60,116,0)');
         ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(dn2.x, dn2.y, rr * 1.12, 0, 6.2832); ctx.fill();
-        // light-catching inner wall: small bright crescent on the bottom-right side of the dent
         ctx.strokeStyle = 'rgba(255,255,255,' + (0.24 + 0.3 * press).toFixed(3) + ')';
         ctx.lineWidth = Math.max(1.4, dd * 0.10); ctx.lineCap = 'round';
         ctx.beginPath(); ctx.arc(dn2.x, dn2.y, rr * 0.8, Math.PI * 0.18, Math.PI * 0.56); ctx.stroke();
@@ -1383,7 +2227,6 @@ var Squishy = (function(){
     }
     ctx.restore();
 
-    // glossy jelly rim + highlights
     tracePath(pts);
     ctx.strokeStyle = 'rgba(255,255,255,0.78)'; ctx.lineWidth = Math.max(2.5, R*0.035); ctx.stroke();
     ctx.save();
@@ -1393,7 +2236,6 @@ var Squishy = (function(){
     ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fill();
     ctx.restore();
 
-    // cute face
     var fy = cy - R * 0.06;
     var eyeH = Math.max(2.2, R * 0.125 * (1 - 0.5 * sq));
     var exx = R * 0.25;
@@ -1419,8 +2261,8 @@ var Squishy = (function(){
     for(var i=dents.length-1;i>=0;i--){
       var dn = dents[i];
       var target = dn.hold ? Tmax : 0;
-      dn.vel += (target - dn.depth) * 0.24 * f;     // spring
-      dn.vel *= Math.pow(0.80, f);                  // damping → elastic rebound with a little overshoot
+      dn.vel += (target - dn.depth) * 0.24 * f;
+      dn.vel *= Math.pow(0.80, f);
       dn.depth += dn.vel * f;
       if(dn.depth > Tmax * 1.15){ dn.depth = Tmax * 1.15; dn.vel *= 0.5; }
       if(dn.depth > maxDepth) maxDepth = dn.depth;
@@ -1442,7 +2284,7 @@ var Squishy = (function(){
   function stop(){ active = false; if(raf) cancelAnimationFrame(raf); raf = 0; }
   function debug(){
     return {
-      active: active, frames: frames, W: W, H: H, R: Math.round(R * 10) / 10,
+      mode: '2d', active: active, frames: frames, W: W, H: H, R: Math.round(R * 10) / 10,
       maxDepth: Math.round(maxDepth * 10) / 10,
       dents: dents.map(function(d){ return { x: Math.round(d.x), y: Math.round(d.y), depth: Math.round(d.depth * 10) / 10, hold: d.hold }; })
     };
@@ -1451,57 +2293,7 @@ var Squishy = (function(){
   window.addEventListener('resize', function(){ if(active) setTimeout(resize, 60); });
   window.addEventListener('orientationchange', function(){ if(active) setTimeout(resize, 180); });
   return { start: start, stop: stop, resize: resize, poke: poke, debug: debug };
-})();
-
-function renderSqColors(){
-  var box = $('#sqColors');
-  box.innerHTML = '';
-  SQ_COLORS.forEach(function(c, i){
-    var b = document.createElement('button');
-    b.className = 'cdot' + (i === state.sqColor ? ' on' : '');
-    b.style.background = 'linear-gradient(150deg,' + c.g[0] + ',' + c.g[1] + ' 60%,' + c.g[2] + ')';
-    b.style.setProperty('--ring', c.ring);
-    b.setAttribute('aria-label', c.en);
-    b.addEventListener('click', function(){ selectSqColor(i, true); });
-    box.appendChild(b);
-  });
 }
-function selectSqColor(i, speak){
-  state.sqColor = i;
-  $$('#sqColors .cdot').forEach(function(el, j){ el.classList.toggle('on', j === i); });
-  Squishy.poke(1);
-  if(speak){
-    var c = SQ_COLORS[i];
-    sfx('slime');
-    newSeq();
-    playClip('sq_' + c.code);
-    showSay(c.en + '!', c.ko + ' 젤리!');
-  }
-}
-$('#sqSqueeze').addEventListener('click', function(){
-  Squishy.poke(2);
-  sfx('slime');
-  var w = pick(SQ_WORDS);
-  sqSay(w[0], w[1], w[2]);
-});
-
-/* 핀치 줌·스크롤 차단: 무대(말랑이·슬라임)에서는 두 손가락으로 벌려도 화면이 커지지 않아요 */
-['#sqStage', '#slimeStage'].forEach(function(sel){
-  var el = $(sel);
-  el.addEventListener('touchstart', function(e){ if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive:false});
-  el.addEventListener('touchmove', function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
-});
-/* 아이폰 사파리 핀치 줌 차단 */
-['gesturestart','gesturechange','gestureend'].forEach(function(n){
-  document.addEventListener(n, function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
-});
-/* 앱 어디서든 두 손가락 페이지 확대는 금지(한 손가락 스크롤·탭은 그대로) */
-document.addEventListener('touchstart', function(e){
-  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
-}, {passive:false});
-document.addEventListener('touchmove', function(e){
-  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
-}, {passive:false});
 
 /* ---------------- 2) 키캡 (keycap) ---------------- */
 var KC_DATA = {
@@ -1588,6 +2380,30 @@ function nextExpr(){
   }
   return expDeck.pop();
 }
+/* 유리알 왁스 조각: 밝은 크리스탈 조각(그라데이션 + 흰 테두리) */
+var SHARD_COLS = [
+  ['#ffe3ef', '#ff9cc6', '#e9a7ff'], ['#e6fff6', '#8fe6cd', '#9dd9ff'], ['#fff8d6', '#ffe08d', '#ffb3d3'],
+  ['#f1ebff', '#c9b4ff', '#a98cff'], ['#e6f6ff', '#a9ddff', '#c9b4ff']
+];
+var WAX_CRACKS = {
+  1: ['M86 16 L80 32 L90 46 L82 62 L92 78 L86 94',
+      'M90 46 L104 42 L114 50',
+      'M82 62 L70 68 L62 62'],
+  2: ['M54 32 L66 44 L58 58 L68 68',
+      'M124 44 L112 54 L120 68 L108 80',
+      'M118 92 L108 102 L112 116 L102 128',
+      'M70 104 L76 118 L68 132 L74 146',
+      'M92 78 L104 90 L98 102',
+      'M60 92 L70 104',
+      'M86 94 L84 112 L90 124']
+};
+function buildWaxCracks(){
+  [1, 2].forEach(function(n){
+    var g = $('#crackG' + n); if(!g) return;
+    var body = WAX_CRACKS[n].map(function(d){ return '<path d="' + d + '"/>'; }).join('');
+    g.innerHTML = '<g class="crack-halo">' + body + '</g><g class="crack-shade">' + body + '</g><g class="crack-core">' + body + '</g>';
+  });
+}
 function makeShards(n){
   shards.innerHTML = '';
   for(var i=0;i<n;i++){
@@ -1596,11 +2412,16 @@ function makeShards(n){
     s.style.setProperty('--tx', (Math.cos(a)*dist).toFixed(0)+'px');
     s.style.setProperty('--ty', (Math.sin(a)*dist).toFixed(0)+'px');
     s.style.setProperty('--r', (Math.random()*360-180).toFixed(0)+'deg');
-    s.style.background = SQ_COLORS[i % 5].g[1];
+    var sc = SHARD_COLS[i % SHARD_COLS.length];
+    s.style.setProperty('--sh1', sc[1]);
+    s.style.setProperty('--sh2', sc[2]);
+    s.style.width = rnd(14, 30).toFixed(0) + 'px';
+    s.style.height = rnd(14, 30).toFixed(0) + 'px';
     s.style.animationDelay = (Math.random()*0.06).toFixed(2) + 's';
     shards.appendChild(s);
   }
 }
+buildWaxCracks();
 function crackWax(){
   if(state.waxBusy || state.waxCracks >= 3) return;
   sfx('wax');
@@ -1615,8 +2436,8 @@ function crackWax(){
     showSay('Crack!', '금이 갔어요! 한 번 더 톡! (1 / 3)');
   } else if(n === 2){
     $('#crackG2').classList.add('show');
-    waxHint.textContent = '🕸️ 거미줄 금! 이제 한 번만 더! (2 / 3)';
-    showSay('Almost there!', '거미줄 금! 이제 한 번만 더 톡! (2 / 3)');
+    waxHint.textContent = '✨ 금이 더 갔어! 이제 한 번만 더! (2 / 3)';
+    showSay('Almost there!', '금이 더 갔어요! 이제 한 번만 더 톡! (2 / 3)');
   } else {
     state.waxBusy = true;
     waxPop.classList.remove('on'); void waxPop.offsetWidth; waxPop.classList.add('on');

@@ -1,8 +1,8 @@
-/* 영어 말랑꾹 시계 (mongle-clock) 서비스 워커 — 캐시 이름 mongle-clock-v3
+/* 영어 말랑꾹 시계 (mongle-clock) 서비스 워커 — 캐시 이름 mongle-clock-v4
    - index.html·manifest·아이콘: 네트워크 우선 → 오프라인은 캐시
    - voice/*.mp3·asmr/*: 한 번 받으면 캐시 재사용(필요할 때만 로드)
    - 다른 폴더(mongle-town-live 등)·외부 요청은 건드리지 않음(캐시 안 함) */
-const CACHE = 'mongle-clock-v3';
+const CACHE = 'mongle-clock-v4';
 const SCOPE = new URL('./', self.location).href;
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 

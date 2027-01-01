@@ -547,6 +547,33 @@ html.land .v7dlg .who img{width:78px;height:93.6px}
 .v793note{font-size:13px;color:#8a6a80;line-height:1.4;background:#fff;border-radius:12px;padding:5px 10px;word-break:keep-all}
 html.land .v793soc{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 html.land .v793spt{font-size:27px}
+#sgo{display:none!important}
+.v79sqw{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:16px;background:rgba(46,30,58,.42)}
+.v79sqw[hidden]{display:none}
+.v79sqc{position:relative;width:100%;max-width:330px;background:#fffdf9;border-radius:26px;padding:16px 14px 14px;box-shadow:0 8px 0 rgba(74,47,79,.22),0 0 0 4px #ffe6a8 inset;color:#4a2f4f;text-align:center;display:grid;gap:8px}
+.v79sqc h4{margin:0;font-size:21px;font-weight:400}
+.v79sqc .sub{font-size:13px;color:#8a6a80;margin-top:-4px}
+.v79sqc .q{font-size:19px;line-height:1.35;font-weight:600;word-break:keep-all;background:#f7f1ff;border-radius:16px;padding:10px 12px}
+.v79sqc .opts{display:grid;gap:7px}
+.v79sqc .opt{background:#fff;border:0;border-radius:16px;padding:10px 12px;font-size:18px;color:#4a2f4f;box-shadow:0 4px 0 rgba(74,47,79,.14);min-height:50px;text-align:center;font-family:inherit}
+.v79sqc .opt.ok{background:#c9f4d3!important;box-shadow:0 4px 0 #8fd6a0!important}
+.v79sqc .opt.no{background:#ffd3dc!important;box-shadow:0 4px 0 #e3a0b1!important}
+.v79sqc .fb{font-size:15.5px;line-height:1.4;color:#1f6a54;word-break:keep-all;text-align:left;padding:0 4px}
+.v79sqc .art{font-size:58px;line-height:1.05}
+.v79sqc .ans{font-size:19px;color:#4a2f4f}
+.v79sqc .ans b{font-weight:700;color:#d63e76;background:#ffe9f2;border-radius:12px;padding:2px 10px;margin-left:4px}
+.v79sqc .fb.no{color:#b23a4e}
+.v79sqc .go{background:#ff5f95;color:#fff;border:0;border-radius:18px;min-height:50px;font-size:19px;box-shadow:0 5px 0 #d63e76;font-family:inherit}
+.v79sqc .v79sqx{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:#f3ecf7;border:0;color:#7a5a70;font-size:16px}
+/* 위인 챈트·시대 줄 보정 + 상단 탭 줄바꿈(한능… 잘림 방지) */
+#tabs{flex-wrap:wrap;overflow-x:visible;row-gap:5px;gap:5px}
+#tabs button{padding:4px 9px;font-size:14.5px;min-height:34px;line-height:1.2}
+.v7chEraH small{word-break:keep-all}
+html.land #tabs{flex-wrap:nowrap;overflow-x:auto}
+html.land #tabs button{font-size:14px;padding:4px 9px;min-height:32px}
+html.land .v79sqc{max-width:420px;padding:12px 14px 12px}
+html.land .v79sqc .q{font-size:17px;padding:7px 12px}
+html.land .v79sqc .opt{min-height:42px;padding:6px 12px;font-size:17px}
 </style></head><body>
 
 <div id="app">
@@ -21229,7 +21256,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       twist: "안중근은 1909년 하얼빈에서 이토 히로부미를 처단한 ‘의사(義士)’예요. 옥중에서 《동양평화론》을 남겼답니다.",
       facts: [
         "안중근은 나라를 지키겠다는 결의로 왼손 약지를 조금 자른 뒤 ‘대한독립’을 새기며 마음을 다졌어요.",
-        "그는 1910년 3월, 중국 여순 감옥에서 순국했어요.",
+        "그는 1910년 3월, 중국 뤼순(여순) 감옥에서 순국했어요.",
         "《동양평화론》은 한국·중국·일본이 힘을 합쳐 동양의 평화를 지키자는 내용이에요."
       ]
     },
@@ -21478,7 +21505,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     b: { id: "anchangho", n: "안창호", e: "📚", one: "가르친 민족의 스승" },
     rows: [
       { k: "시대", a: "대한제국·일제강점기 (1909년)", b: "일제강점기 (1910년대~1930년대)" },
-      { k: "활동 무대", a: "하얼빈(중국) · 여순 감옥", b: "평양 · 서울 · 미국 샌프란시스코 · 상하이" },
+      { k: "활동 무대", a: "하얼빈(중국) · 뤼순(여순) 감옥", b: "평양 · 서울 · 미국 샌프란시스코 · 상하이" },
       { k: "핵심 키워드", a: "의사(義士) · 하얼빈 의거 · 동양평화론", b: "민족의 스승 · 교육 · 신민회 · 흥사단" },
       { k: "대표 업적", a: "이토 히로부미 처단 · 《동양평화론》", b: "대성학교 · 흥사단 · 임시정부 국무령" },
       { k: "한 줄 기억", a: "‘동양의 평화를 지키겠다!’", b: "‘진실에 살고 정의에 죽자!’" }
@@ -26345,6 +26372,218 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     window.__v79s3LookBar = v79s3LookInject;
   } catch (e) { }
 
+  /* ---------- (8.5) 💡 10초 알짜 카드 → 🎁 복습 깜짝 퀴즈 (90초마다 · 국어·수학·영어·한국사·사회·과학·상식 골고루) ----------
+     · 처음 만나는 항목은 먼저 '알짜 카드'로 익히고, [기억했어요! ⭐]를 누르면 S.sqSeen에 저장한다.
+     · 이미 익힌 카드가 2개 이상 쌓이면, 그중에서만 골라 '복습 깜짝 퀴즈'로 다시 확인한다. */
+  const V79SQ_EVERY = 90;
+  const V79SQ_ART = { "국어": "📖", "수학": "🧮", "영어": "🔤", "한국사": "🏛️", "사회": "🏘️", "과학": "🔬", "상식": "💡" };
+  const V79SQ = {
+    "국어": [
+      { q: "‘나는 밥을 먹었다’에서 ‘먹었다’의 기본형은?", o: ["먹다", "먹었다", "먹어"], a: 0, e: "‘먹었다’의 기본형은 ‘먹다’예요." },
+      { q: "‘꽃이 활짝 피었다’에서 ‘피었다’를 꾸며 주는 말은?", o: ["꽃이", "활짝", "피었다"], a: 1, e: "‘활짝’이 ‘피었다’를 꾸며 줘요." },
+      { q: "‘높다’의 반대말은?", o: ["낮다", "많다", "작다"], a: 0, e: "높다 ↔ 낮다" },
+      { q: "어른이 밥을 먹을 때 쓰는 높임 표현은?", o: ["드시다", "먹이다", "먹히다"], a: 0, e: "‘드시다’가 ‘먹다’의 높임 표현이에요." },
+      { q: "띄어쓰기가 바른 것은?", o: ["나는 학교에 갔어", "나는학교에갔어", "나는 학교에갔어"], a: 0, e: "‘나는 / 학교에 / 갔어’처럼 띄어 써요." },
+      { q: "‘행복’과 뜻이 비슷한 낱말은?", o: ["기쁨", "슬픔", "화남"], a: 0, e: "행복 ↔ 기쁨" }
+    ],
+    "수학": [
+      { q: "44 × 9 = ?", o: ["396", "386", "404"], a: 0, e: "44×9=396! 44×10=440에서 44를 빼면 돼요." },
+      { q: "7 × 8 = ?", o: ["54", "56", "64"], a: 1, e: "7×8=56 (칠팔 오십육)" },
+      { q: "1시간은 몇 분일까요?", o: ["60분", "100분", "30분"], a: 0, e: "1시간은 60분이에요." },
+      { q: "3m는 몇 cm일까요?", o: ["30cm", "300cm", "3000cm"], a: 1, e: "1m=100cm이니까 3m=300cm예요." },
+      { q: "둘레가 20cm인 정사각형의 한 변은?", o: ["4cm", "5cm", "10cm"], a: 1, e: "정사각형은 네 변이 같아요. 20÷4=5cm!" },
+      { q: "98 + 27 = ?", o: ["115", "125", "135"], a: 1, e: "98+2=100, 100+25=125! 10의 보수로 계산해요." },
+      { q: "7과 더해서 10이 되는 수(10의 보수)는?", o: ["3", "4", "7"], a: 0, e: "7+3=10이에요." },
+      { q: "분모가 4인 분수에서 1조각은?", o: ["1/4", "4/1", "1/3"], a: 0, e: "똑같이 4조각으로 나눈 것 중 1조각이니까 1/4!" }
+    ],
+    "영어": [
+      { q: "‘cat’의 뜻은?", o: ["고양이", "강아지", "토끼"], a: 0, e: "cat = 고양이" },
+      { q: "‘apple’ 앞에 알맞은 것은?", o: ["a", "an", "two"], a: 1, e: "모음 소리 a·e·i·o·u 앞에는 an! an apple" },
+      { q: "‘cap’에 매직 e를 붙이면?", o: ["cape", "cappe", "cap"], a: 0, e: "cap → cape(망토). 매직 e가 붙으면 a가 ‘에이’로 길게!" },
+      { q: "‘happy’의 y는 무슨 소리일까요?", o: ["아이", "이", "예"], a: 1, e: "2박자 이상 긴 단어의 y는 ‘이’! happy·baby·tiny" },
+      { q: "‘my’의 y는 무슨 소리일까요?", o: ["아이", "이", "여"], a: 0, e: "1박자 짧은 단어의 y는 ‘아이’! my·fly·sky·cry" },
+      { q: "‘Excuse me!’의 뜻은?", o: ["실례해요!", "고마워요!", "안녕히 가세요!"], a: 0, e: "말을 걸 때 ‘Excuse me!’라고 해요." },
+      { q: "‘Take it easy!’의 뜻은?", o: ["천천히 해!", "빨리 뛰어!", "조용히 해!"], a: 0, e: "Take it easy! = 천천히 해!" }
+    ],
+    "한국사": [
+      { q: "임진왜란 때 거북선을 이끈 장군은?", o: ["이순신", "세종대왕", "장보고"], a: 0, e: "충무공 이순신 장군이 거북선을 이끌었어요." },
+      { q: "한글을 만든 임금님은?", o: ["세종대왕", "태조 이성계", "선덕여왕"], a: 0, e: "세종대왕이 훈민정음(한글)을 만들었어요." },
+      { q: "조선을 세운 왕은?", o: ["이성계", "왕건", "단군왕검"], a: 0, e: "태조 이성계가 1392년에 조선을 세웠어요." },
+      { q: "고조선을 세운 사람은?", o: ["단군왕검", "주몽", "광개토대왕"], a: 0, e: "단군왕검이 고조선을 세웠어요." },
+      { q: "고구려의 영토를 넓힌 대왕은?", o: ["광개토대왕", "세종대왕", "정약용"], a: 0, e: "광개토대왕이 고구려의 영토를 크게 넓혔어요." },
+      { q: "발해를 세운 사람은?", o: ["대조영", "왕건", "이순신"], a: 0, e: "대조영이 발해를 세웠어요." },
+      { q: "‘동양평화론’을 쓴 독립운동가는?", o: ["안중근", "안창호", "유관순"], a: 0, e: "안중근 의사가 뤼순(여순) 감옥에서 동양평화론을 썼어요." },
+      { q: "안중근 의사가 순국한 곳은?", o: ["뤼순(여순) 감옥", "서울", "평양"], a: 0, e: "중국 뤼순(여순) 감옥에서 순국했어요." },
+      { q: "삼국을 통일한 나라는?", o: ["신라", "백제", "고구려"], a: 0, e: "신라가 삼국을 통일했어요." }
+    ],
+    "사회": [
+      { q: "태어나는 아기가 점점 적어지는 것은?", o: ["저출생", "고령화", "도시화"], a: 0, e: "저출생 — 低 낮을 저 · 出 날 출. 태어나는 아기가 점점 적어지는 거예요." },
+      { q: "65세 이상 어르신이 점점 많아지는 것은?", o: ["고령화", "저출생", "인구"], a: 0, e: "고령화 — 高 높을 고 · 齡 나이 령. 어르신이 점점 많아져요." },
+      { q: "일어난 일을 시간 순서대로 나타낸 표는?", o: ["연표", "달력", "그래프"], a: 0, e: "연표 — 年 해 년 · 表 나타낼 표." },
+      { q: "주민 모두를 위해 나랏일을 하는 곳은?", o: ["공공기관", "시장", "백화점"], a: 0, e: "공공기관 — 주민센터·소방서·도서관 같은 곳이에요." },
+      { q: "물건을 사고파는 곳은?", o: ["시장", "도서관", "주민센터"], a: 0, e: "시장은 사람들이 물건을 사고파는 곳이에요." },
+      { q: "조상이 남겨 준 소중한 문화와 유물은?", o: ["문화유산", "교통수단", "공공기관"], a: 0, e: "문화유산 — 조상이 남겨 준 소중한 문화와 유물이에요." },
+      { q: "조선 후기에 말을 타고 빠르게 소식을 전하던 제도는?", o: ["파발", "연표", "자치"], a: 0, e: "파발은 급한 소식을 빠르게 전하던 제도예요." }
+    ],
+    "과학": [
+      { q: "곤충의 다리는 몇 개일까요?", o: ["6개", "8개", "4개"], a: 0, e: "곤충은 다리 6개 · 몸 3마디(머리·가슴·배)!" },
+      { q: "거미의 다리는 몇 개일까요?", o: ["8개", "6개", "10개"], a: 0, e: "거미는 다리 8개 · 몸 2마디(머리가슴·배)라서 곤충이 아니에요!" },
+      { q: "물고기는 무엇으로 숨을 쉬나요?", o: ["아가미", "허파", "코"], a: 0, e: "물고기는 물속에서 아가미로 숨을 쉬어요." },
+      { q: "나비의 한살이 순서로 맞는 것은?", o: ["알→애벌레→번데기→나비", "알→번데기→애벌레→나비", "알→나비→애벌레"], a: 0, e: "알 → 애벌레 → 번데기 → 나비!" },
+      { q: "얼음·물·수증기는?", o: ["모두 같은 물질", "서로 다른 물질", "모두 고체"], a: 0, e: "모습만 다를 뿐 모두 같은 물질이에요." },
+      { q: "지구 표면에서 바다가 차지하는 비율은?", o: ["약 70%", "약 30%", "약 50%"], a: 0, e: "바다 약 70%, 육지 약 30%!" },
+      { q: "북을 치면 소리가 나는 까닭은?", o: ["북이 떨리기 때문", "북이 차가워서", "북이 무거워서"], a: 0, e: "물체가 떨리면 소리가 나요." },
+      { q: "학교에서 바르게 부르는 말, 나무에서 열리는 것은?", o: ["과일", "채소", "야채"], a: 0, e: "나무에서 열리면 과일! 풀·덩굴에서 열리면 채소(과채류)예요." }
+    ],
+    "상식": [
+      { q: "신호등에서 건너가도 되는 불은?", o: ["초록불", "빨간불", "노란불"], a: 0, e: "초록불일 때 건너요!" },
+      { q: "불이 나면 부르는 번호는?", o: ["119", "112", "129"], a: 0, e: "불이 나면 119!" },
+      { q: "우리나라의 꽃은?", o: ["무궁화", "장미", "진달래"], a: 0, e: "우리나라 꽃은 무궁화예요." },
+      { q: "1년은 몇 개월일까요?", o: ["12개월", "10개월", "24개월"], a: 0, e: "1년은 12개월!" },
+      { q: "손을 비누로 씻을 때는?", o: ["30초 꼼꼼히", "1초 후루룩", "안 씻어도 돼"], a: 0, e: "비누로 30초 꼼꼼히 씻어요!" },
+      { q: "물을 100℃로 끓이면?", o: ["수증기로 변해요", "얼음이 돼요", "그대로예요"], a: 0, e: "물이 뜨거워지면 수증기(기체)로 변해요." },
+      { q: "우주정거장은 하루에 해가 몇 번 뜰까요?", o: ["16번", "1번", "2번"], a: 0, e: "국제우주정거장은 하루에 해가 16번 떠요!" }
+    ]
+  };
+  const V79SQ_SUB = ["국어", "수학", "영어", "한국사", "사회", "과학", "상식"];
+  const v79s3Sq = V79S3.sq = { acc: 0, last: 0, sub: mix(V79SQ_SUB.slice()), si: 0, open: 0, n: 0, cur: null, mode: null, shown: 0, ok: 0, answered: 0, lastId: "", learned: 0 };
+  const v79sqSeenMap = () => { try { if (!S.sqSeen || typeof S.sqSeen !== "object") S.sqSeen = {}; return S.sqSeen; } catch (e) { return {}; } };
+  const v79sqSeenCount = () => { try { return Object.keys(v79sqSeenMap()).length; } catch (e) { return 0; } };
+  const v79sqItemOf = (id) => {
+    try {
+      const k = String(id).split("#"), sub = k[0], arr = V79SQ[sub] || [], it = arr[+k[1]];
+      return it ? { id: id, sub: sub, it: it } : null;
+    } catch (e) { return null; }
+  };
+  const v79s3SqEligible = () => {
+    try {
+      if (!S || typeof P === "undefined") return false;
+      if (document.visibilityState === "hidden") return false;
+      const hd = $("hud"), sh = $("sheet"), tk = $("talk"), md = $("v7md");
+      if (!hd || hd.hidden) return false;
+      if (sh && !sh.hidden) return false;
+      if (tk && !tk.hidden) return false;
+      if (md && !md.hidden) return false;
+      if (V7.spaceActive || V7.fly || (V7.world && V7.world.c)) return false;
+      if (V6.zone && V6.zone !== "town") return false;
+      if (typeof look !== "undefined" && look) return false;
+      return true;
+    } catch (e) { return false; }
+  };
+  const v79s3SqPickCard = () => {
+    try {
+      const map = v79sqSeenMap();
+      for (let k = 0; k < V79SQ_SUB.length; k++) {
+        const sub = v79s3Sq.sub[(v79s3Sq.si + k) % V79SQ_SUB.length];
+        const arr = V79SQ[sub] || [], cand = [];
+        for (let i = 0; i < arr.length; i++) if (!map[sub + "#" + i]) cand.push(i);
+        if (!cand.length) continue;
+        const idx = cand[(R() * cand.length) | 0], it = arr[idx];
+        v79s3Sq.si = (v79s3Sq.si + k + 1) % V79SQ_SUB.length;
+        return { id: sub + "#" + idx, sub: sub, q: it.q, a: it.o[it.a], e: it.e };
+      }
+    } catch (e) { }
+    return null;
+  };
+  const v79s3SqPickReview = () => {
+    try {
+      const map = v79sqSeenMap(), all = [];
+      for (const id in map) { const o = v79sqItemOf(id); if (o) all.push(o); }
+      if (!all.length) return null;
+      let p2 = all[(R() * all.length) | 0];
+      if (all.length > 1 && p2.id === v79s3Sq.lastId) p2 = all[(all.indexOf(p2) + 1) % all.length];
+      v79s3Sq.lastId = p2.id;
+      const it = p2.it, ord = mix(it.o.map((_, i) => i));
+      return { id: p2.id, sub: p2.sub, q: it.q, opts: ord.map((i) => it.o[i]), ans: ord.indexOf(it.a), ex: it.e };
+    } catch (e) { return null; }
+  };
+  const v79s3SqClose = () => {
+    try { const w = $("v79sqw"); if (w) w.hidden = true; } catch (e) { }
+    v79s3Sq.open = 0; v79s3Sq.acc = 0; v79s3Sq.cur = null; v79s3Sq.answered = 0; v79s3Sq.mode = null;
+  };
+  const v79s3SqShow = (mode) => {
+    try {
+      if (!S) return false;
+      let w = $("v79sqw");
+      if (!w) { w = document.createElement("div"); w.id = "v79sqw"; w.className = "v79sqw"; w.hidden = true; document.body.appendChild(w); }
+      const learned = v79sqSeenCount();
+      let m = mode;
+      if (!m) {
+        const wantQuiz = learned >= 2 && (v79s3Sq.n % 2 === 0);
+        v79s3Sq.n++;
+        m = wantQuiz ? "quiz" : "card";
+      }
+      let Q = null;
+      if (m === "quiz") { Q = v79s3SqPickReview(); if (!Q) { m = "card"; } }
+      if (m === "card") { Q = v79s3SqPickCard(); if (!Q) { m = "quiz"; Q = v79s3SqPickReview(); } }
+      if (!Q) return false;
+      v79s3Sq.cur = Q; v79s3Sq.mode = m; v79s3Sq.open = 1; v79s3Sq.answered = 0; v79s3Sq.shown++;
+      w.hidden = false;
+      const art = V79SQ_ART[Q.sub] || "💡";
+      const closeX = '<button type="button" class="v79sqx" id="v79sqX" aria-label="닫기">✕</button>';
+      if (m === "card") {
+        w.innerHTML = '<div class="v79sqc" role="dialog" aria-label="10초 알짜 카드">' + closeX +
+          '<h4>💡 10초 알짜 카드</h4><div class="sub">' + v6esc(Q.sub) + ' · 먼저 익히기</div>' +
+          '<div class="art">' + art + '</div>' +
+          '<div class="q">' + v6esc(Q.q) + '</div>' +
+          '<div class="ans">정답 <b>' + v6esc(Q.a) + '</b></div>' +
+          '<div class="fb">' + v6esc(Q.e) + '</div>' +
+          '<div class="v7row" style="justify-content:center;flex-wrap:nowrap"><button type="button" class="v7btn" id="v79sqHear">🔊 듣기</button><button type="button" class="go" id="v79sqStar">기억했어요! ⭐</button></div></div>';
+        const xb = w.querySelector("#v79sqX");
+        if (xb) xb.onclick = () => { try { snd2("tap"); } catch (e) { } v79s3SqClose(); };
+        const hb = w.querySelector("#v79sqHear");
+        if (hb) hb.onclick = () => { try { snd2("tap"); v7say(Q.q + " 정답은 " + Q.a + "! " + Q.e, "ko-KR"); } catch (e) { } };
+        const sb = w.querySelector("#v79sqStar");
+        if (sb) sb.onclick = () => {
+          try { snd2("win"); } catch (e) { }
+          try { if (!v79s3Sq.answered) { v79s3Sq.answered = 1; const map = v79sqSeenMap(); map[Q.id] = 1; v79s3Sq.learned = v79sqSeenCount(); save2(); } } catch (e) { }
+          v79s3SqClose();
+        };
+        return true;
+      }
+      const draw = (picked) => {
+        const opts = Q.opts.map((t, k) => {
+          let cls = "opt";
+          if (picked != null) { if (k === Q.ans) cls += " ok"; else if (picked === k) cls += " no"; }
+          return '<button type="button" class="' + cls + '" data-v79sq="' + k + '"' + (picked != null ? " disabled" : "") + '>' + v6esc(t) + '</button>';
+        }).join("");
+        const fb = picked == null ? "" : '<div class="fb' + (picked === Q.ans ? "" : " no") + '">' + (picked === Q.ans ? "딩동댕! 코인 +5 🪙<br>" : "아쉬워요! 정답은 ‘" + v6esc(Q.opts[Q.ans]) + "’.<br>") + v6esc(Q.ex) + '</div>';
+        w.innerHTML = '<div class="v79sqc" role="dialog" aria-label="복습 깜짝 퀴즈">' + closeX +
+          '<h4>🎁 복습 깜짝 퀴즈!</h4><div class="sub">' + v6esc(Q.sub) + ' · 익힌 카드 복습</div>' +
+          '<div class="art">' + art + '</div>' +
+          '<div class="q">' + v6esc(Q.q) + '</div><div class="opts">' + opts + '</div>' + fb +
+          (picked != null ? '<button type="button" class="go" id="v79sqGo">코인 받고 닫기 ✨</button>' : "") + '</div>';
+        const xb = w.querySelector("#v79sqX");
+        if (xb) xb.onclick = () => { try { snd2("tap"); } catch (e) { } v79s3SqClose(); };
+        w.querySelectorAll("[data-v79sq]").forEach((e) => e.onclick = () => {
+          if (v79s3Sq.cur !== Q || v79s3Sq.answered) return;
+          const k = +e.dataset.v79sq;
+          v79s3Sq.answered = 1;
+          if (k === Q.ans) {
+            v79s3Sq.ok++;
+            try { snd2("win"); } catch (er) { }
+            try { S.coins += 5; hud2(); save2(); try { burst(P.x, P.y + 1.6, P.z, ["#ffd04d", "#ffffff"], 14, 3); } catch (er) { } } catch (er) { }
+          } else { try { snd2("no"); } catch (er) { } }
+          draw(k);
+        });
+        const g = w.querySelector("#v79sqGo");
+        if (g) g.onclick = () => { try { snd2("tap"); } catch (e) { } v79s3SqClose(); };
+      };
+      draw(null);
+      return true;
+    } catch (e) { if (!V79S3.err) V79S3.err = String(e && e.stack || e); return false; }
+  };
+  const v79s3SqTick = (tt) => {
+    try {
+      if (!S || v79s3Sq.open) { v79s3Sq.last = tt; return; }
+      const d = Math.min(0.5, Math.max(0, tt - (v79s3Sq.last || tt)));
+      v79s3Sq.last = tt;
+      if (!v79s3SqEligible()) return;
+      v79s3Sq.acc += d;
+      if (v79s3Sq.acc >= V79SQ_EVERY) { v79s3Sq.acc = 0; v79s3SqShow(); }
+    } catch (e) { if (!V79S3.err) V79S3.err = String(e && e.stack || e); }
+  };
+
   /* ---------- (9) 프레임 틱: 대화 중 마주 보기/정지 · 우측 HUD에서 '차 사기' 숨김 ---------- */
   try {
     const v79s3Frame0 = frame2;
@@ -26358,11 +26597,13 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
           if (rb.hidden === show) rb.hidden = !show;
         }
       } catch (e) { }
+      try { const sg = $("sgo"); if (sg && !sg.hidden) sg.hidden = true; } catch (e) { }
+      try { v79s3SqTick(ms / 1000); } catch (e) { if (!V79S3.err) V79S3.err = String(e && e.stack || e); }
     };
   } catch (e) { }
 
   /* ---------- (10) 검증 훅 ---------- */
-  window.__v79s3Data = { ks: V79S3_KS, vq: V79S3_VQ, pairs: V79S3_VPAIR, soc: V79S3_SOC, socq: V79S3_SOCQ, sci: V79S3_SCI, ping: V79S3_PING, draw: V79S3_DRAWQ, speak: V79S3_SPEAK, nag: V79S3_NAGQ, eng: V79S3_EN, enq: V79S3_ENQ, mic: V79S3_MIC_SENTS, tabs: V79S3_MIND_TABS, phTabs: V79S3_PH_TABS, phVowels: V79S3_PH_VOWELS, phCons: V79S3_PH_CONS, phMagic: V79S3_PH_MAGIC, phAn: V79S3_PH_AN, phY: V79S3_PH_Y, sciBonus: V79S3_SCI_BONUS };
+  window.__v79s3Data = { ks: V79S3_KS, vq: V79S3_VQ, pairs: V79S3_VPAIR, soc: V79S3_SOC, socq: V79S3_SOCQ, sci: V79S3_SCI, ping: V79S3_PING, draw: V79S3_DRAWQ, speak: V79S3_SPEAK, nag: V79S3_NAGQ, eng: V79S3_EN, enq: V79S3_ENQ, mic: V79S3_MIC_SENTS, tabs: V79S3_MIND_TABS, phTabs: V79S3_PH_TABS, phVowels: V79S3_PH_VOWELS, phCons: V79S3_PH_CONS, phMagic: V79S3_PH_MAGIC, phAn: V79S3_PH_AN, phY: V79S3_PH_Y, sciBonus: V79S3_SCI_BONUS, sq: V79SQ, sqEvery: V79SQ_EVERY, sqSubs: V79SQ_SUB, sqArt: V79SQ_ART };
   window.__v79planets = () => {
     try { return V7ORB.filter((o) => window.__v79PL && window.__v79PL[o.id]).map((o) => ({ id: o.id, n: o.n, tmi: (window.__v79TMI || {})[o.id] || "", f: o.f })); } catch (e) { return []; }
   };
@@ -26406,6 +26647,12 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     bench: () => V79S3_BENCH ? { x: +V79S3_BENCH.x.toFixed(2), z: +V79S3_BENCH.z.toFixed(2), ry: +V79S3_BENCH.ry.toFixed(2) } : null,
     spotOK: v79s3SpotOK,
     walkOK: v79s3WalkOK,
+    surprise: () => ({ acc: +(v79s3Sq.acc || 0).toFixed(2), every: V79SQ_EVERY, open: v79s3Sq.open, shown: v79s3Sq.shown, ok: v79s3Sq.ok, mode: v79s3Sq.mode, sub: v79s3Sq.cur ? v79s3Sq.cur.sub : null, id: v79s3Sq.cur ? v79s3Sq.cur.id : null, cur: v79s3Sq.cur, learned: v79sqSeenCount(), sqSeen: (function () { try { return Object.assign({}, v79sqSeenMap()); } catch (e) { return {}; } })(), eligible: v79s3SqEligible(), sgoHidden: $("sgo") ? $("sgo").hidden : null, sgoDisplay: (() => { try { return getComputedStyle($("sgo")).display; } catch (e) { return null; } })() }),
+    surpriseShow: (mode) => v79s3SqShow(mode || null),
+    surpriseClose: () => { v79s3SqClose(); return true; },
+    surpriseAdd: (sec) => { v79s3Sq.acc += (sec || 0); return v79s3Sq.acc; },
+    surpriseReset: () => { try { if (S) { S.sqSeen = {}; save2(); } v79s3Sq.n = 0; v79s3Sq.lastId = ""; return true; } catch (e) { return String(e); } },
+    surpriseEligible: () => v79s3SqEligible(),
     simWalk: (sec) => {
       try {
         const d = 0.05, steps = Math.max(1, Math.round((sec || 1) / d));

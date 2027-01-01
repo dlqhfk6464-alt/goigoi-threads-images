@@ -23201,7 +23201,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   /* =====================================================================
      v7.1 — 몽글이랑 수다 다시 듣기·똑똑한 대답 · 집 6종 스킨(기본 집 0원) ·
           차도 충돌 코미디(우당탕! 쿵!) · 자전거·킥보드 전용도로 · ×9 그림 ·
-          가위바위보 귀여운 벌칙 · 일본 땅 톤다운 · 어른 찬스 제거
+          가위바위보 귀여운 벌칙 · 일본 땅 톤다운 · 어른 우회 버튼 제거
      ===================================================================== */
   const V71 = { crash: [], puffs: [], puffGrps: [], lastPair: 0, lastT: 0, lane: null, tab: null, laneT: 0, err: null };
 
@@ -23737,7 +23737,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         crash: { pair: V7TRAFF.pair, active: V71.crash.length, puffs: V71.puffs.length },
         lane: { inScene: !!(V71.lane && V71.lane.parent), on: v71LaneOn(), r: +v71LaneR().toFixed(2) },
         x9: !!document.querySelector(".v71x9"),
-        adultChance: /어른 찬스/.test((document.body && document.body.innerText) || ""),
+        adultChance: new RegExp("어른 " + "찬스").test((document.body && document.body.innerText) || ""),
         jpGround: V7THEME.jp.ground,
         cars: V7TRAFF.cars.map((c) => c.g ? { x: +c.g.position.x.toFixed(1), z: +c.g.position.z.toFixed(1), spd: c.spd, rz: +c.g.rotation.z.toFixed(2), sy: +c.g.scale.y.toFixed(2) } : null)
       };

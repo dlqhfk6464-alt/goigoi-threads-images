@@ -201,6 +201,10 @@ textarea{font:inherit;color:inherit;width:100%;font-size:16px;padding:10px 14px;
 #slots{display:grid;gap:10px;width:min(100%,420px)}
 #slots button{background:var(--card);padding:14px 20px;font-size:20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 5px 0 rgba(74,47,79,.2)}
 #slots small{font-size:15px;color:#84647f}
+/* iOS 전용(v4): 아이폰은 가짜 rotate(90deg) 대신 실제 화면 회전을 쓰므로, 노치·홈 인디케이터·사파리 주소창이 제목/시작 버튼을 가리지 않게 안전영역 패딩 + 짧은 화면에선 스크롤 허용 (안드로이드 css 는 그대로) */
+html.ios #title{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain}
+html.ios:not(.land) #title{padding:calc(env(safe-area-inset-top,0px) + var(--h)*5) calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 16px)}
+html.ios.land #title{padding:calc(env(safe-area-inset-top,0px) + 10px) calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 8px) calc(env(safe-area-inset-left,0px) + 14px);gap:10px 14px}
 #dark{position:fixed;inset:0;background:#1b1838;opacity:0;pointer-events:none;transition:opacity 1.3s}#dark.on{opacity:1}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#8fdcf2;font-size:24px;color:#fff}
 </style>
@@ -1451,6 +1455,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     d.style.setProperty("--h", h / 100 + "px");
     d.classList.toggle("land", w > h * 1.05);
     d.classList.toggle("rot", ROT);
+    d.classList.toggle("ios", isIOS);
     rd.setSize(w, h, false);
     cam.aspect = w / h;
     cam.fov = w < h ? 60 : 48;
@@ -11785,9 +11790,10 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
   };
   var mk = mk2, faceTex = faceTex2, loft = loft2, headG = headG2, sheetHair = sheetHair2, strand = strand2, shoe = shoe2, avFace = avFace2, rig = rig2, avMake = avMake2, avGait = avGait2, makeChar = makeChar2, sized = sized2, chibi = chibi2, gait = gait2, limbs = limbs2, face = face2, makeAnimal = makeAnimal2, makePet = makePet2, thing = thing2, gable = gable2, bell = bell2, win = win2, house = house2, fuse2 = fuse22, blk = blk2, size = size2, turnUI = turnUI2, maskUpd = maskUpd2, fuse = fuse3, zooMeet = zooMeet2, food = food2, engTalk = engTalk2, cafeIn = cafeIn2, cafeSheet = cafeSheet2, eatAt = eatAt2, mealTick = mealTick2, poor = poor2, part = part2, star1 = star12, trail = trail2, wake = wake2, fxLoad = fxLoad2, fx = fx2, mar = mar2, tone = tone2, noise = noise2, stepS = stepS2, whee = whee2, snd = snd2, bgm = bgm2, save = save2, ev = ev2, hud = hud2, toast = toast2, give = give2, openUmb = openUmb2, dress = dress2, heart = heart2, tagS = tagS2, nameTag = nameTag2, petHide = petHide2, setPet = setPet2, petSz = petSz2, lanSave = lanSave2, palClr = palClr2, palMk = palMk2, palTick = palTick2, palBar = palBar2, palTalk = palTalk2, onPal = onPal2, meetSheet = meetSheet2, lanSheet = lanSheet2, sibs = sibs2, goHome = goHome2, warp = warp2, invite = invite2, guestTick = guestTick2, newBug = newBug2, newShell = newShell2, addObj = addObj2, rmObj = rmObj2, ghostUpd = ghostUpd2, startBuild = startBuild2, endGhost = endGhost2, ui = ui2, unmark = unmark2, tapWorld = tapWorld2, thumb = thumb2, sheet = sheet2, closeSheet = closeSheet2, openShop = openShop2, bagSheet = bagSheet2, lookShot = lookShot2, lookSheet = lookSheet2, talk = talk2, nSay = nSay2, chat = chat2, mkCode = mkCode2, rdCode = rdCode2, clearHome = clearHome2, visit = visit2, back = back2, palSheet = palSheet2, rbox = rbox2, makeCar = makeCar2, setCar = setCar2, carUi = carUi2, carSheet = carSheet2, carTick = carTick2, jobEnd = jobEnd2, nextDrop = nextDrop2, jobSheet = jobSheet2, jobTick = jobTick2, iceRun = iceRun2, msMath = msMath2, msEn = msEn2, msHj = msHj2, mathQ = mathQ2, enQ = enQ2, hjQ = hjQ2, koV = koV2, mkQ = mkQ2, vNum = vNum2, vFind = vFind2, mtBuf = mtBuf2, mtStop = mtStop2, ment = ment2, mentOk = mentOk2, mentNo = mentNo2, mentEnd = mentEnd2, speak = speak2, spkOld = spkOld2, gradeCards = gradeCards2, quizMenu = quizMenu2, monSvg = monSvg2, chewBuf = chewBuf2, yumS = yumS2, learn = learn2, stamp = stamp2, pour = pour2, mfSvg = mfSvg2, mfList = mfList2, mathMon = mathMon2, callList = callList2, callTo = callTo2, feed3 = feed32, hosp = hosp2, medEnd = medEnd2, medClass = medClass2, clinic = clinic2, surgery = surgery2, shop = shop2, shpEnd = shpEnd2, nailQ = nailQ2, nailM = nailM2, nailMe = nailMe2, hairQ = hairQ2, hairGo = hairGo2, hairGoe = hairGoe2, massM = massM2, massMe = massMe2, writeOn = writeOn2, bathMenu = bathMenu2, toilet = toilet2, mirror = mirror2, eggQ = eggQ2, eggs = eggs2, writeCls = writeCls2, airMenu = airMenu2, world = world2, passport = passport2, worldGo = worldGo2, tripMenu = tripMenu2, tripGo = tripGo2, flight = flight2, dreamIn = dreamIn2, dream = dream2, mixPet = mixPet2, library = library2, reader = reader2, camp = camp2, sk = sk2, lesson = lesson2, school = school2, uniOn = uniOn2, uniOff = uniOff2, uniPick = uniPick2, squat = squat2, prTick = prTick2, goSchool = goSchool2, pass = pass2, schBell = schBell2, wCard = wCard2, startSwim = startSwim2, swimAsk = swimAsk2, swimTick = swimTick2, endSwim = endSwim2, golf = golf2, sayGame = sayGame2, visitQ = visitQ2, ripe = ripe2, wbMk = wbMk2, spTip = spTip2, wbPick = wbPick2, wbList = wbList2, wbList0 = wbList02, wbB = wbB2, wbRm = wbRm2, wbClr = wbClr2, wbPut = wbPut2, wbNext = wbNext2, wbLv = wbLv2, wbEnd = wbEnd2, wbPop = wbPop2, wbTick = wbTick2, nagTick = nagTick2, bub = bub2, bubTick = bubTick2, emote = emote2, emPose = emPose2, isBad = isBad2, chatSheet = chatSheet2, saveNow = saveNow2, routine = routine2, rtTick = rtTick2, homeTick = homeTick2, twPick = twPick2, twStart = twStart2, twEnd = twEnd2, twCard = twCard2, twAsk = twAsk2, towTick = towTick2, rdSave = rdSave2, frSave = frSave2, keepSheet = keepSheet2, why = why2, teach = teach2, learnUI = learnUI2, baby = baby2, quizRun = quizRun2, quizGo = quizGo2, birdTick = birdTick2, chirp = chirp2, trPlace = trPlace2, trPick = trPick2, trTick = trTick2, gather = gather2, rps = rps2, flyGo = flyGo2, ringClr = ringClr2, flyMove = flyMove2, flyEnd = flyEnd2, seaMake = seaMake2, seaIn = seaIn2, seaShow = seaShow2, seaOut = seaOut2, seaMove = seaMove2, seaQuiz = seaQuiz2, seaSay = seaSay2, seaPose = seaPose2, seaTick = seaTick2, heardOk = heardOk2, earHear = earHear2, gateQ = gateQ2, gate = gate2, gateOpen = gateOpen2, gateGift = gateGift2, trialEnd = trialEnd2, gateTick = gateTick2, pkHat = pkHat2, pkTop = pkTop2, pkCar = pkCar2, fryGo = fryGo2, fryTick = fryTick2, spaceTap = spaceTap2, starWr = starWr2, danceGo = danceGo2, habSheet = habSheet2, momGate = momGate2, momRoom = momRoom2, mathX = mathX2, sfRun = sfRun2, crsGo = crsGo2, spellRun = spellRun2, stuTop = stuTop2, stuBind = stuBind2, pqNext = pqNext2, pqAsk = pqAsk2, fuelTick = fuelTick2, findAct = findAct2, tapThing = tapThing2, goTick = goTick2, goNear = goNear2, doQuest = doQuest2, lie = lie2, sleep = sleep2, getOff = getOff2, fishTap = fishTap2, petXp = petXp2, petCare = petCare2, seedSheet = seedSheet2, skyGo = skyGo2, skyAct = skyAct2, somi = somi2, stageGo = stageGo2, skyTick = skyTick2, goal = goal2, bigMap = bigMap2, mapTick = mapTick2, quality = quality2, move = move2, pose = pose2, frame = frame2, flipT = flipT2, title = title2, enter = enter2;
   const $ = (i) => document.getElementById(i), T = THREE, PI = Math.PI, R = Math.random;
-  let ROT = false, wantLand = true;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  let ROT = false, wantLand = !isIOS;
   try {
-    wantLand = localStorage.getItem("mg-land") != "0";
+    if (!isIOS) wantLand = localStorage.getItem("mg-land") != "0";
   } catch {
   }
   const W = () => ROT ? innerHeight : innerWidth, H = () => ROT ? innerWidth : innerHeight, XY = (x, y) => ROT ? [y, innerWidth - x] : [x, y];
@@ -12931,7 +12937,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
   }
   IT.table.st = 1;
   const rd = new T.WebGLRenderer({ canvas: $("cv"), antialias: true });
-  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform == "MacIntel" && navigator.maxTouchPoints > 1;
+  const IOS = isIOS;
   rd.setPixelRatio(Math.min(devicePixelRatio || 1, IOS ? 1.4 : 1.75));
   rd.shadowMap.enabled = true;
   rd.shadowMap.type = T.PCFSoftShadowMap;
@@ -12969,10 +12975,25 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     size2();
     turnUI2();
   });
+  var szNow = function() {
+    size2();
+    turnUI2();
+  }, szTs = [], szSoon = function() {
+    szTs.forEach(clearTimeout);
+    szTs = [setTimeout(szNow, 120), setTimeout(szNow, 350), setTimeout(szNow, 700)];
+  };
   addEventListener("resize", () => {
     size2();
     turnUI2();
+    if (isIOS) szSoon();
   });
+  if (isIOS) {
+    addEventListener("orientationchange", () => {
+      szNow();
+      szSoon();
+    });
+    if (window.visualViewport) visualViewport.addEventListener("resize", () => szSoon());
+  }
   size2();
   turnUI2();
   const SC0 = { x: 4, z: 92 }, ZOO = { x: -84, z: -86 }, LIB = { x: 16, z: 70 }, SPA = { x: 12, z: -92 }, DRM = { x: 82, z: -88 }, SKY = { x: -114, z: 104 }, SKD = { x: -9.5, z: -15.5 }, SHP = [["nail", "네일아트", "#ff7fb0", 3, -86], ["hair", "미용실", "#7a9cff", 12, -99], ["mass", "마사지샵", "#5fc4a4", 23, -90], ["air", "몽글 항공", "#3f8fe0", 21, -77], ["bath", "목욕탕 찜질방", "#d98a52", 0, -75]], CAMP = { x: -7, z: 72 }, HOSP = { x: -16, z: 103 }, POOL = { x: -12, z: 86, hx: 5.4, hz: 7.4 }, GOLF = { x: 21, z: 84 }, ISL = 86, SNOW = [], FLK = [], solids = [], TW = { x: 0, z: -31 }, FARM = { x: 22, z: 12 };
@@ -17188,7 +17209,7 @@ whale|고래|대왕고래는 세상에서 제일 큰 동물이에요|I am very b
   $("flip").onclick = () => {
     wantLand = !wantLand;
     try {
-      localStorage.setItem("mg-land", wantLand ? 1 : 0);
+      if (!isIOS) localStorage.setItem("mg-land", wantLand ? 1 : 0);
     } catch {
     }
     size2();

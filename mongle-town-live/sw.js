@@ -2,7 +2,7 @@
    - index.html·manifest·아이콘: 네트워크 우선(새 버전을 바로 받음) → 오프라인은 캐시
    - assets/(음성·소리·talkpal.js): 한 번 받으면 캐시 재사용 → 없으면 받아서 저장
    - 다른 폴더(mongle-town, mongle-town-3d ...)와 외부 요청(Firebase 실시간 가족방 RTDB·폰트·CDN)은 건드리지 않음 = 캐시 안 함 */
-const CACHE = 'mongle-town-live-v3';
+const CACHE = 'mongle-town-live-v4';
 const SCOPE = new URL('./', self.location).href;
 const CORE = ['./', './index.html', './manifest.json?v=2', './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png', './apple-touch-icon.png?v=2'];
 

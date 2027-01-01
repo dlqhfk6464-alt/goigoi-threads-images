@@ -2301,7 +2301,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
       b.firstChild.append(d);
       return d;
     };
-    let typed = "";
+    let typed = "", nameDraft = null, nameMsg = null, nameMsgTm = 0;
     const go = () => {
       const inp = b.querySelector("#rmc");
       if (!F.join(inp ? inp.value : "")) {
@@ -2321,7 +2321,99 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     };
     meetSheet2.draw = () => {
       if (b.querySelector("#rmc")) typed = b.querySelector("#rmc").value;
+      const pn = b.querySelector("#rmn");
+      if (pn) nameDraft = pn.value;
       b.innerHTML = '<div class="frs"></div>';
+      /* ✏️ 내 이름 바꾸기 — 방 들어가기 전·후 모두 맨 위에서 내 캐릭터 이름을 바꾼다 */
+      {
+        const dn = row("bx"), bx0 = document.createElement("div");
+        bx0.style.cssText = "flex:1;min-width:0";
+        const lb = document.createElement("div");
+        lb.style.cssText = "font-size:15px;opacity:.75;margin-bottom:6px";
+        lb.textContent = "✏️ 내 이름 바꾸기";
+        const w = document.createElement("div");
+        w.className = "rw";
+        const ni = document.createElement("input");
+        ni.id = "rmn";
+        ni.maxLength = 8;
+        ni.autocomplete = "off";
+        ni.enterKeyHint = "done";
+        ni.setAttribute("aria-label", "내 이름");
+        ni.placeholder = "이름 (여덟 글자까지)";
+        ni.value = nameDraft != null ? nameDraft : S && S.name || "";
+        const nb = document.createElement("button");
+        nb.type = "button";
+        nb.className = "soft";
+        nb.id = "rmnS";
+        nb.textContent = "바꾸기";
+        w.append(ni, nb);
+        bx0.append(lb, w);
+        const msgEl = document.createElement("div");
+        msgEl.id = "rmnM";
+        msgEl.setAttribute("role", "status");
+        msgEl.style.cssText = "font-size:15px;margin-top:6px;min-height:0;color:#1f9d7c";
+        if (nameMsg) {
+          msgEl.textContent = nameMsg.t;
+          if (!nameMsg.ok) msgEl.style.color = "#d6407a";
+        }
+        bx0.append(msgEl);
+        dn.append(bx0);
+        const flashN = (t2, ok) => {
+          nameMsg = { t: t2, ok: !!ok };
+          const m = bx0.querySelector("#rmnM");
+          if (m) {
+            m.textContent = t2;
+            m.style.color = ok ? "#1f9d7c" : "#d6407a";
+          }
+          clearTimeout(nameMsgTm);
+          nameMsgTm = setTimeout(() => {
+            nameMsg = null;
+            const m2 = b.querySelector("#rmnM");
+            if (m2) m2.textContent = "";
+          }, 2600);
+        };
+        const saveN = () => {
+          const v = ni.value.replace(/\s+/g, " ").trim().slice(0, 8);
+          if (!v) {
+            snd2("no");
+            flashN("이름을 적어 주세요", 0);
+            return;
+          }
+          if (isBad2(v)) {
+            snd2("no");
+            flashN("이름은 고운 말로 지어 주세요", 0);
+            return;
+          }
+          if (S && v === S.name) {
+            flashN("지금 이름 그대로예요", 1);
+            return;
+          }
+          S.name = v;
+          ni.value = v;
+          nameDraft = null;
+          nameTag2();
+          save2();
+          F.setName(v);
+          if (F.joined) F.lookChanged();
+          snd2("win");
+          toast2("이름을 '" + v + "'로 바꿨어요!");
+          nameMsg = { t: "이름을 '" + v + "'로 바꿨어요!", ok: 1 };
+          clearTimeout(nameMsgTm);
+          nameMsgTm = setTimeout(() => {
+            nameMsg = null;
+            const m2 = b.querySelector("#rmnM");
+            if (m2) m2.textContent = "";
+          }, 2600);
+          meetSheet2.draw();
+        };
+        nb.onclick = saveN;
+        ni.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            saveN();
+          }
+        });
+      }
       if (!F.joined) {
         const d0 = row("bx"), s0 = document.createElement("span");
         s0.innerHTML = "같은 <b>방 코드</b>를 넣으면 3D 마을에서 가족·친구랑 바로 만나요!<br><small>방 코드는 숫자 4자리 (영문·숫자 4~6자리도 돼요) · 예: 1234</small>";
@@ -12860,14 +12952,14 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
   });
   let noTurn = false;
   const fsOn = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
-  async function goFull() {
+  var goFull = async function() {
     try {
       await document.documentElement.requestFullscreen({ navigationUI: "hide" });
     } catch {
       $("full").remove && ($("full").style.display = "none");
       $("tFull").style.display = "none";
     }
-  }
+  };
   $("full").onclick = $("tFull").onclick = goFull;
   $("tSkip").onclick = () => {
     noTurn = true;
@@ -13920,7 +14012,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     if (c.textContent != t) c.textContent = t;
   };
   addEventListener("resize", () => setTimeout(tkFit, 120));
-  async function tkOpen(start, done) {
+  var tkOpen = async function(start, done) {
     if (TKO || !S) return;
     let m;
     try {
@@ -13976,7 +14068,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
       console.warn(e);
       back3();
     }
-  }
+  };
   const TKF = { pal: null, gr: null };
   {
     const face3 = (g, y, z, c) => {
@@ -14845,7 +14937,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     snd2("tap");
     F ? meetSheet2() : palSheet2();
   };
-  function rmbUp() {
+  var rmbUp = function() {
     const el = $("rmb");
     if (!el) return;
     const on = !!(F && F.joined), n = on ? F.peers.size : 0;
@@ -14853,7 +14945,7 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     const tx = on && n > 0 ? "가족방 " + (n + 1) : "가족방";
     if (sp && sp.textContent !== tx) sp.textContent = tx;
     el.classList.toggle("on", on);
-  }
+  };
   $("rmb").onclick = () => {
     snd2("tap");
     meetSheet2();
@@ -15284,7 +15376,7 @@ When I arrived, she had already left.|내가 도착했을 때 그녀는 이미 �
     delete VC1[k];
     throw e;
   }));
-  async function vPlay(L, n) {
+  var vPlay = async function(L, n) {
     const vox0 = vox, me = ++vq, t0 = performance.now();
     vsrc.forEach((q) => {
       try {
@@ -15317,7 +15409,7 @@ When I arrived, she had already left.|내가 도착했을 때 그녀는 이미 �
       P.lk = performance.now() + Math.min(3500, (t - ac.currentTime - 0.25) * 1e3);
       lkW = 0;
     }
-  }
+  };
   const MT = { start: ["01_start", 1.05, 3.77], ok1: ["02_ok1", 1.13, 3.56], ok2: ["03_ok2", 1.24, 3.05], ok3: ["04_ok3", 0.8, 3.2], streak: ["05_streak", 0.98, 3.77], retry1: ["06_retry1", 1.08, 3.41], retry2: ["07_retry2", 1.1, 3.12], listen: ["08_listen", 1.14, 2.76], coin: ["09_coin", 0.9, 3.41], finish: ["10_finish", 1.08, 4.35] };
   let mtE = 0, mtA = 0, mtP = 0, mtT = 0, mtQ = 0, mtS = 0, mtO = null, mtG = null, mtN = 0, mtC = 0, mtW = 0, mtR = 0, mtLs = "";
   const mtL = {}, MTB = {};
@@ -15624,7 +15716,7 @@ Thank you for flying with us.||저희 비행기를 타 주셔서 감사합니다
   }));
   let MYB = [];
   const lib0 = () => lds("readonly", (o) => o.getAll()).then((L) => MYB = L).catch(() => MYB = MYB);
-  async function addBook(f) {
+  var addBook = async function(f) {
     const say = (m) => toast2(m, 3500);
     if (f.size > 4e7) return say("파일이 너무 커요. 40MB보다 작은 책을 넣어 주세요");
     say("책을 여는 중이에요…");
@@ -15692,7 +15784,7 @@ Thank you for flying with us.||저희 비행기를 타 주셔서 감사합니다
       snd2("no");
       say(e == "drm" ? "잠금이 걸린 책이라 열 수 없어요. 그 책은 산 앱에서 읽어 주세요" : e == "empty" ? "글자를 찾지 못했어요. 그림으로만 된 책은 열 수 없어요" : e == "net" ? "인터넷 연결을 확인하고 다시 넣어 주세요" : "이 파일은 열 수 없어요. EPUB나 TXT 파일을 넣어 주세요");
     }
-  }
+  };
   const STARS = [["북두칠성", "국자 모양 일곱 별이에요. 북쪽 별을 찾게 도와줘요", "20,40 70,30 115,48 160,58 172,100 235,104 240,56 160,58"], ["카시오페이아자리", "영어 글자 더블유를 닮은 다섯 별이에요", "30,40 80,100 130,55 180,105 230,45"], ["오리온자리", "겨울 밤에 잘 보여요. 가운데 별 세 개가 허리띠예요", "60,20 95,68 60,120 95,68 125,66 155,64 200,120 155,64 190,18"], ["백조자리", "여름 밤에 날개를 편 백조예요", "130,10 130,60 40,50 130,60 225,48 130,60 130,125"]], TALE = [["꼬마 별의 심부름", "꼬마 별이 달님의 심부름으로 등불을 들고 길을 나섰어요. 그런데 숲에서 길 잃은 토끼를 만났지요.", "꼬마 별은 심부름이 늦어질까 걱정됐지만, 등불로 토끼네 집까지 길을 비춰 주었어요.", "늦게 돌아온 꼬마 별에게 달님이 말했어요. “네가 오늘 제일 밝았단다.” 남을 도와준 마음이 빛난 거예요."], ["신발을 가지런히 놓은 도깨비", "늘 신발을 휙휙 던져 놓던 도깨비가 있었어요. 어느 아침, 한 짝이 사라져 소풍에 늦을 뻔했지요.", "도깨비는 그날부터 집에 오면 신발을 나란히 놓았어요. 물통도 꺼내고, 알림장도 보았어요.", "다음 소풍날, 도깨비는 일등으로 도착했답니다. 작은 정리가 큰 시간을 선물해 준 거예요."]];
   let inSch = false, bellT = 25;
   const PER = [["국어", "국어"], ["수학", "수학"], ["영어", "영어"], ["과학·사회", "상식"], ["한자", "한자"], ["영어 말하기", "말"]];
@@ -15801,7 +15893,7 @@ Thank you for flying with us.||저희 비행기를 타 주셔서 감사합니다
     quizMenu2();
     $("tabs").children[1].click();
   }]]), 900);
-  async function copyT(c, box2, say) {
+  var copyT = async function(c, box2, say) {
     try {
       await navigator.clipboard.writeText(c);
       return say("복사했어요! 카톡 ‘나에게 보내기’에 붙여 넣어 두세요.");
@@ -15815,7 +15907,7 @@ Thank you for flying with us.||저희 비행기를 타 주셔서 감사합니다
     } catch {
     }
     say(ok ? "복사했어요! 카톡 ‘나에게 보내기’에 붙여 넣어 두세요." : "아래 칸의 글을 길게 눌러 모두 복사해 주세요.");
-  }
+  };
   let qz = 0;
   const fixJ = (t) => String(t).replace(/(\d)(을|를|은|는|이|가)(?=[ ,.]|$)/g, (m, d, j) => {
     const b = "013678".includes(d);

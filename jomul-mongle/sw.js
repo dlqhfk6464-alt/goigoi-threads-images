@@ -1,4 +1,4 @@
-/* 조물조물 몽글 v7 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v7
+/* 조물조물 몽글 v8 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v8
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
    - v4: 상·하단 시스템 바 안전 여백(갤럭시 상태바·3버튼 내비게이션) + 콤보 팝업 제거(빠사삭! ASMR만)
@@ -8,8 +8,11 @@
    - v6: '섞기' 5종(무지개·딸기 바나나·바다·민트초코·밤하늘 섞기) 목록에서 완전 삭제(환공포 제거), 왁뿌 11종·젤리·키캡·뽁뽁이·합치기·낱말·글자와 v4 사항은 그대로
    - v7: 왁스 깨짐 효과음을 보라님이 고른 두꺼운 다크초콜릿 "딱! 우지직"(CC0, 02_thick-dark-chocolate_twist-crumble)으로 교체
      — wax.mp3 팩(big 5·small 8·crumb 8·open 2 + 기존 젤리 squ 5, 총 11.9초)만 새로 구움. 그 밖의 기능·소리는 v6 그대로
+   - v8: v1(47bfbd3)에 있던 왁뿌볼 질문·답 보물 카드 142장 + 3박자 파닉스를 되살림 — 하단 탭에 '질문·답'(❓)·'파닉스'(🔤) 두 칸 추가(탭 9칸 한 줄),
+     왁뿌를 다 깨면 그 자리에서 질문·답 보물 카드가 한 장 뜨고(🥚 새 왁뿌), 파닉스는 Letter→Sound→Word 3박자(0.32초/0.30초 리듬 간격) 뒤 소리가 끝나야 '다음'이 열림.
+     소리는 Worker /tts(coral)을 메모리에 받아 앞뒤 무음을 잘라 재생(다시 듣기는 캐시 재사용) — 외부 /tts 요청은 서비스워커가 캐시하지 않음. 섞기 5종 삭제·딱! 우지직 wax.mp3·그 밖의 기능은 v7 그대로
    - 다른 폴더(mongle-town-live 등)·외부 요청은 건드리지 않음(캐시 안 함) */
-const CACHE = 'jomul-mongle-v7';
+const CACHE = 'jomul-mongle-v8';
 const SCOPE = new URL('./', self.location).href;
 const CORE = [
   './', './index.html', './manifest.json',

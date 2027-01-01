@@ -574,6 +574,14 @@ html.land #tabs button{font-size:14px;padding:4px 9px;min-height:32px}
 html.land .v79sqc{max-width:420px;padding:12px 14px 12px}
 html.land .v79sqc .q{font-size:17px;padding:7px 12px}
 html.land .v79sqc .opt{min-height:42px;padding:6px 12px;font-size:17px}
+</style><style id="sportscss">
+/* v7.13 거실운동회 '운동회 문' 포탈: 더보기 메뉴의 🏃 운동회 문 단추 + 문(iframe) + 메달 축하 토스트 */
+#menu #mSport{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:4px 10px;font-size:18px;font-weight:800;line-height:1.1;background:#ffd84a;color:#5a2a00;box-shadow:inset 0 0 0 3px #f0452f;border-radius:14px}
+#menu #mSport span{font-size:22px;line-height:1}
+html.land #menu #mSport{grid-column:span 4;height:66px}
+#sportsDoor{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#fff;display:block}
+#sportsToast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:100000;width:max-content;max-width:calc(100vw - 24px);background:#fff7e6;color:#2b1a3f;border:3px solid #ffb52e;border-radius:20px;padding:10px 18px;font-weight:800;font-size:17px;line-height:1.3;text-align:center;box-shadow:0 6px 0 rgba(74,47,79,.18),0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;word-break:keep-all}
+#sportsToast.on{opacity:1;transform:translate(-50%,0)}
 </style></head><body>
 
 <div id="app">
@@ -662,7 +670,7 @@ html:not(.land) #bmap{flex-direction:column}html:not(.land) #bpic{width:min(calc
  <button id="quest"></button><button id="svb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></svg>저장</button>
  <div id="mark" hidden><i></i><span></span></div>
  <div id="side"><button id="mQuiz" class="ic"><span style="background:#ffb52e"><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 6.200C8.700 4.400 5.300 3.800 2 4v14.500c3.300-.2 6.700.4 9 2.200zM13 6.200c2.300-1.800 5.700-2.400 9-2.200v14.500c-3.300-.2-6.700.4-9 2.200z"/></svg></span>공부<em id="mQb">0/5</em></button><button id="sgo" hidden>👆 공부는 여기!</button><button id="mLook" class="ic"><span style="background:#ff6f9f"><svg viewBox="0 0 24 24" fill="#fff"><path d="m8 2-7 5 3 5 2-1v11h12V11l2 1 3-5-7-5a4 4 0 0 1-8 0z"/></svg></span>꾸미기</button><button id="mPet" class="ic"><span style="background:#b58a5f"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5.500" cy="10" r="2.500"/><circle cx="10" cy="5.500" r="2.600"/><circle cx="15" cy="5.500" r="2.600"/><circle cx="19" cy="10" r="2.500"/><path d="M12.200 10.500c-3.500 0-6.700 4-6.700 7 0 4 4 3 6.700 3s6.700 1 6.700-3c0-3-3.200-7-6.700-7z"/></svg></span>펫</button><button id="mEat" class="ic"><span style="background:#ff8b5a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 12c0-3 4-5 9-5s9 2 9 5v2c-1.500 1.500-3 1.500-4.500 0-1.500 1.500-3 1.500-4.500 0-1.500 1.500-3 1.500-4.500 0C6 15.500 4.500 15.500 3 14zM3 17c1.500 1 3 .800 4.500-.300 1.500 1.100 3 1.100 4.500 0 1.500 1.100 3 1.100 4.500 0 1.500 1.100 3 1.300 4.500.300V21H3z"/><circle cx="12" cy="4" r="2.200"/></svg></span>먹기</button><button id="mBag" class="ic"><span style="background:#4fa8dd"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 7a4 4 0 0 1 8 0h3l2 14H3L5 7zm2 0h4a2 2 0 0 0-4 0z"/></svg></span>가방</button><button id="mPhone" class="ic"><span style="background:#8a7a9c"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2.600"/><circle cx="12" cy="12" r="2.600"/><circle cx="19" cy="12" r="2.600"/></svg></span>더보기</button></div>
- <div id="menu" hidden><button id="mPal"><svg viewBox="0 0 24 24" fill="#ff8b4a"><circle cx="8" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 21c0-9 14-9 14 0zM16.500 21c0-3-.800-5-2-6.400 4-1.600 8.500 1 8.500 6.400z"/></svg>친구</button><button id="mQst"><svg viewBox="0 0 24 24" fill="#ffb52e"><path d="M5 2h14v20l-7-4-7 4z"/></svg>퀘스트</button><button id="mCar"><svg viewBox="0 0 24 24" fill="#ff6b5e"><path d="M5 10 7 5h10l2 5 2 1v6h-2a2.500 2.500 0 0 1-5 0h-4a2.500 2.500 0 0 1-5 0H3v-6zm2.500 0H11V6.500H8.500zm5.500 0h3.500L15.500 6.500H13z"/></svg>차고</button><button id="map"><svg viewBox="0 0 24 24" fill="#ff5f86"><path d="M12 1.500a7.500 7.500 0 0 1 7.500 7.500c0 5.500-7.500 13.500-7.500 13.500S4.500 14.500 4.500 9A7.500 7.500 0 0 1 12 1.500zm0 4.700A2.800 2.800 0 1 0 12 11.800 2.800 2.800 0 0 0 12 6.200z"/></svg>놀러 가기</button><button id="mDex"><svg viewBox="0 0 24 24" fill="#2fc4a7"><path d="M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>도감</button><button id="mSet"><svg viewBox="0 0 24 24" fill="#8a7390"><path d="M4 5h16v3H4zm0 6h16v3H4zm0 6h16v3H4z"/></svg>설정</button></div>
+ <div id="menu" hidden><button id="mPal"><svg viewBox="0 0 24 24" fill="#ff8b4a"><circle cx="8" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 21c0-9 14-9 14 0zM16.500 21c0-3-.800-5-2-6.400 4-1.600 8.500 1 8.500 6.400z"/></svg>친구</button><button id="mQst"><svg viewBox="0 0 24 24" fill="#ffb52e"><path d="M5 2h14v20l-7-4-7 4z"/></svg>퀘스트</button><button id="mCar"><svg viewBox="0 0 24 24" fill="#ff6b5e"><path d="M5 10 7 5h10l2 5 2 1v6h-2a2.500 2.500 0 0 1-5 0h-4a2.500 2.500 0 0 1-5 0H3v-6zm2.500 0H11V6.500H8.500zm5.500 0h3.500L15.500 6.500H13z"/></svg>차고</button><button id="map"><svg viewBox="0 0 24 24" fill="#ff5f86"><path d="M12 1.500a7.500 7.500 0 0 1 7.500 7.500c0 5.500-7.500 13.500-7.500 13.500S4.500 14.500 4.500 9A7.500 7.500 0 0 1 12 1.500zm0 4.700A2.800 2.800 0 1 0 12 11.800 2.800 2.800 0 0 0 12 6.200z"/></svg>놀러 가기</button><button id="mDex"><svg viewBox="0 0 24 24" fill="#2fc4a7"><path d="M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>도감</button><button id="mSet"><svg viewBox="0 0 24 24" fill="#8a7390"><path d="M4 5h16v3H4zm0 6h16v3H4zm0 6h16v3H4z"/></svg>설정</button><button id="mSport" type="button" aria-label="운동회 문 열기"><span aria-hidden="true">🏃</span>운동회 문</button></div>
  <div id="wbb" hidden></div><div id="toast" role="status"></div>
  <button class="big" id="back" hidden>우리 마을로 돌아가기</button>
  <div id="mash" hidden><span>지금! PULL! 🎣</span><i><b></b></i></div>
@@ -936,6 +944,9 @@ window.AI_PROXY_URL = AI_PROXY_URL;
 </script>
 <script>
 {
+  /* v7.13 iPhone Safari 핫픽스: WebKit 에서는 이 블록 안의 const $ 가 v7dom() 같은 함수에서 보이지 않아
+     "ReferenceError: Can't find variable: $" 가 난다. 전역 window.$ 를 맨 먼저 보장해 둔다. */
+  if (typeof window.$ !== "function") window.$ = function (id) { return document.getElementById(id); };
   /* v7.4 Safari TDZ 핫픽스: 아래 let/const(P·LANM·PAL·lanT)는 초기화 전에 3초 저장 타이머(save2→lanSave2)가 먼저 불려
      iPhone Safari에서 "ReferenceError: Cannot access uninitialized variable."가 나므로, 최상단 var로 미리 선언해 둔다. */
   var LANM = false, PAL = null, lanT = 0, P = null;
@@ -2516,7 +2527,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
         mst.gain.value = mute ? 0 : 0.6;
         fxLoad2();
       }
-      if (ac.state == "suspended") ac.resume();
+      if (ac.state == "suspended" && !window.__SPORTS_OPEN) ac.resume();
     } catch {
     }
   }, fxLoad2 = function() {
@@ -4313,7 +4324,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
       got = [];
     }, cone2 = (a) => '<div class="ice">' + a.slice().reverse().map((i) => '<i style="background:' + FL[i][1] + '"></i>').join("") + "<b></b></div>", b = $("body");
     nw();
-    const who = () => pick(["하린", "유나", "도윤", "모찌", "두부"]);
+    const who = () => pick(["윤지", "유나", "도윤", "모찌", "두부"]);
     let w = who();
     const live = () => !$("sheet").hidden && $("iceb");
     const dr = () => {
@@ -12436,7 +12447,8 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     if (P.ride && R() < 0.06) part2(P.x + (R() - 0.5) * 0.6, P.y + 0.5 + R() * 1.1, P.z + (R() - 0.5) * 0.6, (R() - 0.5) * 0.5, 0.35, (R() - 0.5) * 0.5, pick(["#ffd3e0", "#ffffff", "#fff0b0"]), 1, 0.6);
   }, frame2 = function(ms) {
     requestAnimationFrame(frame2);
-    if (TKO) return;
+    if (TKO || window.__SPORTS_OPEN) return; /* v7.13: 운동회 문(iframe)이 열려 있는 동안 타운 루프를 멈춤 */
+    window.__mgFrames = (window.__mgFrames || 0) + 1;
     const t = ms / 1e3, dt = Math.min(0.05, t - last || 0.016);
     quality2(t - last);
     last = now = t;
@@ -15482,15 +15494,39 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   let stN = 0;
   let bgS = null, bgG = null, bgW = 0, bgN = "";
   const bgWant = () => S && S.mu == 2 ? "" : (typeof v7HomeMode === "function" && v7HomeMode()) ? "bgm_calm.mp3" : S && S.mu == 1 ? isNight() ? "bgm_calm.mp3" : "bgm_healing.mp3" : "bgm.mp3";
-  const bgV = () => !S || TKO || LSN || DN || document.hidden ? 0 : performance.now() < spE ? 0.22 : 0.62;
+  const bgV = () => !S || TKO || LSN || DN || document.hidden || window.__SPORTS_OPEN ? 0 : performance.now() < spE ? 0.22 : 0.62;
   let spE = 0;
   setInterval(() => {
-    if (ac && S && !document.hidden) bgm2();
+    if (ac && S && !document.hidden && !window.__SPORTS_OPEN) bgm2();
     if (bgG && ac) bgG.gain.setTargetAtTime(bgV(), ac.currentTime, 0.5);
   }, 400);
   document.addEventListener("visibilitychange", () => {
-    if (ac) document.hidden ? ac.suspend && ac.suspend() : ac.resume();
+    if (ac) document.hidden ? ac.suspend && ac.suspend() : (!window.__SPORTS_OPEN && ac.resume());
   });
+  /* v7.13 운동회 문: 문이 열려 있는 동안 타운 소리(배경음악·효과음·음성)를 멈추고, 문을 닫으면 이어서 재생.
+     window.__SPORTS_OPEN 이 켜져 있으면 frame2(그리기 루프)와 bgV(배경음악 볼륨)도 0 으로 쉬어요. */
+  window.__SPORTS_OPEN = false;
+  window.__mgSportsHold = function(on) {
+    on = !!on;
+    window.__SPORTS_OPEN = on;
+    try {
+      if (on) {
+        try { if (window.aiSpeakStop) window.aiSpeakStop(); } catch (e) {}
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        try { const v = window.__MGV7 && window.__MGV7.raw && window.__MGV7.raw(); if (v && v.au) for (const k in v.au) { try { v.au[k].pause(); } catch (e) {} } } catch (e) {}
+        if (ac && ac.suspend && ac.state === "running") {
+          window.__mgHoldInfo = { on: on, ac: ac.state };
+          ac.suspend().then(function() { window.__mgHoldInfo = { on: on, ac: ac.state }; }).catch(function() { window.__mgHoldInfo = { on: on, ac: ac.state, err: 1 }; });
+        } else window.__mgHoldInfo = { on: on, ac: ac ? ac.state : "none" };
+      } else {
+        var pr = (ac && ac.resume && ac.state === "suspended" && !document.hidden) ? ac.resume() : null;
+        if (pr && pr.then) pr.then(function() { window.__mgHoldInfo = { on: on, ac: ac.state }; }).catch(function() { window.__mgHoldInfo = { on: on, ac: ac.state, err: 1 }; });
+        else window.__mgHoldInfo = { on: on, ac: ac ? ac.state : "none" };
+        if (ac && S && !document.hidden) bgm2();
+      }
+    } catch (e) {}
+    return on;
+  };
   let S = null, slot = 0;
   const K = (i) => "monggle-" + i;
   const load = (i) => {
@@ -15538,7 +15574,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   const RQ = [["quiz", 3, "몬스터 세 마리 배불리기", 30], ["cafe", 1, "친구랑 카페 가기", 10], ["feed", 2, "펫에게 간식 두 번 주기", 10], ["fish", 3, "물고기 3마리 낚기", 10], ["bug", 4, "벌레 4마리 잡기", 10], ["crop", 4, "농작물 4개 거두기", 10], ["tower", 1, "구름 타워 꼭대기 오르기", 10], ["gift", 2, "친구에게 선물 두 번 주기", 10], ["quiz", 2, "몬스터 두 마리 배불리기", 20]];
   const chap = () => S.q >= QS.length ? "매일 할 일" : CH.filter((c) => c[1] <= S.q).pop()[0];
   const curQ = () => S.q < QS.length ? QS[S.q] : RQ[S.rq ?? (S.rq = R() * RQ.length | 0)];
-  const HINT = { eat: "가방을 열고 과일의 먹기를 눌러요.", bedt: "우리 집 침대 옆에서 침대에 눕기를 눌러요.", gift: "친구에게 말을 걸고 선물 주기를 눌러요. 과일이면 충분해요.", cafe: "친구를 초대해서 같이 다닐 때 카페 가자를 눌러 보세요.", drive: "더보기를 누르고 차고를 골라요. 킥보드가 제일 싸요.", job: "더보기를 누르고 알바를 골라요.", feed: "펫 옆에 가만히 서면 펫 돌보기 버튼이 나와요.", quiz: "위쪽 공부를 눌러요. 퀴즈를 맞히면 코인이 나와요.", shop: "오른쪽 위 꾸미기에서 마음에 드는 걸 눌러 입어 보고 사요.", talk: "분수대 옆에 모찌와 하린이가 있어요. 친구를 톡 누르면 돼요.", fruit: "과일 달린 나무를 톡 눌러요.", fish: "바닷가 모래밭이나 부두 끝으로 가 보세요.", place: "오른쪽 아래 짓기 버튼을 눌러요.", bug: "날아다니는 나비를 톡 눌러요.", plant: "오른쪽 아래 길을 따라가면 갈색 텃밭이 있어요.", flag: "무지개 기둥이 구름 타워예요. 구름을 밟으면 글자가 나와요!", pet: "오른쪽 위 펫을 눌러 골라요. 돈을 꽤 모아야 해요.", crop: "당근이 제일 빨리 자라요. 물을 주면 두 배 빨라요.", block: "짓기의 블록 칸에서 골라요. 블록 위에 블록도 올라가요.", tower: "구름을 밟을 때마다 한자나 영어가 나와요. 떨어져도 깃발로 돌아갈 수 있어요.", ride: "돌고 있는 놀이기구 옆으로 가면 타기 버튼이 나와요. 공짜예요!", invite: "친구에게 말을 걸고 선물을 주면 친해져요. 친한 정도 2부터 초대할 수 있어요.", firework: "폭죽 발사대는 짓기의 마당 칸에 있어요.", shell: "모래밭에 조개가 반짝여요." };
+  const HINT = { eat: "가방을 열고 과일의 먹기를 눌러요.", bedt: "우리 집 침대 옆에서 침대에 눕기를 눌러요.", gift: "친구에게 말을 걸고 선물 주기를 눌러요. 과일이면 충분해요.", cafe: "친구를 초대해서 같이 다닐 때 카페 가자를 눌러 보세요.", drive: "더보기를 누르고 차고를 골라요. 킥보드가 제일 싸요.", job: "더보기를 누르고 알바를 골라요.", feed: "펫 옆에 가만히 서면 펫 돌보기 버튼이 나와요.", quiz: "위쪽 공부를 눌러요. 퀴즈를 맞히면 코인이 나와요.", shop: "오른쪽 위 꾸미기에서 마음에 드는 걸 눌러 입어 보고 사요.", talk: "분수대 옆에 모찌와 윤지가 있어요. 친구를 톡 누르면 돼요.", fruit: "과일 달린 나무를 톡 눌러요.", fish: "바닷가 모래밭이나 부두 끝으로 가 보세요.", place: "오른쪽 아래 짓기 버튼을 눌러요.", bug: "날아다니는 나비를 톡 눌러요.", plant: "오른쪽 아래 길을 따라가면 갈색 텃밭이 있어요.", flag: "무지개 기둥이 구름 타워예요. 구름을 밟으면 글자가 나와요!", pet: "오른쪽 위 펫을 눌러 골라요. 돈을 꽤 모아야 해요.", crop: "당근이 제일 빨리 자라요. 물을 주면 두 배 빨라요.", block: "짓기의 블록 칸에서 골라요. 블록 위에 블록도 올라가요.", tower: "구름을 밟을 때마다 한자나 영어가 나와요. 떨어져도 깃발로 돌아갈 수 있어요.", ride: "돌고 있는 놀이기구 옆으로 가면 타기 버튼이 나와요. 공짜예요!", invite: "친구에게 말을 걸고 선물을 주면 친해져요. 친한 정도 2부터 초대할 수 있어요.", firework: "폭죽 발사대는 짓기의 마당 칸에 있어요.", shell: "모래밭에 조개가 반짝여요." };
   let tt;
   P = { x: 0, y: 0, z: 5, vy: 0, ry: 0, g: null, on: true, ph: 0, spd: 0, buff: 0, glide: false, ride: null, fish: null };
   const umb = new T.Group();
@@ -15580,7 +15616,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   ];
   const npcs = [
     ["mochi", "모찌", "mochi", -3.6, 3.2, 0.4, ["놀이공원에 온 걸 환영해! 관람차는 언제든 공짜야.", "구름 타워 꼭대기에서 낙하산 타 봤어? 나 세 번 탔잖아.", "귀 사이로 바람이 솔솔 들어와서 간지러워.", "집 안에 들어가면 지붕이 뿅 사라져. 마법이야!"]],
-    ["harin", "하린", hum({ ht: 3, bd: 1, fb: 1, es: 4, hs: 3, hc: 1, ec: 3, top: 2, tc: 0, bc: 0, hat: 0, pin: 1, sh: 2, shc: 2 }), 4.6, 4.4, -0.7, ["오늘 하늘 색 봤어? 이런 날은 관람차지.", "학교 끝나고 매일 여기 와. 새소리가 좋아서.", "벚꽃 나무 옆에 그네 놓으면 진짜 예쁠걸?", "나 너희 집 구경해 보고 싶어."]],
+    ["harin", "윤지", hum({ ht: 3, bd: 1, fb: 1, es: 4, hs: 3, hc: 1, ec: 3, top: 2, tc: 0, bc: 0, hat: 0, pin: 1, sh: 2, shc: 2 }), 4.6, 4.4, -0.7, ["오늘 하늘 색 봤어? 이런 날은 관람차지.", "학교 끝나고 매일 여기 와. 새소리가 좋아서.", "벚꽃 나무 옆에 그네 놓으면 진짜 예쁠걸?", "나 너희 집 구경해 보고 싶어."]],
     ["yuna", "유나", hum({ ht: 2, bd: 2, es: 1, hs: 8, hc: 14, ec: 3, lp: 2, top: 10, tc: 1, bt: 7, bc: 4, hat: 0, pin: 3, sh: 1, shc: 1 }), 16.6, 7.5, -0.6, ["당근은 물 주면 두 배로 빨리 커.", "별수박 먹어 봤어? 입안에서 별이 터져.", "사실 텃밭 당근 하나 내가 먹었어. 미안.", "꾸미기 좋아해? 나는 하루에 머리 세 번 바꿔."]],
     ["doyun", "도윤", hum({ ht: 3, fb: 2, es: 3, hs: 6, hc: 15, ec: 2, lp: 3, top: 9, tc: 2, bt: 4, bc: 7, hat: 4, sh: 1, shc: 1 }), 1.2, 45, 2.8, ["밤에만 나오는 물고기가 있대. 달빛처럼 하얗대.", "황금 고래? 나 진짜 봤어. 아무도 안 믿어.", "낚시는 기다림이라던데 난 그냥 막 눌러.", "파도 소리 들으면서 멍 때리는 중이야."]],
     ["dubu", "두부", "dubu", 10.4, -4.6, -0.5, ["회전목마 타 볼래? 줄 없어! 나밖에 없거든.", "호박이 나보다 무거워. 다이어트는 내일부터.", "밤에 폭죽 쏘면 여기서 제일 잘 보여."]],
@@ -20422,6 +20458,8 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
 
   /* ---------------- 모달 + 뿅! 팝업 + 3D 별 팝 ---------------- */
   function v7dom() {
+    /* v7.13 iPhone Safari 핫픽스: 블록의 const $ 가 WebKit 에서 보이지 않아도 되도록 전역 window.$ 를 쓴다 */
+    var $ = (typeof window.$ === "function") ? window.$ : function (id) { return document.getElementById(id); };
     if (!$("v7md")) {
       const e = document.createElement("div");
       e.id = "v7md"; e.hidden = true;
@@ -26717,5 +26755,105 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
 
 
 
+<script id="sportsscript">
+/* v7.13 — 거실운동회 '운동회 문' 포탈 (몽글몽글타운)
+   - 문을 열 때만 sports/index.html 을 iframe 으로 불러옵니다. (평소 타운·sw precache 와 무관, 닫으면 iframe 삭제 → 카메라 즉시 종료)
+   - 열려 있는 동안 타운 그리기 루프·배경음악·소리를 멈추고(window.__mgSportsHold), 닫으면 다시 이어요.
+   - 저장: 운동회는 gs_ 접두사 키에만 저장하므로 타운 기록(monggle-*)·친구 코드는 건드리지 않습니다.
+   - e.data.sports === 'end' 는 메달·신기록 축하 토스트만 띄우고 타운 코인은 절대 주지 않습니다. */
+(function () {
+  var box = null, gameNames = {}, pending = null, toastTimer = 0;
+  var st = window.__SPORTS_STATE = { open: false, ready: false, opens: 0, closes: 0, readyCount: 0, games: 0, ends: [], hold: null, lastClose: null };
+  window.__SPORTS_RESULTS = [];
+
+  function toastEl() {
+    var t = document.getElementById('sportsToast');
+    if (!t) { t = document.createElement('div'); t.id = 'sportsToast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+    return t;
+  }
+  function showToast(text, ms) {
+    try {
+      var t = toastEl();
+      t.textContent = text;
+      t.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('on'); }, ms || 2800);
+    } catch (e) {}
+  }
+  window.__sportsToast = showToast;
+
+  function medalText(m) {
+    var name = gameNames[m.game] || m.game || '운동회';
+    var score = m.score != null ? (' ' + m.score + '점') : '';
+    if (m.best) return '🏅 신기록! ' + name + score;
+    return '🏅 ' + name + score + '! 잘했어요';
+  }
+
+  function openSports(gameId) {
+    if (box) return false;
+    try { var menu = document.getElementById('menu'); if (menu) menu.hidden = true; } catch (e) {}
+    pending = gameId || null;
+    st.open = true; st.ready = false; st.opens++; st.games = 0; st.hold = null;
+    try { if (typeof window.__mgSportsHold === 'function') { st.hold = window.__mgSportsHold(true); } } catch (e) { st.hold = 'err:' + e; }
+    window.__SPORTS_OPEN = true;
+    var f = document.createElement('iframe');
+    f.id = 'sportsDoor';
+    f.title = '우당탕 거실 운동회';
+    f.src = './sports/index.html';
+    f.allow = 'camera; microphone; autoplay; fullscreen; screen-wake-lock; accelerometer; gyroscope';
+    f.setAttribute('allowfullscreen', '');
+    f._game = pending;
+    box = f;
+    document.body.appendChild(f);
+    return true;
+  }
+  window.openSports = openSports;
+
+  function closeSports() {
+    if (!box) return false;
+    var f = box; box = null;
+    try { f.remove(); } catch (e) {}
+    st.open = false; st.closes++; st.hold = null;
+    window.__SPORTS_OPEN = false;
+    try { if (typeof window.__mgSportsHold === 'function') { st.hold = window.__mgSportsHold(false); } } catch (e) { st.hold = 'err:' + e; }
+    return true;
+  }
+  window.closeSports = closeSports;
+
+  addEventListener('message', function (e) {
+    if (!box || e.source !== box.contentWindow || !e.data || !e.data.sports) return;
+    var m = e.data;
+    if (m.sports === 'ready') {
+      if (Object.prototype.toString.call(m.games) === '[object Array]') {
+        gameNames = {};
+        for (var i = 0; i < m.games.length; i++) gameNames[m.games[i].id] = m.games[i].name;
+        st.games = m.games.length;
+      }
+      st.ready = true; st.readyCount++;
+      if (box._game) { try { box.contentWindow.postMessage({ sportsSet: { game: box._game } }, '*'); } catch (err) {} box._game = null; }
+      return;
+    }
+    if (m.sports === 'end') {
+      var rec = { game: m.game, name: gameNames[m.game] || m.game || '', score: m.score, best: !!m.best, players: m.players || [] };
+      st.ends.push(rec);
+      window.__SPORTS_RESULTS.push(m);
+      showToast(medalText(m), 3000);   /* 메달·신기록 축하만! 타운 코인(S.coins)은 건드리지 않음 */
+      return;
+    }
+    if (m.sports === 'close') {
+      closeSports();
+      st.lastClose = Date.now();
+      return;
+    }
+  });
+
+  var btn = document.getElementById('mSport');
+  if (btn) btn.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    try { var menu = document.getElementById('menu'); if (menu) menu.hidden = true; } catch (e) {}
+    openSports();
+  });
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})})}</script>
 </body></html>

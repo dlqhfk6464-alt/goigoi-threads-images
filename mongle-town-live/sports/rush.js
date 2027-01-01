@@ -1,0 +1,21 @@
+// 팔로 하는 빨리빨리 게임: 가운데 카드에 나온 것과 같은 것이 있는 쪽으로 팔을 쭉!
+import {T,Lam,put,rbox,plain,text3} from './world.js';
+import {G} from './park.js';
+import {arrowG} from './dance.js';
+const R=Math.random,PI=Math.PI,lerp=T.MathUtils.lerp,COL=[0xff4fa3,0x35c0ff,0xffc21e,0x4fd05a],ROT=[PI/2,PI,0,-PI/2],mix=a=>a.map(x=>[R(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+// items: [{n,m(),icon()}], pos: 네 방향 자리, card: 카드 자리, give: 카드의 것을 그쪽으로 던짐, to(i): 담길 곳
+export function rush(st,e,o){const g=new T.Group();g.visible=false;st.add(g);const N=o.n||1,D=o.dirs||[0,2,3];
+  const slot=[0,1,2,3].map(k=>{const q=new T.Group();q.position.set(...o.pos[k]);g.add(q);q.r=put(q,'c',Lam({color:0xffffff}),[0,-.85,0],[1.05,.08,1.05]);q.a=put(q,arrowG,Lam({color:COL[k],emissive:COL[k],emissiveIntensity:.5}),[0,-1.35,.6],.62,[0,0,ROT[k]]);q.w=0;return q});
+  const it=o.items.map(x=>{const a=new T.Group();a.f=x.m();a.add(a.f);a.visible=false;g.add(a);const c=new T.Group();c.f=(x.icon||x.m)();c.f.scale.setScalar(.72);c.f.position.set(-1.15,0,.35);c.add(c.f);const l=plain(x.n,.62,{fill:'#2b1a3f',bg:null,w:900,...(o.lab||{})});l.scale.setScalar(Math.min(1,2/(l.w||2)));l.position.set(.75,0,.3);c.add(l);c.visible=false;return{n:x.n,a,c}});
+  const card=new T.Group();card.position.set(...o.card);g.add(card);put(card,rbox(4.3,1.5,.16,.3),0xffffff,[0,0,0]);put(card,rbox(4.5,1.7,.1,.34),o.col||0xff7a3a,[0,0,-.08]);for(const x of it)card.add(x.c);
+  const fly=[];let tgt=-1,dir=-1,last=-1,done=[],wait=0,pt=0,lk=0,bag=[],X={ok:Array(N).fill(0),miss:0,cb:0,mx:0,total:0};
+  const next=()=>{for(const x of it){x.c.visible=false;if(!x.fl)x.a.visible=false}const free=it.map((_,i)=>i).filter(i=>!it[i].fl);if(!bag.length)bag=mix(it.map((_,i)=>i));let q=bag.findIndex(i=>free.includes(i)&&i!==tgt);if(q<0)q=0;tgt=bag.splice(q,1)[0];const ds=X.total>=(o.full??99)?[0,1,2,3]:D;do dir=ds[R()*ds.length|0];while(dir===last);last=dir;
+    const rest=mix(free.filter(i=>i!==tgt));slot.forEach((s,k)=>{s.visible=ds.includes(k);s.w=0;s.i=-1;if(!s.visible)return;s.i=k===dir?tgt:rest.pop()??-1;const x=it[s.i];if(!x)return;x.a.visible=true;x.a.position.copy(s.position);x.a.scale.setScalar(.3);x.a.rotation.set(0,0,0)});it[tgt].c.visible=true;card.p=1;done=Array(N).fill(false);wait=0;pt=0;lk=.14;o.next?.(it[tgt].n)};
+  X.start=()=>{g.visible=true;next()};X.stop=()=>{g.visible=false;for(const f of fly.splice(0))g.remove(f.m)};X.dir=()=>dir;X.on=()=>g.visible;
+  X.tick=(dt,t,evs)=>{if(!g.visible)return;pt+=dt;lk-=dt;card.p=Math.max(0,(card.p||0)-dt*5);card.scale.setScalar(1+card.p*.18);
+    if(tgt>=0){evs.forEach((ev,i)=>{for(const k of ev){const s=slot[k];if(!s.visible||done[i])continue;if(k===dir){done[i]=true;X.ok[i]++;if(!wait){wait=.001;X.total++;X.cb++;X.mx=Math.max(X.mx,X.cb);e.snd('coin');const x=it[tgt];x.fl=1;if(o.give){const m=(o.items[tgt].icon||o.items[tgt].m)();m.position.copy(card.position);m.scale.setScalar(.8);g.add(m);fly.push({m,a:card.position.clone(),b:s.position.clone().add(new T.Vector3(0,.2,.4)),u:0,x,k:tgt})}else{fly.push({m:x.a,own:1,a:s.position.clone(),b:new T.Vector3(...o.to(i)),u:0,x,k:tgt})}if(X.cb%5===0)e.say(X.cb+'연속!')}s.w=-1;o.hit?.(i,it[tgt].n)}
+        else if(lk<0&&!wait){s.w=.4;X.miss++;X.cb=0;e.snd('tick');const x=it[s.i];if(x)e.say('그건 '+x.n+'!')}}});
+      if(wait){wait+=dt;if(done.every(Boolean)&&wait>.16||wait>.75)next()}}
+    slot.forEach((s,k)=>{s.w=s.w>0?Math.max(0,s.w-dt):Math.min(0,s.w+dt*4);const h=k===dir&&pt>(o.hint||2.4)?.5+Math.sin(t*12)*.5:0;s.a.scale.setScalar(.62*(1+h*.45-Math.min(0,s.w)*.6));s.a.material.emissiveIntensity=.5+h-Math.min(0,s.w);const x=it[s.i];if(x&&!x.fl&&s.visible){x.a.scale.setScalar(lerp(x.a.scale.x,o.sc||.95,Math.min(1,dt*16)));x.a.rotation.y=o.give?0:Math.sin(t*2+k)*.4;x.a.position.x=s.position.x+(s.w>0?Math.sin(t*50)*.14:0);x.a.position.y=s.position.y+Math.abs(Math.sin(t*4+k))*.1}});
+    for(let i=fly.length;i--;){const f=fly[i];f.u=Math.min(1,f.u+dt*3.4);f.m.position.lerpVectors(f.a,f.b,f.u);f.m.position.y+=Math.sin(f.u*PI)*1.2;f.m.rotation.y+=dt*14;if(f.own)f.m.scale.setScalar(lerp(o.sc||.95,.5,f.u));if(f.u>=1){f.x.fl=0;if(f.own)f.m.visible=slot.some(s=>s.visible&&it[s.i]===f.x);else g.remove(f.m);o.land?.(it[f.k].n,f.k);fly.splice(i,1)}}};
+  return X}

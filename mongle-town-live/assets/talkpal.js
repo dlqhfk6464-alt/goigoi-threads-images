@@ -131,10 +131,44 @@ export function makeClips(base,ac){let map=null,buf=null,buf2=null,src=null,end=
   const stop=()=>{try{src?.stop()}catch{}src=null;end?.()};
   return{ready:ld,plan,stop,get on(){return!!buf},async say(who,t,lv){await ld;const P=plan(who,t);if(!P.length)return false;if(ac.state!=='running')try{await Promise.race([ac.resume(),new Promise(o=>setTimeout(o,400))])}catch{}if(ac.state!=='running')return false;let dead=false;for(const k of P){const[a,n,z]=map[who][k];let b;try{b=await ac.decodeAudioData((z?buf2:buf).slice(a,a+n))}catch{continue}if(dead)break;await new Promise(o=>{end=()=>{dead=true;o()};src=ac.createBufferSource();src.buffer=b;const an=ac.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ac.destination);lv?.(an);src.onended=()=>o();src.start()});lv?.(null)}src=end=null;return true}}}
 let HUSH=null;const hush=()=>{HUSH?.();try{CT?.stop()}catch{}try{window.Voice?.stop?.()}catch{}try{speechSynthesis.cancel()}catch{}};
-function makeEar(){let bad=false,stop=()=>{};const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  return{get ok(){return!bad&&(!!window.Ear?.ready?.()||!!SR)},stop:()=>stop(),listen:(part,lang='ko-KR')=>new Promise(res=>{let done=0,got='';const fin=(t,e)=>{if(done)return;done=1;clearTimeout(to);stop=()=>{};if(e==='no')bad=true;res({t:t||'',e})},to=setTimeout(()=>{const g=got;stop();fin(g)},12000);
-    if(window.Ear?.ready?.()){const old=window.earEv;const back=()=>{window.earEv=old};window.earEv=(k,x)=>{if(k==='err'){back();fin('',[9,12,13].includes(+x)?'no':'')}else{if(x)part(got=first(x));if(k!=='part'){back();fin(got)}}};stop=()=>{back();try{Ear.stop()}catch{}fin('')};try{Ear.start(lang)}catch{back();fin('','no')}return}
-    try{const r=new SR();r.lang=lang;r.interimResults=true;r.onresult=e=>{got=Array.from(e.results,q=>q[0].transcript).join(' ').trim();part(got);if(e.results[e.results.length-1].isFinal){try{r.stop()}catch{}fin(got)}};r.onerror=e=>fin('',/not-allowed|audio-capture|service/.test(e.error)?'no':'');r.onend=()=>fin(got);stop=()=>{try{r.abort()}catch{}fin('')};r.start()}catch{fin('','no')}})}}
+function makeEar(){
+  /* v7.7 — 🎤 는 먼저 MediaRecorder로 최대 5초 녹음(재탭 종료) → Worker /stt(Whisper, 한·영·혼합 자동)로 글자로.
+     MediaRecorder 미지원·마이크 거절·실패 시에만 기존 음성인식(Ear 앱 브리지 / SpeechRecognition)으로 폴백. */
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const canRec=()=>{try{return !!(window.MGAI&&MGAI.canRec&&MGAI.canRec()&&MGAI.ok&&MGAI.ok())}catch(e){return false}};
+  let bad=false,stopNow=()=>{};
+  return{
+    get ok(){if(canRec())return true;return !bad&&(!!window.Ear?.ready?.()||!!SR)},
+    stop:()=>{try{stopNow()}catch(e){}},
+    listen:(part,lang='ko-KR')=>new Promise(res=>{
+      let done=0,got='',to=0,stopSR=()=>{};
+      const fin=(t,e)=>{if(done)return;done=1;clearTimeout(to);stopNow=()=>{};try{stopSR()}catch(err){}if(e==='no')bad=true;res({t:String(t||'').trim(),e:e||''})};
+      const srGo=()=>{
+        to=setTimeout(()=>{const g=got;fin(g)},12000);
+        if(window.Ear?.ready?.()){
+          const old=window.earEv;const back=()=>{window.earEv=old};
+          window.earEv=(k,x)=>{if(k==='err'){back();fin('',[9,12,13].includes(+x)?'no':'')}else{if(x)part(got=first(x));if(k!=='part'){back();fin(got)}}};
+          stopSR=()=>{back();try{Ear.stop()}catch(e){}};
+          stopNow=()=>{stopSR();fin('')};
+          try{Ear.start(lang)}catch(e){back();fin('','no')}
+          return;
+        }
+        try{const r=new SR();r.lang=lang;r.interimResults=true;r.onresult=e=>{got=Array.from(e.results,q=>q[0].transcript).join(' ').trim();part(got);if(e.results[e.results.length-1].isFinal){try{r.stop()}catch(err){}fin(got)}};r.onerror=e=>fin('',/not-allowed|audio-capture|service/.test(e.error)?'no':'');r.onend=()=>fin(got);stopSR=()=>{try{r.abort()}catch(err){}};stopNow=()=>{stopSR();fin('')};r.start()}catch(e){fin('','no')}
+      };
+      if(canRec()){
+        to=setTimeout(()=>fin(''),16000);
+        stopNow=()=>{try{MGAI.stopRec()}catch(e){}};
+        MGAI.record({maxMs:5000}).then(r=>{
+          if(done)return;
+          if(r&&r.fallback){clearTimeout(to);stopNow=()=>{};srGo();return}
+          fin((r&&r.a&&r.a[0])||'',(r&&r.e)||'');
+        }).catch(()=>{if(!done){clearTimeout(to);stopNow=()=>{};srGo()}});
+        return;
+      }
+      srGo();
+    })
+  }
+}
 // 휴대폰이 비슷한 후보를 이어 붙여 보내면 첫 번째만 씀
 const first=t=>{const w=t.trim().split(/\s+/),L=w.length;for(const k of[3,2])if(L>=k&&L%k===0){const z=L/k,p=Array.from({length:k},(_,i)=>n0(w.slice(i*z,i*z+z).join('')));if(p.every(b=>{let s=0;for(let i=0;i<Math.min(p[0].length,b.length);i++)s+=p[0][i]===b[i];return s>=Math.max(p[0].length,b.length)*.5}))return w.slice(0,z).join(' ')}return t.trim()};
 // ── 그림
@@ -145,7 +179,7 @@ const CSS=`#tp{position:absolute;inset:0;z-index:60;display:grid;grid-template-r
 #tp .tx{display:grid;gap:8px;align-content:center;max-height:100%;overflow:auto}#tp p{margin:0;overflow-wrap:break-word;word-break:keep-all}#tp .sc{background:#4a2f4f;color:#fff;border-radius:14px;padding:8px 14px;font-size:17px}#tp .ln{background:#fff;border-radius:20px;padding:12px 16px;font-size:22px;line-height:1.35}#tp .ln.g{background:#efe6ff}#tp .ln.f{background:#e2f8ee}#tp .ln small{display:block;font-size:15px;opacity:.75}#tp .me{justify-self:end;background:#ffe27a;border-radius:20px;padding:9px 16px;font-size:20px}#tp .me.w{background:#fff9;font-size:17px}
 #tp .ft{display:grid;gap:7px;min-height:52px}#tp .ex{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}#tp .ex button small{display:block;font-size:13px;opacity:.75;line-height:1.15}#tp .ex button{background:#fff;border:3px solid #ff9dbd;flex:0 1 auto}#tp .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#tp .mic{background:#ff6f9f!important;color:#fff!important;font-size:19px}#tp .mic.on{animation:tpg 1s infinite}@keyframes tpg{50%{box-shadow:0 0 0 9px #ff6f9f44}}#tp form{display:flex;gap:6px;flex:1 1 240px;max-width:460px}#tp input{flex:1;font:inherit;font-size:18px;min-height:46px;border-radius:16px;border:3px solid #fff;padding:4px 14px;background:#fff;color:#4a2f4f;user-select:text;-webkit-user-select:text}
 #tp .mn{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:safe center;max-width:760px;width:100%;margin:auto;overflow:auto;max-height:100%}#tp .mn button{min-height:84px;text-align:left;padding:12px 18px;font-size:21px;border-radius:22px}#tp .mn small{display:block;font-size:15px;opacity:.8;line-height:1.3}#tp .mn .cr{grid-column:1/-1;font-size:13px;text-align:center;opacity:.75}#tp .mn .hi{grid-column:1/-1;text-align:center;font-size:23px;margin:0}
-@media(max-aspect-ratio:1/1){#tp .st{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#tp .av>div{width:min(38vw,170px)}#tp .tx{align-content:start}}@media(max-height:430px){#tp{padding:6px 10px;gap:4px;font-size:16px}#tp .ln{font-size:19px;padding:8px 14px}#tp .av>div{width:min(22vw,130px)}#tp .mn{gap:6px}#tp .mn button{min-height:50px;font-size:17px;padding:5px 12px;line-height:1.2}#tp .mn small{font-size:12.5px;line-height:1.2}#tp .mn .hi{font-size:17px}#tp.d3 .mn .hi{padding:3px}#tp .mn .cr{font-size:11px}#tp .sc{font-size:15px;padding:5px 12px}}#tp>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#tp.d3{background:#bfeaff}#tp{isolation:isolate}#tp.d3 .av{width:45vw}#tp.d3 .av>div{width:50%;height:1px}#tp.d3 .h b{flex:0 1 auto;margin-right:auto;background:#fffffff0;border-radius:16px;padding:7px 14px}@media(max-aspect-ratio:1/1){#tp.d3 .st{grid-template-rows:min(40vh,360px) minmax(0,1fr)}#tp.d3 .av{width:100%}}#tp.d3 .mn{margin:auto 0 auto auto;width:min(56%,560px)}#tp.d3 .mn .hi{background:#fffffff0;border-radius:18px;padding:8px}@media(max-aspect-ratio:1/1){#tp.d3 .mn{width:100%;margin:auto 0 0;grid-template-columns:1fr 1fr}#tp.d3 .mn button{min-height:74px;padding:9px 12px;font-size:19px}}#tp.d3 .ln,#tp.d3 .me{box-shadow:0 4px 0 #0000001f,0 8px 18px #2a4a3a26}#tp.d3 button{box-shadow:0 4px 0 #0003,0 8px 14px #2a4a3a26;background-image:linear-gradient(#ffffff66,#fff0 55%)}@media(prefers-reduced-motion:reduce){#tp *{animation:none!important;transition:none!important}}#tp .ln .rp{display:inline-block;margin-left:8px;vertical-align:middle;min-height:34px;padding:2px 10px 3px;font-size:14px;line-height:1.2;border-radius:14px;background:#ffe27a;color:#5a3a00;box-shadow:0 2px 0 #d9a800;font-family:inherit;white-space:nowrap;touch-action:manipulation}#tp .ln .rp:active{transform:translateY(2px)}#tp .ln .rp.on{background:#7fe3b0;color:#0d4a30}`;
+@media(max-aspect-ratio:1/1){#tp .st{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#tp .av>div{width:min(38vw,170px)}#tp .tx{align-content:start}}@media(max-height:430px){#tp{padding:6px 10px;gap:4px;font-size:16px}#tp .ln{font-size:19px;padding:8px 14px}#tp .av>div{width:min(22vw,130px)}#tp .mn{gap:6px}#tp .mn button{min-height:50px;font-size:17px;padding:5px 12px;line-height:1.2}#tp .mn small{font-size:12.5px;line-height:1.2}#tp .mn .hi{font-size:17px}#tp.d3 .mn .hi{padding:3px}#tp .mn .cr{font-size:11px}#tp .sc{font-size:15px;padding:5px 12px}}#tp>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#tp.d3{background:#bfeaff}#tp{isolation:isolate}#tp.d3 .av{width:45vw}#tp.d3 .av>div{width:50%;height:1px}#tp.d3 .h b{flex:0 1 auto;margin-right:auto;background:#fffffff0;border-radius:16px;padding:7px 14px}@media(max-aspect-ratio:1/1){#tp.d3 .st{grid-template-rows:min(40vh,360px) minmax(0,1fr)}#tp.d3 .av{width:100%}}#tp.d3 .mn{margin:auto 0 auto auto;width:min(56%,560px)}#tp.d3 .mn .hi{background:#fffffff0;border-radius:18px;padding:8px}@media(max-aspect-ratio:1/1){#tp.d3 .mn{width:100%;margin:auto 0 0;grid-template-columns:1fr 1fr}#tp.d3 .mn button{min-height:74px;padding:9px 12px;font-size:19px}}#tp.d3 .ln,#tp.d3 .me{box-shadow:0 4px 0 #0000001f,0 8px 18px #2a4a3a26}#tp.d3 button{box-shadow:0 4px 0 #0003,0 8px 14px #2a4a3a26;background-image:linear-gradient(#ffffff66,#fff0 55%)}@media(prefers-reduced-motion:reduce){#tp *{animation:none!important;transition:none!important}}#tp .ln .rp{display:inline-block;margin-left:8px;vertical-align:middle;min-height:34px;padding:2px 10px 3px;font-size:14px;line-height:1.2;border-radius:14px;background:#ffe27a;color:#5a3a00;box-shadow:0 2px 0 #d9a800;font-family:inherit;white-space:nowrap;touch-action:manipulation}#tp .ln .rp:active{transform:translateY(2px)}#tp .ln .rp.on{background:#7fe3b0;color:#0d4a30}#tp .ln.fx{background:#fff6da;border:3px dashed #ffb84d;border-radius:16px;display:block;padding:8px 14px;font-size:20px;line-height:1.35;color:#3a2a12}#tp .ln.fx .fh{display:block;font-size:14px;opacity:1;color:#9a5a00;margin-bottom:2px}#tp .ln.fx .fs{font-weight:400;display:inline}#tp .ln.fx .ft{display:block;font-size:15px;opacity:1;color:#7a4a00;margin-top:2px}#tp .ln.fx .rp{margin-left:8px}`;
 /** 열기. opts={root,name,voice(t,{pitch,rate})→Promise, onReward({stars,kind,id}), onClose(), sound(kind), key} */
 export function openTalk(opts={}){const root=opts.root||document.body,KEY=opts.key||'talkpal',ear=makeEar(),AC=opts.ac||new(window.AudioContext||window.webkitAudioContext)(),clips=makeClips(opts.base??new URL('.',import.meta.url).href,AC),voice=opts.voice||(async(t,o)=>{if(opts.mute?.())return new Promise(q=>setTimeout(q,400+t.length*90));if(!await clips.say(o.who,t,a=>S3?.level(a)))await defaultVoice(t,o)}),nm=(opts.name||'친구').slice(0,8),snd=k=>{try{opts.sound?.(k)}catch{}};
   let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch{}sv.did=Array.isArray(sv.did)?sv.did:[];sv.tt=[0,1,2].includes(sv.tt)?sv.tt:[1,2].includes(opts.taste)?opts.taste:0;sv.ig=sv.ig&&typeof sv.ig==='object'?sv.ig:{};sv.like=sv.like&&typeof sv.like==='object'?sv.like:{};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch{}};
@@ -159,13 +193,31 @@ export function openTalk(opts={}){const root=opts.root||document.body,KEY=opts.k
   let rpTok=0,spc=0;
   const replay=async(who,t,lang,p)=>{if(!W.isConnected||!t)return;const my=++rpTok;spc++;try{hush()}catch(e){}try{clips.stop()}catch(e){}only('pal','say');if(p)p.classList.add('on');try{const s=(lang||/^(en|slow)$/.test(who)?ekey(t):vkey(t))?t:'';if(s)await voice(s,{...V[who],who})}catch(e){}if(my===rpTok){only('pal');if(p)p.classList.remove('on')}};
   const say=async(r,who,t,o={})=>{alive(r);const bd=o.body||who;only(av[bd]?bd:'','say');if(!o.mute)line(t,who==='grump'?'g':who==='soft'?'f':'',o.small,o.small2,{who,t,lang:o.lang});const s=(o.lang||/^(en|slow)$/.test(who)?ekey(t):vkey(t))?t:'';if(s){rpTok++;const sp=++spc;try{hush()}catch(e){}await Promise.race([voice(s,{...V[who],who}),new Promise(q=>skip=q)]);skip=null;alive(r);if(sp===spc)only(av[bd]?bd:'');await wait(180);alive(r)}else{skip=null;alive(r);only(av[bd]?bd:'');await wait(180);alive(r)}};
+  /* ---------- v7.7 AI 중계 서버(/chat): 문맥 대답 reply + 한국어 번역 ko + 다정한 교정 fix·tip ---------- */
+  let aiDown=0;
+  const aiAsk=async(text,hist)=>{
+    const U=String(opts.aiProxy||((typeof window!=='undefined'&&window.AI_PROXY_URL)||'')).replace(/\/+$/,'');
+    if(!U||Date.now()<aiDown)return null;
+    let ctl=null;try{ctl=new AbortController()}catch(e){}
+    const tm=setTimeout(()=>{try{ctl&&ctl.abort()}catch(e){}},15000);
+    try{
+      const res=await fetch(U+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:String(text||'').slice(0,400),history:(hist||[]).slice(-6)}),signal:ctl?ctl.signal:undefined});
+      clearTimeout(tm);
+      if(!res.ok)throw new Error('http'+res.status);
+      const j=await res.json();
+      if(!j||!j.ok||!j.reply)throw new Error('bad');
+      return{reply:String(j.reply).trim(),ko:String(j.ko||'').trim(),fix:String(j.fix||'').trim(),tip:String(j.tip||'').trim()};
+    }catch(e){clearTimeout(tm);aiDown=Date.now()+20000;return null}
+  };
+  const fxBox=(fix,tip)=>{try{const p=E('p','ln fx',tx);E('small','fh',p,'✏️ 이렇게 말하면 더 좋아요');const b=E('b','fs',p);b.append(fix);const rb=E('button','rp',p,'🔊 다시 듣기');rb.type='button';rb.setAttribute('aria-label','다시 듣기');rb.onpointerdown=ev=>ev.stopPropagation();rb.onclick=ev=>{ev.stopPropagation();snd('tap');replay('en',fix,'en-US',p)};if(tip)E('small','ft',p,tip);tx.scrollTop=9999;return p}catch(e){}};
+  const aiFix=async(r,fix,tip)=>{alive(r);only('pal');fxBox(fix,tip);await wait(260);alive(r)};
   tx=null;W.addEventListener('pointerdown',e=>{if(skip&&e.target.closest('.st')){hush();skip()}});
   // 아이 차례: 말하거나, 글자로 쓰거나, 예시를 누름
   const listen=async(r,ex,show,L,ig)=>{alive(r);only('pal');ft.replaceChildren();const me=E('p','me w',tx,'');me.hidden=true;const box=E('div','ex',ft),row=E('div','row',ft);let end=null,live=true;const got=new Promise(o=>end=o);answer=v=>end(v);
     const showEx=()=>{if(box.children.length)return;hb.hidden=true;for(const z of ex){const[t,k]=X(z),b=E('button','',box,t);if(k)E('small','',b,k);b.onclick=()=>{snd('tap');ear.stop();end({t,tap:1})}}};
     const mb=E('button','mic',row,'🎤 말하기'),hb=E('button','',row,'뭐라고 하지?'),ib=ig&&E('button','',row,'🍃 무시하고 쓱 지나가기'),f=E('form','',row),ip=E('input','',f);ip.placeholder=L?'영어나 한국어로 써도 돼':'글자로 써도 돼';ip.maxLength=60;ip.setAttribute('aria-label','글자로 쓰기');E('button','',f,'보내기');f.onsubmit=e=>{e.preventDefault();const t=ip.value.trim();if(t){ear.stop();end({t})}};hb.onclick=()=>{snd('tap');showEx()};if(ib)ib.onclick=()=>{snd('tap');ear.stop();end({t:'🍃 (쓱 지나가기)',ig:1})};ip.onfocus=()=>ear.stop();
     let busy=false,no=0,lg=L?'en-US':'ko-KR';if(L==='en'){const kb=E('button','',row,'🇰🇷 한국어로');kb.onclick=()=>{snd('tap');if(busy)ear.stop();lg='ko-KR';no=0;setTimeout(go,250)};if(!ear.ok)kb.hidden=true}const go=async()=>{if(busy||!live)return;busy=true;mb.classList.add('on');mb.textContent='듣고 있어요';me.hidden=false;me.textContent='🎤 …';const q=await ear.listen(t=>{me.textContent=t;tx.scrollTop=9999},lg);busy=false;if(!live)return;mb.classList.remove('on');mb.textContent='🎤 말하기';if(q.t)return end({t:q.t});me.hidden=true;if(q.e==='no'){mb.hidden=true;showEx();return}if(++no>1)showEx();else if(document.activeElement!==ip)setTimeout(go,300)};
-    mb.onclick=()=>{no=0;if(L)lg='en-US';go()};if(show)showEx();if(ear.ok)go();else{mb.hidden=true;showEx()}const to=setTimeout(showEx,14000);const a=await got;live=false;clearTimeout(to);answer=null;ft.replaceChildren();me.remove();alive(r);const p=E('p','me',tx,a.t);tx.scrollTop=9999;snd('good');await wait(350);alive(r);return a};
+    mb.onclick=()=>{if(busy){try{ear.stop()}catch(e){}return}no=0;if(L)lg='en-US';go()};if(show)showEx();if(ear.ok)go();else{mb.hidden=true;showEx()}const to=setTimeout(showEx,14000);const a=await got;live=false;clearTimeout(to);answer=null;ft.replaceChildren();me.remove();alive(r);const p=E('p','me',tx,a.t);tx.scrollTop=9999;snd('good');await wait(350);alive(r);return a};
   const ping=()=>{rally++;cnt.hidden=false;cnt.textContent='핑퐁 '+rally},star=(n,kind,id,heart,coins)=>{stars+=n;snd('star');opts.onReward?.({stars:n,kind,id,heart,coins})},jump=()=>only('pal','jump');
   const care=async r=>{await say(r,'pal',CARE);await wait(1200)};
   // 1. 수다
@@ -227,11 +279,27 @@ export function openTalk(opts={}){const root=opts.root||document.body,KEY=opts.k
   };
   const RUDE=/stupid|idiot|shut up|fuck|shit|hate you|dumb/,askE=t=>/\?\s*$/.test(t)||/^(what|who|where|when|why|how|do you|are you|can you|did you|is |have you|and you)/.test(eq(t));
   async function english(r){const lv=sv.lv||2,T=mix(EN).slice(0,lv===1?3:4),used=new Set();stage(['pal']);await say(r,'pal',EK[9]);if(!sv.enk){sv.enk=1;save();await say(r,'pal',EK[8])}
+    /* v7.7 — AI 중계 서버가 살아 있으면 영어 문장 교정·대답은 AI가 맡는다(로컬 fixEn/coachE는 오프라인 폴백) */
+    const useAI=()=>{try{const U=String(opts.aiProxy||(typeof window!=='undefined'&&window.AI_PROXY_URL)||'');return !!U&&Date.now()>=aiDown}catch(e){return false}};
     // 아이 말 한 번 듣기: 한국어면 영어로 바꿔 주고, 틀린 말은 고쳐 주고, 영어 문장을 돌려줌
     const hearE=async(k,ex)=>{for(let n=0;;n++){const a=await listen(r,ex,lv===1||n>0,'en');let t=a.t.trim();if(/[가-힣]/.test(t)){const c=n0(t);if(re(SADC).test(c)){await care(r);return'~care'}if(/몰라|모르/.test(c)&&n<1){await say(r,'pal',EK[10]);continue}const g=ex.map(X).find(z=>z[1]&&n0(z[1])===c)?.[0]||KE.map(X).find(z=>re(z[0]).test(c))?.[1];if(!g){await say(r,'pal',EK[10]);if(n>1)return'';continue}await coachE(r,EK[0],g);return g}
-        const e=eq(t);if(/want to die|kill myself|nobody (likes|plays)|no one (likes|plays)|hates? me|hate school|bully|bullies/.test(e)){await care(r);return'~care'}if(/^(i )?(do not|don't|dont) know|^no idea|^um+$/.test(e)&&n<1){await say(r,'pal',EK[10]);continue}
-        if(!a.tap&&!RUDE.test(e)){const w=e.split(' ');let g=fixEn(t);if(!g&&k.f&&lv>1&&w.length<3&&!/^(yes|no|hi|hello|bye|ok|okay|yeah|and you|you)$/.test(e)&&!/^(i|my|we|it)\b/.test(e)){let o=e.replace(/^(a|an|the) /,'');if(new RegExp(`^(${PL})$`).test(o)&&k.f.startsWith('I like')&&o!=='candy')o=plu(o);g=k.f.replace('@',o).replace(/youtube/,'YouTube')}if(g){await coachE(r,/^\S+$/.test(e)||w.length<3&&k.f?EK[2]:EK[1],g);return g}}ping();return t}};
+        const e=eq(t);if(/want to die|kill myself|nobody (likes|plays)|no one (likes|plays)|hates? me|hate school|bully|bullies/.test(e)){await care(r);return'~care'}if(!useAI()&&/^(i )?(do not|don't|dont) know|^no idea|^um+$/.test(e)&&n<1){await say(r,'pal',EK[10]);continue}
+        if(!a.tap&&!RUDE.test(e)&&!useAI()){const w=e.split(' ');let g=fixEn(t);if(!g&&k.f&&lv>1&&w.length<3&&!/^(yes|no|hi|hello|bye|ok|okay|yeah|and you|you)$/.test(e)&&!/^(i|my|we|it)\b/.test(e)){let o=e.replace(/^(a|an|the) /,'');if(new RegExp(`^(${PL})$`).test(o)&&k.f.startsWith('I like')&&o!=='candy')o=plu(o);g=k.f.replace('@',o).replace(/youtube/,'YouTube')}if(g){await coachE(r,/^\S+$/.test(e)||w.length<3&&k.f?EK[2]:EK[1],g);return g}}ping();return t}};
     for(const k of T){const q=lv<3&&k.s||k.q;await sayE(r,q);let low=0,t=await hearE(k,k.ex);if(t==='~care')continue;const e=eq(t);if(/^(good ?bye|bye|stop|see you|the end)/.test(e))break;if(RUDE.test(e)){await sayE(r,ERUDE);await hearE({},['I am sorry.~미안해','I am okay.~괜찮아']);continue}low=/sad|angry|scared|sick|cry|hurt|mean|fight|tease/.test(e);
+      /* v7.7 — 진짜 AI(중계 서버)와 문맥 수다. 대답(reply)+한국어 번역(ko)+틀린 문장 교정(fix·tip). 실패(오프라인·한도)하면 아래 로컬 대답으로 안전 폴백 */
+      if(t&&!/[가-힣]/.test(t)){let hist=[{role:'assistant',content:String(q).split('~')[0]}],ai=await aiAsk(t,hist),turns=0,care=0,bye=0;
+        if(ai){
+          while(ai){if(ai.fix)await aiFix(r,ai.fix,ai.tip);hist.push({role:'user',content:t},{role:'assistant',content:ai.reply});await sayE(r,ai.reply+(ai.ko?'~'+ai.ko:''),{lang:'en-US'});if(!/\?/.test(ai.reply)||turns>=2)break;t=await hearE(k,k.ex);if(t==='~care'){care=1;break}if(!t||/[가-힣]/.test(t))break;if(/^(good ?bye|bye|stop|see you|the end)/.test(eq(t))){bye=1;break}turns++;ai=await aiAsk(t,hist)}
+          if(care)continue;
+          if(bye)break;
+          /* 이번엔 네가 나한테 영어로 물어봐 → AI가 문맥에 맞게 대답하고 틀린 문장은 교정 */
+          await say(r,'pal',EK[7]);
+          const q2=await hearE({},k.ask);
+          if(q2==='~care')continue;
+          if(q2&&!/[가-힣]/.test(q2)){const ai2=await aiAsk(q2,hist);if(ai2){if(ai2.fix)await aiFix(r,ai2.fix,ai2.tip);hist.push({role:'user',content:q2},{role:'assistant',content:ai2.reply});await sayE(r,ai2.reply+(ai2.ko?'~'+ai2.ko:''),{lang:'en-US'});jump();star(1,'english',EN.indexOf(k));continue}}
+          await sayE(r,k.me);jump();star(1,'english',EN.indexOf(k));continue;
+        }
+      }
       const f=EFREE.map(X).find(z=>new RegExp(z[0]).test(e)&&!used.has(z[1])),m=k.k.map(X).find(z=>new RegExp('\\b('+z[0]+')').test(e)),sr=!m&&!f?smartE(t,k):null,h=m||f||(sr?[null,...X(sr)]:["",...X(low?pick(ELOW):pick(EGEN))]);used.add(h[1]);
       // 아이가 먼저 물어보면 대답부터 하고 같은 걸 되물음
       if(!m&&!f&&askE(t)){await sayE(r,k.me);await sayE(r,'How about you?~너는?');t=await hearE(k,k.ex);if(t==='~care')continue;const m2=k.k.map(X).find(z=>new RegExp('\\b('+z[0]+')').test(eq(t)));const sr3=smartE(t,k);await sayE(r,m2?m2[1]+'~'+m2[2]:(sr3||pick(EGEN)));jump();star(1,'english',EN.indexOf(k));continue}

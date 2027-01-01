@@ -21738,13 +21738,13 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       '<div class="v7row"><button type="button" class="v7btn big2" id="v7chPlay">🔊 전체 듣기</button><button type="button" class="v7btn" id="v7chStop">⏹ 멈추기</button></div></div>' +
       '<div class="v7chEra" style="--c:#ff9fc0"><div class="v7chEraH"><span class="v7chE">🎵 후렴</span><small>다 함께 4박자!</small></div><div class="v7chLine" data-line="chorus">' + beats(V7CHANT_CHORUS, "v7chBeat") + '</div><div class="v7chBeats">👏 👏 👏 👏</div></div>' +
       V7CHANT.map((e, i) => '<div class="v7chEra" style="--c:' + e.c + '">' +
-        '<div class="v7chEraH"><span class="v7chE">' + e.e + ' ' + e.era + '</span><small>' + e.sub + '</small><button type="button" class="v7btn" data-chEra="' + i + '">🔊 이 시대</button></div>' +
+        '<div class="v7chEraH"><span class="v7chE">' + e.e + ' ' + e.era + '</span><small>' + e.sub + '</small><button type="button" class="v7btn" data-chera="' + i + '">🔊 이 시대</button></div>' +
         e.lines.map((l, j) => '<div class="v7chLine" data-line="' + i + '-' + j + '">' + beats(l) + '</div>').join("") +
         '</div>').join("") +
       '<p class="v7sg" style="text-align:center">박자마다 👏 손뼉을 치며 따라 불러 보세요! (17명 위인)</p>';
     b.querySelector("#v7chPlay").onclick = () => { try { snd2("tap"); } catch (e) { } v7chantPlay(b, null); };
     b.querySelector("#v7chStop").onclick = () => { try { snd2("tap"); } catch (e) { } v7chantStop(); try { b.querySelectorAll(".v7chLine.on").forEach((el) => el.classList.remove("on")); } catch (er) { } };
-    b.querySelectorAll("[data-chEra]").forEach((el) => el.onclick = () => { try { snd2("tap"); } catch (e) { } v7chantPlay(b, +el.dataset.chEra); });
+    b.querySelectorAll("[data-chera]").forEach((el) => el.onclick = () => { try { snd2("tap"); } catch (e) { } v7chantPlay(b, +el.dataset.chera); });
   };
 
   /* ---------------- ✈️ 세계여행: 비행기 이륙 → 착륙 인사 전환 ---------------- */

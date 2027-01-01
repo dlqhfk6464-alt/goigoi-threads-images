@@ -14563,11 +14563,13 @@ window.addEventListener('error',function(e){if(e.message)window.mgErr(e.message+
     pid: F.id,
     name: S && S.name || "",
     peers: [...F.peers.values()].map((p) => ({ id: p.id, name: p.name, place: p.place, seen: p.seen, t: p.t, state: p.state })),
+    myTag: myTag ? { visible: !!myTag.visible, y: +myTag.position.y.toFixed(2), x: +myTag.position.x.toFixed(2), z: +myTag.position.z.toFixed(2) } : null,
     avatars: [...PAL.values()].map((h) => ({
       id: h.p.id, name: h.p.name,
       x: +h.x.toFixed(2), y: +h.y.toFixed(2), z: +h.z.toFixed(2),
       visible: !!h.g.visible, inScene: !!h.g.parent,
-      pos: [+h.g.position.x.toFixed(2), +h.g.position.y.toFixed(2), +h.g.position.z.toFixed(2)]
+      pos: [+h.g.position.x.toFixed(2), +h.g.position.y.toFixed(2), +h.g.position.z.toFixed(2)],
+      tag: ((c) => c ? { visible: !!c.visible, y: +c.position.y.toFixed(2), scale: +c.scale.x.toFixed(2) } : null)(h.g.children.find((c) => c.isSprite))
     }))
   });
   const PSAY = { hi: "안녕!", heart: "사랑해!", come: "여기로 와!", good: "최고야!", camp: "캠핑 가자!", school: "같이 공부하자!", zoo: "동물원 가자!", swim: "수영하러 가자!" }, PGO = { camp: () => [CAMP.x, CAMP.z + 3], school: () => [SC0.x, SC0.z + 10], zoo: () => [ZOO.x, ZOO.z + 6], swim: () => [POOL.x + POOL.hx + 2, POOL.z] };

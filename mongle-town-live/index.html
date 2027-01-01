@@ -21609,7 +21609,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
           done = 1; e.classList.add("ok"); st.ok++; st.n++; v.cat[p.k] = 1; v7add(2); save2();
           if (fb) { fb.className = "v7fb"; fb.textContent = "딩동댕! " + p.sent; }
           v7ppong("뿅!"); v7say(p.sent, "en-US");
-          setTimeout(() => { if (!$("sheet").hidden) { st.q = null; st.lock = 0; v7catTab(b); } }, 1300);
+          setTimeout(() => { if (!$("sheet").hidden && V7.eng.tab == 0) { st.q = null; st.lock = 0; v7catTab(b); } }, 1300);
         } else {
           e.classList.add("no"); e.disabled = true; st.n++;
           if (fb) { fb.className = "v7fb no"; fb.textContent = "음~ 고양이를 잘 보고 다시 골라 봐요!"; }
@@ -21639,7 +21639,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         done = true; v.aan[w[0]] = 1; v7add(2); save2(); v7ppong("뿅!");
         v7say(w[2] + " " + w[0], "en-US");
         if (fb) { fb.className = "v7fb"; fb.textContent = "딩동댕! " + w[2] + " " + w[0] + " — 첫소리 ‘" + w[3] + "’!"; }
-        setTimeout(() => { if (!$("sheet").hidden) { V7.aanQ = null; v7aanTab(b); } }, 1400);
+        setTimeout(() => { if (!$("sheet").hidden && V7.eng.tab == 1) { V7.aanQ = null; v7aanTab(b); } }, 1400);
       } else if (fb) { fb.className = "v7fb no"; fb.textContent = "첫소리 ‘" + w[3] + "’를 생각해 봐요~"; }
     });
     b.querySelector("#v7aanNext").onclick = () => { try { snd2("tap"); } catch (e) { } V7.aanQ = null; v7aanTab(b); };
@@ -21665,7 +21665,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         v.be[it.s + it.f] = 1; v7add(2); save2(); v7ppong("뿅!");
         v7say(sent, "en-US");
         if (fb) { fb.className = "v7fb"; fb.textContent = "딩동댕! “" + sent + "” (" + it.ko + ")"; }
-        setTimeout(() => { if (!$("sheet").hidden) { V7.beQ = null; v7beTab(b); } }, 1500);
+        setTimeout(() => { if (!$("sheet").hidden && V7.eng.tab == 2) { V7.beQ = null; v7beTab(b); } }, 1500);
       } else if (fb) { fb.className = "v7fb no"; fb.textContent = "‘" + it.s + "’ 뒤에는 무엇이 올까? 다시 골라 봐요!"; }
     });
     b.querySelector("#v7beNext").onclick = () => { try { snd2("tap"); } catch (e) { } V7.beQ = null; v7beTab(b); };
@@ -21703,7 +21703,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         v.verb[vb.now] = 1; v7add(3); save2(); v7ppong("뿅!");
         v7say(sent + " " + vb.now + ", " + vb.past + ", " + vb.fut, "en-US");
         if (fb) { fb.className = "v7fb"; fb.textContent = "딩동댕! “" + sent + "” 오늘 " + vb.now + " · 어제 " + vb.past + " · 내일 " + vb.fut; }
-        setTimeout(() => { if (!$("sheet").hidden) { V7.vbCur = (V7.vbCur + 1) % V7VERB.length; V7.vbQ = null; v7verbTab(b); } }, 1700);
+        setTimeout(() => { if (!$("sheet").hidden && V7.eng.tab == 3) { V7.vbCur = (V7.vbCur + 1) % V7VERB.length; V7.vbQ = null; v7verbTab(b); } }, 1700);
       } else if (fb) { fb.className = "v7fb no"; fb.textContent = tm + " 은 어떤 형태일까? 다시 골라 봐요!"; }
     });
   };
@@ -21734,7 +21734,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         v.have[it.s + it.o] = 1; v7add(2); save2(); v7ppong("뿅!");
         v7say(sent, "en-US");
         if (fb) { fb.className = "v7fb"; fb.textContent = "딩동댕! “" + sent + "” (" + it.ko + ")"; }
-        setTimeout(() => { if (!$("sheet").hidden) { V7.hvQ = null; v7haveTab(b); } }, 1500);
+        setTimeout(() => { if (!$("sheet").hidden && V7.eng.tab == 4) { V7.hvQ = null; v7haveTab(b); } }, 1500);
       } else if (fb) { fb.className = "v7fb no"; fb.textContent = "다시 생각해 봐요! " + (q.kind == "there" ? "하나면 is, 여럿이면 are!" : "She·He·It 뒤에는 has!"); }
     });
     b.querySelector("#v7hvNext").onclick = () => { try { snd2("tap"); } catch (e) { } V7.hvQ = null; v7haveTab(b); };
@@ -21774,7 +21774,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         v.phrase[q.idx] = 1; v7add(2); save2(); v7ppong("뿅!");
         v7say(q.en, "en-US");
         if (fb) { fb.className = "v7fb"; fb.textContent = "딩동댕! “" + q.en + "” = " + q.a; }
-        setTimeout(() => { if (!$("sheet").hidden) { V7.phrQ = null; v7phrTab(b); } }, 1400);
+        setTimeout(() => { if (!$("sheet").hidden && V7.eng.tab == 5) { V7.phrQ = null; v7phrTab(b); } }, 1400);
       } else if (fb) { fb.className = "v7fb no"; fb.textContent = "다시 듣고 골라 봐요! 🔊"; v7say(q.en, "en-US"); }
     });
     setTimeout(() => { try { v7say(q.en, "en-US"); } catch (e) { } }, 300);

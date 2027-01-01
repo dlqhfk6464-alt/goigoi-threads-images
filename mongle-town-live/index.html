@@ -479,7 +479,76 @@ html:not(.land) .v6opts{grid-template-columns:1fr 1fr}
 html.land .v7his{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 html.land .v7hisc img{width:60px;height:72px}
 html.land .v7dlg .who img{width:78px;height:93.6px}
+
+/* ===== v7.9 3단계 — 우측 HUD 정리 · 마음 지키기 · 띄어쓰기 · 짝꿍 동사 · 초3 사회·과학 · 배씨댕기 ===== */
+#mShop{display:none!important}
+.v793wrap{display:grid;gap:8px;color:#4a2f4f}
+.v793card{background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 4px 0 rgba(74,47,79,.14);text-align:left}
+.v793who{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.v793av{width:46px;height:46px;border-radius:50%;background:#ffe3ef;display:grid;place-items:center;font-size:27px;flex:none}
+.v793who b{font-weight:400;font-size:17px;display:block;line-height:1.2}
+.v793who small{display:block;font-size:12px;color:#8a6a80;line-height:1.25}
+.v793bub{background:#fff7fb;border-radius:18px;padding:10px 13px;font-size:18px;line-height:1.42;word-break:keep-all;box-shadow:0 3px 0 #f0dce4}
+.v793bub.en{background:#eef7ff;box-shadow:0 3px 0 #cfe4f7}
+.v793bub small{display:block;font-size:13px;color:#7a6a8a;margin-top:3px}
+.v793bub.mine{background:#fff4dd;box-shadow:0 3px 0 #f0dc9c}
+.v793choice{display:grid;gap:8px}
+.v793opt{text-align:left;background:#fff;border-radius:18px;padding:10px 14px;font-size:18px;line-height:1.3;min-height:52px;color:#3a4668;box-shadow:0 4px 0 #dbe4f2;word-break:keep-all;width:100%}
+.v793opt small{display:block;font-size:12.5px;color:#7a6a8a;margin-top:2px}
+.v793opt.ok{background:#bdf0c8!important;box-shadow:0 4px 0 #8fd6a0!important}
+.v793opt.no{background:#ffd3dc!important;box-shadow:0 4px 0 #e3a0b1!important;opacity:.78}
+.v793opt.weak{background:#fff3c4!important;box-shadow:0 4px 0 #e6cd7a!important}
+.v793fb{font-size:16px;line-height:1.45;border-radius:16px;padding:8px 12px;background:#eefaf2;color:#1f6a54;word-break:keep-all;min-height:24px}
+.v793fb:empty{display:none}
+.v793fb.no{background:#fff5f6;color:#b23a4e}
+.v793fb.weak{background:#fff8dd;color:#8a5a00}
+.v793fb b{font-weight:700}
+.v793spt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 0;font-size:29px;line-height:1.55;color:#3a2a20;background:#fffdf4;border-radius:20px;padding:14px 6px;border:3px solid #e6cf9a}
+.v793spt .ch{padding:0 2px}
+.v793spt button.gap{width:24px;min-height:50px;height:50px;padding:0;background:#fbeecb;border:2px dashed #ddc58a;border-radius:10px;color:#e0457a;font-size:19px;line-height:1}
+.v793spt button.gap.on{background:#ffe3ee;border:2px solid #ff8fb8}
+.v793spt button.gap.no{background:#fff0a6;border-color:#e0a63d}
+.v793verbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v793verb{background:#fff;border-radius:22px;padding:12px 6px;font-size:23px;color:#3a4668;box-shadow:0 5px 0 #dbe4f2;min-height:64px}
+.v793verb.ok{background:#bdf0c8!important;box-shadow:0 5px 0 #8fd6a0!important}
+.v793verb.no{background:#ffd3dc!important;opacity:.72}
+.v793q{background:#fff;border-radius:22px;padding:12px 14px;font-size:20px;line-height:1.4;color:#3a2a4a;box-shadow:0 4px 0 #f0dce4;word-break:keep-all}
+.v793q .em{font-size:40px;display:block;text-align:center;line-height:1.25}
+.v793q small{display:block;font-size:13px;color:#a06a8a;margin-bottom:2px}
+.v793soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.v793socc{background:#fff;border-radius:20px;padding:9px 10px;text-align:left;box-shadow:0 4px 0 rgba(74,47,79,.14);color:#4a2f4f;display:grid;gap:3px;width:100%;align-content:start}
+.v793socc .e{font-size:29px;line-height:1.15}
+.v793socc b{font-weight:400;font-size:20px}
+.v793socc .hj{font-style:normal;font-size:12.5px;color:#8a5a00;background:#fff4cf;border-radius:10px;padding:2px 7px;display:inline-block;width:fit-content;max-width:100%;word-break:keep-all}
+.v793socc small{font-size:13px;color:#5a4a6a;line-height:1.35;word-break:keep-all}
+.v793socc .hear{font-size:12px;color:#ff6f9f}
+.v793ox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v793ox button{font-size:25px;min-height:64px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #dbe4f2;color:#3a4668}
+.v793ox button.o{background:#e7f8ec;box-shadow:0 5px 0 #a8dfb6;color:#1f7a55}
+.v793ox button.x{background:#ffeef0;box-shadow:0 5px 0 #eebfca;color:#b23a4e}
+.v793ox button.ok{outline:4px solid #58c27d}
+.v793ox button.no{outline:4px solid #e27f93;opacity:.7}
+.v793sci{display:grid;gap:10px}
+.v793scic{background:#fff;border-radius:22px;padding:10px 12px;box-shadow:0 4px 0 rgba(74,47,79,.14);display:grid;gap:5px}
+.v793scic .h{display:flex;align-items:center;gap:8px}
+.v793scic .h .e{font-size:30px;line-height:1.1}
+.v793scic .h b{font-weight:400;font-size:19px;flex:1;line-height:1.2}
+.v793scic .l{font-size:15.5px;line-height:1.42;color:#3a2a4a;word-break:keep-all;background:#f7fbff;border-radius:14px;padding:6px 10px}
+.v793scic .l i{font-style:normal;color:#2f7fd8;font-weight:700;margin-right:4px}
+.v793scic .mini{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.v793scic .mini span{font-size:14.5px;flex:1;min-width:130px;line-height:1.35;word-break:keep-all}
+.v793scic .mini button{font-size:18px;min-height:42px;padding:4px 12px;border-radius:14px;background:#eef4ff;color:#3a4668;box-shadow:0 3px 0 #cfdcf2}
+.v793scic .mini button.ok{background:#bdf0c8!important;box-shadow:0 3px 0 #8fd6a0!important}
+.v793scic .mini button.no{background:#ffd3dc!important;box-shadow:0 3px 0 #e3a0b1!important}
+.v793scic .fb{font-size:14px;line-height:1.4;color:#1f6a54;word-break:keep-all}
+.v793scic .fb.no{color:#b23a4e}
+.v793lookbar{display:flex;gap:8px;margin:0 0 8px}
+.v793lookbar button{flex:1;background:#fff;border-radius:16px;padding:8px 6px;font-size:17px;min-height:48px;box-shadow:0 4px 0 rgba(74,47,79,.14);color:#4a2f4f}
+.v793note{font-size:13px;color:#8a6a80;line-height:1.4;background:#fff;border-radius:12px;padding:5px 10px;word-break:keep-all}
+html.land .v793soc{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+html.land .v793spt{font-size:27px}
 </style></head><body>
+
 <div id="app">
 <canvas id="cv" aria-label="3D 마을 화면"></canvas>
 
@@ -1668,9 +1737,26 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     if (l.hat == 3) h.add(rot(sph(0.215, "#a33a50", 0.03, 0.41, -0.03, 1.15, 0.36, 1.1), -0.12, 0, -0.16), cyl(6e-3, 6e-3, 0.05, "#a33a50", 0.04, 0.5, -0.03, 5));
     if (l.hat == 4) h.add(tor(0.245, 0.018, "#ffffff", 0, 0.21, 0, PI), ...[-1, 1].map((s) => rot(cyl(0.07, 0.07, 0.05, "#e5a9b9", s * 0.235, 0.19, 0), 0, 0, PI / 2)));
     if (l.hat == 5) h.add(rot(tor(0.236, 0.012, "#33303c", 0, 0.215, 0.02, PI), -0.1), ...[-1, 1].flatMap((s) => [rot(mk2(geo("ce", () => new T.ConeGeometry(0.055, 0.12, 4)), "#33303c", s * 0.13, 0.47, 0.02), 0, PI / 4, -s * 0.35), rot(mk2(geo("ce2", () => new T.ConeGeometry(0.032, 0.08, 4)), "#ffb3c8", s * 0.128, 0.46, 0.045), 0, PI / 4, -s * 0.35)]));
-    if (l.hat == 6) for (let i = 0; i < 14; i++) {
-      const a = i / 14 * PI * 2;
-      h.add(sph(0.034, ["#ffb7cd", "#ffffff", "#ffe17a", "#c9b8ff"][i % 4], Math.sin(a) * 0.215, 0.375 - Math.cos(a) * 0.02, Math.cos(a) * 0.205, 1, 0.8, 1), sph(0.022, "#7cc47f", Math.sin(a + 0.22) * 0.222, 0.365, Math.cos(a + 0.22) * 0.212));
+    if (l.hat == 6) {
+      /* v7.9 3단계 — 전통 배씨댕기: 빨강/다홍 리본 + 가운데 진주·금박 장식 + 살짝 내려오는 댕기 꼬리 (서양 꽃 화관 삭제) */
+      const BDR = "#e8433f", BDH = "#ff6a4d", BGP = "#ffd04d", BPR = "#fff8f0";
+      /* 가운데 진주 + 금박 받침 */
+      h.add(rot(tor(0.062, 0.015, BGP, 0, 0.446, 0.012, PI * 2), PI / 2 - 0.12, 0, 0));
+      h.add(sph(0.044, BPR, 0, 0.46, 0.014, 1, 0.95, 1));
+      h.add(sph(0.018, BGP, 0, 0.507, 0.014));
+      for (const q of [-1, 1]) h.add(sph(0.014, BGP, q * 0.052, 0.47, 0.03));
+      /* 빨강/다홍 리본 고리 (작고 동글동글) */
+      for (const s of [-1, 1]) {
+        h.add(rot(sph(0.058, s < 0 ? BDR : BDH, s * 0.078, 0.452, -0.012, 1.22, 0.5, 0.6), 0, 0, -s * 0.5));
+        h.add(rot(box(0.11, 0.03, 0.016, s < 0 ? BDH : BDR, s * 0.12, 0.428, -0.045), 0, 0, s * 0.45));
+        h.add(sph(0.02, BGP, s * 0.042, 0.452, 0.004, 1, 1, 0.8));
+      }
+      /* 살짝 내려오는 댕기 꼬리 (뒤 2가닥 + 옆으로 살짝 보이는 1가닥) */
+      h.add(rot(box(0.062, 0.36, 0.02, BDR, 0.038, 0.255, -0.235), 0.3, 0, 0.12));
+      h.add(rot(box(0.05, 0.3, 0.02, BDH, -0.036, 0.285, -0.226), 0.27, 0, -0.16));
+      h.add(rot(box(0.03, 0.09, 0.022, BGP, 0.062, 0.4, -0.248), 0.3, 0, 0.12));
+      h.add(rot(box(0.036, 0.26, 0.018, BDH, 0.238, 0.29, -0.03), 0.06, 0, -0.1));
+      h.add(rot(box(0.04, 0.05, 0.02, BGP, 0.223, 0.385, -0.038), 0.06, 0, -0.1));
     }
     if (l.hat == 8) {
       for (let i = 0; i <= 18; i++) {
@@ -12436,6 +12522,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     }
     npcs.forEach((n, i) => {
       n.w = 0;
+      try { if (window.__v79s3NpcTick) window.__v79s3NpcTick(n, i, t, dt); } catch (e) { }
       if (n.fol && S && !n.sit) {
         const dx = P.x - n.x, dz = P.z - n.z, q = Math.hypot(dx, dz);
         if (q > 12) {
@@ -12947,7 +13034,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   const SKIN = ["#ffe9de", "#ffdcc8", "#f3c3a2", "#cf9468", "#94623f"], HAIR = ["#2e2430", "#5b3a30", "#8a5a42", "#d9a35f", "#f3d9a0", "#e79ab4", "#8f84c9", "#6fa5c9"], EYE = ["#5a3a2c", "#8a5a34", "#3f7fb8", "#3f9a7c", "#7d62b8", "#c25a80"], UNI = ["#2e3a63", "#f1e6d2", "#7d3448", "#5b4a44", "#8296c6", "#e5a9b9", "#4b6a5b", "#3b3b45"], CLO = ["#ff6f9f", "#ffd04d", "#2fc4a7", "#5aa7ff", "#9b7bff", "#ffffff", "#ff8b4a", "#4a4a63"];
   const LIPC = ["#e8607a", "#ff8f9c", "#d8434f", "#ef8668", "#b65478"];
   const HTV = [1, 0.76, 0.88, 1.12, 1.25], HDV = [1, 0.9, 0.95, 1.02, 1.06], BDV = [1, 0.86, 1.17, 1.3];
-  const OPT = { ht: ["보통 키", "꼬마 키", "작은 키", "큰 키", "아주 큰 키"], bd: ["보통", "날씬", "통통", "듬직"], ls: ["내추럴", "풍성하게", "아래 속눈썹", "고양이 라인", "깔끔하게"], lp: ["살짝 미소", "도톰 하트", "활짝 웃음", "새침한 입", "앵두 입술", "고양이 입"], hs: ["긴 생머리", "웨이브", "양갈래", "포니테일", "단발", "똥머리", "숏컷", "곰돌이 머리", "땋은 머리", "반묶음", "사자 머리"], es: ["맑은 눈", "순한 눈", "웃는 눈", "고양이 눈", "인형 눈"], fb: ["일자 앞머리", "시스루 앞머리", "옆 가르마"], top: ["블레이저", "가디건", "세일러", "후드티", "니트 조끼", "여름 블라우스", "기본 티", "줄무늬 티", "왕큰 맨투맨", "야구 점퍼", "멜빵 옷", "꽃 원피스", "반짝 무대 옷"], bt: ["체크 치마", "바지", "주름치마", "기본 치마", "카고 바지", "반바지", "샤랄라 치마", "통 큰 청바지"], hat: ["없음", "리본", "머리띠", "베레모", "헤드폰", "고양이 머리띠", "꽃 화관", "진주 머리띠", "양머리 수건"], pin: ["없음", "벚꽃 삔", "별 삔", "하트 삔", "진주 삔"], sh: ["로퍼", "운동화", "메리제인", "롱부츠", "별빛 운동화"], tr: ["은하수", "벚꽃잎", "하트", "무지개", "없음"] };
+  const OPT = { ht: ["보통 키", "꼬마 키", "작은 키", "큰 키", "아주 큰 키"], bd: ["보통", "날씬", "통통", "듬직"], ls: ["내추럴", "풍성하게", "아래 속눈썹", "고양이 라인", "깔끔하게"], lp: ["살짝 미소", "도톰 하트", "활짝 웃음", "새침한 입", "앵두 입술", "고양이 입"], hs: ["긴 생머리", "웨이브", "양갈래", "포니테일", "단발", "똥머리", "숏컷", "곰돌이 머리", "땋은 머리", "반묶음", "사자 머리"], es: ["맑은 눈", "순한 눈", "웃는 눈", "고양이 눈", "인형 눈"], fb: ["일자 앞머리", "시스루 앞머리", "옆 가르마"], top: ["블레이저", "가디건", "세일러", "후드티", "니트 조끼", "여름 블라우스", "기본 티", "줄무늬 티", "왕큰 맨투맨", "야구 점퍼", "멜빵 옷", "꽃 원피스", "반짝 무대 옷"], bt: ["체크 치마", "바지", "주름치마", "기본 치마", "카고 바지", "반바지", "샤랄라 치마", "통 큰 청바지"], hat: ["없음", "리본", "머리띠", "베레모", "헤드폰", "고양이 머리띠", "배씨댕기", "진주 머리띠", "양머리 수건"], pin: ["없음", "벚꽃 삔", "별 삔", "하트 삔", "진주 삔"], sh: ["로퍼", "운동화", "메리제인", "롱부츠", "별빛 운동화"], tr: ["은하수", "벚꽃잎", "하트", "무지개", "없음"] };
   HAIR.push("#ff7fa8", "#7fd8c0", "#c9b8ff", "#ff5a5a", "#e9e6f0");
   UNI.push("#ffffff", "#ffd9e2", "#cfe4ff", "#d8c8f5");
   const NLC = ["", "#ff5f8f", "#d6324f", "#ff9f5a", "#ffd04d", "#5fcf9a", "#4aa3ff", "#a78bfa", "#ffffff", "rainbow"];
@@ -16375,7 +16462,7 @@ He didn't finish his homework.|그는 숙제를 끝내지 못했어요|finish/fi
   };
   const MW = EW("achieve:이루다,advantage:장점,advice:조언,allow:허락하다,ancient:고대의,appear:나타나다,attention:주의,average:평균,avoid:피하다,behavior:행동,believe:믿다,borrow:빌리다,brave:용감한,career:직업,cause:원인,challenge:도전,compare:비교하다,culture:문화,curious:궁금해하는,decide:결정하다,depend:의지하다,describe:묘사하다,develop:발전시키다,discover:발견하다,education:교육,effort:노력,encourage:격려하다,environment:환경,especially:특히,explain:설명하다,familiar:익숙한,foreign:외국의,forgive:용서하다,freedom:자유,government:정부,habit:습관,honest:정직한,ignore:무시하다,imagine:상상하다,improve:나아지다,increase:늘어나다,influence:영향,invent:발명하다,knowledge:지식,language:언어,memory:기억,nature:자연,opinion:의견,patient:참을성 있는,prepare:준비하다,protect:보호하다,realize:깨닫다,recommend:추천하다,remember:기억하다,respect:존중하다,responsible:책임 있는,society:사회,solve:풀다,succeed:성공하다,various:다양한");
   EN[4] = MW;
-  const EN2B = EW("airport:공항,station:역,restaurant:식당,market:시장,office:사무실,window:창문,floor:바닥,dictionary:사전,newspaper:신문,magazine:잡지,letter:편지,holiday:휴일,picnic:소풍,homework:숙제,classroom:교실,blackboard:칠판,scissors:가위,grandmother:할머니,grandfather:할아버지,parents:부모님,uncle:삼촌,aunt:이모나 고모,cousin:사촌,children:어린이들,king:왕,prince:왕자,princess:공주,firefighter:소방관,singer:가수,artist:화가,writer:작가,pilot:조종사,driver:운전사,turtle:거북이,dolphin:돌고래,whale:고래,shark:상어,octopus:문어,snake:뱀,spider:거미,horse:말,sheep:양,chicken:닭,goat:염소,onion:양파,garlic:마늘,cucumber:오이,mushroom:버섯,grape:포도,peach:복숭아,lunch:점심 식사,dinner:저녁 식사,sugar:설탕,salt:소금,cloud:구름,wind:바람,storm:폭풍,rainbow:무지개,river:강,lake:호수,forest:숲,beach:바닷가,desert:사막,stone:돌,leaf:나뭇잎,shoulder:어깨,finger:손가락,knee:무릎,hair:머리카락,face:얼굴,pants:바지,skirt:치마,gloves:장갑,socks:양말,glasses:안경,pocket:주머니,button:단추,bring:가져오다,wait:기다리다,visit:방문하다,teach:가르치다,study:공부하다,listen:귀 기울여 듣다,speak:말하다,think:생각하다,know:알다,forget:잊다,find:찾다,lose:잃어버리다,start:시작하다,finish:끝내다,push:밀다,pull:당기다,carry:나르다,hide:숨다,dream:꿈,fast:빠른,slow:느린,young:어린,pretty:예쁜,easy:쉬운,early:이른,late:늦은,full:가득 찬,empty:비어 있는,dry:마른,wet:젖은,light:가벼운,dark:어두운,bright:밝은,sweet:달콤한,kind:친절한,busy:바쁜,lazy:게으른,sick:아픈,rich:부유한,poor:가난한,always:항상,sometimes:가끔,again:다시,together:함께,January:1월,August:8월,October:10월,hundred:백,first:첫 번째,second:두 번째,third:세 번째,left:왼쪽,right:오른쪽,behind:뒤에,between:사이에,under:아래에"), EN3B = EW("ability:능력,accident:사고,adult:어른,ambulance:구급차,amazing:놀랄 만한,apologize:사과의 말을 하다,arrive:도착하다,leave:떠나다,audience:관객,balance:균형,battle:전투,breathe:숨을 쉬다,calendar:달력,capital:수도,captain:선장,careful:조심스러운,castle:왕이 사는 성,cave:동굴,change:바꾸다,character:등장인물,choose:고르다,climate:기후,competition:대회,comfortable:편안한,communicate:의사소통하다,complete:완성하다,confuse:헷갈리게 하다,correct:올바른,customer:손님,damage:손해,direction:방향,disappear:사라지다,disappointed:실망한,disease:질병,distance:거리,earthquake:지진,earth:지구,enemy:적,enough:충분한,enter:들어가다,escape:탈출하다,example:예시,excellent:뛰어난,excited:신이 난,expect:기대하다,expensive:값이 비싼,factory:공장,fail:실패하다,festival:축제,follow:따라가다,fresh:신선한,friendship:우정,guess:추측하다,guide:안내하다,gentle:온화한,grow:자라다,health:건강,hero:영웅,huge:거대한,human:인간,hunt:사냥하다,hurry:서두르다,insect:곤충,journey:여정,judge:판단하다,jungle:밀림,kingdom:왕국,laboratory:실험실,law:법,leader:지도자,legend:전설,lend:빌려주다,lonely:외로운,magic:마법,material:재료,medicine:약,method:방법,modern:현대의,mystery:수수께끼,natural:자연스러운,nervous:긴장한,noisy:시끄러운,normal:평범한,offer:제안하다,order:주문하다,organize:정리하다,palace:궁전,passenger:승객,peace:평화,perfect:완벽한,plant:식물,pleasure:기쁨,polite:예의 바른,practice:연습하다,pretend:척하다,problem:문제,produce:생산하다,proud:자랑스러운,public:공공의,race:경주,reason:이유,record:기록하다,repeat:반복하다,reply:대답하다,report:보고하다,rescue:구조하다,result:결과,return:돌아오다,rule:규칙,safety:안전,satellite:인공위성,search:검색하다,season:계절,serious:심각한,share:함께 나누다,shout:외치다,silent:말이 없는,similar:비슷한,skill:기술,soldier:군인,spread:퍼지다,stranger:낯선 사람,subject:과목,success:성공,support:지지하다,survive:살아남다,symbol:상징,theater:극장,thunder:천둥,translate:번역하다,truth:진실,useful:유용한,valuable:가치 있는,village:마을,victory:승리,volcano:화산,voice:목소리,vote:투표하다,warn:경고하다,whisper:속삭이다,wild:야생의,wisdom:지혜,worry:걱정하다"), MWB = EW("abandon:버리다,absence:결석,absolute:절대적인,accurate:정확한,adapt:적응하다,admire:감탄하다,analyze:분석하다,ancestor:조상,announce:발표하다,anxious:불안한,apply:지원하다,approach:다가가다,argue:말다툼하다,arrange:배열하다,artificial:인공의,biology:생물학,blame:탓하다,calculate:계산하다,candidate:후보자,capacity:용량,citizen:시민,colleague:동료,combine:결합하다,command:명령하다,community:공동체,complain:불평하다,complex:복잡한,concentrate:집중하다,conclusion:결론,conflict:갈등,consider:고려하다,consume:소비하다,contain:포함하다,convenient:편리한,cooperate:협력하다,creative:창의적인,crisis:위기,criticize:비판하다,decrease:줄어들다,defeat:패배시키다,define:정의를 내리다,delay:미루다,demand:요구하다,destroy:파괴하다,device:장치,distinguish:구별하다,economy:경제,efficient:효율적인,emotion:감정,emphasize:강조하다,equal:동등한,evidence:증거,exist:존재하다,expand:확장하다,explore:탐험하다,express:표현하다,extinct:멸종한,generation:세대,generous:너그러운,global:세계적인,gradually:점점,guarantee:보장하다,harmful:해로운,identity:정체성,independent:독립적인,individual:개인,inspire:영감을 주다,intelligent:지능이 높은,interpret:해석하다,investigate:조사하다,justice:공정함,logical:논리적인,maintain:유지하다,majority:다수,measure:측정하다,moral:도덕적인,negative:부정적인,negotiate:협상하다,observe:관찰하다,obvious:분명한,opportunity:기회,opposite:반대의,participate:참가하다,perform:공연하다,permanent:영구적인,persuade:설득하다,phenomenon:현상,politics:정치,positive:긍정적인,predict:예측하다,prejudice:편견,prevent:예방하다,process:과정,prove:증명하다,purpose:목적,refuse:거절하다,region:지역,replace:대체하다,represent:대표하다,require:필요로 하다,research:연구,resource:자원,responsibility:책임,reveal:드러내다,sacrifice:희생하다,satisfied:만족한,significant:의미 있는,situation:상황,source:출처,strategy:전략,symptom:증상,theory:이론,tendency:경향,transform:변형하다,unique:독특한,urgent:긴급한,willing:기꺼이 하는");
+  const EN2B = EW("airport:공항,station:역,restaurant:식당,market:시장,office:사무실,window:창문,floor:바닥,dictionary:사전,newspaper:신문,magazine:잡지,letter:편지,holiday:휴일,picnic:소풍,homework:숙제,classroom:교실,blackboard:칠판,scissors:가위,grandmother:할머니,grandfather:할아버지,parents:부모님,uncle:삼촌,aunt:이모나 고모,cousin:사촌,children:어린이들,king:왕,prince:왕자,princess:공주,firefighter:소방관,singer:가수,artist:화가,writer:작가,pilot:조종사,driver:운전사,turtle:거북이,dolphin:돌고래,whale:고래,shark:상어,octopus:문어,snake:뱀,ladybug:무당벌레,horse:말,sheep:양,chicken:닭,goat:염소,onion:양파,garlic:마늘,cucumber:오이,mushroom:버섯,grape:포도,peach:복숭아,lunch:점심 식사,dinner:저녁 식사,sugar:설탕,salt:소금,cloud:구름,wind:바람,storm:폭풍,rainbow:무지개,river:강,lake:호수,forest:숲,beach:바닷가,desert:사막,stone:돌,leaf:나뭇잎,shoulder:어깨,finger:손가락,knee:무릎,hair:머리카락,face:얼굴,pants:바지,skirt:치마,gloves:장갑,socks:양말,glasses:안경,pocket:주머니,button:단추,bring:가져오다,wait:기다리다,visit:방문하다,teach:가르치다,study:공부하다,listen:귀 기울여 듣다,speak:말하다,think:생각하다,know:알다,forget:잊다,find:찾다,lose:잃어버리다,start:시작하다,finish:끝내다,push:밀다,pull:당기다,carry:나르다,hide:숨다,dream:꿈,fast:빠른,slow:느린,young:어린,pretty:예쁜,easy:쉬운,early:이른,late:늦은,full:가득 찬,empty:비어 있는,dry:마른,wet:젖은,light:가벼운,dark:어두운,bright:밝은,sweet:달콤한,kind:친절한,busy:바쁜,lazy:게으른,sick:아픈,rich:부유한,poor:가난한,always:항상,sometimes:가끔,again:다시,together:함께,January:1월,August:8월,October:10월,hundred:백,first:첫 번째,second:두 번째,third:세 번째,left:왼쪽,right:오른쪽,behind:뒤에,between:사이에,under:아래에"), EN3B = EW("ability:능력,accident:사고,adult:어른,ambulance:구급차,amazing:놀랄 만한,apologize:사과의 말을 하다,arrive:도착하다,leave:떠나다,audience:관객,balance:균형,battle:전투,breathe:숨을 쉬다,calendar:달력,capital:수도,captain:선장,careful:조심스러운,castle:왕이 사는 성,cave:동굴,change:바꾸다,character:등장인물,choose:고르다,climate:기후,competition:대회,comfortable:편안한,communicate:의사소통하다,complete:완성하다,confuse:헷갈리게 하다,correct:올바른,customer:손님,damage:손해,direction:방향,disappear:사라지다,disappointed:실망한,disease:질병,distance:거리,earthquake:지진,earth:지구,enemy:적,enough:충분한,enter:들어가다,escape:탈출하다,example:예시,excellent:뛰어난,excited:신이 난,expect:기대하다,expensive:값이 비싼,factory:공장,fail:실패하다,festival:축제,follow:따라가다,fresh:신선한,friendship:우정,guess:추측하다,guide:안내하다,gentle:온화한,grow:자라다,health:건강,hero:영웅,huge:거대한,human:인간,hunt:사냥하다,hurry:서두르다,insect:곤충,journey:여정,judge:판단하다,jungle:밀림,kingdom:왕국,laboratory:실험실,law:법,leader:지도자,legend:전설,lend:빌려주다,lonely:외로운,magic:마법,material:재료,medicine:약,method:방법,modern:현대의,mystery:수수께끼,natural:자연스러운,nervous:긴장한,noisy:시끄러운,normal:평범한,offer:제안하다,order:주문하다,organize:정리하다,palace:궁전,passenger:승객,peace:평화,perfect:완벽한,plant:식물,pleasure:기쁨,polite:예의 바른,practice:연습하다,pretend:척하다,problem:문제,produce:생산하다,proud:자랑스러운,public:공공의,race:경주,reason:이유,record:기록하다,repeat:반복하다,reply:대답하다,report:보고하다,rescue:구조하다,result:결과,return:돌아오다,rule:규칙,safety:안전,satellite:인공위성,search:검색하다,season:계절,serious:심각한,share:함께 나누다,shout:외치다,silent:말이 없는,similar:비슷한,skill:기술,soldier:군인,spread:퍼지다,stranger:낯선 사람,subject:과목,success:성공,support:지지하다,survive:살아남다,symbol:상징,theater:극장,thunder:천둥,translate:번역하다,truth:진실,useful:유용한,valuable:가치 있는,village:마을,victory:승리,volcano:화산,voice:목소리,vote:투표하다,warn:경고하다,whisper:속삭이다,wild:야생의,wisdom:지혜,worry:걱정하다"), MWB = EW("abandon:버리다,absence:결석,absolute:절대적인,accurate:정확한,adapt:적응하다,admire:감탄하다,analyze:분석하다,ancestor:조상,announce:발표하다,anxious:불안한,apply:지원하다,approach:다가가다,argue:말다툼하다,arrange:배열하다,artificial:인공의,biology:생물학,blame:탓하다,calculate:계산하다,candidate:후보자,capacity:용량,citizen:시민,colleague:동료,combine:결합하다,command:명령하다,community:공동체,complain:불평하다,complex:복잡한,concentrate:집중하다,conclusion:결론,conflict:갈등,consider:고려하다,consume:소비하다,contain:포함하다,convenient:편리한,cooperate:협력하다,creative:창의적인,crisis:위기,criticize:비판하다,decrease:줄어들다,defeat:패배시키다,define:정의를 내리다,delay:미루다,demand:요구하다,destroy:파괴하다,device:장치,distinguish:구별하다,economy:경제,efficient:효율적인,emotion:감정,emphasize:강조하다,equal:동등한,evidence:증거,exist:존재하다,expand:확장하다,explore:탐험하다,express:표현하다,extinct:멸종한,generation:세대,generous:너그러운,global:세계적인,gradually:점점,guarantee:보장하다,harmful:해로운,identity:정체성,independent:독립적인,individual:개인,inspire:영감을 주다,intelligent:지능이 높은,interpret:해석하다,investigate:조사하다,justice:공정함,logical:논리적인,maintain:유지하다,majority:다수,measure:측정하다,moral:도덕적인,negative:부정적인,negotiate:협상하다,observe:관찰하다,obvious:분명한,opportunity:기회,opposite:반대의,participate:참가하다,perform:공연하다,permanent:영구적인,persuade:설득하다,phenomenon:현상,politics:정치,positive:긍정적인,predict:예측하다,prejudice:편견,prevent:예방하다,process:과정,prove:증명하다,purpose:목적,refuse:거절하다,region:지역,replace:대체하다,represent:대표하다,require:필요로 하다,research:연구,resource:자원,responsibility:책임,reveal:드러내다,sacrifice:희생하다,satisfied:만족한,significant:의미 있는,situation:상황,source:출처,strategy:전략,symptom:증상,theory:이론,tendency:경향,transform:변형하다,unique:독특한,urgent:긴급한,willing:기꺼이 하는");
   {
     const zip = (a, b) => {
       const o = [];
@@ -16394,7 +16481,7 @@ He didn't finish his homework.|그는 숙제를 끝내지 못했어요|finish/fi
     put(3, EN3B);
     put(4, MWB);
   }
-  Object.assign(PW, { airport: "🛫", station: "🚉", restaurant: "🍽️", market: "🏪", office: "🏢", window: "🪟", newspaper: "📰", letter: "✉️", picnic: "🧺", homework: "📝", scissors: "✂️", grandmother: "👵", grandfather: "👴", king: "🤴", princess: "👸", firefighter: "👩‍🚒", singer: "👩‍🎤", artist: "👩‍🎨", pilot: "👨‍✈️", turtle: "🐢", dolphin: "🐬", whale: "🐳", shark: "🦈", octopus: "🐙", snake: "🐍", spider: "🕷️", horse: "🐴", sheep: "🐑", chicken: "🐔", goat: "🐐", onion: "🧅", garlic: "🧄", cucumber: "🥒", mushroom: "🍄", grape: "🍇", peach: "🍑", salt: "🧂", cloud: "☁️", wind: "💨", storm: "⛈️", rainbow: "🌈", river: "🏞️", forest: "🌲", beach: "🏖️", desert: "🏜️", leaf: "🍃", face: "🙂", pants: "👖", gloves: "🧤", socks: "🧦", glasses: "👓", listen: "👂", speak: "🗣️", think: "🤔", study: "📚", dream: "💭", fast: "⚡", slow: "🐌", wet: "💦", bright: "💡", sweet: "🍬", sick: "🤒", hundred: "💯", first: "🥇", second: "🥈", third: "🥉", left: "⬅️", right: "➡️", ambulance: "🚑", calendar: "📅", castle: "🏰", battle: "⚔️", balance: "⚖️", earth: "🌍", factory: "🏭", festival: "🎊", hero: "🦸", insect: "🐞", laboratory: "🔬", magic: "🪄", medicine: "💊", palace: "🏯", peace: "🕊️", plant: "🌱", race: "🏁", satellite: "🛰️", search: "🔍", soldier: "💂", thunder: "🌩️", vote: "🗳️", volcano: "🌋", whisper: "🤫", excited: "🤩", worry: "😟", disappointed: "😞", nervous: "😬", biology: "🧬", calculate: "🧮", global: "🌐", destroy: "💥", measure: "📏", explore: "🧭", extinct: "🦖" });
+  Object.assign(PW, { airport: "🛫", station: "🚉", restaurant: "🍽️", market: "🏪", office: "🏢", window: "🪟", newspaper: "📰", letter: "✉️", picnic: "🧺", homework: "📝", scissors: "✂️", grandmother: "👵", grandfather: "👴", king: "🤴", princess: "👸", firefighter: "👩‍🚒", singer: "👩‍🎤", artist: "👩‍🎨", pilot: "👨‍✈️", turtle: "🐢", dolphin: "🐬", whale: "🐳", shark: "🦈", octopus: "🐙", snake: "🐍", ladybug: "🐞", horse: "🐴", sheep: "🐑", chicken: "🐔", goat: "🐐", onion: "🧅", garlic: "🧄", cucumber: "🥒", mushroom: "🍄", grape: "🍇", peach: "🍑", salt: "🧂", cloud: "☁️", wind: "💨", storm: "⛈️", rainbow: "🌈", river: "🏞️", forest: "🌲", beach: "🏖️", desert: "🏜️", leaf: "🍃", face: "🙂", pants: "👖", gloves: "🧤", socks: "🧦", glasses: "👓", listen: "👂", speak: "🗣️", think: "🤔", study: "📚", dream: "💭", fast: "⚡", slow: "🐌", wet: "💦", bright: "💡", sweet: "🍬", sick: "🤒", hundred: "💯", first: "🥇", second: "🥈", third: "🥉", left: "⬅️", right: "➡️", ambulance: "🚑", calendar: "📅", castle: "🏰", battle: "⚔️", balance: "⚖️", earth: "🌍", factory: "🏭", festival: "🎊", hero: "🦸", insect: "🐞", laboratory: "🔬", magic: "🪄", medicine: "💊", palace: "🏯", peace: "🕊️", plant: "🌱", race: "🏁", satellite: "🛰️", search: "🔍", soldier: "💂", thunder: "🌩️", vote: "🗳️", volcano: "🌋", whisper: "🤫", excited: "🤩", worry: "😟", disappointed: "😞", nervous: "😬", biology: "🧬", calculate: "🧮", global: "🌐", destroy: "💥", measure: "📏", explore: "🧭", extinct: "🦖" });
   const EKID = EN[1].filter((w) => EZ.has(w[1]) && (NUM[w[1]] || 9) != 6 && (!NUM[w[1]] || NUM[w[1]] <= 5) && pw(w[1]));
   Object.assign(PW, { "eraser": "🧽", "desk": "🖥️", "big": "🐘", "small": "🐜", "long": "🦒", "short": "✂️", "tall": "🏀", "new": "🎁", "old": "🏚️", "good": "👍", "open": "🔓", "close": "🔒", "go": "🏃", "come": "🤗", "see": "👀", "afternoon": "🌤️", "today": "📅", "Monday": "📅", "Tuesday": "📅", "Wednesday": "📅", "Thursday": "📅", "Friday": "🎉", "Saturday": "🏖️", "Sunday": "😴", "beautiful": "🌹", "floor": "🧹", "dictionary": "📖", "adventure": "🏕️", "learn": "🧠", "magazine": "📰", "December": "🎄", "holiday": "🎌", "neighbor": "🏘️", "classroom": "🏫", "blackboard": "👩‍🏫", "tomorrow": "🌅", "parents": "👫", "uncle": "👨", "aunt": "👩", "cousin": "🧒", "children": "👧👦", "prince": "🤴", "writer": "✍️", "driver": "🚖", "heavy": "🏋️", "help": "🤝", "lunch": "🍱", "dinner": "🍽️", "sugar": "🍬", "yesterday": "⏪", "weekend": "🏖️", "minute": "⏱️", "country": "🗾", "lake": "🏞️", "stone": "🪨", "shoulder": "🎒", "finger": "👆", "knee": "🦵", "hair": "💇", "skirt": "👗", "pocket": "👖", "button": "🔘", "bring": "📦", "wait": "⏳", "visit": "🚪", "teach": "👩‍🏫", "know": "💡", "forget": "🤔", "find": "🔍", "lose": "😢", "start": "▶️", "finish": "🏁", "push": "👐", "pull": "🪢", "carry": "📦", "hide": "🙈", "young": "👶", "pretty": "🌸", "easy": "😄", "early": "🐓", "late": "⏰", "full": "😋", "empty": "🫙", "dry": "🏜️", "light": "🪶", "dark": "🌑", "kind": "🥰", "busy": "🐝", "lazy": "🦥", "rich": "💰", "poor": "👛", "always": "♾️", "sometimes": "🌦️", "again": "🔁", "together": "👭", "January": "⛄", "August": "🍉", "October": "🎃", "behind": "🌳", "between": "↔️", "under": "⬇️", "ability": "💪", "environment": "🌍", "accident": "🚑", "experience": "🧗", "adult": "🧑", "different": "🍎🍊", "amazing": "🤩", "important": "❗", "apologize": "🙇", "remember": "🧠", "arrive": "🛬", "favorite": "💖", "leave": "👋", "audience": "👏", "knowledge": "📚", "imagine": "💭", "protect": "🛡️", "breathe": "😮‍💨", "discover": "🔎", "century": "📜", "capital": "🏛️", "captain": "🧑‍✈️", "careful": "⚠️", "difficult": "😵", "believe": "🙏", "cave": "🦇", "promise": "🤙", "change": "🔄", "courage": "🦁", "character": "🎭", "choose": "👉", "climate": "🌦️", "collect": "🧺", "competition": "🏆", "continue": "⏩", "comfortable": "🛋️", "decorate": "🎀", "communicate": "💬", "complete": "✅", "confuse": "😵‍💫", "energy": "⚡", "correct": "⭕", "famous": "🌟", "customer": "🛍️", "future": "🚀", "damage": "💔", "gravity": "🍎⬇️", "direction": "🧭", "healthy": "🥦", "disappear": "💨", "information": "💡", "instead": "🔀", "disease": "🤒", "introduce": "🙋", "distance": "📏", "earthquake": "🏚️", "necessary": "📌", "enemy": "👿", "enough": "👌", "enter": "🚪", "pollution": "🏭", "escape": "🏃", "popular": "🔥", "example": "📝", "possible": "🙆", "excellent": "💯", "receive": "📬", "expect": "🤞", "expensive": "💎", "fail": "❌", "special": "🎖️", "strange": "👽", "follow": "👣", "suddenly": "💥", "fresh": "🥬", "terrible": "😱", "friendship": "👭", "thousand": "🔢", "guess": "❓", "traditional": "🏮", "guide": "🗺️", "gentle": "🐑", "unbelievable": "😲", "grow": "🌱", "vacation": "🏝️", "health": "❤️", "volunteer": "🙋", "wonderful": "🎆", "huge": "🐋", "human": "🧍", "hunt": "🏹", "hurry": "💨", "journey": "🧳", "judge": "👨‍⚖️", "jungle": "🌴", "kingdom": "🏰", "law": "⚖️", "leader": "🚩", "legend": "🐉", "lend": "🤲", "lonely": "🥺", "material": "🧱", "method": "🛠️", "modern": "🏙️", "mystery": "🕵️", "natural": "🍃", "noisy": "📢", "normal": "😐", "offer": "🤲", "order": "🛎️", "organize": "🗂️", "passenger": "💺", "perfect": "💯", "pleasure": "😊", "polite": "🙇", "practice": "🎹", "pretend": "🎭", "problem": "🧩", "produce": "🏭", "proud": "😤", "public": "🚏", "reason": "💭", "record": "✍️", "repeat": "🔁", "reply": "↩️", "report": "📋", "rescue": "🛟", "result": "📊", "return": "🔙", "rule": "📏", "safety": "⛑️", "season": "🍂", "serious": "😐", "share": "🍕", "shout": "📣", "silent": "🤫", "similar": "👯", "skill": "🤹", "spread": "🧈", "stranger": "👤", "subject": "📚", "success": "🏆", "support": "🤝", "survive": "🏝️", "symbol": "☮️", "theater": "🎭", "translate": "🔤", "truth": "✅", "useful": "🔧", "valuable": "💎", "village": "🏘️", "victory": "✌️", "voice": "🗣️", "warn": "⚠️", "wild": "🐺", "wisdom": "🦉", "abandon": "🗑️", "achieve": "🏅", "absence": "🪑", "advantage": "➕", "absolute": "💯", "advice": "🗨️", "accurate": "🎯", "allow": "🆗", "adapt": "🦎", "ancient": "🏺", "admire": "😍", "appear": "✨", "analyze": "🔬", "attention": "👂", "ancestor": "👴", "average": "📊", "announce": "📢", "avoid": "🙅", "anxious": "😰", "behavior": "🚶", "apply": "📨", "approach": "🚶", "borrow": "🤲", "argue": "😠", "brave": "🦸", "arrange": "💐", "career": "💼", "artificial": "🤖", "cause": "🌧️", "challenge": "🧗", "blame": "👉", "compare": "⚖️", "culture": "🏮", "candidate": "🗳️", "curious": "🧐", "capacity": "🔋", "decide": "☝️", "citizen": "🧑", "depend": "👶", "colleague": "👥", "describe": "🗣️", "combine": "➕", "develop": "📈", "command": "🫡", "community": "🏘️", "education": "🎓", "complain": "😤", "effort": "💦", "complex": "🕸️", "encourage": "📣", "concentrate": "🎯", "conclusion": "🏁", "especially": "⭐", "conflict": "⚔️", "explain": "👨‍🏫", "consider": "🤔", "familiar": "🏠", "consume": "🍽️", "foreign": "✈️", "contain": "📦", "forgive": "🕊️", "convenient": "🏪", "freedom": "🕊️", "cooperate": "🤝", "government": "🏛️", "creative": "🎨", "habit": "🪥", "crisis": "🚨", "honest": "😇", "criticize": "👎", "ignore": "🙉", "decrease": "📉", "defeat": "🏳️", "improve": "📈", "define": "📖", "increase": "📈", "delay": "🐢", "influence": "🌊", "demand": "✊", "invent": "💡", "device": "📱", "language": "🔤", "distinguish": "🔍", "memory": "📷", "economy": "💹", "nature": "🌿", "efficient": "⚙️", "opinion": "💬", "emotion": "😊😢", "patient": "🧘", "emphasize": "❗", "prepare": "🎒", "equal": "🟰", "evidence": "🔎", "realize": "💡", "exist": "🌏", "recommend": "👍", "expand": "🎈", "respect": "🙇", "express": "🎭", "responsible": "👮", "society": "👥", "generation": "👴👶", "solve": "🧩", "generous": "🎁", "succeed": "🏆", "various": "🌈", "gradually": "🌱", "guarantee": "📜", "harmful": "☠️", "identity": "🆔", "independent": "🦅", "individual": "🧍", "inspire": "✨", "intelligent": "🧠", "interpret": "🔤", "investigate": "🕵️", "justice": "⚖️", "logical": "🧮", "maintain": "🔧", "majority": "👥", "moral": "😇", "negative": "➖", "negotiate": "🤝", "observe": "🔭", "obvious": "👀", "opportunity": "🚪", "opposite": "↕️", "participate": "🙋", "perform": "🎤", "permanent": "♾️", "persuade": "💬", "phenomenon": "🌈", "politics": "🏛️", "positive": "➕", "predict": "🔮", "prejudice": "🕶️", "prevent": "🛑", "process": "⚙️", "prove": "🧪", "purpose": "🎯", "refuse": "🙅", "region": "🗺️", "replace": "🔄", "represent": "🚩", "require": "📌", "research": "🔬", "resource": "🛢️", "responsibility": "🎒", "reveal": "🎁", "sacrifice": "🕯️", "satisfied": "😌", "significant": "⭐", "situation": "🎬", "source": "🚰", "strategy": "♟️", "symptom": "🤧", "theory": "📐", "tendency": "📊", "transform": "🦋", "unique": "🦄", "urgent": "🚨", "willing": "🙋", "office": "👩‍💼🏢" });
   const MG = `I have lived here for ten years.|나는 여기에 10년 동안 살고 있다|lived/live/living/lives
@@ -20574,16 +20661,16 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
      ===================================================================== */
   const V7SP = { x: 0, z: 240, r: 22 };
   const V7ORB = [
-    { id: "mercury", n: "수성", e: "☿️", c: "#c9a38f", r: 0.44, x: -5, y: 1.5, z: -2.5, f: "수성은 태양에 가장 가까운 행성이에요. 낮에는 430℃, 밤에는 -180℃! 낮과 밤의 온도 차이가 어마어마해요." },
-    { id: "venus", n: "금성", e: "♀️", c: "#f2c879", r: 0.56, x: 5.5, y: 2.4, z: -4, f: "금성은 두꺼운 구름에 열이 갇혀서 태양계에서 가장 뜨거운 행성이에요. 밤하늘에서 달 다음으로 밝게 빛나요." },
-    { id: "earth", n: "지구", e: "🌍", c: "#5fb2ff", r: 0.6, x: -7.5, y: 3.4, z: 4, f: "지구는 물과 공기가 있어 생명이 사는 유일한 행성이에요. 우리가 방금 떠나온 고향이에요!" },
-    { id: "mars", n: "화성", e: "🔴", c: "#e2795a", r: 0.48, x: 7, y: 4.3, z: 3, f: "화성은 흙에 철이 많아 빨갛게 보여요. 태양계에서 가장 큰 화산 ‘올림푸스산’이 있어요." },
-    { id: "jupiter", n: "목성", e: "🪐", c: "#e0b085", r: 0.92, x: 0, y: 5.3, z: -8, f: "목성은 태양계에서 가장 큰 행성이에요. 지구가 1300개나 들어갈 수 있을 만큼 커요!" },
-    { id: "saturn", n: "토성", e: "🪐", c: "#f0d48a", r: 0.62, x: -9, y: 6.3, z: -6, ring: 1, f: "토성은 얼음과 돌로 된 예쁜 고리가 있어요. 물이 없다면 물에 둥둥 뜰 정도로 가벼워요." },
-    { id: "uranus", n: "천왕성", e: "🧊", c: "#9fe3e0", r: 0.55, x: 9, y: 7.1, z: -7, f: "천왕성은 옆으로 누워서 도는 파란 얼음 행성이에요. 한 바퀴 도는 데 84년이 걸려요." },
-    { id: "neptune", n: "해왕성", e: "💙", c: "#5f8de0", r: 0.55, x: -3, y: 7.9, z: 7, f: "해왕성은 태양에서 가장 먼 행성이에요. 시속 2000km의 엄청난 바람이 불어요." },
-    { id: "moon", n: "달", e: "🌙", c: "#d9d9e3", r: 0.46, x: 3.5, y: 8.4, z: 7, f: "달의 중력은 지구의 6분의 1이에요. 그래서 지금처럼 점프하면 아주 높이 둥둥 떠오르는 거예요!" },
-    { id: "iss", n: "우주정거장", e: "🛰️", c: "#ffffff", r: 0.42, x: -2, y: 5.9, z: 1.5, iss: 1, f: "국제우주정거장은 1초에 8km씩 지구를 돌며 하루에 16번 해가 떠요. 우주인은 물방울을 띄워 마셔요." }
+    { id: "mercury", n: "수성", e: "☿️", c: "#c9a38f", r: 0.44, x: -5, y: 1.5, z: -2.5, f: "수성은 태양계에서 제일 작은 행성이에요. 달처럼 표면에 구덩이가 많아서 울퉁불퉁해요." },
+    { id: "venus", n: "금성", e: "♀️", c: "#f2c879", r: 0.56, x: 5.5, y: 2.4, z: -4, f: "금성은 지구와 크기가 쌍둥이처럼 비슷해요. 밤하늘에서 달 다음으로 밝게 빛나요." },
+    { id: "earth", n: "지구", e: "🌍", c: "#5fb2ff", r: 0.6, x: -7.5, y: 3.4, z: 4, f: "지구는 하루에 한 번 팽이처럼 돌고, 1년에 한 번 태양 둘레를 한 바퀴 돌아요." },
+    { id: "mars", n: "화성", e: "🔴", c: "#e2795a", r: 0.48, x: 7, y: 4.3, z: 3, f: "화성에는 작은 달이 두 개 있어요. 포보스와 데이모스라고 불러요." },
+    { id: "jupiter", n: "목성", e: "🪐", c: "#e0b085", r: 0.92, x: 0, y: 5.3, z: -8, f: "빨간 점처럼 보이는 태풍(대적점)이 수백 년째 멈추지 않고 계속 불고 있어요!" },
+    { id: "saturn", n: "토성", e: "🪐", c: "#f0d48a", r: 0.62, x: -9, y: 6.3, z: -6, ring: 1, f: "토성은 태양계에서 두 번째로 큰 행성이에요. 작은 달을 100개 넘게 데리고 있어요." },
+    { id: "uranus", n: "천왕성", e: "🧊", c: "#9fe3e0", r: 0.55, x: 9, y: 7.1, z: -7, f: "천왕성은 망원경으로 처음 발견된 행성이에요. 아주 차가운 얼음과 가스로 되어 있어요." },
+    { id: "neptune", n: "해왕성", e: "💙", c: "#5f8de0", r: 0.55, x: -3, y: 7.9, z: 7, f: "해왕성은 계산으로 위치를 먼저 찾아낸 행성이에요. 사람이 가 본 적 없는 아주 차가운 행성이에요." },
+    { id: "moon", n: "달", e: "🌙", c: "#d9d9e3", r: 0.46, x: 3.5, y: 8.4, z: 7, f: "달에는 공기가 없어서 우주인이 남긴 발자국이 아직도 그대로 남아 있어요." },
+    { id: "iss", n: "우주정거장", e: "🛰️", c: "#ffffff", r: 0.42, x: -2, y: 5.9, z: 1.5, iss: 1, f: "우주정거장 안은 물건이 둥둥 떠다녀요. 우주인은 물방울을 공중에 띄워 받아 마셔요." }
   ];
   const v7spG = new T.Group();
   v7spG.position.set(V7SP.x, 0, V7SP.z);
@@ -23740,12 +23827,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         const sl = new T.Mesh(new T.CylinderGeometry(0.09, 0.103, 0.165, 14), LM(JE)); sl.position.y = -0.07; sl.userData.v79hb = 1; e2.add(sl);
         const cf = new T.Mesh(new T.CylinderGeometry(0.1, 0.106, 0.032, 14), LM("#ffffff")); cf.position.y = -0.15; cf.userData.v79hb = 1; e2.add(cf);
       });
-      /* 7) 머리 위 댕기(긴 리본) */
-      const rib = new T.Mesh(new T.BoxGeometry(0.07, 0.5, 0.025), LM(GD)); rib.position.set(0.12, 1.42, -0.26); rib.rotation.z = 0.24; H.add(rib);
-      /* 8) 화관 꽃 몇 송이 (머리 장식) */
-      [[-0.2, 1.32, 0.1, "#ff8fb8"], [0.2, 1.33, 0.08, "#ffd04d"], [0, 1.4, 0.16, "#ffffff"], [-0.12, 1.42, 0.02, "#ff9ac4"], [0.13, 1.42, -0.02, "#ffe08a"]].forEach(([x, y, z, c]) => {
-        const fl = new T.Mesh(new T.SphereGeometry(0.05, 8, 6), LM(c)); fl.position.set(x, y, z); fl.scale.z = 0.6; H.add(fl);
-      });
+      /* 7) 머리 장식 — 서양 꽃 화관은 빼고, 전통 배씨댕기(hat==6)가 머리 위에 올라간다 (v7.9 3단계) */
       H.traverse((m) => { if (m.isMesh) { try { m.castShadow = true; } catch (e) { } } });
       b.add(H); V7.hanbokG = H;
     } catch (e) { }
@@ -24967,14 +25049,1380 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   /* ---------- v7.9: 우주 NASA 행성 사진·비유 TMI ---------- */
   window.__v79PL = { mercury: "assets/planets/mercury.jpg", venus: "assets/planets/venus.jpg", earth: "assets/planets/earth.jpg", mars: "assets/planets/mars.jpg", jupiter: "assets/planets/jupiter.jpg", saturn: "assets/planets/saturn.jpg", uranus: "assets/planets/uranus.jpg", neptune: "assets/planets/neptune.jpg" };
   window.__v79TMI = {
-    mercury: "수성은 태양 옆에 딱 붙어 있어서 낮에는 430℃ 냄비처럼 뜨겁고, 밤에는 -180℃ 얼음보다 차가워요!",
-    venus: "금성은 두꺼운 구름 이불을 뒤집어써서 태양계에서 제일 뜨거워요! 밤하늘에서는 달 다음으로 밝게 빛나요.",
-    earth: "지구는 물과 공기가 있어 생명이 사는 유일한 행성! 우주에서 보면 파란 유리구슬 같아요.",
+    mercury: "수성은 태양 옆에 딱 붙어 있어서 낮에는 430℃ 냄비처럼 뜨겁고, 밤에는 -180℃ 얼음처럼 차가워요.",
+    venus: "금성은 두꺼운 구름 이불을 뒤집어쓴 행성! 그래서 태양계에서 제일 뜨거워요.",
+    earth: "지구는 물과 공기를 두른 파란 유리구슬! 생명이 사는 유일한 행성이에요.",
     mars: "화성은 흙에 철이 많아 빨간색! 에베레스트보다 2.5배나 높은 올림푸스산이 있어요.",
-    jupiter: "목성 = 구슬 지구 1,300개가 들어가는 왕거인! 300년 넘게 부는 대왕 태풍도 있어요.",
+    jupiter: "목성은 태양계에서 제일 큰 행성! 지구가 1,300개나 쏙 들어가요.",
     saturn: "토성은 얼음과 돌로 만든 예쁜 고리를 두른 공주님! 물이 있다면 둥둥 뜰 만큼 가벼워요.",
     uranus: "천왕성은 옆으로 누워서 굴러 다니는 파란 얼음 공! 한 바퀴 도는 데 84년이 걸려요.",
-    neptune: "해왕성은 태양에서 제일 먼 곳의 파란 바람 별! 비행기보다 빠른 시속 2,000km 바람이 불어요."
+    neptune: "해왕성은 태양에서 제일 먼 파란 바람 별! 비행기보다 빠른 시속 2,000km 바람이 불어요.",
+    moon: "달은 지구 옆에 붙어 도는 작은 회색 공! 중력이 지구의 6분의 1이라 점프하면 둥둥 떠올라요.",
+    iss: "국제우주정거장은 1초에 8km씩 지구를 도는 우주 실험실! 하루에 해가 16번 떠요."
+  };
+
+  /* =====================================================================
+     v7.9 3단계 — 마을 NPC 생활 대화·마음 지키기 + 외국인 여행객 + STT 필터
+                  + 국어책 띄어쓰기 톡톡 + 생활 짝꿍 동사
+                  + 2022 개정 초3 사회 어휘(핵심 한자 눈으로만) + 초3 과학 8단원
+     ===================================================================== */
+  const V79S3 = { talk: null, walkers: [], sttBad: 0, err: null, ui: {} };
+  window.__v79s3state = V79S3;
+
+  /* ---------- (0) Whisper STT 욕설·오인식 필터 ----------
+     음성인식 결과에 비속어·오타(지랄 등)가 찍혀도 화면에 그대로 내보내지 않는다. */
+  const V79S3_BADRE = /(?:[시씨쉬씌슈][발빨벌팔]|ㅅㅂ|ㅆㅂ|ㅂㅅ|ㅄ|ㅈㄹ|ㅈㄴ|ㅁㅊ|ㄲㅈ|ㄷㅊ|병신|븅신|빙신|지랄|새끼|새키|쉐끼|좆|좇|씹|존나|졸라|죤나|쌍년|쌍놈|썅|미친|또라이|돌아이|닥쳐|닥치|꺼져|꺼지|죽여|죽을래|죽어|뒤져|뒈져|엿먹|염병|느금|애미|애비|호로|창녀|걸레|섹스|야동|변태|멍청|찐따|등신|머저리|재수없|fuck|fck|shit|bitch|asshole|sex|damn)/i;
+  const v79s3BadText = (t) => {
+    const s = String(t == null ? "" : t).trim();
+    if (!s) return false;
+    if (V79S3_BADRE.test(s)) return true;
+    try { return typeof isBad2 === "function" && isBad2(s); } catch (e) { return false; }
+  };
+  const v79s3SttBadNote = () => {
+    V79S3.sttBad++;
+    try { window.__v79s3SttBad = { n: V79S3.sttBad, t: Date.now() }; } catch (e) { }
+    try { toast2("잠깐 잘 안 들렸어요! 다시 천천히 말해 볼래요?", 3200); } catch (e) { }
+  };
+  try {
+    const v79s3Ear0 = earHear2;
+    earHear2 = function (l, part) {
+      const part2 = (t) => { try { if (part) part(v79s3BadText(t) ? "" : t); } catch (e) { } };
+      let p;
+      try { p = v79s3Ear0(l, part2); } catch (e) { return Promise.resolve({ a: [], e: "" }); }
+      return Promise.resolve(p).then((r) => {
+        const a = (r && r.a) || [];
+        if (a.some(v79s3BadText)) {
+          v79s3SttBadNote();
+          return { a: a.filter((x) => !v79s3BadText(x)), e: (r && r.e) || "", filtered: 1 };
+        }
+        return r || { a: [], e: "" };
+      });
+    };
+  } catch (e) { }
+  const v79s3Mic = (lang, onPart, cb) => {
+    let done = 0;
+    const fin = (r) => { if (done) return; done = 1; try { cb(r || { a: [] }); } catch (e) { } };
+    try { if (typeof earCan === "function" && !earCan()) { fin({ noMic: 1, a: [] }); return; } } catch (e) { }
+    try {
+      earHear2(lang || "ko", (t) => { try { if (onPart) onPart(t); } catch (e) { } })
+        .then(fin).catch(() => fin({ a: [], e: "" }));
+    } catch (e) { fin({ a: [], e: "no" }); }
+  };
+  const v79s3Norm = (s) => String(s == null ? "" : s).replace(/[^가-힣a-zA-Z0-9]/g, "").toLowerCase();
+  const v79s3Lev = (a, b) => {
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    let prev = [];
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  };
+  const v79s3SameKO = (target, heard) => {
+    const a = v79s3Norm(target), b = v79s3Norm(heard);
+    if (!a || !b) return false;
+    if (b.indexOf(a) >= 0 || a.indexOf(b) >= 0) return true;
+    return v79s3Lev(a, b) <= Math.max(2, Math.floor(a.length * 0.35));
+  };
+
+  /* ---------- (1) 마을 NPC 생활 대화: 걷다가 → 멈추고 마주 보고 → 끝나면 다시 걷기 ---------- */
+  const v79s3SpotOK = (x, z, pad) => {
+    try {
+      const pd = pad || 0.7;
+      if (Math.hypot(x, z) > 43) return false;
+      for (const s of solids) {
+        if (!s || !(s.y1 > 0.3)) continue;
+        if (Math.abs(x - s.x) < s.hx + pd && Math.abs(z - s.z) < s.hz + pd) return false;
+      }
+      for (const p of V6P) if (Math.hypot(x - p.x, z - p.z) < 3.3) return false;
+      if (Math.hypot(x - V7SPP.x, z - V7SPP.z) < 3.3) return false;
+      if (Math.hypot(x - CF.x, z - CF.z) < 3.4) return false;
+      for (const n of npcs) if (Math.hypot(x - n.x, z - n.z) < pd + 1.5) return false;
+      for (const f of V7.figN) if (Math.hypot(x - f.x, z - f.z) < 1.4) return false;
+      return true;
+    } catch (e) { return true; }
+  };
+  const v79s3PickSpot = (list, pad) => {
+    for (let i = 0; i < list.length; i++) if (v79s3SpotOK(list[i][0], list[i][1], pad)) return list[i];
+    return list[0];
+  };
+  const V79S3_N = {};
+  let V79S3_BENCH = null;
+  try {
+    /* 그림이 벤치 (광장 근처 빈자리) */
+    const bp = v79s3PickSpot([[3.4, 1.2], [3.0, 1.6], [3.2, 2.2], [1.8, 6.4], [-6.4, 5.2], [12.4, 3.0]], 1.1);
+    const bx = bp[0], bz = bp[1];
+    const by = Math.atan2(0 - bx, 5 - bz);
+    const bg = new T.Group();
+    bg.add(rbox0(1.9, 0.14, 0.64, "#ffb3c8", 0, 0.52, 0));
+    bg.add(rbox0(0.16, 0.5, 0.56, "#c98a5a", -0.78, 0.25, 0));
+    bg.add(rbox0(0.16, 0.5, 0.56, "#c98a5a", 0.78, 0.25, 0));
+    bg.add(rbox0(1.9, 0.46, 0.12, "#ff8fb8", 0, 0.94, -0.3));
+    bg.add(rbox0(0.16, 0.5, 0.1, "#c98a5a", -0.78, 0.72, -0.3));
+    bg.add(rbox0(0.16, 0.5, 0.1, "#c98a5a", 0.78, 0.72, -0.3));
+    /* 스케치북 · 색연필 · 물감 */
+    bg.add(rbox0(0.46, 0.04, 0.36, "#fffdf5", 0.52, 0.62, 0.02));
+    bg.add(rot(cyl(0.028, 0.028, 0.3, "#ff6f6f", 0.38, 0.66, 0.14, 8), 0, 0, PI / 2));
+    bg.add(rot(cyl(0.028, 0.028, 0.3, "#6fb6ff", 0.42, 0.66, 0.05, 8), 0, 0.5, PI / 2));
+    bg.add(rot(cyl(0.028, 0.028, 0.3, "#7fdc9a", 0.36, 0.66, -0.04, 8), 0, -0.4, PI / 2));
+    bg.add(cyl(0.15, 0.16, 0.04, "#fff6e0", -0.62, 0.61, 0.02, 12));
+    bg.add(sph(0.04, "#ff6f6f", -0.67, 0.64, 0.05));
+    bg.add(sph(0.04, "#ffd04d", -0.58, 0.64, 0.06));
+    bg.add(sph(0.04, "#6fb6ff", -0.62, 0.64, -0.04));
+    bg.position.set(bx, 0, bz);
+    bg.rotation.y = by;
+    sc.add(bg);
+    const seat = new T.Object3D();
+    seat.position.set(-0.34, 0.6, 0.04);
+    bg.add(seat);
+    V79S3_BENCH = { g: bg, x: bx, z: bz, ry: by, seat: seat };
+  } catch (e) { try { console.warn("v79s3 bench", e); } catch (e2) { } }
+
+  const v79s3AddNpc = (o) => {
+    const g = makeChar2(hum(o.look));
+    g.position.set(o.x, 0, o.z);
+    g.rotation.y = o.ry || 0;
+    sc.add(g);
+    const tg = tagS2(o.n, "#4a5a8a");
+    sc.add(tg);
+    const n = { k: o.k, n: o.n, x: o.x, z: o.z, ry: o.ry || 0, hx: o.x, hz: o.z, g: g, say: o.say || ["안녕!"], so: null, w: 0, ph: 0, tg: tg, sz: o.sz || 1, v79s3: o.kind };
+    if (o.walk) { n.v79walk = { hx: o.x, hz: o.z, r: o.walk, tx: o.x, tz: o.z, sp: o.sp || 1.0, pause: 0.5 + R() * 1.4 }; V79S3.walkers.push(n); }
+    npcs.push(n);
+    return n;
+  };
+  try {
+    if (V79S3_BENCH) {
+      V79S3_N.draw = v79s3AddNpc({
+        k: "v79draw", n: "그림이", kind: "draw",
+        look: { ht: 1, bd: 2, fb: 1, es: 0, hs: 4, hc: 3, ec: 1, lp: 1, lk: 1, top: 7, tc: 2, bt: 6, bc: 5, hat: 0, pin: 1, sh: 2, shc: 2 },
+        x: V79S3_BENCH.x, z: V79S3_BENCH.z, ry: V79S3_BENCH.ry, say: ["오 뭐 그려?"]
+      });
+      V79S3_N.draw.sit = V79S3_BENCH.seat;
+    }
+    const h1 = v79s3PickSpot([[-4.0, 6.4], [-3.6, 6.6], [-2.4, 6.2], [-1.0, 3.4], [-1.6, 7.4], [1.2, 12.0]], 0.9);
+    V79S3_N.hae = v79s3AddNpc({
+      k: "v79hae", n: "해든", kind: "hae", walk: 1.7, sp: 0.95,
+      look: { ht: 2, bd: 1, fb: 2, es: 1, hs: 1, hc: 6, ec: 3, top: 3, tc: 6, bt: 1, bc: 4, hat: 4, pin: 0, sh: 1, shc: 1 },
+      x: h1[0], z: h1[1], ry: 0.6, say: ["한 번 더! 더 쎄게!"]
+    });
+    const h2 = v79s3PickSpot([[-3.0, 0.0], [-2.6, 0.2], [-3.4, -0.6], [8.0, 2.4], [5.5, 7.4], [-9.0, 1.2]], 0.9);
+    V79S3_N.na = v79s3AddNpc({
+      k: "v79na", n: "나린", kind: "na", walk: 1.6, sp: 0.9,
+      look: { ht: 0, bd: 2, es: 4, hs: 7, hc: 9, ec: 4, top: 10, tc: 4, bt: 5, bc: 1, pin: 2, sh: 1, shc: 2 },
+      x: h2[0], z: h2[1], ry: -0.7, say: ["아~ 그래? 난 이거 들구 왔는데~"]
+    });
+    const h3 = v79s3PickSpot([[8.6, 6.4], [9.0, 6.8], [8.2, 6.0], [8.8, 5.2], [-7.5, 1.0]], 0.9);
+    V79S3_N.ping = v79s3AddNpc({
+      k: "v79ping", n: "핑글이", kind: "ping", walk: 1.7, sp: 0.9,
+      look: { ht: 1, bd: 3, fb: 1, es: 2, hs: 3, hc: 11, ec: 5, top: 2, tc: 1, bt: 7, bc: 2, hat: 2, pin: 0, sh: 1, shc: 0 },
+      x: h3[0], z: h3[1], ry: 2.3, say: ["우와, 진짜? 몇 초 만에 헤엄쳤어?"]
+    });
+    const h4 = v79s3PickSpot([[5.2, -2.3], [5.6, -2.6], [4.8, -2.0], [10.5, 2.2], [8.0, 0.2]], 0.9);
+    V79S3_N.lucy = v79s3AddNpc({
+      k: "v79lucy", n: "Lucy", kind: "lucy", walk: 1.8, sp: 0.9,
+      look: { skin: 1, ht: 3, bd: 1, fb: 2, es: 3, hs: 2, hc: 4, ec: 1, lp: 2, lk: 2, top: 8, tc: 4, bt: 5, bc: 4, hat: 0, pin: 0, sh: 2, shc: 1 },
+      x: h4[0], z: h4[1], ry: -1.4, say: ["Excuse me!"]
+    });
+  } catch (e) { try { console.warn("v79s3 npc add", e); } catch (e2) { } }
+
+  const v79s3WalkOK = (tx, tz) => {
+    if (tx * tx + tz * tz > 42 * 42) return false;
+    if (solids.some((s) => s && s.y1 > 0.35 && Math.abs(tx - s.x) < s.hx + 0.55 && Math.abs(tz - s.z) < s.hz + 0.55)) return false;
+    if (V6P.some((p) => Math.hypot(tx - p.x, tz - p.z) < 2.6)) return false;
+    if (Math.hypot(tx - V7SPP.x, tz - V7SPP.z) < 2.6) return false;
+    return true;
+  };
+  /* 걷는 NPC 틱 — 기본 NPC 루프 안에서 호출된다(대화 중이면 멈춤) */
+  window.__v79s3NpcTick = function (n, i, t, dt) {
+    const w = n && n.v79walk;
+    if (!w) return;
+    const talkOpen = $("talk") && !$("talk").hidden;
+    if ((V79S3.talk === n && talkOpen) || !S || $("hud").hidden || V7.spaceActive || V7.fly || (V7.world && V7.world.c)) { n.w = 0; return; }
+    if (w.pause > 0) { w.pause -= dt; n.w = 0; return; }
+    const dx = w.tx - n.x, dz = w.tz - n.z, q = Math.hypot(dx, dz);
+    if (q < 0.14) {
+      w.pause = 1.0 + R() * 2.2;
+      for (let k = 0; k < 24; k++) {
+        const a = R() * PI * 2, rr = Math.sqrt(R()) * w.r;
+        const tx = w.hx + Math.cos(a) * rr, tz = w.hz + Math.sin(a) * rr;
+        if (!v79s3WalkOK(tx, tz)) continue;
+        w.tx = tx; w.tz = tz; break;
+      }
+      n.w = 0; return;
+    }
+    const sp = w.sp || 1.0, vx = dx / q * sp * dt, vz = dz / q * sp * dt;
+    const free = (x, z) => !solids.some((s) => s && s.y1 > 0.35 && Math.abs(x - s.x) < s.hx + 0.3 && Math.abs(z - s.z) < s.hz + 0.3);
+    if (free(n.x + vx, n.z + vz)) { n.x += vx; n.z += vz; }
+    else { w.tx = w.hx; w.tz = w.hz; w.pause = 0.2; }
+    const a = Math.atan2(dx, dz);
+    let d = a - n.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+    n.g.rotation.y += d * Math.min(1, dt * 7);
+    n.w = 0.5;
+    if (n.so) { n.so.x = n.x; n.so.z = n.z; }
+  };
+
+  /* 대화 중 서로 마주 보기 · 끝나면 다시 걷기 */
+  const v79s3TalkTick = () => {
+    const n = V79S3.talk;
+    if (!n) return;
+    const open = $("talk") && !$("talk").hidden;
+    if (open && Math.hypot(P.x - n.x, P.z - n.z) < 8) {
+      try {
+        if (!n.sit) {
+          const a = Math.atan2(P.x - n.x, P.z - n.z);
+          let d = a - n.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+          n.g.rotation.y += d * 0.3;
+        }
+        const b = Math.atan2(n.x - P.x, n.z - P.z);
+        let d2 = b - P.ry; d2 = Math.atan2(Math.sin(d2), Math.cos(d2));
+        P.ry += d2 * 0.3;
+      } catch (e) { }
+    } else if (!open) {
+      V79S3.talk = null;
+    }
+  };
+
+  /* ---------- NPC 대화 도우미 ---------- */
+  const v79s3Dlg = (title, text, btns, opts) => {
+    try { snd2("get"); } catch (e) { }
+    try {
+      const lang = opts && opts.lang === "en" ? "en-US" : "ko-KR";
+      v7say((opts && opts.say) || text, lang, opts && opts.rate);
+    } catch (e) { }
+    talk2(title, text, btns);
+  };
+  const V79S3_PING = [
+    { brag: "나 오늘 수영 100미터나 헤엄쳤어!", opts: [
+      { t: "우와, 진짜? 몇 초 만에 헤엄쳤어?", ok: 1, fb: "리액션 '우와, 진짜?' + 질문 1개! 핑퐁이 이어져." },
+      { t: "우와 대박!", ok: 0, fb: "리액션은 좋아! 그런데 질문이 없어서 핑퐁이 멈춰. 질문 1개도 돌려줘!" },
+      { t: "어, 그래.", ok: 0, fb: "리액션이 없었어. '우와!' 또는 '헐 진짜?'로 놀라 줘!" },
+      { t: "나도 수영 배웠어.", ok: 0, fb: "내 얘기만 했어. 친구 말에 리액션 + 질문 1개를 먼저 돌려줘!" }
+    ] },
+    { brag: "나 어제 강아지랑 한 시간이나 산책했어!", opts: [
+      { t: "헐 진짜? 무슨 강아지야?", ok: 1, fb: "리액션 '헐 진짜?' + 질문 '무슨 강아지야?' 완벽한 핑퐁!" },
+      { t: "헐 진짜?", ok: 0, fb: "리액션은 좋아! 질문 1개를 더 붙여 볼까?" },
+      { t: "그래.", ok: 0, fb: "리액션도 질문도 없어. '헐 진짜? 무슨 강아지야?'처럼 말해 봐." },
+      { t: "산책은 원래 힘들어.", ok: 0, fb: "리액션·질문 없이 내 생각만 말했어. 친구 말에 먼저 반응해 줘!" }
+    ] },
+    { brag: "나 블록으로 엄청 높은 탑을 쌓았어!", opts: [
+      { t: "우와, 얼마나 높게 쌓았어?", ok: 1, fb: "리액션 '우와' + 질문 '얼마나 높게?' 핑퐁 대화 완성!" },
+      { t: "우와!", ok: 0, fb: "리액션만 있고 질문이 없어. '얼마나 높게?' 같은 질문을 붙여 봐!" },
+      { t: "어, 그래.", ok: 0, fb: "리액션이 없어. '우와!' 또는 '헐 진짜?'로 반응해 줘!" },
+      { t: "나는 탑 안 좋아해.", ok: 0, fb: "친구 자랑에 반응해 주지 않으면 대화가 멈춰. 리액션 + 질문!" }
+    ] }
+  ];
+
+  const v79s3TalkDraw = (n) => {
+    const T = "그림이 · 벤치에서 그림 그리는 친구";
+    const done = (line) => v79s3Dlg(T, line, [["또 봐!"]]);
+    const ask2 = () => v79s3Dlg(T, "오! 나 지금 공룡 그리는 중이야. 같이 그릴래?", [
+      ["오 나도 나도!", () => done("좋아! '오 나도 나도!' 자연스럽게 끼는 말이야. 여기 색연필 줄게, 같이 그리자!")],
+      ["오 나도 하자!", () => done("좋아! '오 나도 하자!' 같이 하자고 말했어. 여기 색연필 줄게, 같이 그리자!")],
+      ["그려도 돼?", () => v79s3Dlg(T, "같이 그리자고 했잖아~ 허락 말고 '오 나도 나도!' 또는 '오 나도 하자!'라고 말해 봐!", [
+        ["오 나도 나도!", () => done("딱! '오 나도 나도!' 자연스럽게 끼었어!")],
+        ["오 나도 하자!", () => done("딱! '오 나도 하자!' 자연스럽게 끼었어!")],
+        ["또 봐!"]
+      ])],
+      ["또 봐!"]
+    ]);
+    v79s3Dlg(T, "안녕! 나 벤치에 앉아서 공룡을 그리고 있어. (색연필로 슥슥)", [
+      ["오 뭐 그려?", () => ask2()],
+      ["오 나도 나도!", () => ask2()],
+      ["오 나도 하자!", () => ask2()],
+      ["나 그림 그려도 돼?", () => v79s3Dlg(T, "어? 응 그려도 되는데… 왜 물어봐? 히히. 친구한테는 '오 뭐 그려?'라고 가볍게 말 걸어 봐!", [
+        ["아! 오 뭐 그려?", () => ask2()],
+        ["오 나도 나도!", () => ask2()],
+        ["또 봐!"]
+      ])],
+      ["또 봐!"]
+    ]);
+  };
+  const v79s3TalkHae = (n) => {
+    const T = "해든 · 길에서 만난 친구";
+    let weakN = 0;
+    const good = (line) => v79s3Dlg(T, line, [["또 봐!"]]);
+    const start = () => v79s3Dlg(T, "안녕! 나 해든이야. 친구가 내 색연필을 계속 쓰고 안 돌려줘서 고민이야. 나 뭐라고 말하면 좋을까?", [
+      ["💪 싫어, 내가 왜?", () => good("딱! '싫어, 내가 왜?' 단단하게 말했어! 내 마음을 또렷하게 전했어.")],
+      ["💪 다 같이 쓰는 건데? 쓰고 놔~", () => good("좋아! '다 같이 쓰는 건데? 쓰고 놔~' 단단하게 말했어!")],
+      ["🌸 미안한데 나 먼저 가봐야 돼, 나중에 놀자~", () => good("좋아! '미안한데 나 먼저 가봐야 돼, 나중에 놀자~' 부드럽게 말했어!")],
+      ["싫은데?", () => weak()],
+      ["또 봐!"]
+    ]);
+    const weak = () => {
+      weakN++;
+      if (weakN < 2) {
+        v79s3Dlg(T, "한 번 더! 더 쎄게! '싫은데?'는 조금 약해요. 단단하게 말해 볼까?", [
+          ["싫어, 내가 왜?", () => good("딱! '싫어, 내가 왜?' 단단하게 말했어! 내 마음을 또렷하게 전했어.")],
+          ["다 같이 쓰는 건데? 쓰고 놔~", () => good("좋아! '다 같이 쓰는 건데? 쓰고 놔~' 단단하게 말했어!")],
+          ["싫은데?", () => weak()],
+          ["또 봐!"]
+        ]);
+      } else {
+        v79s3Dlg(T, "응 알겠어~ 그럼 딴 걸로 하지 뭐.", [
+          ["선생님께 팩트만 전달하기", () => v79s3Dlg(T, "'선생님, 해든이가 제 색연필을 계속 쓰고 안 돌려줘요.' 라고 있었던 일만 차분하게 말했어. 좋아!", [["또 봐!"]])],
+          ["다시 말해 볼래", () => { weakN = 0; start(); }],
+          ["또 봐!"]
+        ]);
+      }
+    };
+    start();
+  };
+  const v79s3TalkNa = (n) => {
+    const T = "나린 · 쇼핑백을 든 친구";
+    const good = () => v79s3Dlg(T, "딱! '아~ 그래? 난 이거 들구 왔는데~' 인정하고 내 얘기 한 줄! 진짜 구어체로 끝났어.", [["또 봐!"]]);
+    v79s3Dlg(T, "나 지금 비닐 쇼핑백에 간식을 들고 왔어! (살짝 멋쩍게) 환경 생각하면 안 되는 걸까?", [
+      ["아~ 그래? 난 이거 들구 왔는데~", good],
+      ["야, 비닐봉지 쓰면 지구가 아파!", () => v79s3Dlg(T, "으앗, 잔소리처럼 들려! 가르치지 말고 '아~ 그래? 난 이거 들구 왔는데~'라고 말해 봐.", [["아~ 그래? 난 이거 들구 왔는데~", good], ["또 봐!"]])],
+      ["비닐봉지는 안 좋은 거야. 몰라?", () => v79s3Dlg(T, "가르치는 말투예요. 친구 마음이 닫혀! 인정 + 내 얘기 한 줄로 바꿔 봐.", [["아~ 그래? 난 이거 들구 왔는데~", good], ["또 봐!"]])],
+      ["또 봐!"]
+    ]);
+  };
+  const v79s3TalkPing = (n) => {
+    const T = "핑글이 · 핑퐁 대화 친구";
+    const round = (i) => {
+      if (i >= V79S3_PING.length) return v79s3Dlg(T, "와! 리액션 + 질문 1개, 핑퐁 대화 완성! 정말 잘했어.", [["또 봐!"]]);
+      const r = V79S3_PING[i];
+      const btns = r.opts.map((o) => [o.t, () => {
+        if (o.ok) v79s3Dlg(T, "딱! " + o.fb, [["➡ 다음 자랑 듣기", () => round(i + 1)], ["또 봐!"]]);
+        else v79s3Dlg(T, o.fb, [["다시 말해 볼래", () => round(i)], ["또 봐!"]]);
+      }]);
+      btns.push(["또 봐!"]);
+      v79s3Dlg(T, r.brag, btns);
+    };
+    round(0);
+  };
+  const v79s3TalkLucy = (n) => {
+    const T = "Lucy · 외국인 여행객";
+    const bye = () => v79s3Dlg(T, "Thank you! Take it easy!", [["또 봐!"]], { lang: "en", say: "Thank you! Take it easy!" });
+    const r2 = () => v79s3Dlg(T, "Thank you! You are so kind. Have a nice day! (고마워요! 정말 친절하네요. 좋은 하루 보내세요!)", [
+      ["You too! Take it easy!", bye],
+      ["또 봐!"]
+    ], { lang: "en", say: "Thank you! You are so kind. Have a nice day!" });
+    v79s3Dlg(T, "Excuse me! Do you know where the cafe is? (실례해요! 카페가 어디인지 아세요?)", [
+      ["Sure! Go straight.", r2],
+      ["Excuse me!", () => v79s3Dlg(T, "Yes? 'Excuse me!'는 말을 걸 때 쓰는 말이야. 지금은 길을 알려 줄 차례! (Say 'Sure! Go straight.')", [
+        ["Sure! Go straight.", r2],
+        ["또 봐!"]
+      ], { lang: "en", say: "Yes? Try again. Say: Sure! Go straight." })],
+      ["Take it easy!", () => v79s3Dlg(T, "Haha, I will! 'Take it easy!'는 '천천히 해!'라는 뜻이야. 길을 알려 줄 말을 골라 봐!", [
+        ["Sure! Go straight.", r2],
+        ["또 봐!"]
+      ], { lang: "en", say: "Haha, I will! Try again." })],
+      ["또 봐!"]
+    ], { lang: "en", say: "Excuse me! Do you know where the cafe is?" });
+  };
+  const v79s3NpcTalk = (n) => {
+    if (n.k === "v79draw") return v79s3TalkDraw(n);
+    if (n.k === "v79hae") return v79s3TalkHae(n);
+    if (n.k === "v79na") return v79s3TalkNa(n);
+    if (n.k === "v79ping") return v79s3TalkPing(n);
+    if (n.k === "v79lucy") return v79s3TalkLucy(n);
+  };
+  try {
+    const v79s3Chat0 = chat2;
+    chat2 = function (n) {
+      V79S3.talk = n || null;
+      if (n && n.v79s3) {
+        try { if (!S.met[n.k]) S.met[n.k] = 1; } catch (e) { }
+        return v79s3NpcTalk(n);
+      }
+      return v79s3Chat0(n);
+    };
+  } catch (e) { }
+
+  /* 미리보기용 훅: NPC가 서 있는 모습을 확인 */
+  window.__v79s3Look = (k) => {
+    try {
+      const n = npcs.find((q) => q.k === k);
+      if (!n) return null;
+      return { k: n.k, n: n.n, x: +n.x.toFixed(2), z: +n.z.toFixed(2) };
+    } catch (e) { return null; }
+  };
+
+  /* ---------- (2) 공부 메뉴: 💗 마음 지키기 · 말하기 연습 ---------- */
+  const V79S3_MIND_TABS = ["🎨 그림 친구", "💪 단단·부드럽게", "🛍️ 잔소리 말투", "🏓 핑퐁 대화", "🌍 외국인 여행객", "🎤 말하기 연습"];
+  const V79S3_DRAWQ = [
+    { say: "안녕! 나 지금 벤치에 앉아서 공룡을 그리고 있어. (색연필로 슥슥)", q: "그림이에게 첫마디", q2: "뭐라고 말 걸까요?",
+      opts: [
+        { t: "오 뭐 그려?", ok: 1, fb: "딱! '오 뭐 그려?' 허락을 구하는 말이 아니라, 친구가 뭘 하는지 가볍게 묻는 말이야." },
+        { t: "나 그림 그려도 돼?", ok: 0, fb: "음~ '~해도 돼?'는 허락을 구하는 말이야. '오 뭐 그려?'처럼 먼저 말을 걸어 봐!" },
+        { t: "오 나도 나도!", ok: 1, fb: "좋아! '오 나도 나도!' 자연스럽게 끼는 말이야!" },
+        { t: "오 나도 하자!", ok: 1, fb: "좋아! '오 나도 하자!' 같이 하자고 이어 가는 말이야!" }
+      ] },
+    { say: "오! 공룡 그리는 중이야. 너도 같이 그릴래?", q: "같이 그리자고 할 때", q2: "어떻게 대답할까요?",
+      opts: [
+        { t: "오 나도 나도!", ok: 1, fb: "딱! '오 나도 나도!'라고 자연스럽게 끼었어요." },
+        { t: "오 나도 하자!", ok: 1, fb: "딱! '오 나도 하자!' 같이 하자고 말했어요." },
+        { t: "그려도 돼?", ok: 0, fb: "같이 그리자고 했는데 허락을 구했어. '오 나도 나도!'라고 해 봐!" },
+        { t: "안 그릴래.", ok: 0, fb: "친구가 같이 그리자고 했어. '오 나도 하자!'로 끼어 봐!" }
+      ] }
+  ];
+  const V79S3_SPEAK = {
+    hard: {
+      tag: "💪 단단하게", q: "친구가 내 색연필을 계속 쓰고 안 돌려줘요. 뭐라고 말할래요?",
+      opts: [
+        { t: "싫어, 내가 왜?", ok: 1, fb: "딱! '싫어, 내가 왜?' 단단하게 말했어요. 내 마음을 또렷하게 전했어요." },
+        { t: "다 같이 쓰는 건데? 쓰고 놔~", ok: 1, fb: "좋아! '다 같이 쓰는 건데? 쓰고 놔~' 단단하게 말했어요." },
+        { t: "싫은데?", weak: 1 },
+        { t: "그냥 써.", ok: 0, fb: "그러면 내가 쓸 색연필이 없어요. 내 마음을 말해 봐요!" }
+      ]
+    },
+    soft: {
+      tag: "🌸 부드럽게", q: "친구가 '같이 놀자!'라고 하는데 나는 먼저 가야 돼요. 뭐라고 말할래요?",
+      opts: [
+        { t: "미안한데 나 먼저 가봐야 돼, 나중에 놀자~", ok: 1, fb: "좋아! 미안하다고 먼저 말하고 + 내 사정 + 나중에 놀자는 약속까지. 부드럽게 말했어요." },
+        { t: "싫은데?", weak: 1 },
+        { t: "안 돼, 가!", ok: 0, fb: "조금 딱딱하게 들려요. 부드럽게 말해 볼까요?" },
+        { t: "그냥 가 버려.", ok: 0, fb: "친구 마음이 상할 수 있어요. '미안한데 나 먼저 가봐야 돼, 나중에 놀자~'라고 말해 봐요." }
+      ]
+    }
+  };
+  const V79S3_WEAKNEXT = {
+    say: "응 알겠어~ 그럼 딴 걸로 하지 뭐", q: "그래도 마음이 안 풀려요. 어떻게 할까요?",
+    opts: [
+      { t: "선생님께 팩트만 전달하기", ok: 1, fb: "좋아! '선생님, 친구가 제 색연필을 계속 쓰고 안 돌려줘요.' 있었던 일만 차분하게 팩트로 말했어요." },
+      { t: "한 번 더 말해 보기", back: 1, fb: "좋아, 이번엔 더 쎄게 말해 봐!" }
+    ]
+  };
+  const V79S3_NAGQ = [
+    { q: "친구가 비닐 쇼핑백을 들고 왔어요. 나는 에코백이 더 좋다고 생각해요.", say: "야, 나 이 비닐 쇼핑백에 간식 샀어!",
+      opts: [
+        { t: "아~ 그래? 난 이거 들구 왔는데~", ok: 1, fb: "딱! 인정('아~ 그래?') + 내 얘기 한 줄('난 이거 들구 왔는데~'). 진짜 구어체로 끝!" },
+        { t: "야, 비닐봉지 쓰면 지구가 아파! 이러면 안 돼!", ok: 0, fb: "잔소리·가르치는 말투예요. 친구는 듣기 싫어져요." },
+        { t: "비닐봉지는 환경에 안 좋은 거야. 몰라?", ok: 0, fb: "가르치는 말투예요. 친구 마음이 닫혀요." },
+        { t: "쓰지 마.", ok: 0, fb: "명령조예요. 인정 + 내 얘기 한 줄로 바꿔 봐요." }
+      ] },
+    { q: "친구가 '나는 매운 거 못 먹어'라고 해요. 나는 매운 떡볶이를 좋아해요.", say: "나 매운 거 못 먹어서 떡볶이도 안 매운 걸로 먹어.",
+      opts: [
+        { t: "아~ 그래? 난 이거 먹구 왔는데~", ok: 1, fb: "딱! 인정 + 내 얘기 한 줄. 말투가 아주 자연스러워요." },
+        { t: "매운 거 못 먹으면 손해야!", ok: 0, fb: "잔소리·가르치는 말투예요." },
+        { t: "왜 못 먹어? 이상해.", ok: 0, fb: "친구를 탓하는 말투예요. 마음이 상해요." },
+        { t: "그럼 넌 이거 먹지 마.", ok: 0, fb: "명령조예요. 인정 + 내 얘기 한 줄로 바꿔 봐요." }
+      ] }
+  ];
+  const V79S3_EN = [
+    { en: "Excuse me!", ko: "실례해요! (말을 걸 때)" },
+    { en: "Take it easy!", ko: "천천히 해! / 긴장 풀어!" },
+    { en: "No problem!", ko: "문제없어!" },
+    { en: "Have a nice day!", ko: "좋은 하루 보내세요!" }
+  ];
+  const V79S3_ENQ = [
+    { who: "Lucy", en: "Excuse me! Do you know where the cafe is?", ko: "실례해요! 카페가 어디인지 아세요?",
+      opts: [
+        { en: "Sure! Go straight.", ko: "물론이죠! 쭉 가세요.", ok: 1, fb: "딱! 길을 알려 줄 때는 'Sure! Go straight.'" },
+        { en: "Excuse me!", ko: "실례해요!", ok: 0, fb: "'Excuse me!'는 말을 걸 때 쓰는 말이에요. 길을 알려 줄 말을 골라 봐요." },
+        { en: "Take it easy!", ko: "천천히 해!", ok: 0, fb: "'Take it easy!'는 '천천히 해!'라는 뜻이에요." }
+      ] },
+    { who: "Lucy", en: "Thank you! Have a nice day!", ko: "고마워요! 좋은 하루 보내세요!",
+      opts: [
+        { en: "You too! Take it easy!", ko: "너도 좋은 하루 보내! 천천히 해!", ok: 1, fb: "딱! 'You too!' + 'Take it easy!' 아주 자연스러워요." },
+        { en: "Excuse me!", ko: "실례해요!", ok: 0, fb: "인사에는 'You too! Take it easy!'로 답해 봐요." },
+        { en: "I am hungry.", ko: "나 배고파.", ok: 0, fb: "인사에는 'You too! Take it easy!'로 답해 봐요." }
+      ] }
+  ];
+  const V79S3_MIC_SENTS = ["싫어, 내가 왜?", "오 나도 나도!", "미안한데 나 먼저 가봐야 돼, 나중에 놀자~"];
+
+  const v79s3MindOpen = (tab) => {
+    if (!S) return;
+    V6.cool = Math.max(V6.cool, 1.2);
+    sheet2("공부 · 💗 마음 지키기 · 말하기 연습", V79S3_MIND_TABS, tab || V79S3_MIND_TABS[0], (b, t) => {
+      if (/그림/.test(t)) v79s3MindDraw(b);
+      else if (/단단/.test(t)) v79s3MindSpeak(b);
+      else if (/잔소리/.test(t)) v79s3MindNag(b);
+      else if (/핑퐁/.test(t)) v79s3MindPing(b);
+      else if (/외국인/.test(t)) v79s3MindEng(b);
+      else v79s3MindMic(b);
+    }, v6exit);
+  };
+
+  const v79s3MindDraw = (b) => {
+    const st = V79S3.ui.draw || (V79S3.ui.draw = { i: 0, picked: null, done: false });
+    const draw = () => v79s3MindDraw(b);
+    if (st.done) {
+      b.innerHTML = '<div class="v793wrap"><div class="v793card" style="text-align:center"><div style="font-size:50px">🎨🎉</div><div class="v793bub" style="margin-top:6px">같이 그리니 두 배로 신나!<br><b>오 뭐 그려?</b> · <b>오 나도 나도!</b> · <b>오 나도 하자!</b></div></div><div class="v7row"><button type="button" class="v7btn big2" id="v793drAgain">처음부터 🔁</button></div></div>';
+      const ag = b.querySelector("#v793drAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.i = 0; st.picked = null; st.done = false; draw(); };
+      return;
+    }
+    const Q = V79S3_DRAWQ[st.i] || V79S3_DRAWQ[0];
+    let fb = "";
+    if (st.picked != null) { const o = Q.opts[st.picked]; fb = '<div class="v793fb' + (o.ok ? "" : " no") + '">' + v6esc(o.fb) + '</div>'; }
+    const opts = Q.opts.map((o, k) => '<button type="button" class="v793opt' + (st.picked === k ? (o.ok ? " ok" : " no") : "") + '" data-v793dr="' + k + '"' + (st.picked != null ? " disabled" : "") + '>' + v6esc(o.t) + '</button>').join("");
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v7bar"><span class="v7tag">🎨 벤치에 앉아 그림 그리는 친구</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_DRAWQ.length + '</span></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🎨</span><div><b>그림이</b><small>벤치에서 공룡을 그리는 중</small></div></div><div class="v793bub">' + v6esc(Q.say) + '</div></div>' +
+      '<div class="v793q"><small>' + v6esc(Q.q) + '</small>' + v6esc(Q.q2) + '</div>' +
+      '<div class="v793choice">' + opts + '</div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793DrSay">🔊 그림이 말 다시 듣기</button>' +
+      (st.picked != null && Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793DrNext">' + (st.i + 1 < V79S3_DRAWQ.length ? "➡ 다음 장면" : "🎉 다 했어요!") + '</button>' : "") +
+      (st.picked != null && !Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793DrRetry">🔄 다시 골라 보기</button>' : "") + '</div></div>';
+    b.querySelector("#v793DrSay").onclick = () => { try { snd2("tap"); v7say(Q.say, "ko-KR"); } catch (e) { } };
+    b.querySelectorAll("[data-v793dr]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const k = +e.dataset.v793dr, o = Q.opts[k];
+      st.picked = k;
+      try { v7say(o.t + ". " + o.fb, "ko-KR"); } catch (er) { }
+      if (o.ok) { try { snd2("win"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793DrNext");
+    if (nx) nx.onclick = () => {
+      try { snd2("tap"); } catch (e) { }
+      if (st.i + 1 < V79S3_DRAWQ.length) { st.i++; st.picked = null; } else st.done = true;
+      draw();
+    };
+    const rt = b.querySelector("#v793DrRetry");
+    if (rt) rt.onclick = () => { try { snd2("tap"); } catch (e) { } st.picked = null; draw(); };
+  };
+
+  const v79s3MindSpeak = (b) => {
+    const st = V79S3.ui.speak || (V79S3.ui.speak = { track: "hard", picked: null, weak: 0, stage: 0 });
+    const draw = () => v79s3MindSpeak(b);
+    const S2 = V79S3_SPEAK[st.track];
+    const chips = '<div class="v7bar"><button type="button" class="v7chip' + (st.track === "hard" ? " on" : "") + '" data-v793tr="hard">💪 단단하게</button><button type="button" class="v7chip' + (st.track === "soft" ? " on" : "") + '" data-v793tr="soft">🌸 부드럽게</button><span style="flex:1"></span><span class="v7tag">약하면 "한 번 더! 더 쎄게!"</span></div>';
+    let html = '<div class="v793wrap">' + chips;
+    if (st.stage === 1) {
+      /* "싫은데?" 를 두 번 고른 뒤 → 친구 반응 + 선택지 */
+      html += '<div class="v793card"><div class="v793who"><span class="v793av">🙂</span><div><b>해든</b><small>길에서 만난 친구</small></div></div><div class="v793bub">' + v6esc(V79S3_WEAKNEXT.say) + '</div></div>' +
+        '<div class="v793q">' + v6esc(V79S3_WEAKNEXT.q) + '</div><div class="v793choice">' +
+        V79S3_WEAKNEXT.opts.map((o, k) => '<button type="button" class="v793opt" data-v793wn="' + k + '">' + v6esc(o.t) + '</button>').join("") + '</div></div>';
+      b.innerHTML = html;
+      b.querySelectorAll("[data-v793tr]").forEach((e) => e.onclick = () => { try { snd2("tap"); } catch (er) { } st.track = e.dataset.v793tr; st.picked = null; st.weak = 0; st.stage = 0; draw(); });
+      b.querySelectorAll("[data-v793wn]").forEach((e) => e.onclick = () => {
+        try { snd2("tap"); } catch (er) { }
+        const o = V79S3_WEAKNEXT.opts[+e.dataset.v793wn];
+        try { v7say(o.t + ". " + (o.fb || ""), "ko-KR"); } catch (er) { }
+        if (o.back) { st.stage = 0; st.weak = 0; st.picked = null; draw(); }
+        else { st.stage = 2; st.picked = -1; draw(); }
+      });
+      return;
+    }
+    if (st.stage === 2) {
+      html += '<div class="v793card" style="text-align:center"><div style="font-size:46px">🌟</div><div class="v793fb">' + v6esc(V79S3_WEAKNEXT.opts[0].fb) + '</div></div>' +
+        '<div class="v7row"><button type="button" class="v7btn big2" id="v793spAgain">처음부터 🔁</button></div></div>';
+      b.innerHTML = html;
+      const ag = b.querySelector("#v793spAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.stage = 0; st.weak = 0; st.picked = null; draw(); };
+      return;
+    }
+    let fb = "";
+    if (st.picked != null) {
+      const o = S2.opts[st.picked];
+      if (o.weak) fb = '<div class="v793fb weak"><b>한 번 더! 더 쎄게!</b> \'싫은데?\'는 조금 약해요. 단단하게 말해 볼까요?</div>';
+      else fb = '<div class="v793fb' + (o.ok ? "" : " no") + '">' + v6esc(o.fb) + '</div>';
+    }
+    const opts = S2.opts.map((o, k) => '<button type="button" class="v793opt' + (st.picked === k ? (o.ok ? " ok" : o.weak ? " weak" : " no") : "") + '" data-v793sp="' + k + '"' + (st.picked === k && o.ok ? " disabled" : "") + '>' + v6esc(o.t) + '</button>').join("");
+    html += '<div class="v793card"><div class="v793who"><span class="v793av">🙂</span><div><b>해든</b><small>길에서 만난 친구</small></div></div><div class="v793bub">' + v6esc(S2.tag) + ' 연습! ' + v6esc(S2.q) + '</div></div>' +
+      '<div class="v793choice">' + opts + '</div>' + fb +
+      (st.picked != null && S2.opts[st.picked].ok ? '<div class="v7row"><button type="button" class="v7btn big2" id="v793spNext">' + (st.track === "hard" ? "🌸 부드럽게도 해 보기" : "💪 단단하게도 해 보기") + '</button><button type="button" class="v7btn" id="v793spReset">이 트랙 다시 🔁</button></div>' : "") + '</div>';
+    b.innerHTML = html;
+    b.querySelectorAll("[data-v793tr]").forEach((e) => e.onclick = () => { try { snd2("tap"); } catch (er) { } st.track = e.dataset.v793tr; st.picked = null; st.weak = 0; st.stage = 0; draw(); });
+    b.querySelectorAll("[data-v793sp]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const k = +e.dataset.v793sp, o = S2.opts[k];
+      if (o.weak) {
+        st.weak++; st.picked = k;
+        try { v7say("한 번 더! 더 쎄게!", "ko-KR"); } catch (er) { }
+        try { snd2("no"); } catch (er) { }
+        if (st.weak >= 2) { st.stage = 1; st.picked = null; try { v7say(V79S3_WEAKNEXT.say, "ko-KR"); } catch (er) { } }
+        draw(); return;
+      }
+      st.picked = k;
+      if (o.ok) { try { snd2("win"); } catch (er) { } try { v7say(o.t + ". " + o.fb, "ko-KR"); } catch (er) { } }
+      else { try { snd2("no"); } catch (er) { } try { v7say(o.fb, "ko-KR"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793spNext");
+    if (nx) nx.onclick = () => { try { snd2("tap"); } catch (e) { } st.track = st.track === "hard" ? "soft" : "hard"; st.picked = null; st.weak = 0; st.stage = 0; draw(); };
+    const rs = b.querySelector("#v793spReset");
+    if (rs) rs.onclick = () => { try { snd2("tap"); } catch (e) { } st.picked = null; st.weak = 0; st.stage = 0; draw(); };
+  };
+
+  const v79s3MindNag = (b) => {
+    const st = V79S3.ui.nag || (V79S3.ui.nag = { i: 0, picked: null, done: false });
+    const draw = () => v79s3MindNag(b);
+    if (st.done) {
+      b.innerHTML = '<div class="v793wrap"><div class="v793card" style="text-align:center"><div style="font-size:50px">🛍️✨</div><div class="v793bub" style="margin-top:6px">인정 한마디 + 내 얘기 한 줄!<br><b>아~ 그래? 난 이거 들구 왔는데~</b></div></div><div class="v7row"><button type="button" class="v7btn big2" id="v793ngAgain">처음부터 🔁</button></div></div>';
+      const ag = b.querySelector("#v793ngAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.i = 0; st.picked = null; st.done = false; draw(); };
+      return;
+    }
+    const Q = V79S3_NAGQ[st.i] || V79S3_NAGQ[0];
+    let fb = "";
+    if (st.picked != null) { const o = Q.opts[st.picked]; fb = '<div class="v793fb' + (o.ok ? "" : " no") + '">' + v6esc(o.fb) + '</div>'; }
+    const opts = Q.opts.map((o, k) => '<button type="button" class="v793opt' + (st.picked === k ? (o.ok ? " ok" : " no") : "") + '" data-v793ng="' + k + '"' + (st.picked != null ? " disabled" : "") + '>' + v6esc(o.t) + '</button>').join("");
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v7bar"><span class="v7tag">🛍️ 잔소리·가르치는 말투 바꾸기</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_NAGQ.length + '</span></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🛍️</span><div><b>나린</b><small>쇼핑백을 든 친구</small></div></div><div class="v793bub">' + v6esc(Q.say) + '</div></div>' +
+      '<div class="v793q"><small>' + v6esc(Q.q) + '</small>뭐라고 말할래요?</div>' +
+      '<div class="v793choice">' + opts + '</div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793ngSay">🔊 나린 말 다시 듣기</button>' +
+      (st.picked != null && Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793ngNext">' + (st.i + 1 < V79S3_NAGQ.length ? "➡ 다음 장면" : "🎉 다 했어요!") + '</button>' : "") +
+      (st.picked != null && !Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793ngRetry">🔄 다시 골라 보기</button>' : "") + '</div></div>';
+    b.querySelector("#v793ngSay").onclick = () => { try { snd2("tap"); v7say(Q.say, "ko-KR"); } catch (e) { } };
+    b.querySelectorAll("[data-v793ng]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const k = +e.dataset.v793ng, o = Q.opts[k];
+      st.picked = k;
+      try { v7say(o.t + ". " + o.fb, "ko-KR"); } catch (er) { }
+      if (o.ok) { try { snd2("win"); } catch (er) { } } else { try { snd2("no"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793ngNext");
+    if (nx) nx.onclick = () => { try { snd2("tap"); } catch (e) { } if (st.i + 1 < V79S3_NAGQ.length) { st.i++; st.picked = null; } else st.done = true; draw(); };
+    const rt = b.querySelector("#v793ngRetry");
+    if (rt) rt.onclick = () => { try { snd2("tap"); } catch (e) { } st.picked = null; draw(); };
+  };
+
+  const v79s3MindPing = (b) => {
+    const st = V79S3.ui.ping || (V79S3.ui.ping = { phase: "brag", i: 0, picked: null, my: "", done: false });
+    const draw = () => v79s3MindPing(b);
+    const brags = ["나 오늘 달리기 1등 했어!", "나 그림 진짜 잘 그려!", "나 어제 블록으로 성을 만들었어!"];
+    let html = '<div class="v793wrap">';
+    if (st.phase === "brag") {
+      html += '<div class="v7bar"><span class="v7tag">🏓 핑퐁 대화</span><span class="v7tag">① 내 자랑 1번</span></div>' +
+        '<div class="v793q"><small>친구에게 말 걸기</small>먼저 네 자랑을 하나 해 봐!</div>' +
+        '<div class="v793choice">' + brags.map((t, k) => '<button type="button" class="v793opt" data-v793br="' + k + '">' + v6esc(t) + '</button>').join("") + '</div>' +
+        '<div class="v793note">자랑을 하면 친구가 어떻게 대답하는지 잘 들어 봐요!</div></div>';
+      b.innerHTML = html;
+      b.querySelectorAll("[data-v793br]").forEach((e) => e.onclick = () => {
+        try { snd2("tap"); } catch (er) { }
+        st.my = brags[+e.dataset.v793br]; st.phase = "model"; draw();
+      });
+      return;
+    }
+    if (st.phase === "model") {
+      html += '<div class="v7bar"><span class="v7tag">🏓 핑퐁 대화</span><span class="v7tag">② 친구의 리액션</span></div>' +
+        '<div class="v793bub mine">나: ' + v6esc(st.my) + '</div>' +
+        '<div class="v793bub">친구: 우와, 진짜?! 어떻게 그랬어?</div>' +
+        '<div class="v793fb"><b>이게 핑퐁 대화!</b> 리액션(우와, 진짜?) + 질문 1개(어떻게?)를 돌려줬어요.</div>' +
+        '<div class="v7row"><button type="button" class="v7btn" id="v793pgHear">🔊 다시 듣기</button><button type="button" class="v7btn big2" id="v793pgGo">이제 친구 자랑에 답해 보기 ➡</button></div></div>';
+      b.innerHTML = html;
+      b.querySelector("#v793pgHear").onclick = () => { try { snd2("tap"); v7say("우와, 진짜?! 어떻게 그랬어?", "ko-KR"); } catch (e) { } };
+      b.querySelector("#v793pgGo").onclick = () => { try { snd2("tap"); } catch (e) { } st.phase = "reply"; st.i = 0; st.picked = null; draw(); };
+      return;
+    }
+    if (st.phase === "done") {
+      html += '<div class="v793card" style="text-align:center"><div style="font-size:50px">🏓🎉</div><div class="v793bub" style="margin-top:6px">리액션 + 질문 1개! 핑퐁 대화 완성!</div></div>' +
+        '<div class="v7row"><button type="button" class="v7btn big2" id="v793pgAgain">처음부터 🔁</button></div></div>';
+      b.innerHTML = html;
+      const ag = b.querySelector("#v793pgAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.phase = "brag"; st.i = 0; st.picked = null; st.my = ""; draw(); };
+      return;
+    }
+    const R = V79S3_PING[st.i] || V79S3_PING[0];
+    let fb = "";
+    if (st.picked != null) { const o = R.opts[st.picked]; fb = '<div class="v793fb' + (o.ok ? "" : " no") + '">' + v6esc(o.fb) + '</div>'; }
+    const opts = R.opts.map((o, k) => '<button type="button" class="v793opt' + (st.picked === k ? (o.ok ? " ok" : " no") : "") + '" data-v793pg="' + k + '"' + (st.picked != null ? " disabled" : "") + '>' + v6esc(o.t) + '</button>').join("");
+    html += '<div class="v7bar"><span class="v7tag">🏓 핑퐁 대화</span><span class="v7tag">친구 자랑 ' + (st.i + 1) + ' / ' + V79S3_PING.length + '</span></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🏓</span><div><b>핑글이</b><small>핑퐁 대화 친구</small></div></div><div class="v793bub">' + v6esc(R.brag) + '</div></div>' +
+      '<div class="v793q"><small>리액션(우와!/헐 진짜?) + 질문 1개</small>친구 말에 뭐라고 대답할래요?</div>' +
+      '<div class="v793choice">' + opts + '</div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793pgSay">🔊 친구 말 다시 듣기</button>' +
+      (st.picked != null && R.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793pgNext">' + (st.i + 1 < V79S3_PING.length ? "➡ 다음 자랑" : "🎉 다 했어요!") + '</button>' : "") +
+      (st.picked != null && !R.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793pgRetry">🔄 다시 말해 보기</button>' : "") + '</div></div>';
+    b.innerHTML = html;
+    b.querySelector("#v793pgSay").onclick = () => { try { snd2("tap"); v7say(R.brag, "ko-KR"); } catch (e) { } };
+    b.querySelectorAll("[data-v793pg]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const k = +e.dataset.v793pg, o = R.opts[k];
+      st.picked = k;
+      try { v7say(o.t + ". " + o.fb, "ko-KR"); } catch (er) { }
+      if (o.ok) { try { snd2("win"); } catch (er) { } } else { try { snd2("no"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793pgNext");
+    if (nx) nx.onclick = () => { try { snd2("tap"); } catch (e) { } if (st.i + 1 < V79S3_PING.length) { st.i++; st.picked = null; } else st.phase = "done"; draw(); };
+    const rt = b.querySelector("#v793pgRetry");
+    if (rt) rt.onclick = () => { try { snd2("tap"); } catch (e) { } st.picked = null; draw(); };
+  };
+
+  const v79s3MindEng = (b) => {
+    const st = V79S3.ui.eng || (V79S3.ui.eng = { i: 0, picked: null, done: false });
+    const draw = () => v79s3MindEng(b);
+    const phrases = '<div class="v7bar"><span class="v7tag">🌍 원어민 표현 듣기</span></div><div class="v793choice">' +
+      V79S3_EN.map((p, k) => '<button type="button" class="v793opt" data-v793en="' + k + '">🔊 <b>' + v6esc(p.en) + '</b><small>' + v6esc(p.ko) + '</small></button>').join("") + '</div>';
+    if (st.done) {
+      b.innerHTML = '<div class="v793wrap">' + phrases + '<div class="v793card" style="text-align:center"><div style="font-size:46px">🌍🎉</div><div class="v793fb">Excuse me! · Take it easy! · You too!</div></div><div class="v7row"><button type="button" class="v7btn big2" id="v793enAgain">처음부터 🔁</button></div></div>';
+      const ag = b.querySelector("#v793enAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.i = 0; st.picked = null; st.done = false; draw(); };
+      bindPhrase();
+      return;
+    }
+    const Q = V79S3_ENQ[st.i] || V79S3_ENQ[0];
+    let fb = "";
+    if (st.picked != null) { const o = Q.opts[st.picked]; fb = '<div class="v793fb' + (o.ok ? "" : " no") + '">' + v6esc(o.fb) + '</div>'; }
+    const opts = Q.opts.map((o, k) => '<button type="button" class="v793opt' + (st.picked === k ? (o.ok ? " ok" : " no") : "") + '" data-v793eq="' + k + '"' + (st.picked != null ? " disabled" : "") + '><b>' + v6esc(o.en) + '</b><small>' + v6esc(o.ko) + '</small></button>').join("");
+    b.innerHTML = '<div class="v793wrap">' + phrases +
+      '<div class="v7bar"><span class="v7tag">🌍 외국인 여행객 Lucy</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_ENQ.length + '</span></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🌍</span><div><b>Lucy</b><small>외국인 여행객</small></div></div><div class="v793bub en"><b>' + v6esc(Q.en) + '</b><small>' + v6esc(Q.ko) + '</small></div></div>' +
+      '<div class="v793q"><small>영어로 대답해 보기</small>뭐라고 말할까요?</div>' +
+      '<div class="v793choice">' + opts + '</div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793eqSay">🔊 Lucy 말 다시 듣기</button>' +
+      (st.picked != null && Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793eqNext">' + (st.i + 1 < V79S3_ENQ.length ? "➡ 다음 대화" : "🎉 다 했어요!") + '</button>' : "") +
+      (st.picked != null && !Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793eqRetry">🔄 다시 말해 보기</button>' : "") + '</div></div>';
+    bindPhrase();
+    b.querySelector("#v793eqSay").onclick = () => { try { snd2("tap"); v7say(Q.en, "en-US", 0.85); } catch (e) { } };
+    b.querySelectorAll("[data-v793eq]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const k = +e.dataset.v793eq, o = Q.opts[k];
+      st.picked = k;
+      try { v7say(o.en + ". " + o.fb, "en-US", 0.85); } catch (er) { }
+      if (o.ok) { try { snd2("win"); } catch (er) { } } else { try { snd2("no"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793eqNext");
+    if (nx) nx.onclick = () => { try { snd2("tap"); } catch (e) { } if (st.i + 1 < V79S3_ENQ.length) { st.i++; st.picked = null; } else st.done = true; draw(); };
+    const rt = b.querySelector("#v793eqRetry");
+    if (rt) rt.onclick = () => { try { snd2("tap"); } catch (e) { } st.picked = null; draw(); };
+    function bindPhrase() {
+      b.querySelectorAll("[data-v793en]").forEach((e) => e.onclick = () => {
+        try { snd2("tap"); } catch (er) { }
+        const p = V79S3_EN[+e.dataset.v793en];
+        try { v7say(p.en, "en-US", 0.82); } catch (er) { }
+      });
+    }
+  };
+
+  const v79s3MindMic = (b) => {
+    const st = V79S3.ui.mic || (V79S3.ui.mic = { i: 0, res: "", cls: "", busy: 0, part: "" });
+    const draw = () => v79s3MindMic(b);
+    const sent = V79S3_MIC_SENTS[st.i] || V79S3_MIC_SENTS[0];
+    const chips = V79S3_MIC_SENTS.map((x, k) => '<button type="button" class="v7chip' + (k === st.i ? " on" : "") + '" data-v793mi="' + k + '">' + v6esc(x.slice(0, 10)) + (x.length > 10 ? "…" : "") + '</button>').join("");
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v7bar"><span class="v7tag">🎤 말하기 연습</span><span class="v7tag">Whisper 욕설·오인식 필터 켜짐</span></div>' +
+      '<div class="v7bar">' + chips + '</div>' +
+      '<div class="v793q"><small>이 문장을 또박또박 말해 보세요</small>' + v6esc(sent) + '</div>' +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793miHear">🔊 듣기</button><button type="button" class="v7btn big2" id="v793miGo"' + (st.busy ? " disabled" : "") + '>' + (st.busy ? "👂 듣고 있어요…" : "🎤 마이크로 말해 보기") + '</button></div>' +
+      '<div class="v793fb' + (st.cls ? " " + st.cls : "") + '" id="v793miFb">' + (st.res ? v6esc(st.res) : (st.part ? "“" + v6esc(st.part) + "”" : "")) + '</div>' +
+      '<div class="v793note">마이크가 가끔 이상한 단어로 알아들어도 그대로 보여 주지 않아요. "잠깐 잘 안 들렸어요! 다시 천천히 말해 볼래요?"가 나오면 다시 말해 보세요.</div></div>';
+    b.querySelectorAll("[data-v793mi]").forEach((e) => e.onclick = () => { try { snd2("tap"); } catch (er) { } st.i = +e.dataset.v793mi; st.res = ""; st.cls = ""; st.part = ""; draw(); });
+    b.querySelector("#v793miHear").onclick = () => { try { snd2("tap"); v7say(sent, "ko-KR"); } catch (e) { } };
+    b.querySelector("#v793miGo").onclick = () => {
+      if (st.busy) return;
+      try { snd2("tap"); } catch (e) { }
+      st.busy = 1; st.res = ""; st.cls = ""; st.part = ""; draw();
+      v79s3Mic("ko", (t) => {
+        try {
+          if (!t) return;
+          st.part = t;
+          const el = $("v793miFb");
+          if (el && !st.res) { el.className = "v793fb"; el.textContent = "👂 “" + t + "”"; }
+        } catch (e) { }
+      }, (r) => {
+        st.busy = 0; st.part = "";
+        if (r && r.noMic) { st.res = "이 기기에서는 마이크를 쓸 수 없어요. 문장을 소리 내어 직접 읽어 보세요!"; st.cls = ""; }
+        else if (r && r.filtered) { st.res = "잠깐 잘 안 들렸어요! 다시 천천히 말해 볼래요?"; st.cls = "weak"; }
+        else if (!r || !r.a || !r.a.length) { st.res = "잘 안 들렸어요. 다시 천천히 말해 볼래요?"; st.cls = ""; }
+        else {
+          const h = String(r.a[0]);
+          if (v79s3BadText(h)) { st.res = "잠깐 잘 안 들렸어요! 다시 천천히 말해 볼래요?"; st.cls = "weak"; }
+          else if (v79s3SameKO(sent, h)) { st.res = "잘 들렸어요! “" + h + "” 아주 좋아요!"; st.cls = ""; try { snd2("win"); } catch (e) { } }
+          else { st.res = "“" + h + "” 라고 들렸어요! 한 번 더 또박또박 말해 볼까요?"; st.cls = "weak"; }
+        }
+        try { v7say(st.res, "ko-KR"); } catch (e) { }
+        draw();
+      });
+    };
+  };
+
+  /* ---------- (3) 공부 메뉴: 📖 국어책 띄어쓰기 톡톡 + 따라 읽기 ---------- */
+  const V79S3_KS = [
+    "나는 오늘 학교에 갔어",
+    "친구와 같이 도서관에 갔다",
+    "아침에 밥을 맛있게 먹었다",
+    "동생이 그림을 그리고 있다",
+    "우리는 공원에서 신나게 놀았다",
+    "선생님이 우리에게 책을 읽어 주셨다",
+    "비가 와서 우산을 챙겨 나갔다",
+    "엄마가 맛있는 간식을 만들어 주셨다"
+  ];
+  const V79S3_KO_TABS = ["📖 띄어쓰기 톡톡", "🗣️ 따라 읽기"];
+  const v79s3KoOpen = (tab) => {
+    if (!S) return;
+    V6.cool = Math.max(V6.cool, 1.2);
+    sheet2("공부 · 📖 국어책 띄어쓰기 톡톡", V79S3_KO_TABS, tab || V79S3_KO_TABS[0], (b, t) => {
+      if (/따라/.test(t)) v79s3KoRead(b); else v79s3KoSpeed(b);
+    }, v6exit);
+  };
+  const v79s3KoSpeed = (b) => {
+    const st = V79S3.ui.ko || (V79S3.ui.ko = { i: 0, sel: [], tr: 0, lock: 0, mark: false, done: false });
+    const draw = () => v79s3KoSpeed(b);
+    if (st.done) {
+      b.innerHTML = '<div class="v793wrap"><div class="v793card" style="text-align:center"><div style="font-size:50px">📖🎉</div><div class="v793bub" style="margin-top:6px">' + V79S3_KS.length + '문장 모두 완주! 띄어쓰기 왕!</div></div><div class="v7row"><button type="button" class="v7btn big2" id="v793koAgain">한 바퀴 더 🔁</button></div></div>';
+      const ag = b.querySelector("#v793koAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.i = 0; st.sel = []; st.tr = 0; st.lock = 0; st.done = false; draw(); };
+      return;
+    }
+    const sent = V79S3_KS[st.i] || V79S3_KS[0];
+    const chars = [...sent.replace(/ /g, "")];
+    const gaps = [];
+    { let c = 0; for (const w of sent.split(" ").slice(0, -1)) { c += [...w].length; gaps.push(c); } }
+    let tk = "";
+    chars.forEach((ch, j) => {
+      if (j) {
+        const on = st.sel.indexOf(j) >= 0;
+        const wrong = st.mark && (on !== (gaps.indexOf(j) >= 0));
+        tk += '<button type="button" class="gap' + (on ? " on" : "") + (wrong ? " no" : "") + '" data-v793gap="' + j + '" aria-label="' + j + '번째 띄어쓰기 자리">' + (on ? "∨" : "") + '</button>';
+      }
+      tk += '<span class="ch">' + v6esc(ch) + '</span>';
+    });
+    let fb = "";
+    if (st.fb) fb = '<div class="v793fb' + (st.fbK ? " " + st.fbK : "") + '">' + st.fb + '</div>';
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v7bar"><span class="v7tag">📖 국어책 띄어쓰기 톡톡</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_KS.length + '</span><span style="flex:1"></span><span class="v7tag">띄어 쓸 자리를 톡톡!</span></div>' +
+      '<div class="v793spt" id="v793spt">' + tk + '</div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn big2" id="v793koGo"' + (st.lock ? " disabled" : "") + '>다 했어요!</button>' +
+      '<button type="button" class="v7btn" id="v793koHear">🔊 문장 듣기</button>' +
+      '<button type="button" class="v7btn" id="v793koHint">💡 힌트</button>' +
+      '<button type="button" class="v7btn" id="v793koReset">지우기</button>' +
+      (st.lock ? '<button type="button" class="v7btn big2" id="v793koNext">' + (st.i + 1 < V79S3_KS.length ? "➡ 다음 문장" : "🎉 다 했어요!") + '</button>' : "") + '</div></div>';
+    b.querySelectorAll("[data-v793gap]").forEach((e) => e.onclick = () => {
+      if (st.lock) return;
+      try { snd2("tap"); } catch (er) { }
+      const j = +e.dataset.v793gap;
+      const i2 = st.sel.indexOf(j);
+      if (i2 >= 0) st.sel.splice(i2, 1); else st.sel.push(j);
+      st.fb = ""; st.fbK = ""; st.mark = false;
+      draw();
+    });
+    b.querySelector("#v793koHear").onclick = () => { try { snd2("tap"); v7say(sent, "ko-KR"); } catch (e) { } st.fb = "문장을 들려줬어요! 잘 듣고 띄어 쓸 자리를 찾아봐요."; st.fbK = ""; draw(); };
+    b.querySelector("#v793koHint").onclick = () => { try { snd2("tap"); } catch (e) { } st.fb = "힌트: 띄어 쓸 곳은 모두 <b>" + gaps.length + "군데</b>예요!"; st.fbK = "weak"; st.mark = false; draw(); };
+    b.querySelector("#v793koReset").onclick = () => { try { snd2("tap"); } catch (e) { } st.sel = []; st.fb = ""; st.fbK = ""; st.mark = false; draw(); };
+    b.querySelector("#v793koGo").onclick = () => {
+      if (st.lock) return;
+      const chosen = st.sel.slice().sort((x, y) => x - y).join(",");
+      const right = gaps.slice().sort((x, y) => x - y).join(",");
+      if (chosen === right) {
+        st.lock = 1; st.tr = 0; st.mark = false;
+        try { snd2("win"); } catch (e) { }
+        try { v7say(sent, "ko-KR"); } catch (e) { }
+        try { S.coins += 2; hud2(); save2(); } catch (e) { }
+        st.fb = '딱 맞게 띄었어요! 🎉 <b>' + v6esc(sent) + '</b>'; st.fbK = "";
+        draw();
+      } else {
+        st.tr++; st.mark = true;
+        try { snd2("no"); } catch (e) { }
+        st.fb = "아직이에요! 노란 테두리 자리를 다시 살펴봐요." + (st.tr >= 2 ? " (띄어 쓸 곳은 " + gaps.length + "군데예요)" : ""); st.fbK = "no";
+        draw();
+        setTimeout(() => { if (!$("sheet").hidden && st.mark) { st.mark = false; if (!st.lock) draw(); } }, 1400);
+      }
+    };
+    const nx = b.querySelector("#v793koNext");
+    if (nx) nx.onclick = () => {
+      try { snd2("tap"); } catch (e) { }
+      st.lock = 0; st.sel = []; st.tr = 0; st.fb = ""; st.fbK = ""; st.mark = false;
+      if (st.i + 1 < V79S3_KS.length) st.i++; else st.done = true;
+      draw();
+    };
+  };
+  const v79s3KoRead = (b) => {
+    const st = V79S3.ui.koRead || (V79S3.ui.koRead = { res: {} });
+    const cards = V79S3_KS.map((sent, i) => {
+      const r = st.res[i] || { txt: "", cls: "", busy: 0 };
+      return '<div class="v793card"><div class="v793bub">' + v6esc(sent) + '</div>' +
+        '<div class="v7row" style="margin-top:6px"><button type="button" class="v7btn" data-v793kr="' + i + '">🔊 듣기</button><button type="button" class="v7btn big2" data-v793km="' + i + '"' + (r.busy ? " disabled" : "") + '>' + (r.busy ? "👂 듣는 중…" : "🎤 따라 읽기") + '</button></div>' +
+        (r.txt ? '<div class="v793fb' + (r.cls ? " " + r.cls : "") + '" data-v793kf="' + i + '">' + v6esc(r.txt) + '</div>' : '<div class="v793fb" data-v793kf="' + i + '"></div>') + '</div>';
+    }).join("");
+    b.innerHTML = '<div class="v793wrap"><div class="v7bar"><span class="v7tag">🗣️ 국어책 따라 읽기</span><span class="v7tag">듣고 · 마이크로 따라 읽기</span></div>' + cards + '</div>';
+    b.querySelectorAll("[data-v793kr]").forEach((e) => e.onclick = () => { try { snd2("tap"); v7say(V79S3_KS[+e.dataset.v793kr], "ko-KR"); } catch (er) { } });
+    b.querySelectorAll("[data-v793km]").forEach((e) => e.onclick = () => {
+      const i = +e.dataset.v793km, sent = V79S3_KS[i];
+      const r = st.res[i] || (st.res[i] = { txt: "", cls: "", busy: 0 });
+      if (r.busy) return;
+      r.busy = 1; r.txt = ""; r.cls = "";
+      const draw = () => v79s3KoRead(b);
+      draw();
+      v79s3Mic("ko", (t) => { try { const f = b.querySelector('[data-v793kf="' + i + '"]'); if (f && t && !r.txt) { f.className = "v793fb"; f.textContent = "👂 “" + t + "”"; } } catch (er) { } }, (res) => {
+        r.busy = 0;
+        if (res && res.noMic) { r.txt = "이 기기에서는 마이크를 쓸 수 없어요. 문장을 소리 내어 직접 읽어 보세요!"; r.cls = ""; }
+        else if (res && res.filtered) { r.txt = "잠깐 잘 안 들렸어요! 다시 천천히 말해 볼래요?"; r.cls = "weak"; }
+        else if (!res || !res.a || !res.a.length) { r.txt = "잘 안 들렸어요. 다시 천천히 따라 읽어 볼래요?"; r.cls = ""; }
+        else {
+          const h = String(res.a[0]);
+          if (v79s3BadText(h)) { r.txt = "잠깐 잘 안 들렸어요! 다시 천천히 말해 볼래요?"; r.cls = "weak"; }
+          else if (v79s3SameKO(sent, h)) { r.txt = "잘 읽었어요! “" + h + "” 별 하나 ⭐"; r.cls = ""; try { snd2("win"); } catch (er) { } }
+          else { r.txt = "“" + h + "” 라고 들렸어요! 또박또박 한 번 더 읽어 볼까요?"; r.cls = "weak"; }
+        }
+        try { v7say(r.txt, "ko-KR"); } catch (er) { }
+        draw();
+      });
+    });
+  };
+
+  /* ---------- (4) 공부 메뉴: 🧩 혜니 생활 짝꿍 동사 ---------- */
+  const V79S3_VPAIR = [
+    { a: "숨다", b: "찾다", ea: "🙈", eb: "🔍", ma: "몸을 보이지 않게 가리는 것", mb: "가려진 것을 발견하는 것" },
+    { a: "주다", b: "받다", ea: "🎁", eb: "🤲", ma: "내가 누군가에게 건네는 것", mb: "누군가에게서 가져오는 것" },
+    { a: "빌려주다", b: "빌리다", ea: "📤", eb: "📥", ma: "내 물건을 잠깐 친구에게 건네는 것", mb: "친구 물건을 잠깐 가져와 쓰는 것" },
+    { a: "열다", b: "닫다", ea: "🚪☀️", eb: "🚪🌙", ma: "닫혀 있던 것을 활짝 여는 것", mb: "열려 있던 것을 막는 것" },
+    { a: "타다", b: "내리다", ea: "🚌⬆️", eb: "🚌⬇️", ma: "탈것 위에 올라가는 것", mb: "탈것에서 아래로 내려오는 것" },
+    { a: "넣다", b: "꺼내다", ea: "🎒⬅️", eb: "🎒➡️", ma: "안으로 집어넣는 것", mb: "안에 있던 것을 밖으로 빼는 것" },
+    { a: "켜다", b: "끄다", ea: "💡⬆️", eb: "💡⬇️", ma: "불이나 전원이 들어오게 하는 것", mb: "불이나 전원이 꺼지게 하는 것" },
+    { a: "밀다", b: "당기다", ea: "🚪➡️", eb: "🚪⬅️", ma: "앞쪽으로 힘을 주는 것", mb: "뒤쪽으로 힘을 주는 것" }
+  ];
+  const V79S3_VQ = [
+    { e: "🌳🙈", s: "친구가 나무 뒤에 몸을 감췄어요!", ans: "숨다", ex: "몸을 보이지 않게 가리는 게 '숨다'예요." },
+    { e: "🌳🔍", s: "나무 뒤에 있는 친구를 발견했어요!", ans: "찾다", ex: "가려진 친구를 발견하는 게 '찾다'예요." },
+    { e: "🍎👩", s: "엄마가 사과를 나에게 주셨어요!", ans: "주다", ex: "내가 누군가에게 건네는 게 '주다'예요." },
+    { e: "🍎🧒", s: "나는 사과를 엄마에게 받았어요!", ans: "받다", ex: "누군가에게서 가져오는 게 '받다'예요." },
+    { e: "✏️🤝", s: "친구에게 지우개를 빌려줬어요!", ans: "빌려주다", ex: "내 물건을 잠깐 친구에게 건네는 게 '빌려주다'예요." },
+    { e: "📚🧒", s: "친구에게서 책을 빌렸어요!", ans: "빌리다", ex: "친구 물건을 잠깐 가져와 쓰는 게 '빌리다'예요." },
+    { e: "🚪☀️", s: "문을 활짝 열었어요!", ans: "열다", ex: "닫혀 있던 문을 여는 게 '열다'예요." },
+    { e: "🚪🌬️", s: "바람이 들어와서 문을 닫았어요!", ans: "닫다", ex: "열려 있던 문을 막는 게 '닫다'예요." },
+    { e: "🚌⬆️", s: "버스에 올라탔어요!", ans: "타다", ex: "탈것 위에 올라가는 게 '타다'예요." },
+    { e: "🚌⬇️", s: "역에 도착해서 버스에서 내렸어요!", ans: "내리다", ex: "탈것에서 아래로 내려오는 게 '내리다'예요." },
+    { e: "🎒⬅️", s: "가방에 책을 넣었어요!", ans: "넣다", ex: "안으로 집어넣는 게 '넣다'예요." },
+    { e: "🎒➡️", s: "가방에서 책을 꺼냈어요!", ans: "꺼내다", ex: "안에 있던 것을 밖으로 빼는 게 '꺼내다'예요." },
+    { e: "🔥⬆️", s: "추워서 난방을 켰어요!", ans: "켜다", ex: "불이나 전원이 들어오게 하는 게 '켜다'예요." },
+    { e: "💡⬇️", s: "잘 때 불을 껐어요!", ans: "끄다", ex: "불이나 전원이 꺼지게 하는 게 '끄다'예요." },
+    { e: "🚪➡️", s: "문을 앞으로 밀었어요!", ans: "밀다", ex: "앞쪽으로 힘을 주는 게 '밀다'예요." },
+    { e: "🚪⬅️", s: "손잡이를 뒤로 당겼어요!", ans: "당기다", ex: "뒤쪽으로 힘을 주는 게 '당기다'예요." }
+  ];
+  const V79S3_VERB_TABS = ["🧩 상황 고르기", "📚 동사 짝꿍 카드"];
+  const v79s3VerbOpen = (tab) => {
+    if (!S) return;
+    V6.cool = Math.max(V6.cool, 1.2);
+    sheet2("공부 · 🧩 생활 짝꿍 동사", V79S3_VERB_TABS, tab || V79S3_VERB_TABS[0], (b, t) => {
+      if (/카드/.test(t)) v79s3VerbCards(b); else v79s3VerbQuiz(b);
+    }, v6exit);
+  };
+  const v79s3VerbPairOf = (ans) => {
+    for (const p of V79S3_VPAIR) { if (p.a === ans) return p.b; if (p.b === ans) return p.a; }
+    return "";
+  };
+  const v79s3VerbQuiz = (b) => {
+    const st = V79S3.ui.verb || (V79S3.ui.verb = { i: 0, order: null, picked: null, ok: 0, done: false });
+    if (!st.order) st.order = mix(V79S3_VQ.map((_, i) => i));
+    const draw = () => v79s3VerbQuiz(b);
+    if (st.done) {
+      b.innerHTML = '<div class="v793wrap"><div class="v793card" style="text-align:center"><div style="font-size:50px">🧩🎉</div><div class="v793bub" style="margin-top:6px">' + V79S3_VQ.length + '문제 중 <b>' + st.ok + '개</b> 맞혔어요!</div></div><div class="v7row"><button type="button" class="v7btn big2" id="v793vbAgain">한 번 더 🔁</button><button type="button" class="v7btn" id="v793vbCards">동사 카드 보기</button></div></div>';
+      const ag = b.querySelector("#v793vbAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.i = 0; st.order = null; st.picked = null; st.ok = 0; st.done = false; draw(); };
+      const cd = b.querySelector("#v793vbCards");
+      if (cd) cd.onclick = () => { try { snd2("tap"); } catch (e) { } v79s3VerbCards(b); };
+      return;
+    }
+    const qi = st.order[st.i], Q = V79S3_VQ[qi];
+    const other = v79s3VerbPairOf(Q.ans);
+    const opts = mix([Q.ans, other]);
+    let fb = "";
+    if (st.picked != null) {
+      const okP = st.picked === Q.ans;
+      fb = '<div class="v793fb' + (okP ? "" : " no") + '">' + (okP ? "딩동댕! " : "아쉬워요! 정답은 ‘" + v6esc(Q.ans) + "’. ") + v6esc(Q.ex) + '</div>';
+    }
+    const optBtns = opts.map((o) => '<button type="button" class="v793verb' + (st.picked != null ? (o === Q.ans ? " ok" : st.picked === o ? " no" : "") : "") + '" data-v793vb="' + v6esc(o) + '"' + (st.picked != null ? " disabled" : "") + '>' + v6esc(o) + '</button>').join("");
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v7bar"><span class="v7tag">🧩 생활 짝꿍 동사</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_VQ.length + '</span><span style="flex:1"></span><span class="v7tag">맞힌 개수 ' + st.ok + '</span></div>' +
+      '<div class="v793q"><span class="em">' + Q.e + '</span><small>상황을 읽고 알맞은 말을 골라요</small>' + v6esc(Q.s) + '</div>' +
+      '<div class="v793verbs">' + optBtns + '</div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793vbHear">🔊 상황 듣기</button>' +
+      (st.picked != null ? '<button type="button" class="v7btn big2" id="v793vbNext">' + (st.i + 1 < V79S3_VQ.length ? "➡ 다음 문제" : "🎉 다 했어요!") + '</button>' : "") + '</div></div>';
+    b.querySelector("#v793vbHear").onclick = () => { try { snd2("tap"); v7say(Q.s, "ko-KR"); } catch (e) { } };
+    b.querySelectorAll("[data-v793vb]").forEach((e) => e.onclick = () => {
+      if (st.picked != null) return;
+      const pick2 = e.dataset.v793vb;
+      st.picked = pick2;
+      if (pick2 === Q.ans) { st.ok++; try { snd2("win"); } catch (er) { } try { v7say(Q.ans + "! " + Q.ex, "ko-KR"); } catch (er) { } }
+      else { try { snd2("no"); } catch (er) { } try { v7say("아쉬워요. 정답은 " + Q.ans + ". " + Q.ex, "ko-KR"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793vbNext");
+    if (nx) nx.onclick = () => {
+      try { snd2("tap"); } catch (e) { }
+      st.picked = null;
+      if (st.i + 1 < V79S3_VQ.length) st.i++; else st.done = true;
+      draw();
+    };
+  };
+  const v79s3VerbCards = (b) => {
+    const cards = V79S3_VPAIR.map((p) => '<div class="v793card">' +
+      '<div class="v793who"><span class="v793av">' + p.ea + '</span><div><b>' + v6esc(p.a) + ' ↔ ' + v6esc(p.b) + '</b><small>생활 짝꿍 동사</small></div></div>' +
+      '<div class="v793bub">' + p.ea + ' <b>' + v6esc(p.a) + '</b> — ' + v6esc(p.ma) + '</div>' +
+      '<div class="v793bub" style="margin-top:5px">' + p.eb + ' <b>' + v6esc(p.b) + '</b> — ' + v6esc(p.mb) + '</div>' +
+      '<div class="v7row" style="margin-top:6px"><button type="button" class="v7btn" data-v793vsay="' + v6esc(p.a + ". " + p.ma) + '">🔊 ' + v6esc(p.a) + ' 듣기</button><button type="button" class="v7btn" data-v793vsay="' + v6esc(p.b + ". " + p.mb) + '">🔊 ' + v6esc(p.b) + ' 듣기</button></div></div>').join("");
+    b.innerHTML = '<div class="v793wrap"><div class="v7bar"><span class="v7tag">📚 동사 짝꿍 카드</span><span class="v7tag">' + V79S3_VPAIR.length + '쌍</span></div>' + cards + '</div>';
+    b.querySelectorAll("[data-v793vsay]").forEach((e) => e.onclick = () => { try { snd2("tap"); v7say(e.dataset.v793vsay, "ko-KR"); } catch (er) { } });
+  };
+
+  /* ---------- (5) 공부 메뉴: 🏘️ 2022 개정 초3 사회 어휘 카드 (핵심 한자는 눈으로만!) ---------- */
+  const V79S3_SOC = [
+    { w: "존중", e: "🤝", hj: "尊 높을 존 · 重 무거울 중", hs: "높을 존, 무거울 중", mean: "친구의 마음과 생각을 귀하게 여기고 아껴 주는 것" },
+    { w: "저출생", e: "👶", hj: "低 낮을 저 · 出 날 출", hs: "낮을 저, 날 출", mean: "태어나는 아기가 점점 적어지는 것" },
+    { w: "고령화", e: "👵", hj: "高 높을 고 · 齡 나이 령", hs: "높을 고, 나이 령", mean: "어르신(65세 이상)이 점점 많아지는 것" },
+    { w: "파발", e: "🏃", hj: "擺 열 파 · 撥 다스릴 발", hs: "열 파, 다스릴 발", mean: "조선 후기에 말을 타고 빠르게 소식을 전하던 사람과 제도" },
+    { w: "연표", e: "📅", hj: "年 해 년 · 表 나타낼 표", hs: "해 년, 나타낼 표", mean: "일어난 일을 시간 순서대로 늘어놓은 표" },
+    { w: "공공기관", e: "🏛️", hj: "公 공평할 공 · 共 함께 공", hs: "공평할 공, 함께 공", mean: "주민 모두를 위해 나랏일을 하는 곳 (주민센터·소방서·도서관)" },
+    { w: "문화유산", e: "🏯", hj: "文 글월 문 · 遺 남길 유", hs: "글월 문, 남길 유", mean: "조상이 남겨 준 소중한 문화와 유물" },
+    { w: "교통수단", e: "🚌", hj: "交 사귈 교 · 通 통할 통", hs: "사귈 교, 통할 통", mean: "사람이나 짐을 실어 나르는 탈것" },
+    { w: "통신", e: "✉️", hj: "通 통할 통 · 信 믿을 신", hs: "통할 통, 믿을 신", mean: "편지·전화·인터넷처럼 소식을 주고받는 것" },
+    { w: "시장", e: "🧺", hj: "市 저자 시 · 場 마당 장", hs: "저자 시, 마당 장", mean: "사람들이 물건을 사고파는 곳" },
+    { w: "민주주의", e: "🗳️", hj: "民 백성 민 · 主 주인 주", hs: "백성 민, 주인 주", mean: "나라의 주인은 국민이고, 국민의 뜻으로 나랏일을 하는 것" },
+    { w: "인구", e: "👨‍👩‍👧‍👦", hj: "人 사람 인 · 口 입 구", hs: "사람 인, 입 구", mean: "어느 곳에 사는 사람의 수" },
+    { w: "자치", e: "🏘️", hj: "自 스스로 자 · 治 다스릴 치", hs: "스스로 자, 다스릴 치", mean: "주민이 스스로 자기 고장의 일을 해결하는 것" },
+    { w: "도시", e: "🏙️", hj: "都 도읍 도 · 市 저자 시", hs: "도읍 도, 저자 시", mean: "사람과 건물, 교통이 많은 곳" }
+  ];
+  const V79S3_SOCQ = [
+    { s: "조선 후기에는 파발이 있어서 중요한 소식을 빠르게 전할 수 있었다.", ans: true, ex: "파발은 말이나 걸음으로 공문과 급한 소식을 빠르게 전하던 제도예요." },
+    { s: "저출생은 태어나는 아기가 점점 많아지는 것이다.", ans: false, ex: "저출생은 低(낮을 저)처럼 태어나는 아기가 점점 적어지는 거예요." },
+    { s: "고령화는 65세 이상 어르신이 점점 많아지는 것이다.", ans: true, ex: "高(높을 고)처럼 나이가 많은 사람의 비율이 점점 높아지는 거예요." },
+    { s: "연표는 일어난 일을 시간 순서대로 늘어놓은 표이다.", ans: true, ex: "年(해 년) 表(나타낼 표). 연표를 보면 일이 언제 일어났는지 한눈에 보여요." },
+    { s: "공공기관은 나만 돈을 버는 가게이다.", ans: false, ex: "공공기관은 주민 모두를 위해 일하는 곳이에요. 주민센터, 소방서, 도서관 같은 곳이에요." },
+    { s: "존중은 상대방의 마음과 생각을 귀하게 여기고 아껴 주는 것이다.", ans: true, ex: "尊(높을 존) 重(무거울 중). 친구를 소중하게 여기는 마음이에요." },
+    { s: "문화유산은 우리 조상이 남겨 준 소중한 문화와 유물이다.", ans: true, ex: "조상이 남겨 준 문화와 유물을 소중히 지켜야 해요." },
+    { s: "시장은 물건을 사고파는 곳이 아니라 공부하는 학교이다.", ans: false, ex: "시장은 사람들이 물건을 사고파는 곳이에요." }
+  ];
+  const V79S3_SOC_TABS = ["🃏 어휘 카드", "⭕ 맞는 것? 틀린 것?"];
+  const v79s3SocOpen = (tab) => {
+    if (!S) return;
+    V6.cool = Math.max(V6.cool, 1.2);
+    sheet2("공부 · 🏘️ 초3 사회 어휘 카드", V79S3_SOC_TABS, tab || V79S3_SOC_TABS[0], (b, t) => {
+      if (/맞는/.test(t)) v79s3SocQuiz(b); else v79s3SocCards(b);
+    }, v6exit);
+  };
+  const v79s3SocCards = (b) => {
+    b.innerHTML = '<div class="v793wrap"><div class="v7bar"><span class="v7tag">🏘️ 초3 사회 어휘 ' + V79S3_SOC.length + '개</span><span class="v7tag">핵심 한자는 눈으로만! 쓰기 없음 👀</span></div>' +
+      '<div class="v793soc">' + V79S3_SOC.map((c, i) => '<button type="button" class="v793socc" data-v793soc="' + i + '"><span class="e">' + c.e + '</span><b>' + v6esc(c.w) + '</b><em class="hj">👀 ' + v6esc(c.hj) + '</em><small>' + v6esc(c.mean) + '</small><span class="hear">🔊 눌러서 듣기</span></button>').join("") + '</div></div>';
+    b.querySelectorAll("[data-v793soc]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const c = V79S3_SOC[+e.dataset.v793soc];
+      try { v7say(c.w + ". " + c.mean + ". 핵심 한자는 " + c.hs + ".", "ko-KR"); } catch (er) { }
+    });
+  };
+  const v79s3SocQuiz = (b) => {
+    const st = V79S3.ui.socq || (V79S3.ui.socq = { i: 0, picked: null, ok: 0, done: false });
+    const draw = () => v79s3SocQuiz(b);
+    if (st.done) {
+      b.innerHTML = '<div class="v793wrap"><div class="v793card" style="text-align:center"><div style="font-size:50px">⭕❌🎉</div><div class="v793bub" style="margin-top:6px">' + V79S3_SOCQ.length + '문제 중 <b>' + st.ok + '개</b> 맞혔어요!</div></div><div class="v7row"><button type="button" class="v7btn big2" id="v793sqAgain">한 번 더 🔁</button></div></div>';
+      const ag = b.querySelector("#v793sqAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.i = 0; st.picked = null; st.ok = 0; st.done = false; draw(); };
+      return;
+    }
+    const Q = V79S3_SOCQ[st.i] || V79S3_SOCQ[0];
+    let fb = "";
+    if (st.picked != null) {
+      const okP = st.picked === Q.ans;
+      fb = '<div class="v793fb' + (okP ? "" : " no") + '">' + (okP ? "딩동댕! " : "아쉬워요! 정답은 " + (Q.ans ? "맞는 것 ⭕" : "틀린 것 ❌") + ". ") + v6esc(Q.ex) + '</div>';
+    }
+    const bO = st.picked === true, bX = st.picked === false;
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v7bar"><span class="v7tag">⭕ 맞는 것? ❌ 틀린 것?</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_SOCQ.length + '</span></div>' +
+      '<div class="v793q"><small>긴 문장을 끝까지 읽고 동그라미를 쳐요!</small>' + v6esc(Q.s) + '<br><b>맞는 것? 틀린 것?</b></div>' +
+      '<div class="v793ox"><button type="button" class="o' + (bO ? (Q.ans ? " ok" : " no") : "") + '" data-v793ox="1">⭕ 맞는 것?</button><button type="button" class="x' + (bX ? (!Q.ans ? " ok" : " no") : "") + '" data-v793ox="0">❌ 틀린 것?</button></div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793sqHear">🔊 문장 듣기</button>' +
+      (st.picked != null ? '<button type="button" class="v7btn big2" id="v793sqNext">' + (st.i + 1 < V79S3_SOCQ.length ? "➡ 다음 문장" : "🎉 다 했어요!") + '</button>' : "") + '</div></div>';
+    b.querySelector("#v793sqHear").onclick = () => { try { snd2("tap"); v7say(Q.s, "ko-KR"); } catch (e) { } };
+    b.querySelectorAll("[data-v793ox]").forEach((e) => e.onclick = () => {
+      if (st.picked != null) return;
+      st.picked = e.dataset.v793ox === "1";
+      if (st.picked === Q.ans) { st.ok++; try { snd2("win"); } catch (er) { } try { v7say("딩동댕! " + Q.ex, "ko-KR"); } catch (er) { } }
+      else { try { snd2("no"); } catch (er) { } try { v7say("아쉬워요. " + Q.ex, "ko-KR"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793sqNext");
+    if (nx) nx.onclick = () => { try { snd2("tap"); } catch (e) { } st.picked = null; if (st.i + 1 < V79S3_SOCQ.length) st.i++; else st.done = true; draw(); };
+  };
+
+  /* ---------- (6) 공부 메뉴: 🔬 2022 개정 초3 과학 8단원 비유·요점 카드 ---------- */
+  const V79S3_SCI = [
+    { n: "힘과 우리 생활", e: "🪄", l1: "문을 밀면 문이 열리는 건 내가 문에 힘을 준 것!", l2: "힘은 물체를 밀거나 당기거나 모양을 바꿔요.", ox: "힘을 주면 물체의 모양이 바뀔 수 있다.", ans: true, ex: "찰흙을 누르면 납작해져요. 힘은 물체를 밀고 당기고 모양도 바꿔요." },
+    { n: "동물의 생활", e: "🐟", l1: "물고기는 아가미로 숨 쉬고, 다람쥐는 앞니로 도토리를 딱딱 갉아요.", l2: "곤충은 다리 6개·몸 3마디(머리·가슴·배), 거미는 다리 8개·몸 2마디(머리가슴·배)라서 곤충이 아니에요!", ox: "물고기는 허파로 숨을 쉰다.", ans: false, ex: "물고기는 물속에서 아가미로 숨을 쉬어요. 곤충은 다리 6개·몸 3마디(머리·가슴·배), 거미는 다리 8개·몸 2마디(머리가슴·배)라서 거미는 곤충이 아니에요." },
+    { n: "식물의 생활", e: "🌱", l1: "식물은 뿌리로 물을 빨아들이고 줄기로 물을 옮겨요.", l2: "잎은 햇빛을 받아 스스로 양분(밥)을 만들어요.", ox: "식물은 뿌리로 물을 빨아들인다.", ans: true, ex: "뿌리는 흙 속의 물을 빨아들이고, 줄기가 잎까지 물을 옮겨요." },
+    { n: "생물의 한살이", e: "🦋", l1: "개구리는 알 → 올챙이 → 뒷다리 → 개구리 순서로 자라요.", l2: "나비는 알 → 애벌레 → 번데기 → 나비가 돼요.", ox: "나비는 애벌레에서 바로 나비가 된다.", ans: false, ex: "나비는 애벌레 다음에 번데기가 되었다가 나비가 돼요." },
+    { n: "물질의 성질", e: "🧊", l1: "얼음(고체)·물(액체)·수증기(기체)는 모습만 다를 뿐 같은 물질!", l2: "물은 차가우면 얼고, 뜨거우면 수증기로 날아가요.", ox: "수증기는 물이 기체가 된 것이다.", ans: true, ex: "물이 뜨거워져 수증기(기체)가 되고, 식으면 다시 물(액체)이 돼요." },
+    { n: "지구와 바다", e: "🌍", l1: "지구 표면은 바다가 약 70%, 육지가 약 30%예요.", l2: "바닷물은 짜고, 바다 밑에는 산처럼 높은 해산도 있어요.", ox: "지구 표면에서 육지가 바다보다 넓다.", ans: false, ex: "지구 표면은 바다가 약 70%로 육지보다 훨씬 넓어요." },
+    { n: "소리의 성질", e: "🥁", l1: "북을 치면 북이 떨리며 소리가 나요.", l2: "소리는 물체의 떨림에서 생겨 공기를 타고 멀리 가요.", ox: "소리는 물체가 떨리면 난다.", ans: true, ex: "북을 치면 북의 막이 떨리고 그 떨림이 공기를 타고 귀까지 와요." },
+    { n: "감염병과 건강한 생활", e: "🧼", l1: "손을 비누로 30초 씻으면 병균이 몸에 들어오는 걸 막아요.", l2: "기침할 땐 옷소매로 가리고, 규칙적으로 운동하고 푹 자요.", ox: "감염병을 막으려면 손을 자주 씻는 것이 좋다.", ans: true, ex: "비누로 손을 꼼꼼히 씻고, 기침 예절을 지키고, 잘 먹고 푹 자는 게 좋아요." }
+  ];
+  const V79S3_SCI_BONUS = {
+    n: "보너스! 헷갈리는 상식", e: "🤔",
+    rows: [
+      { q: "거미 vs 곤충", a: "거미는 곤충이 아니라 거미류! 거미는 다리 8개·몸 2마디(머리가슴·배), 곤충은 다리 6개·몸 3마디(머리·가슴·배)예요!" },
+      { q: "야채 vs 채소", a: "뜻은 같지만 '야채'는 일본식 한자투! 학교·교과서에서는 '채소'가 바른 말이에요." },
+      { q: "과일 vs 채소 1초 구분", a: "나무에서 열리면 과일(사과·배·귤·복숭아), 풀·덩굴에서 열리면 채소(과채류)(딸기·수박·참외·토마토)! 바나나 나무도 사실 거대한 풀이에요." }
+    ]
+  };
+  const V79S3_SCI_TABS = ["🔬 8단원 비유 카드", "✅ O/X 퀴즈"];
+  const v79s3SciOpen = (tab) => {
+    if (!S) return;
+    V6.cool = Math.max(V6.cool, 1.2);
+    sheet2("공부 · 🔬 초3 과학 8단원 비유·요점", V79S3_SCI_TABS, tab || V79S3_SCI_TABS[0], (b, t) => {
+      if (/퀴즈/.test(t)) v79s3SciQuiz(b); else v79s3SciCards(b);
+    }, v6exit);
+  };
+  const v79s3SciCards = (b) => {
+    const ans = V79S3.ui.sciAns || (V79S3.ui.sciAns = {});
+    b.innerHTML = '<div class="v793wrap"><div class="v7bar"><span class="v7tag">🔬 초3 과학 8단원</span><span class="v7tag">실생활 비유 2줄 + O/X</span></div><div class="v793sci">' +
+      V79S3_SCI.map((u, i) => {
+        const a = ans[i];
+        return '<div class="v793scic" data-v793sci="' + i + '"><div class="h"><span class="e">' + u.e + '</span><b>' + v6esc(u.n) + '</b><button type="button" class="v7btn" data-v793sc="' + i + '">🔊 듣기</button></div>' +
+          '<div class="l"><i>비유 1</i>' + v6esc(u.l1) + '</div><div class="l"><i>비유 2</i>' + v6esc(u.l2) + '</div>' +
+          '<div class="mini"><span>O/X: ' + v6esc(u.ox) + '</span><button type="button" data-v793sx="' + i + '" data-v="1" class="' + (a === true ? (u.ans ? " ok" : " no") : "") + '">⭕ O</button><button type="button" data-v793sx="' + i + '" data-v="0" class="' + (a === false ? (!u.ans ? " ok" : " no") : "") + '">❌ X</button></div>' +
+          (a == null ? "" : '<div class="fb' + (a === u.ans ? "" : " no") + '">' + (a === u.ans ? "딩동댕! " : "아쉬워요! 정답은 " + (u.ans ? "⭕ O" : "❌ X") + ". ") + v6esc(u.ex) + '</div>') + '</div>';
+      }).join("") +
+      '<div class="v793scic" style="background:#fffbea"><div class="h"><span class="e">' + V79S3_SCI_BONUS.e + '</span><b>' + v6esc(V79S3_SCI_BONUS.n) + '</b><button type="button" class="v7btn" id="v793scBonus">🔊 듣기</button></div>' +
+      V79S3_SCI_BONUS.rows.map((r) => '<div class="l" style="background:#fff6d8"><i>' + v6esc(r.q) + '</i>' + v6esc(r.a) + '</div>').join("") + '</div>' +
+      '</div></div>';
+    const bon = b.querySelector("#v793scBonus");
+    if (bon) bon.onclick = () => { try { snd2("tap"); v7say("헷갈리는 상식! " + V79S3_SCI_BONUS.rows.map((r) => r.q + ". " + r.a).join(" "), "ko-KR"); } catch (er) { } };
+    b.querySelectorAll("[data-v793sc]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const u = V79S3_SCI[+e.dataset.v793sc];
+      try { v7say(u.n + ". " + u.l1 + " " + u.l2, "ko-KR"); } catch (er) { }
+    });
+    b.querySelectorAll("[data-v793sx]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const i = +e.dataset.v793sx, u = V79S3_SCI[i], v = e.dataset.v === "1";
+      ans[i] = v;
+      if (v === u.ans) { try { snd2("win"); } catch (er) { } try { v7say("딩동댕! " + u.ex, "ko-KR"); } catch (er) { } }
+      else { try { snd2("no"); } catch (er) { } try { v7say("아쉬워요. " + u.ex, "ko-KR"); } catch (er) { } }
+      v79s3SciCards(b);
+    });
+  };
+  const v79s3SciQuiz = (b) => {
+    const st = V79S3.ui.sciq || (V79S3.ui.sciq = { i: 0, order: null, picked: null, ok: 0, done: false });
+    if (!st.order) st.order = mix(V79S3_SCI.map((_, i) => i));
+    const draw = () => v79s3SciQuiz(b);
+    if (st.done) {
+      b.innerHTML = '<div class="v793wrap"><div class="v793card" style="text-align:center"><div style="font-size:50px">🔬🎉</div><div class="v793bub" style="margin-top:6px">' + V79S3_SCI.length + '문제 중 <b>' + st.ok + '개</b> 맞혔어요!</div></div><div class="v7row"><button type="button" class="v7btn big2" id="v793scAgain">한 번 더 🔁</button><button type="button" class="v7btn" id="v793scCards">비유 카드 보기</button></div></div>';
+      const ag = b.querySelector("#v793scAgain");
+      if (ag) ag.onclick = () => { try { snd2("tap"); } catch (e) { } st.i = 0; st.order = null; st.picked = null; st.ok = 0; st.done = false; draw(); };
+      const cd = b.querySelector("#v793scCards");
+      if (cd) cd.onclick = () => { try { snd2("tap"); } catch (e) { } v79s3SciCards(b); };
+      return;
+    }
+    const qi = st.order[st.i], u = V79S3_SCI[qi];
+    let fb = "";
+    if (st.picked != null) {
+      const okP = st.picked === u.ans;
+      fb = '<div class="v793fb' + (okP ? "" : " no") + '">' + (okP ? "딩동댕! " : "아쉬워요! 정답은 " + (u.ans ? "⭕ O" : "❌ X") + ". ") + v6esc(u.ex) + '</div>';
+    }
+    const bO = st.picked === true, bX = st.picked === false;
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v7bar"><span class="v7tag">✅ 과학 O/X 퀴즈</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_SCI.length + '</span><span style="flex:1"></span><span class="v7tag">맞힌 개수 ' + st.ok + '</span></div>' +
+      '<div class="v793q"><span class="em">' + u.e + '</span><small>' + v6esc(u.n) + '</small>' + v6esc(u.ox) + '</div>' +
+      '<div class="v793ox"><button type="button" class="o' + (bO ? (u.ans ? " ok" : " no") : "") + '" data-v793qx="1">⭕ O (맞아요)</button><button type="button" class="x' + (bX ? (!u.ans ? " ok" : " no") : "") + '" data-v793qx="0">❌ X (아니에요)</button></div>' + fb +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793sq2Hear">🔊 문제 듣기</button>' +
+      (st.picked != null ? '<button type="button" class="v7btn big2" id="v793qxNext">' + (st.i + 1 < V79S3_SCI.length ? "➡ 다음 문제" : "🎉 다 했어요!") + '</button>' : "") + '</div></div>';
+    b.querySelector("#v793sq2Hear").onclick = () => { try { snd2("tap"); v7say(u.ox, "ko-KR"); } catch (e) { } };
+    b.querySelectorAll("[data-v793qx]").forEach((e) => e.onclick = () => {
+      if (st.picked != null) return;
+      st.picked = e.dataset.v793qx === "1";
+      if (st.picked === u.ans) { st.ok++; try { snd2("win"); } catch (er) { } try { v7say("딩동댕! " + u.ex, "ko-KR"); } catch (er) { } }
+      else { try { snd2("no"); } catch (er) { } try { v7say("아쉬워요. " + u.ex, "ko-KR"); } catch (er) { } }
+      draw();
+    });
+    const nx = b.querySelector("#v793qxNext");
+    if (nx) nx.onclick = () => { try { snd2("tap"); } catch (e) { } st.picked = null; if (st.i + 1 < V79S3_SCI.length) st.i++; else st.done = true; draw(); };
+  };
+
+  /* ---------- (6.5) 공부 메뉴: 🔤 발음 마법 (모음 5총사 vs 자음 · 매직 e · a/an · y 1초 규칙) ---------- */
+  const V79S3_PH_TABS = ["🔤 모음 vs 자음", "✨ 매직 e", "🅰️ a vs an", "1️⃣ y 발음 1초 규칙"];
+  const V79S3_PH_VOWELS = [["a", "아", "ah"], ["e", "에", "eh"], ["i", "이", "ee"], ["o", "오", "oh"], ["u", "우", "oo"]];
+  const V79S3_PH_CONS = [["b", "브", "buh"], ["c", "크", "kuh"], ["d", "드", "duh"], ["f", "프", "fuh"], ["g", "그", "guh"], ["m", "므", "muh"]];
+  const V79S3_PH_MAGIC = [
+    { a: "cap", ak: "캡", am: "모자", b: "cape", bk: "케이프", bm: "망토" },
+    { a: "kit", ak: "킷", am: "도구 상자", b: "kite", bk: "카이트", bm: "연" },
+    { a: "hop", ak: "합", am: "깡충 뛰기", b: "hope", bk: "호프", bm: "희망" }
+  ];
+  const V79S3_PH_AN = [
+    { w: "an apple", k: "애플", m: "사과", an: 1 }, { w: "an egg", k: "에그", m: "달걀", an: 1 }, { w: "an orange", k: "오렌지", m: "오렌지", an: 1 }, { w: "an umbrella", k: "엄브렐러", m: "우산", an: 1 },
+    { w: "a cat", k: "캣", m: "고양이", an: 0 }, { w: "a dog", k: "독", m: "강아지", an: 0 }, { w: "a book", k: "북", m: "책", an: 0 }, { w: "a banana", k: "버내너", m: "바나나", an: 0 }
+  ];
+  const V79S3_PH_Y = [
+    { n: "1박자 짧은 단어", s: "아이", e: "🙋", words: [["my", "마이"], ["fly", "플라이"], ["sky", "스카이"], ["cry", "크라이"]], tip: "y가 맨 뒤에 있고 1박자면 '아이'!" },
+    { n: "2박자 이상 긴 단어", s: "이", e: "🎈", words: [["happy", "해피"], ["baby", "베이비"], ["bouncy", "바운시"], ["fluffy", "플러피"], ["tiny", "타이니"]], tip: "2박자 넘게 길면 y가 '이'로 가볍게!" },
+    { n: "맨 앞에 있는 y", s: "예/여", e: "🌟", words: [["yes", "예스"], ["yellow", "옐로"], ["yummy", "여미"]], tip: "맨 앞 y는 '예/여'로 시작!" }
+  ];
+  const v79s3PhonicsOpen = (tab) => {
+    if (!S) return;
+    V6.cool = Math.max(V6.cool, 1.2);
+    sheet2("공부 · 🔤 발음 마법 (모음·매직 e·y)", V79S3_PH_TABS, tab || V79S3_PH_TABS[0], (b, t) => {
+      if (/매직/.test(t)) v79s3PhMagic(b);
+      else if (/an/.test(t)) v79s3PhAn(b);
+      else if (/y 발음/.test(t)) v79s3PhY(b);
+      else v79s3PhVowel(b);
+    }, v6exit);
+  };
+  const v79s3PhVowel = (b) => {
+    b.innerHTML = '<div class="v793wrap">' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🎵</span><div><b>모음 5총사 a · e · i · o · u</b><small>목이 뻥 뚫리는 소리!</small></div></div>' +
+      '<div class="v793bub">모음은 목이 <b>뻥 뚫린</b> 소리예요. 입을 크게 벌리고 소리를 길게 낼 수 있어요: <b>아, 에, 이, 오, 우</b>!</div>' +
+      '<div class="v7row" style="margin-top:6px">' + V79S3_PH_VOWELS.map((v, i) => '<button type="button" class="v7btn big2" data-v793pa="' + i + '">🔊 ' + v[0] + ' <small>' + v[1] + '</small></button>').join("") + '</div></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🚪</span><div><b>자음은 막는 소리</b><small>입·혀·입술로 막아요!</small></div></div>' +
+      '<div class="v793bub">자음은 입·혀·입술로 공기를 <b>막았다가</b> 터뜨리는 소리예요: b, c, d, f, g ...</div>' +
+      '<div class="v7row" style="margin-top:6px">' + V79S3_PH_CONS.map((v, i) => '<button type="button" class="v7btn" data-v793pb="' + i + '">🔊 ' + v[0] + ' <small>' + v[1] + '</small></button>').join("") + '</div></div>' +
+      '<div class="v793note">모음 a e i o u는 소리가 스스로 나요. 자음은 모음이 있어야 소리가 나요!</div></div>';
+    b.querySelectorAll("[data-v793pa]").forEach((e) => e.onclick = () => { try { snd2("tap"); } catch (er) { } const v = V79S3_PH_VOWELS[+e.dataset.v793pa]; try { v7say(v[2] + ", " + v[2], "en-US", 0.8); } catch (er) { } });
+    b.querySelectorAll("[data-v793pb]").forEach((e) => e.onclick = () => { try { snd2("tap"); } catch (er) { } const v = V79S3_PH_CONS[+e.dataset.v793pb]; try { v7say(v[2] + ", " + v[2], "en-US", 0.8); } catch (er) { } });
+  };
+  const v79s3PhMagic = (b) => {
+    const cards = V79S3_PH_MAGIC.map((m, i) => '<div class="v793card">' +
+      '<div class="v793who"><span class="v793av">✨</span><div><b>' + v6esc(m.a) + ' → ' + v6esc(m.b) + '</b><small>' + v6esc(m.am) + ' → ' + v6esc(m.bm) + '</small></div></div>' +
+      '<div class="v793choice" style="grid-template-columns:1fr 1fr;display:grid;gap:8px">' +
+      '<button type="button" class="v793opt" data-v793mw="' + i + '|0" style="text-align:center"><b>' + v6esc(m.a) + '</b><small>' + v6esc(m.ak) + ' · ' + v6esc(m.am) + '</small></button>' +
+      '<button type="button" class="v793opt" data-v793mw="' + i + '|1" style="text-align:center;background:#fffbea"><b>' + v6esc(m.b) + '</b><small>' + v6esc(m.bk) + ' · ' + v6esc(m.bm) + '</small></button></div>' +
+      '<div class="v7row" style="margin-top:6px"><button type="button" class="v7btn big2" data-v793mpair="' + i + '">🎬 짝꿍으로 듣기</button></div></div>').join("");
+    b.innerHTML = '<div class="v793wrap"><div class="v793card"><div class="v793who"><span class="v793av">🪄</span><div><b>매직 e의 마법</b><small>끝에 e가 붙으면 모음이 자기 이름대로 길게!</small></div></div>' +
+      '<div class="v793bub">cap(캡)에 <b>e</b>를 붙이면 <b>cape(케이프)</b>! a가 자기 이름 <b>에이</b>로 길게 소리 나요.</div></div>' + cards +
+      '<div class="v793note">매직 e는 소리만 내고 조용히 숨어요. e가 붙으면 앞 모음이 길게 자기 이름을 말해요!</div></div>';
+    b.querySelectorAll("[data-v793mw]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const [i, k] = e.dataset.v793mw.split("|"), m = V79S3_PH_MAGIC[+i];
+      try { v7say(k === "0" ? m.a : m.b, "en-US", 0.8); } catch (er) { }
+    });
+    b.querySelectorAll("[data-v793mpair]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const m = V79S3_PH_MAGIC[+e.dataset.v793mpair];
+      try { v7say(m.a + " ... " + m.b, "en-US", 0.78); } catch (er) { }
+      setTimeout(() => { try { v7say(m.b, "en-US", 0.78); } catch (er) { } }, 1400);
+    });
+  };
+  const v79s3PhAn = (b) => {
+    b.innerHTML = '<div class="v793wrap"><div class="v793card"><div class="v793who"><span class="v793av">🅰️</span><div><b>a vs an</b><small>모음 소리 앞은 an, 자음 소리 앞은 a!</small></div></div>' +
+      '<div class="v793bub">모음 소리(<b>a·e·i·o·u</b>)로 시작하면 <b>an</b>! <br>자음 소리로 시작하면 <b>a</b>!</div></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🍎</span><div><b>an + 모음 소리</b><small>an apple · an egg · an orange · an umbrella</small></div></div><div class="v793choice">' +
+      V79S3_PH_AN.filter((x) => x.an).map((x) => '<button type="button" class="v793opt" data-v793an="' + v6esc(x.w) + '"><b>' + v6esc(x.w) + '</b><small>' + v6esc(x.k) + ' · ' + v6esc(x.m) + '</small></button>').join("") + '</div></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🐱</span><div><b>a + 자음 소리</b><small>a cat · a dog · a book · a banana</small></div></div><div class="v793choice">' +
+      V79S3_PH_AN.filter((x) => !x.an).map((x) => '<button type="button" class="v793opt" data-v793an="' + v6esc(x.w) + '"><b>' + v6esc(x.w) + '</b><small>' + v6esc(x.k) + ' · ' + v6esc(x.m) + '</small></button>').join("") + '</div></div></div>';
+    b.querySelectorAll("[data-v793an]").forEach((e) => e.onclick = () => { try { snd2("tap"); } catch (er) { } try { v7say(e.dataset.v793an, "en-US", 0.82); } catch (er) { } });
+  };
+  const v79s3PhY = (b) => {
+    b.innerHTML = '<div class="v793wrap"><div class="v793card"><div class="v793who"><span class="v793av">1️⃣</span><div><b>y 발음 1초 규칙</b><small>1박자 짧으면 아이, 길면 이, 맨 앞은 예/여!</small></div></div>' +
+      '<div class="v793bub">y는 어디에 있느냐에 따라 소리가 달라져요. 1초면 딱 알 수 있어요!</div></div>' +
+      V79S3_PH_Y.map((g, gi) => '<div class="v793card"><div class="v793who"><span class="v793av">' + g.e + '</span><div><b>' + v6esc(g.n) + ' → ' + v6esc(g.s) + '</b><small>' + v6esc(g.tip) + '</small></div></div>' +
+        '<div class="v793choice" style="grid-template-columns:1fr 1fr;display:grid;gap:8px">' + g.words.map((w, wi) => '<button type="button" class="v793opt" data-v793yw="' + gi + '|' + wi + '" style="text-align:center"><b>' + v6esc(w[0]) + '</b><small>' + v6esc(w[1]) + '</small></button>').join("") + '</div></div>').join("") + '</div>';
+    b.querySelectorAll("[data-v793yw]").forEach((e) => e.onclick = () => {
+      try { snd2("tap"); } catch (er) { }
+      const [gi, wi] = e.dataset.v793yw.split("|");
+      try { v7say(V79S3_PH_Y[+gi].words[+wi][0], "en-US", 0.82); } catch (er) { }
+    });
+  };
+
+  /* ---------- (7) 공부 메뉴에 5개 바로가기 추가 ---------- */
+  const v79s3StuHTML = () => '<h3 style="margin:14px 0 6px">💗 v7.9 3단계 <small style="font-size:13px;opacity:.65">마음 지키기·국어·영어·사회·과학</small></h3><div class="crx v6crx">' +
+    [["v79s3m", "💗", "마음 지키기·말하기"], ["v79s3k", "📖", "국어책 띄어쓰기"], ["v79s3p", "🔤", "발음 마법 (매직 e·y)"], ["v79s3v", "🧩", "생활 짝꿍 동사"], ["v79s3s", "🏘️", "초3 사회 어휘"], ["v79s3c", "🔬", "초3 과학 8단원"]]
+      .map(([i, e, t]) => '<button type="button" class="soft" id="' + i + '">' + e + " " + t + '</button>').join("") + '</div>';
+  const v79s3StuBind = () => {
+    const B = [["v79s3m", () => v79s3MindOpen()], ["v79s3k", () => v79s3KoOpen()], ["v79s3p", () => v79s3PhonicsOpen()], ["v79s3v", () => v79s3VerbOpen()], ["v79s3s", () => v79s3SocOpen()], ["v79s3c", () => v79s3SciOpen()]];
+    B.forEach(([id, f]) => {
+      const e = $(id);
+      if (e) e.onclick = () => { try { snd2("tap"); } catch (er) { } V6.cool = 0; try { closeSheet2(); } catch (x) { } setTimeout(f, 40); };
+    });
+  };
+  try {
+    const v79s3StuTop0 = stuTop2;
+    stuTop2 = function () { return v79s3StuTop0() + v79s3StuHTML(); };
+    const v79s3StuBind0 = stuBind2;
+    stuBind2 = function () { v79s3StuBind0(); v79s3StuBind(); };
+  } catch (e) { }
+
+  /* ---------- (8) 꾸미기 창 안 바로가기: 🚗 차 사기 · 🏗️ 짓기 ---------- */
+  try {
+    const v79s3LookInject = () => {
+      try {
+        if ($("sheet").hidden) return;
+        const title = ($("sh").textContent || "");
+        if (!/^꾸미기/.test(title)) return;
+        const body = $("body");
+        if (!body || body.querySelector("#v79s3lookbar")) return;
+        const box = document.createElement("div");
+        box.id = "v79s3lookbar"; box.className = "v793lookbar";
+        box.innerHTML = '<button type="button" id="v79s3LookCar">🚗 차 사기</button><button type="button" id="v79s3LookShop">🏗️ 짓기</button>';
+        body.insertBefore(box, body.firstChild);
+        box.querySelector("#v79s3LookCar").onclick = (ev) => { ev.stopPropagation(); try { snd2("tap"); } catch (e) { } try { carSheet2(); } catch (e) { try { toast2("차고를 열 수 없어요", 2000); } catch (e2) { } } };
+        box.querySelector("#v79s3LookShop").onclick = (ev) => { ev.stopPropagation(); try { snd2("tap"); } catch (e) { } try { openShop2(); } catch (e) { try { toast2("짓기를 열 수 없어요", 2000); } catch (e2) { } } };
+      } catch (e) { }
+    };
+    try {
+      const v79s3LookMO = new MutationObserver(() => { try { v79s3LookInject(); } catch (e) { } });
+      v79s3LookMO.observe($("body"), { childList: true });
+    } catch (e) { }
+    window.__v79s3LookBar = v79s3LookInject;
+  } catch (e) { }
+
+  /* ---------- (9) 프레임 틱: 대화 중 마주 보기/정지 · 우측 HUD에서 '차 사기' 숨김 ---------- */
+  try {
+    const v79s3Frame0 = frame2;
+    frame2 = function (ms) {
+      v79s3Frame0(ms);
+      try { v79s3TalkTick(); } catch (e) { if (!V79S3.err) V79S3.err = String(e && e.stack || e); }
+      try {
+        const rb = $("ride");
+        if (rb && S) {
+          const show = !!S.car && !VIS;
+          if (rb.hidden === show) rb.hidden = !show;
+        }
+      } catch (e) { }
+    };
+  } catch (e) { }
+
+  /* ---------- (10) 검증 훅 ---------- */
+  window.__v79s3Data = { ks: V79S3_KS, vq: V79S3_VQ, pairs: V79S3_VPAIR, soc: V79S3_SOC, socq: V79S3_SOCQ, sci: V79S3_SCI, ping: V79S3_PING, draw: V79S3_DRAWQ, speak: V79S3_SPEAK, nag: V79S3_NAGQ, eng: V79S3_EN, enq: V79S3_ENQ, mic: V79S3_MIC_SENTS, tabs: V79S3_MIND_TABS, phTabs: V79S3_PH_TABS, phVowels: V79S3_PH_VOWELS, phCons: V79S3_PH_CONS, phMagic: V79S3_PH_MAGIC, phAn: V79S3_PH_AN, phY: V79S3_PH_Y, sciBonus: V79S3_SCI_BONUS };
+  window.__v79planets = () => {
+    try { return V7ORB.filter((o) => window.__v79PL && window.__v79PL[o.id]).map((o) => ({ id: o.id, n: o.n, tmi: (window.__v79TMI || {})[o.id] || "", f: o.f })); } catch (e) { return []; }
+  };
+  window.__v79s3 = {
+    state: () => ({
+      err: V79S3.err, talk: V79S3.talk ? V79S3.talk.n : null, talkOpen: $("talk") ? !$("talk").hidden : null,
+      sttBad: V79S3.sttBad,
+      px: +P.x.toFixed(2), pz: +P.z.toFixed(2), pry: +(+P.ry).toFixed(3),
+      hud: { rideHidden: $("ride") ? $("ride").hidden : null, rideText: $("ride") ? ($("ride").lastChild ? $("ride").lastChild.textContent : "") : "", mShopVisible: (() => { try { const e = $("mShop"); return e ? getComputedStyle(e).display !== "none" : null; } catch (e) { return null; } })() },
+      ui: V79S3.ui
+    }),
+    npcs: () => npcs.filter((q) => q.v79s3 || q.v79walk).map((q) => ({ k: q.k, n: q.n, x: +q.x.toFixed(2), z: +q.z.toFixed(2), ry: +(q.g.rotation.y || 0).toFixed(3), sit: !!q.sit, paused: !!(V79S3.talk === q && $("talk") && !$("talk").hidden), walk: q.v79walk ? { hx: q.v79walk.hx, hz: q.v79walk.hz, r: q.v79walk.r, sp: q.v79walk.sp, pause: +(q.v79walk.pause || 0).toFixed(2) } : null })),
+    talkTo: (k) => { try { const n = npcs.find((q) => q.k === k); if (!n) return false; chat2(n); return true; } catch (e) { return String(e); } },
+    closeTalk: () => { try { $("talk").hidden = true; $("hud").hidden = false; return true; } catch (e) { return String(e); } },
+    warpNear: (k, d) => {
+      try {
+        const n = npcs.find((q) => q.k === k); if (!n) return false;
+        const dd = d != null ? d : 1.7;
+        P.x = n.x + dd; P.z = n.z; P.y = 0; P.swm = null; P.ride = null;
+        cP.set(P.x, 3, P.z + 6); cT.set(P.x, 1.2, P.z);
+        return true;
+      } catch (e) { return String(e); }
+    },
+    warpXY: (x, z) => { try { P.x = x; P.z = z; P.y = 0; cP.set(x, 3, z + 6); cT.set(x, 1.2, z); return true; } catch (e) { return String(e); } },
+    bad: v79s3BadText,
+    earTest: (lang) => new Promise((res) => {
+      try { earHear2(lang || "ko").then((r) => res({ a: (r && r.a) || [], e: (r && r.e) || "", filtered: !!(r && r.filtered), n: V79S3.sttBad })).catch((e) => res({ err: String(e) })); }
+      catch (e) { res({ err: String(e) }); }
+    }),
+    open: (id, tab) => {
+      try {
+        if (id === "mind") v79s3MindOpen(tab);
+        else if (id === "ko") v79s3KoOpen(tab);
+        else if (id === "verb") v79s3VerbOpen(tab);
+        else if (id === "soc") v79s3SocOpen(tab);
+        else if (id === "sci") v79s3SciOpen(tab);
+        else if (id === "ph") v79s3PhonicsOpen(tab);
+        return true;
+      } catch (e) { return String(e); }
+    },
+    bench: () => V79S3_BENCH ? { x: +V79S3_BENCH.x.toFixed(2), z: +V79S3_BENCH.z.toFixed(2), ry: +V79S3_BENCH.ry.toFixed(2) } : null,
+    spotOK: v79s3SpotOK,
+    walkOK: v79s3WalkOK,
+    simWalk: (sec) => {
+      try {
+        const d = 0.05, steps = Math.max(1, Math.round((sec || 1) / d));
+        for (let s2 = 0; s2 < steps; s2++) { const tt = 1000 + s2 * d; npcs.forEach((n, i) => { if (n.v79walk) window.__v79s3NpcTick(n, i, tt, d); }); }
+        return npcs.filter((n) => n.v79walk).map((n) => [n.n, +n.x.toFixed(2), +n.z.toFixed(2), +(+n.v79walk.pause).toFixed(2)]);
+      } catch (e) { return String(e); }
+    }
+  };
+  window.__v79s3HanbokShot = (on) => {
+    try {
+      if (!S) return false;
+      if (on === false) { try { const hd = $("hud"); if (hd) hd.style.visibility = ""; } catch (e) { } try { look = 0; if (typeof v6fit === "function") v6fit(null); dress2(); } catch (e) { } return true; }
+      try { if (typeof v6fit === "function") v6fit("hanbok"); else dress2(); } catch (e) { }
+      try { const hd = $("hud"); if (hd) hd.style.visibility = "hidden"; const ts = $("toast"); if (ts) ts.textContent = ""; } catch (e) { }
+      look = 1; P.ry = 0; cp = 0.12;
+      return true;
+    } catch (e) { return String(e); }
   };
 
   /* ---------- v7.9 end ---------- */

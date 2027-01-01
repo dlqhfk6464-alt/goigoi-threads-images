@@ -76,29 +76,28 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 .panel{display:none;height:100%;min-height:100%;flex-direction:column}
 .panel.on{display:flex}
 
-/* ---------- squishy ---------- */
+/* ---------- 0. marbled swirl slime ---------- */
+.slime-stage{position:relative;flex:1 1 auto;min-height:170px;margin-bottom:4px;border-radius:24px;overflow:hidden;
+  border:3px solid #fff;background:#f4eaff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  box-shadow:0 10px 22px rgba(190,140,180,.24),inset 0 2px 0 rgba(255,255,255,.7)}
+.slime-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.slime-canvas:active{cursor:grabbing}
+.sl-hint{position:absolute;left:50%;top:9px;transform:translateX(-50%);background:rgba(255,255,255,.84);border:2px solid #fff;border-radius:999px;
+  padding:4px 12px;font-weight:800;font-size:12.5px;color:#8d6fa8;box-shadow:0 4px 10px rgba(190,140,180,.18);pointer-events:none;white-space:nowrap;z-index:2}
+.sl-hint b{color:#d0509a;font-weight:900}
+.sl-reset{position:absolute;right:10px;bottom:10px;z-index:3;border:2px solid #fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px;color:#7a5f92;
+  background:rgba(255,255,255,.88);box-shadow:0 4px 0 #e2cfe6,0 6px 12px rgba(180,130,190,.2);cursor:pointer;transition:transform .07s,box-shadow .07s}
+.sl-reset:active{transform:translateY(2px);box-shadow:0 2px 0 #e2cfe6}
+
+/* ---------- 1. squishy (canvas soft-body dimple) ---------- */
 .sq-top{text-align:center;font-weight:800;color:#c15e97;font-size:13.5px;padding:2px 0}
 .sq-top small{color:#b49ab0;font-weight:700;margin-left:4px}
-.sq-stage{position:relative;flex:1 1 auto;min-height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+.sq-stage{position:relative;flex:1 1 auto;min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.jelly-wrap{animation:idleBob 3.2s ease-in-out infinite;will-change:transform}
-.jelly{position:relative;width:152px;height:152px;border-radius:46% 54% 50% 50% / 48% 46% 54% 52%;
-  background:radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 44%),
-    linear-gradient(150deg,var(--c1),var(--c2) 58%,var(--c3));
-  box-shadow:inset -8px -10px 18px rgba(160,90,140,.18),inset 8px 10px 16px rgba(255,255,255,.6),0 14px 24px rgba(220,120,170,.32);
-  touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;transition:transform .55s cubic-bezier(.2,1.7,.35,1);cursor:grab;
-  display:flex;align-items:center;justify-content:center}
-.jelly.grab{cursor:grabbing}
-.jelly.pinch{cursor:grabbing;animation:none}
-.jelly-wrap:has(.jelly.grab),.jelly-wrap:has(.jelly.pinch){animation-play-state:paused}
-.jelly .jface{position:relative;display:flex;gap:15px;align-items:center;pointer-events:none;margin-top:-4px}
-.jelly .jface i{display:block;font-style:normal}
-.jelly .eye{width:13px;height:17px;border-radius:50%;background:#fff;box-shadow:0 2px 3px rgba(180,90,140,.22)}
-.jelly .mouth{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:24px;height:12px;border-bottom:4px solid #fff;border-radius:0 0 50% 50%}
-@keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sq-canvas{display:block;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sq-word{position:absolute;top:4px;left:50%;transform:translateX(-50%) translateY(4px);background:rgba(255,255,255,.92);
   border:2px solid #fff;border-radius:14px;padding:4px 12px;font-weight:900;color:#d0509a;font-size:17px;
-  box-shadow:0 4px 10px rgba(220,130,180,.2);opacity:0;transition:opacity .18s,transform .25s;pointer-events:none;white-space:nowrap}
+  box-shadow:0 4px 10px rgba(220,130,180,.2);opacity:0;transition:opacity .18s,transform .25s;pointer-events:none;white-space:nowrap;z-index:2}
 .sq-word.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .sq-colors{display:flex;justify-content:center;gap:10px;padding:6px 0 4px}
 .cdot{width:38px;height:38px;border-radius:50%;border:3px solid #fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -113,56 +112,96 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 .jelly-btn.main:active{box-shadow:0 2px 0 #a7e3cf}
 .jelly-btn:disabled{opacity:.45;filter:grayscale(.45);cursor:not-allowed;transform:none;box-shadow:0 3px 0 #d9cfd9}
 
-/* ---------- keycap ---------- */
+/* ---------- 2. glossy 3D jelly keycaps ---------- */
 .chips{display:flex;gap:6px;justify-content:center;padding:4px 0 8px;flex-wrap:wrap}
-.chip{border:2px solid #fff;border-radius:14px;background:rgba(255,255,255,.78);padding:5px 12px;font-weight:800;
-  font-size:12.5px;color:#8d7b96;cursor:pointer}
-.chip.on{background:linear-gradient(180deg,#e2f7ee,#c3f0e0);color:#18916f;box-shadow:0 3px 8px rgba(80,200,170,.25)}
-.pad{display:grid;gap:8px;align-content:center;padding:2px 2px 8px}
+.chip{position:relative;border:2px solid #fff;border-radius:14px;padding:6px 13px;font-weight:800;font-size:12.5px;color:#8d7b96;cursor:pointer;
+  background:radial-gradient(130% 95% at 50% -22%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.42) 40%, rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,#fff 0%,#f4e7f6 58%,#e9d6ef 100%);
+  box-shadow:0 4px 0 #d9c1e1,0 6px 10px rgba(180,140,190,.2),inset 0 2px 1px #fff,inset 0 -3px 4px rgba(150,100,160,.14);
+  transition:transform .07s,box-shadow .07s,background .15s}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c1e1,inset 0 1px 2px rgba(150,100,160,.2)}
+.chip.on{background:radial-gradient(130% 95% at 50% -22%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.45) 40%, rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,#effdf7 0%,#c3f0e0 60%,#a9e8d3 100%);color:#188d6c;
+  box-shadow:0 4px 0 #7dd2b6,0 6px 10px rgba(80,200,170,.25),inset 0 2px 1px #fff,inset 0 -3px 4px rgba(60,160,130,.18)}
+.chip.on:active{transform:translateY(3px);box-shadow:0 1px 0 #7dd2b6}
+.pad{display:grid;gap:9px;align-content:center;padding:2px 2px 8px}
 .kc-extra{display:flex;justify-content:center;padding:2px 0 8px;gap:8px;margin-bottom:auto}
 #kcPad{margin-top:auto}
-.key{position:relative;border:0;border-radius:14px;padding:7px 2px 6px;font-weight:900;font-size:20px;color:#6b5873;
-  cursor:pointer;background:linear-gradient(180deg,#fff 0%,var(--k2,#ffd7e6) 55%,var(--k3,#ffc0d7) 100%);
-  box-shadow:0 6px 0 var(--k4,#e9a7c6),0 9px 14px rgba(190,130,170,.22),inset 0 2px 0 #fff;
-  transition:transform .07s,box-shadow .07s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:52px;line-height:1.05}
+.key{position:relative;border:0;border-radius:16px;padding:9px 2px 7px;font-weight:900;font-size:20px;color:#6b5873;
+  cursor:pointer;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(125% 80% at 50% -14%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.46) 38%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg, var(--k1,#ffffff) 0%, var(--k2,#ffd7e6) 50%, var(--k3,#ffc0d7) 100%);
+  box-shadow:
+    0 7px 0 var(--k4,#e9a7c6),
+    0 12px 16px rgba(190,130,170,.26),
+    inset 0 3px 1px rgba(255,255,255,.95),
+    inset 0 -5px 7px rgba(150,90,140,.18),
+    inset 3px 0 4px rgba(255,255,255,.5),
+    inset -3px 0 4px rgba(150,90,140,.12);
+  transition:transform .06s ease,box-shadow .06s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:52px;line-height:1.05;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.key::before{content:'';position:absolute;left:9%;right:9%;top:4px;height:34%;border-radius:999px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.25) 62%, rgba(255,255,255,0) 100%)}
+.key::after{content:'';position:absolute;left:13%;top:12%;width:9px;height:34%;border-radius:8px;z-index:0;pointer-events:none;
+  background:rgba(255,255,255,.72);transform:rotate(16deg);filter:blur(.6px)}
+.key>span,.key>small{position:relative;z-index:1}
 .key small{font-size:9px;font-weight:700;color:#a58fa9;letter-spacing:.01em;margin-top:3px}
-.key:active,.key.down{transform:translateY(4px);box-shadow:0 2px 0 var(--k4,#e9a7c6),0 4px 8px rgba(190,130,170,.2),inset 0 2px 0 #fff}
-.key.tue{background:linear-gradient(180deg,#fff 0%,#c9edff 58%,#a9ddff 100%);box-shadow:0 6px 0 #74bfe8,0 9px 14px rgba(110,180,220,.25),inset 0 2px 0 #fff;color:#1c77a6}
-.key.tue:active{box-shadow:0 2px 0 #74bfe8,0 4px 8px rgba(110,180,220,.2),inset 0 2px 0 #fff}
-.key.thu{background:linear-gradient(180deg,#fff 0%,#e2d6ff 58%,#cfbdff 100%);box-shadow:0 6px 0 #a386ec,0 9px 14px rgba(150,120,220,.25),inset 0 2px 0 #fff;color:#5d41b4}
-.key.thu:active{box-shadow:0 2px 0 #a386ec,0 4px 8px rgba(150,120,220,.2),inset 0 2px 0 #fff}
-.kc-extra{display:flex;justify-content:center;padding:2px 0 8px;gap:8px}
+.key:active,.key.down{transform:translateY(6px);
+  box-shadow:0 1px 0 var(--k4,#e9a7c6),0 3px 6px rgba(190,130,170,.22),inset 0 2px 4px rgba(150,90,140,.22),inset 0 -1px 2px rgba(255,255,255,.5)}
+.key.tue{--k2:#c9edff;--k3:#a9ddff;--k4:#74bfe8;color:#1c77a6}
+.key.thu{--k2:#e2d6ff;--k3:#cfbdff;--k4:#a386ec;color:#5d41b4}
 .kc-hint{text-align:center;font-size:11.5px;color:#a08ea8;font-weight:700;padding:0 0 4px}
 
-/* ---------- wax ball ---------- */
+/* ---------- 3. wax ball (3-tap crack) ---------- */
 #p-wax{position:relative}
 .wax-stage{position:relative;flex:1 1 auto;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.wax-hint{font-weight:800;color:#b06bb4;font-size:13.5px;margin-bottom:8px;text-align:center}
-.waxball{position:relative;width:172px;height:172px;border-radius:50%;
+.wax-hint{font-weight:800;color:#b06bb4;font-size:13.5px;margin-bottom:8px;text-align:center;padding:0 8px}
+.wax-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.waxball{position:relative;width:172px;height:172px;border-radius:50%;touch-action:manipulation;
   background:radial-gradient(circle at 32% 27%, #fff 0%, rgba(255,255,255,.55) 17%, rgba(255,255,255,0) 42%),
     radial-gradient(circle at 72% 82%, #ffd2e8 0%, rgba(255,255,255,0) 55%),
     linear-gradient(150deg,#fff0b8,#ffc7de 55%,#d9c8ff);
   box-shadow:inset -10px -12px 22px rgba(170,110,160,.22),inset 10px 12px 18px rgba(255,255,255,.75),0 16px 26px rgba(210,130,190,.3);
-  cursor:pointer;animation:waxBob 2.6s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
-.waxball span{font-weight:900;color:#fff;font-size:23px;text-shadow:0 2px 6px rgba(190,120,170,.55);pointer-events:none}
-.waxball:active{animation:none;transform:scale(.93)}
+  cursor:pointer;animation:waxBob 2.6s ease-in-out infinite;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.waxball span{font-weight:900;color:#fff;font-size:23px;text-shadow:0 2px 6px rgba(190,120,170,.55);pointer-events:none;transition:opacity .2s}
+.waxball.cracked span{opacity:0}
+.waxball:active{transform:scale(.95)}
+.waxball.hit{animation:waxHit .28s ease-out}
 .waxball.gone{animation:none;transform:scale(.2);opacity:0;pointer-events:none;transition:transform .28s ease-in,opacity .28s}
 @keyframes waxBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-.shards{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+@keyframes waxHit{0%{transform:scale(1)}30%{transform:scale(.93) rotate(-4deg)}62%{transform:scale(1.04) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+.wax-cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 0 rgba(255,255,255,.85))}
+.crack-set{fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+.crack-set path{fill:none}
+.crack-set.show{opacity:1}
+.c1{stroke:rgba(124,86,142,.72);stroke-width:2.2}
+.c1.show path{stroke-dasharray:240;stroke-dashoffset:240;animation:crackDraw .28s ease-out forwards}
+.c2{stroke:rgba(100,60,124,.86);stroke-width:3}
+.c2.show path{stroke-dasharray:240;stroke-dashoffset:240;animation:crackDraw .32s ease-out forwards}
+.c2.show path:nth-child(2n){animation-delay:.05s}
+.c2.show path:nth-child(3n){animation-delay:.09s}
+@keyframes crackDraw{to{stroke-dashoffset:0}}
+.wax-pop{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.4);font-size:34px;font-weight:900;color:#fff;
+  text-shadow:0 3px 0 #ff8fbb,0 0 16px rgba(255,140,190,.85);opacity:0;pointer-events:none;white-space:nowrap;z-index:4;letter-spacing:.02em}
+.wax-pop.on{animation:popBurst .8s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes popBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(4deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-105%) scale(1.05)}}
+.shards{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
 .shard{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:8px;opacity:0;animation:shardFly .62s ease-out forwards}
 @keyframes shardFly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(.4)}}
 .treasure{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;z-index:5}
 .treasure[hidden]{display:none}
-.tre-card{width:100%;max-width:420px;background:rgba(255,255,255,.95);border:3px solid #fff;border-radius:24px;
+.tre-card{width:100%;max-width:420px;background:rgba(255,255,255,.96);border:3px solid #fff;border-radius:24px;
   box-shadow:0 14px 30px rgba(200,130,180,.28);padding:14px 14px 12px;text-align:center;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
-.tre-emoji{font-size:38px;line-height:1}
+.tre-emoji{font-size:40px;line-height:1}
 .tre-kicker{font-size:11px;font-weight:800;color:#c98ac0;letter-spacing:.04em;margin-top:2px}
-.tre-en{font-size:19px;font-weight:900;color:#5b4763;line-height:1.25;margin-top:6px}
-.tre-ko{font-size:12.5px;color:#a08ea8;margin-top:4px;font-weight:700}
+.tre-num{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#f3e9ff;color:#8a6fd0;font-size:10px;font-weight:800}
+.tre-en{font-size:21px;font-weight:900;color:#5b4763;line-height:1.25;margin-top:6px}
+.tre-ko{font-size:13.5px;color:#8d6fa8;margin-top:4px;font-weight:800}
+.tre-tip{margin:8px 4px 0;font-size:12px;color:#8d7b96;font-weight:700;background:#fff7fb;border-radius:13px;padding:7px 10px;line-height:1.4}
 .tre-btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 @keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
 
-/* ---------- phonics ---------- */
+/* ---------- 4. phonics ---------- */
 .ph-tabs{display:flex;gap:6px;justify-content:center;padding:4px 0 8px}
 .beats{display:flex;gap:8px;justify-content:center;padding:4px 0 8px}
 .beat{position:relative;flex:1 1 0;max-width:122px;min-height:80px;border-radius:18px;border:2px solid #fff;
@@ -197,11 +236,11 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-3deg)}40%{transform:translateX(7px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
 
 /* ---------- bottom tabs + town ---------- */
-.tabs{position:relative;z-index:3;display:flex;gap:6px;padding:5px 10px 0;flex:0 0 auto}
-.tabs button{flex:1;border:2px solid #fff;border-radius:18px 18px 12px 12px;background:rgba(255,255,255,.74);padding:6px 2px 5px;
+.tabs{position:relative;z-index:3;display:flex;gap:5px;padding:5px 8px 0;flex:0 0 auto}
+.tabs button{flex:1;min-width:0;border:2px solid #fff;border-radius:18px 18px 12px 12px;background:rgba(255,255,255,.74);padding:6px 1px 5px;
   color:#8d7b96;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;transition:transform .15s,background .2s}
 .tabs button i{font-style:normal;font-size:19px;line-height:1}
-.tabs button span{font-size:11px;font-weight:800}
+.tabs button span{font-size:10.5px;font-weight:800;white-space:nowrap}
 .tabs button.on{background:linear-gradient(180deg,#ffe1ee,#ffcfe3);color:#c93f86;transform:translateY(-2px);box-shadow:0 4px 10px rgba(240,130,180,.28)}
 .town{position:relative;z-index:3;flex:0 0 auto;display:block;margin:6px 12px 4px;text-align:center;
   text-decoration:none;border-radius:16px;padding:8px 10px;font-weight:900;font-size:14px;color:#fff;
@@ -227,7 +266,7 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 .spark{position:fixed;z-index:30;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:sparkFly .9s ease-out forwards}
 @keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}}
 
-/* ---------- landscape phones ---------- */
+/* ---------- landscape phones (<=540) ---------- */
 @media (orientation:landscape) and (max-height:540px){
   body{padding-top:max(env(safe-area-inset-top,0px),10px);padding-bottom:max(env(safe-area-inset-bottom,0px),22px);
     padding-left:max(env(safe-area-inset-left,0px),44px);padding-right:max(env(safe-area-inset-right,0px),44px)}
@@ -236,14 +275,100 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
   .pill .lab{display:none}
   .say{min-height:36px;margin:2px 12px 4px;padding:4px 10px}
   .say b{font-size:13px}.say small{font-size:10.5px}
-  .sq-stage{min-height:96px}.jelly{width:110px;height:110px}.jelly .jface{font-size:18px}
+  .sq-stage{min-height:96px}.sq-top{font-size:12px;padding:0}
   .beat{min-height:58px;padding:12px 2px 2px}.beat b{font-size:17px}
   .tabs button{flex-direction:row;gap:4px;padding:5px 2px}
   .tabs button i{font-size:17px}
   .town{padding:6px;margin-bottom:6px;font-size:13px}
   .waxball{width:120px;height:120px}
+  .wax-hint{font-size:12px;margin-bottom:4px}
   .mm-grid{grid-template-columns:repeat(6,1fr)}
   .mcard{font-size:22px}
+  .tre-emoji{font-size:28px}
+  .tre-card{padding:8px 12px 8px}
+  .tre-en{font-size:18px;margin-top:2px}.tre-ko{font-size:12.5px}.tre-tip{margin-top:5px;padding:5px 8px;font-size:11px}
+  .tre-btns{margin-top:7px}
+  .jelly-btn{padding:7px 12px;font-size:13px}
+}
+
+/* ---------- compact landscape phones (<=460 tall: 800x360, 812x375) ---------- */
+@media (orientation:landscape) and (max-height:460px){
+  body{padding-top:max(env(safe-area-inset-top,0px),6px);padding-bottom:max(env(safe-area-inset-bottom,0px),24px);
+    padding-left:max(env(safe-area-inset-left,0px),44px);padding-right:max(env(safe-area-inset-right,0px),44px)}
+  .top{padding:1px 8px 0}
+  .bar{gap:4px}
+  .pill{border-radius:13px;padding:1px 3px;box-shadow:0 2px 6px rgba(190,140,170,.16),inset 0 1px 0 #fff}
+  .pill b{font-size:13.5px;line-height:1.15}
+  .pill.b-wx{padding:1px 2px}
+  .wxicon{font-size:15px;padding:1px 2px}
+  .b-wx b{font-size:12.5px}
+  .say{min-height:26px;margin:2px 8px 2px;padding:2px 10px;border-radius:13px}
+  .say b{font-size:12px;line-height:1.2}
+  .say small{font-size:9.5px;margin-top:1px}
+  .say .extra{margin-top:2px}
+  .quiz-chip{padding:2px 8px;font-size:10.5px;border-radius:10px;box-shadow:0 2px 0 #8fcdee}
+  main{padding:0 8px 1px}
+  .tabs{padding:2px 8px 0;gap:4px}
+  .tabs button{flex-direction:row;gap:3px;padding:3px 2px;border-radius:13px 13px 9px 9px}
+  .tabs button i{font-size:15px}
+  .tabs button span{font-size:10px}
+  .town{margin:3px 8px 2px;padding:4px;font-size:12px;border-radius:12px}
+  /* slime */
+  .slime-stage{min-height:92px;margin-bottom:2px;border-radius:18px}
+  .sl-hint{top:5px;padding:2px 9px;font-size:10.5px}
+  .sl-reset{padding:4px 9px;font-size:10.5px;bottom:6px;right:6px}
+  /* squishy */
+  .sq-top{font-size:11px;padding:0;line-height:1.2}
+  .sq-stage{min-height:70px}
+  .sq-colors{padding:2px 0 2px;gap:8px}
+  .cdot{width:28px;height:28px;border-width:2px}
+  .sq-actions{padding:2px 0 3px}
+  .jelly-btn{padding:6px 12px;font-size:12.5px;border-radius:13px;box-shadow:0 4px 0 #f0c2d6}
+  .jelly-btn.main{box-shadow:0 4px 0 #a7e3cf}
+  .sq-word{font-size:14px;padding:2px 10px;top:1px}
+  /* keycap */
+  .chips{padding:1px 0 4px;gap:5px}
+  .chip{padding:3px 10px;font-size:11px;border-radius:11px;box-shadow:0 3px 0 #d9c1e1,inset 0 1px 1px #fff}
+  .pad{gap:5px;padding:0 2px 3px}
+  #kcPad{grid-template-columns:repeat(10,minmax(0,1fr)) !important}
+  .key{min-height:39px;font-size:16px;padding:5px 2px 4px;border-radius:12px;
+    box-shadow:0 5px 0 var(--k4,#e9a7c6),0 8px 11px rgba(190,130,170,.24),inset 0 2px 1px rgba(255,255,255,.95),inset 0 -4px 5px rgba(150,90,140,.18)}
+  .key::before{top:3px;height:30%}
+  .key small{font-size:8px;margin-top:1px}
+  .key:active,.key.down{transform:translateY(4px);box-shadow:0 1px 0 var(--k4,#e9a7c6),0 2px 4px rgba(190,130,170,.2),inset 0 2px 3px rgba(150,90,140,.22)}
+  .kc-extra{padding:0 0 3px}
+  .kc-hint{font-size:10px;padding:0 0 2px;line-height:1.2;margin-top:2px}
+  /* wax */
+  .wax-stage{min-height:120px}
+  .wax-hint{font-size:11px;margin-bottom:3px}
+  .waxball{width:104px;height:104px}
+  .waxball span{font-size:18px}
+  .wax-pop{font-size:26px}
+  .treasure{padding:4px}
+  .tre-card{padding:7px 12px 7px;border-radius:18px}
+  .tre-emoji{font-size:24px}
+  .tre-kicker{font-size:9.5px}
+  .tre-en{font-size:17px;margin-top:2px}
+  .tre-ko{font-size:12px;margin-top:1px}
+  .tre-tip{margin-top:4px;padding:4px 8px;font-size:10.5px;line-height:1.3}
+  .tre-btns{margin-top:6px;gap:6px}
+  /* phonics */
+  .ph-tabs{padding:1px 0 4px;gap:5px}
+  .beats{padding:1px 0 4px;gap:6px}
+  .beat{min-height:46px;padding:11px 2px 2px;border-radius:14px}
+  .beat b{font-size:15px}
+  .beat span{font-size:8.5px}
+  .beat small{top:2px;left:6px;font-size:9px}
+  .ph-row{padding:1px 0 4px;gap:6px}
+  .ph-row .jelly-btn{padding:6px 4px;font-size:12px}
+  .ph-note{font-size:10px;padding:0 0 2px}
+  .ph-pick{padding:0 0 3px;gap:4px}
+  .pchip{width:27px;height:27px;font-size:12px;border-radius:9px;box-shadow:0 2px 0 #e6d4e2}
+  .mm-head{font-size:11.5px;padding:0 0 3px}
+  .mm-grid{gap:5px;padding:1px 0 4px}
+  .mcard{font-size:18px;border-radius:13px}
+  .mm-foot{padding:0 0 2px}
+  .sheet{padding:12px 14px 10px}
 }
 </style>
 </head>
@@ -269,12 +394,21 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 
 <main id="stage">
 
+  <!-- 0. 말랑 슬라임 -->
+  <section class="panel on" id="p-slime">
+    <div class="slime-stage" id="slimeStage">
+      <canvas class="slime-canvas" id="slimeCanvas" aria-label="마블 슬라임"></canvas>
+      <div class="sl-hint" id="slHint">손가락으로 슥슥~ 문질러 봐! <b>Swirl it!</b></div>
+      <button class="sl-reset" id="slReset">🌀 다시 섞기</button>
+    </div>
+  </section>
+
   <!-- 1. 말랑이 -->
-  <section class="panel on" id="p-squishy">
-    <div class="sq-top">쭈우욱~ 늘려 봐! <small>Stretch me!</small></div>
+  <section class="panel" id="p-squishy">
+    <div class="sq-top">꾹~ 눌러서 쏙 들어가게 해 봐! <small>Press me!</small></div>
     <div class="sq-stage" id="sqStage">
-      <div class="sq-word" id="sqWord">Stretch!</div>
-      <div class="jelly-wrap"><div class="jelly" id="jelly"><span class="jface"><i class="eye"></i><i class="eye"></i><i class="mouth"></i></span></div></div>
+      <div class="sq-word" id="sqWord">Squish!</div>
+      <canvas class="sq-canvas" id="sqCanvas" aria-label="말랑이"></canvas>
     </div>
     <div class="sq-colors" id="sqColors"></div>
     <div class="sq-actions"><button class="jelly-btn" id="sqSqueeze">🤏 꾹! Squish</button></div>
@@ -295,16 +429,44 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
   <!-- 3. 왁뿌볼 -->
   <section class="panel" id="p-wax">
     <div class="wax-stage" id="waxStage">
-      <div class="wax-hint" id="waxHint">톡! 깨서 오늘의 영어 보물을 찾아봐!</div>
-      <div class="waxball" id="waxBall"><span>톡!</span></div>
-      <div class="shards" id="shards"></div>
+      <div class="wax-hint" id="waxHint">톡! 톡! 톡! 세 번 두드려 깨서 원어민 표현 보물을 찾아봐!</div>
+      <div class="wax-wrap">
+        <div class="waxball" id="waxBall">
+          <svg class="wax-cracks" id="waxCracks" viewBox="0 0 172 172" aria-hidden="true">
+            <g id="crackG1" class="crack-set c1">
+              <path d="M86 8 L83 24 L89 39 L84 52 L90 64"/>
+              <path d="M86 86 L100 74 L112 70 L124 58"/>
+              <path d="M86 86 L72 100 L66 116 L54 126"/>
+              <path d="M86 86 L102 96 L110 112"/>
+              <path d="M90 64 L101 58"/>
+            </g>
+            <g id="crackG2" class="crack-set c2">
+              <path d="M96 33 L112 22 L128 18"/>
+              <path d="M112 70 L128 82 L144 80 L160 88"/>
+              <path d="M110 112 L124 126 L130 144 L128 160"/>
+              <path d="M72 100 L60 88 L46 84 L32 74"/>
+              <path d="M66 116 L74 132 L70 148 L74 162"/>
+              <path d="M90 64 L78 50 L72 34 L60 22"/>
+              <path d="M100 74 L110 56 L108 40"/>
+              <path d="M84 52 Q100 58 112 70"/>
+              <path d="M72 100 Q80 108 102 96"/>
+              <path d="M110 112 Q118 100 124 58"/>
+              <path d="M66 116 Q76 124 124 126"/>
+            </g>
+          </svg>
+          <span id="waxLabel">톡!</span>
+        </div>
+        <div class="wax-pop" id="waxPop">콰사삭!</div>
+        <div class="shards" id="shards"></div>
+      </div>
     </div>
     <div class="treasure" id="treasure" hidden>
       <div class="tre-card">
-        <div class="tre-emoji" id="treEmoji">🎁</div>
-        <div class="tre-kicker" id="treKicker">오늘의 영어 보물</div>
+        <div class="tre-emoji" id="treEmoji">🙌</div>
+        <div class="tre-kicker">원어민 표현 보물 <span class="tre-num" id="treNum">1 / 30</span></div>
         <div class="tre-en" id="treEn"></div>
         <div class="tre-ko" id="treKo"></div>
+        <div class="tre-tip" id="treTip"></div>
         <div class="tre-btns">
           <button class="jelly-btn" id="treAgain">🔊 다시 듣기</button>
           <button class="jelly-btn main" id="treNew">🥚 새 왁뿌볼</button>
@@ -344,7 +506,8 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 </main>
 
 <nav class="tabs" id="tabs">
-  <button class="on" data-t="squishy"><i>🫧</i><span>말랑이</span></button>
+  <button class="on" data-t="slime"><i>🍥</i><span>슬라임</span></button>
+  <button data-t="squishy"><i>🫧</i><span>말랑이</span></button>
   <button data-t="keycap"><i>⌨️</i><span>키캡</span></button>
   <button data-t="wax"><i>🥚</i><span>왁뿌볼</span></button>
   <button data-t="phonics"><i>🔤</i><span>파닉스</span></button>
@@ -368,11 +531,12 @@ main{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;over
 
 <script>
 /* ============================================================
-   영어 말랑꾹 시계 (mongle-clock) — 초경량 파스텔 감각 영어 학습
+   영어 말랑꾹 시계 v3 (mongle-clock) — 초경량 파스텔 감각 영어 학습
    · 실제 녹음 CC0 효과음은 보라님이 합격한 파일만 아래 REAL_ASMR에 연결합니다.
-     (asmr/*.mp3 — 전부 Freesound CC0 1.0, 합성·가짜 ASMR 소리 0. 출처: downloads/asmr_samples/README_sources.txt)
-   · 목소리: speech --voice self 로 미리 뽑은 voice/*.mp3 (233개, 필요할 때만 로드)
-   · 그 밖의 임시 문장·음가는 폰의 Web Speech(rate 0.78)로 안전하게 대체
+     (asmr/*.mp3 — 전부 Freesound CC0 1.0, 합성·가짜 ASMR 소리 0)
+   · 목소리: speech --voice self 로 미리 뽑은 voice/*.mp3 (v3: 통문장 날짜 365·요일·날씨·원어민 표현 30개 추가)
+     → Web Audio(AudioBufferSource)로 이어 붙여 재생: 문장 사이 이음새(gap) 0, 끊김 없음
+   · 그 밖의 임시 음가·효과는 폰의 Web Speech(rate 0.78)로 안전하게 대체
    ============================================================ */
 window.REAL_ASMR = {
   keycap:       'asmr/keycap_05_gateron-blue-slow.mp3',   // 기계식 키캡 딸깍(게이트론 청축)
@@ -477,8 +641,43 @@ var PHON=[
   {ch:'z', w:'zebra',    e:'🦓', ph:'z',  hint:'zzz'}
 ];
 
+/* 30 authentic everyday native expressions (index 0..29 → exp_01..exp_30) */
+var EXPR=[
+  {emoji:'🍃', en:'Take it easy!',            ko:'무리하지 마 / 잘 가',          tip:'헤어질 때 "잘 가~", 힘들어 보이는 친구에게 "무리하지 마!"'},
+  {emoji:'👌', en:'No worries!',              ko:'괜찮아, 신경 쓰지 마',         tip:'미안하다고 할 때 "괜찮아, 신경 쓰지 마!"'},
+  {emoji:'👍', en:'Sounds good!',             ko:'좋아!',                      tip:'약속이나 제안에 동의할 때 "좋아, 그렇게 하자!"'},
+  {emoji:'🙈', en:'My bad!',                  ko:'내 실수야, 미안!',            tip:'작은 실수를 했을 때 가볍게 "내 실수야, 미안!"'},
+  {emoji:'🙂', en:'I\'m good.',               ko:'괜찮아, 됐어',                tip:'권유를 정중히 사양할 때 "난 괜찮아, 됐어!"'},
+  {emoji:'💪', en:'You got this!',            ko:'너 할 수 있어!',              tip:'긴장한 친구에게 "너라면 할 수 있어!"'},
+  {emoji:'🌞', en:'Have a good one!',         ko:'좋은 하루 보내!',             tip:'헤어질 때 편하게 "좋은 하루 보내~!"'},
+  {emoji:'✋', en:'Wait a sec!',              ko:'잠깐만!',                    tip:'급히 멈춰 세울 때 "잠깐만!"'},
+  {emoji:'🏃', en:'I\'m on my way!',          ko:'지금 가고 있어!',             tip:'약속 장소로 출발했다고 알릴 때 "지금 가고 있어!"'},
+  {emoji:'🤩', en:'That\'s awesome!',         ko:'대박 멋지다!',                tip:'좋은 소식에 신나게 "대박 멋지다!"'},
+  {emoji:'🍀', en:'Lucky me!',                ko:'나 운 좋다!',                 tip:'좋은 일이 생겼을 때 "나 운 좋다!"'},
+  {emoji:'🙋', en:'Count me in!',             ko:'나도 껴 줘!',                 tip:'친구들이 같이 놀자고 할 때 "나도 껴 줘!"'},
+  {emoji:'👋', en:'What\'s up?',              ko:'어때? 별일 없어?',            tip:'반가운 친구에게 가볍게 "어때? 별일 없어?"'},
+  {emoji:'🍽️', en:'I\'m starving!',           ko:'배고파 죽겠어!',              tip:'배가 많이 고플 때 "배고파 죽겠어!"'},
+  {emoji:'🌇', en:'Let\'s call it a day.',    ko:'오늘은 여기까지!',            tip:'일이나 놀이를 마무리할 때 "오늘은 여기까지!"'},
+  {emoji:'🤗', en:'Long time no see!',        ko:'오랜만이야!',                 tip:'오랜만에 만난 사람에게 "오랜만이야!"'},
+  {emoji:'🐢', en:'Better late than never!',  ko:'늦어도 안 하는 것보단 낫지!',  tip:'늦게라도 시작했을 때 "안 하는 것보단 낫지!"'},
+  {emoji:'🙌', en:'Same here!',               ko:'나도 마찬가지!',              tip:'친구 말에 공감할 때 "나도 마찬가지!"'},
+  {emoji:'⏳', en:'Give me a sec.',           ko:'잠깐만 줘',                   tip:'바로 대답하기 전에 "잠깐만 줘!"'},
+  {emoji:'🎉', en:'Good for you!',            ko:'잘됐다!',                    tip:'친구의 좋은 일을 축하할 때 "잘됐다!"'},
+  {emoji:'🫶', en:'No problem!',              ko:'별거 아니야!',                tip:'부탁을 들어주며 "별거 아니야!"'},
+  {emoji:'🔍', en:'I\'ll check it out.',      ko:'확인해 볼게',                 tip:'나중에 살펴보겠다고 할 때 "확인해 볼게!"'},
+  {emoji:'💡', en:'That makes sense.',        ko:'말이 되네!',                  tip:'이해가 됐을 때 "말이 되네!"'},
+  {emoji:'🖐️', en:'Hold on!',                ko:'잠깐 기다려!',                tip:'잠시만 기다려 달라고 할 때 "잠깐 기다려!"'},
+  {emoji:'🌟', en:'Way to go!',               ko:'잘했어, 최고!',               tip:'잘했을 때 "잘했어, 최고!"'},
+  {emoji:'🥱', en:'I\'m beat.',               ko:'나 완전 지쳤어',              tip:'힘들게 일한 뒤 "나 완전 지쳤어"'},
+  {emoji:'🌙', en:'Sleep tight!',             ko:'푹 자!',                     tip:'잠자기 전에 "푹 자!"'},
+  {emoji:'🍰', en:'Piece of cake!',           ko:'식은 죽 먹기!',               tip:'쉽게 해냈을 때 "식은 죽 먹기!"'},
+  {emoji:'🤷', en:'Never mind.',              ko:'아니야, 신경 쓰지 마',         tip:'그냥 안 해도 된다고 할 때 "아니야, 신경 쓰지 마"'},
+  {emoji:'👋', en:'See you around!',          ko:'또 보자!',                    tip:'헤어질 때 가볍게 "또 보자!"'}
+];
+function expKey(i){ return 'exp_' + pad2(i + 1); }
+
 /* ---------------- state ---------------- */
-var state = { wx:0, sqColor:0, kc:'days', ph:'read', phIdx:2, quiz:0, waxBusy:false, treasure:0, mmSel:null, mmDone:0 };
+var state = { wx:0, sqColor:0, kc:'days', ph:'read', phIdx:2, quiz:0, waxBusy:false, waxCracks:0, expIdx:0, expSeen:0, mmSel:null, mmDone:0 };
 
 /* ---------------- audio: approved CC0 SFX slots (실제 녹음 asmr/*.mp3) ---------------- */
 var asmrLast = 0;
@@ -501,30 +700,117 @@ function sfx(slot){
   return true;
 }
 
-/* ---------------- audio: self voice clips (one shared element) ---------------- */
+/* ---------------- audio: Web Audio seamless voice engine ----------------
+   voice/*.mp3 를 fetch → decodeAudioData(AudioBuffer) 로 미리 캐시하고
+   AudioBufferSourceNode 로 이어 붙여 재생(이음새 0ms, 문장 사이만 150ms 숨). */
+var AU = { ctx:null, cache:{}, busy:{}, last:{key:'', mode:'', dur:0, err:0} };
+function auCtx(){
+  if(AU.ctx) return AU.ctx;
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    AU.ctx = new AC();
+  }catch(e){ AU.ctx = null; }
+  return AU.ctx;
+}
+function auResume(){
+  var c = auCtx(); if(!c) return null;
+  if(c.state === 'suspended'){ try{ var p = c.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  return c;
+}
+function loadBuf(key){
+  if(AU.cache[key]) return Promise.resolve(AU.cache[key]);
+  if(AU.busy[key]) return AU.busy[key];
+  var c = auCtx(); if(!c) return Promise.resolve(null);
+  var p = fetch('voice/' + key + '.mp3').then(function(r){
+    if(!r.ok) throw new Error('http ' + r.status);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    return new Promise(function(res, rej){
+      try{ c.decodeAudioData(ab, res, rej); }catch(e){ rej(e); }
+    });
+  }).then(function(buf){ delete AU.busy[key]; AU.cache[key] = buf; return buf; })
+    .catch(function(){ delete AU.busy[key]; return null; });
+  AU.busy[key] = p;
+  return p;
+}
+var seq = 0, stopList = [], pendingFin = null;
+function newSeq(){
+  if(pendingFin){ try{ pendingFin(); }catch(e){} pendingFin = null; }
+  var L = stopList; stopList = [];
+  for(var i=0;i<L.length;i++){ try{ L[i](); }catch(e){} }
+  try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+  return ++seq;
+}
+/* HTMLAudio element fallback (only when Web Audio / decode is unavailable) */
 var player = new Audio();
 player.preload = 'auto';
-var pendingFin = null;
-var seq = 0;
-function newSeq(){ if(pendingFin){ try{ pendingFin(); }catch(e){} pendingFin=null; } return ++seq; }
-
-function playClip(key){
+function playClipEl(key){
   return new Promise(function(res){
-    var done=false;
-    function fin(){ if(done) return; done=true; if(pendingFin===fin) pendingFin=null; try{ player.onended=null; player.onerror=null; }catch(e){} res(true); }
-    pendingFin = fin;
+    var done = false;
+    function fin(ok){ if(done) return; done = true; try{ player.onended=null; player.onerror=null; }catch(e){} res(ok); }
     try{
       player.pause();
       player.src = 'voice/' + key + '.mp3';
       player.currentTime = 0;
-      player.onended = fin;
-      player.onerror = fin;
-      var pr = player.play();
-      if(pr && pr.catch) pr.catch(function(){ fin(); });
-      setTimeout(fin, 9000);
-    }catch(e){ fin(); }
+      player.onended = function(){ fin(true); };
+      player.onerror = function(){ fin(false); };
+      var pr = player.play(); if(pr && pr.catch) pr.catch(function(){ fin(false); });
+      setTimeout(function(){ fin(false); }, 9000);
+    }catch(e){ fin(false); }
   });
 }
+/* play one phrase (keys joined with zero gap) */
+function playPhrase(keys, check){
+  var my = seq;
+  function alive(){ return my === seq && (!check || check()); }
+  return new Promise(function(res){
+    if(!alive()) return res(false);
+    var c = auResume();
+    if(!c){
+      var pe = Promise.resolve(true);
+      keys.forEach(function(k){ pe = pe.then(function(ok){ if(!ok || !alive()) return false; return playClipEl(k); }); });
+      return pe.then(function(ok){ AU.last = {key:keys.join('+'), mode:'element', dur:0, err:0}; res(!!ok && alive()); });
+    }
+    Promise.all(keys.map(loadBuf)).then(function(bufs){
+      if(!alive()) return res(false);
+      if(bufs.some(function(b){ return !b; })){
+        var pe = Promise.resolve(true);
+        keys.forEach(function(k){ pe = pe.then(function(ok){ if(!ok || !alive()) return false; return playClipEl(k); }); });
+        return pe.then(function(ok){ AU.last = {key:keys.join('+'), mode:'element', dur:0, err:0}; res(!!ok && alive()); });
+      }
+      try{
+        var t0 = c.currentTime + 0.035;
+        var at = t0, srcs = [];
+        for(var i=0;i<bufs.length;i++){
+          var b = bufs[i];
+          var s = c.createBufferSource(); s.buffer = b; s.connect(c.destination);
+          var startAt = i === 0 ? at : Math.max(c.currentTime + 0.004, at - 0.010);  // 10ms 겹쳐 이음새(gap) 0
+          s.start(startAt);
+          srcs.push(s);
+          at = startAt + b.duration;
+        }
+        var dur = at - t0;
+        AU.last = {key: keys.join('+'), mode: 'buffer', dur: Math.round(dur*100)/100, err: 0};
+        var finished = false;
+        function fin(){
+          if(finished) return; finished = true;
+          var k = stopList.indexOf(stop); if(k >= 0) stopList.splice(k, 1);
+          res(alive());
+        }
+        function stop(){
+          for(var j=0;j<srcs.length;j++){ try{ srcs[j].stop(); }catch(e){} }
+          fin();
+        }
+        stopList.push(stop);
+        srcs[srcs.length-1].onended = fin;
+        setTimeout(function(){ fin(); }, Math.max(140, dur*1000 + 600));
+      }catch(e){ AU.last.err = 2; res(false); }
+    }, function(){ res(false); });
+  });
+}
+/* single clip (same API as before) */
+function playClip(key){ return playPhrase([key], function(){ return true; }); }
 
 /* ---------------- audio: safe Web Speech fallback (rate 0.78) ---------------- */
 var enVoice = null;
@@ -568,10 +854,10 @@ function unlockTTS(){
     }
   }catch(e){}
 }
-document.addEventListener('pointerdown', unlockTTS, { once: true, capture: true });
+document.addEventListener('pointerdown', function(){ unlockTTS(); auResume(); }, { once: true, capture: true });
+document.addEventListener('touchstart', function(){ auResume(); }, { once: true, passive: true, capture: true });
 
 /* ---------------- say bubble ---------------- */
-var sayTimer = null;
 function showSay(en, ko, extraHtml){
   var s = $('#say');
   $('#sayEn').textContent = en || '';
@@ -583,21 +869,29 @@ function defaultSay(){
   showSay('톡톡! 시계를 눌러 영어로 들어 봐 🫧', '요일 · 날짜 · 시간 · 날씨를 누르면 영어로 말해 줘요', '');
 }
 
-/* run a sequence of audio parts, cancelling on newer request */
+/* run a sequence of audio steps, cancelling on newer request.
+   step = string clip key | {keys:[k1,k2]} (zero-gap phrase) | {clip:key} | {tts:text} */
 function runSeq(parts, opt){
   opt = opt || {};
   var my = newSeq();
   if(opt.en) showSay(opt.en, opt.ko || '', opt.extra || '');
-  var chain = Promise.resolve();
-  parts.forEach(function(p){
-    chain = chain.then(function(){
-      if(my !== seq) return;
-      if(typeof p === 'string') return playClip(p);
-      if(p.tts !== undefined) return ttsSpeak(p.tts, p.rate || 0.78);
-      if(p.clip) return playClip(p.clip);
+  function alive(){ return my === seq; }
+  var chain = Promise.resolve(true);
+  parts.forEach(function(p, idx){
+    chain = chain.then(function(ok){
+      if(!ok || !alive()) return false;
+      var wait = idx > 0 ? sleep(150).then(function(){ return alive(); }) : Promise.resolve(true);
+      return wait.then(function(a){
+        if(!a || !alive()) return false;
+        if(typeof p === 'string') return playPhrase([p], alive);
+        if(p && p.tts !== undefined) return ttsSpeak(p.tts, p.rate || 0.78).then(function(){ return alive(); });
+        if(p && p.keys) return playPhrase(p.keys, alive);
+        if(p && p.clip) return playPhrase([p.clip], alive);
+        return alive();
+      });
     });
   });
-  return chain.then(function(){ return my === seq; });
+  return chain.then(function(ok){ return !!ok && alive(); });
 }
 
 /* ---------------- clock ---------------- */
@@ -626,13 +920,13 @@ function cycleWx(){
 }
 function speakWx(){
   var w = WX[state.wx];
-  runSeq(['q_wx', 'wx_' + w.code], {en: 'How\'s the weather? It\'s ' + w.word.toLowerCase() + '!', ko: '날씨가 어때? ' + w.ko + '!'});
+  runSeq(['wxfull_' + w.code], {en: 'How\'s the weather? It\'s ' + w.word.toLowerCase() + '!', ko: '날씨가 어때? ' + w.ko + '!'});
 }
 
-/* ---------------- top bar speech ---------------- */
+/* ---------------- top bar speech (full natural sentences) ---------------- */
 function speakDay(){
   var d = new Date(), i = d.getDay();
-  runSeq(['q_day', 'dayis_' + DAY_CODE[i]], {
+  runSeq(['q_day', 'itsday_' + DAY_CODE[i]], {
     en: 'What day is it today? It\'s ' + DAY_FULL[i] + '!',
     ko: '오늘은 무슨 요일이야? ' + DAY_KO[i] + '요일!',
     extra: '<button class="quiz-chip" id="sayQuizBtn">🎯 Tuesday vs Thursday 퀴즈 풀기!</button>'
@@ -640,17 +934,18 @@ function speakDay(){
   var b = $('#sayQuizBtn');
   if(b) b.addEventListener('click', openQuiz);
 }
+function dateKey(d){ return 'date_' + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
 function speakDate(){
   var d = new Date(), m = d.getMonth(), dd = d.getDate();
-  runSeq(['q_date', 'month_' + MONTH_CODE[m], 'ord_' + pad2(dd)], {
+  runSeq(['q_date', dateKey(d)], {
     en: 'What\'s the date today? It\'s ' + MONTH_FULL[m] + ' ' + ORD[dd] + '!',
     ko: '오늘은 몇 월 며칠이야? ' + (m+1) + '월 ' + dd + '일!'
   });
 }
-function timeParts(d){
+function timeKeys(d){
   var h = d.getHours() % 12 || 12, m = d.getMinutes();
-  if(m === 0) return ['hour_' + pad2(h), 'oclock'];
-  return ['hour_' + pad2(h), 'min_' + pad2(m)];
+  if(m === 0) return ['onhour_' + pad2(h)];                 // "It's four o'clock!" 통문장
+  return ['hour_' + pad2(h), 'min_' + pad2(m)];             // "It's four" + "thirty" 이음새 0
 }
 function timeEn(d){
   var h = d.getHours() % 12 || 12, m = d.getMinutes();
@@ -663,21 +958,246 @@ function timeKo(d){
 }
 function speakTime(){
   var d = new Date();
-  runSeq(['q_time'].concat(timeParts(d)), {
+  runSeq(['q_time', {keys: timeKeys(d)}], {
     en: 'What time is it? ' + timeEn(d),
     ko: '지금 몇 시야? ' + timeKo(d)
   });
 }
 
-/* ---------------- 1) 말랑이 (squishy) ---------------- */
-var jelly = $('#jelly');
-var sqWords = [
-  ['sq_stretch','Stretch!','쭈우욱 늘려!'],
-  ['sq_soft','So soft!','말랑말랑~'],
-  ['sq_squishy','Squishy!','쫀득쫀득!'],
-  ['sq_wiggle','Wiggle!','흔들흔들!'],
-  ['sq_happy','Happy!','행복해!'],
-  ['sq_bouncy','Bouncy!','통통 튀어!']
+/* ---------------- 0) 말랑 슬라임 (Marbled Swirl Slime Canvas) ---------------- */
+var Slime = (function(){
+  var stage = $('#slimeStage'), cv = $('#slimeCanvas'), ctx = cv.getContext('2d');
+  var work = null, wctx = null, base = null, bctx = null, stamp = null, sctx = null;
+  var W = 0, H = 0, active = false, raf = 0, frames = 0, marks = 0;
+  var ptrs = {};          // pointerId -> {x,y,px,py,color,R}
+  var sparks = [], ripples = [];
+  var PAL = ['#cdb8ff','#9fecd2','#ffe27a','#ffa8cd','#a8dcff','#dcb8ff','#ffc2d6'];
+  var DABS = ['#c9b4ff','#8fe6cd','#ffd66b','#ff9cc4','#9dd9ff','#ffffff'];
+  var lastSfx = 0, lastSay = 0;
+
+  function hexA(hex, a){
+    var h = hex.replace('#','');
+    if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',' + a + ')';
+  }
+  function mk(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+  function resize(){
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    if(sw < 8 || sh < 8) return;
+    var nw = Math.max(48, Math.round(sw / 2.8)), nh = Math.max(48, Math.round(sh / 2.8));
+    if(nw === W && nh === H && work) return;
+    W = nw; H = nh;
+    cv.width = W; cv.height = H;
+    work = mk(W, H); wctx = work.getContext('2d');
+    base = mk(W, H); bctx = base.getContext('2d');
+    stamp = mk(48, 48); sctx = stamp.getContext('2d');
+    paintBase();
+    wctx.globalAlpha = 1; wctx.drawImage(base, 0, 0);
+    seedSparks();
+  }
+
+  function paintBase(){
+    bctx.setTransform(1,0,0,1,0,0);
+    bctx.globalCompositeOperation = 'source-over';
+    bctx.clearRect(0, 0, W, H);
+    var g = bctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#ffd6e8'); g.addColorStop(.45, '#e8d9ff'); g.addColorStop(1, '#cdf5e6');
+    bctx.fillStyle = g; bctx.fillRect(0, 0, W, H);
+    var m = Math.min(W, H);
+    for(var i=0;i<34;i++){
+      var x = rnd(-W*0.1, W*1.1), y = rnd(-H*0.1, H*1.1), r = rnd(m*0.5, m*1.1);
+      var c = PAL[i % PAL.length];
+      var rg = bctx.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, hexA(c, 0.92)); rg.addColorStop(0.5, hexA(c, 0.62)); rg.addColorStop(1, hexA(c, 0));
+      bctx.fillStyle = rg; bctx.beginPath(); bctx.arc(x, y, r, 0, 6.2832); bctx.fill();
+    }
+    // marbled ribbons: coloured swirls first, a few thin white gloss swirls on top
+    for(var k=0;k<22;k++){
+      var c2 = PAL[(k*3+1) % PAL.length];
+      bctx.beginPath();
+      var y0 = rnd(0, H), amp = rnd(4, H*0.24), ph = rnd(0, 6.28), fr = rnd(0.03, 0.1);
+      bctx.moveTo(-4, y0);
+      for(var x2=0; x2<=W+4; x2+=3){ bctx.lineTo(x2, y0 + Math.sin(x2*fr+ph)*amp + Math.sin(x2*fr*2.1+ph*1.8)*amp*0.35); }
+      bctx.lineWidth = rnd(2.5, 8.5); bctx.lineCap = 'round';
+      bctx.strokeStyle = hexA(c2, 0.58);
+      bctx.stroke();
+    }
+    for(var w2=0;w2<8;w2++){
+      bctx.beginPath();
+      var yw = rnd(0, H), ampw = rnd(3, H*0.2), phw = rnd(0, 6.28), frw = rnd(0.035, 0.1);
+      bctx.moveTo(-4, yw);
+      for(var xw=0; xw<=W+4; xw+=3){ bctx.lineTo(xw, yw + Math.sin(xw*frw+phw)*ampw + Math.sin(xw*frw*2.2+phw*1.5)*ampw*0.35); }
+      bctx.lineWidth = rnd(1, 2.4); bctx.lineCap = 'round';
+      bctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      bctx.stroke();
+    }
+    var vg = bctx.createRadialGradient(W*0.38, H*0.32, 0, W*0.5, H*0.5, Math.max(W,H)*0.82);
+    vg.addColorStop(0, 'rgba(255,255,255,0.26)'); vg.addColorStop(0.55, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(110,70,150,0.14)');
+    bctx.fillStyle = vg; bctx.fillRect(0, 0, W, H);
+  }
+
+  function seedSparks(){
+    sparks = [];
+    var n = 30, cols = ['#ffffff','#ffe0f0','#e6dcff','#fff3c0','#d4f8ff','#ffd0e4'];
+    for(var i=0;i<n;i++){
+      sparks.push({ x: rnd(0, W), y: rnd(0, H), vx: rnd(-0.05, 0.05), vy: rnd(-0.06, 0.03), s: rnd(1.0, 2.5),
+                    c: cols[i % cols.length], ph: rnd(0, 6.28), sp: rnd(0.03, 0.08), star: i % 3 === 0 });
+    }
+  }
+
+  function dab(x, y, col, alpha, r){
+    var dg = wctx.createRadialGradient(x, y, 0, x, y, r);
+    dg.addColorStop(0, hexA(col, alpha)); dg.addColorStop(0.6, hexA(col, alpha*0.55)); dg.addColorStop(1, hexA(col, 0));
+    wctx.fillStyle = dg; wctx.beginPath(); wctx.arc(x, y, r, 0, 6.2832); wctx.fill();
+  }
+
+  /* drag the slime under the finger along (dx, dy): smudge-copy + fresh pastel dab + wet gloss */
+  function smudge(p, dx, dy){
+    var R = p.R, size = R * 2;
+    if(stamp.width !== size){ stamp.width = size; stamp.height = size; }
+    sctx.setTransform(1,0,0,1,0,0);
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.clearRect(0, 0, size, size);
+    sctx.drawImage(work, p.px - R, p.py - R, size, size, 0, 0, size, size);
+    sctx.globalCompositeOperation = 'destination-in';
+    var mg = sctx.createRadialGradient(R, R, R*0.28, R, R, R);
+    mg.addColorStop(0, 'rgba(0,0,0,1)'); mg.addColorStop(0.72, 'rgba(0,0,0,0.72)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
+    sctx.fillStyle = mg; sctx.fillRect(0, 0, size, size);
+    sctx.globalCompositeOperation = 'source-over';
+    var dist = Math.sqrt(dx*dx + dy*dy);
+    var steps = Math.max(1, Math.min(5, Math.ceil(dist / Math.max(1.2, R*0.22))));
+    for(var i=1;i<=steps;i++){
+      var t = i / steps;
+      wctx.drawImage(stamp, p.px - R + dx*t, p.py - R + dy*t);
+    }
+    dab(p.x, p.y, p.color, 0.30, R * 1.15);
+    if(dist > 0.8){
+      wctx.strokeStyle = 'rgba(255,255,255,0.32)';
+      wctx.lineWidth = Math.max(1.2, R * 0.16);
+      wctx.lineCap = 'round';
+      wctx.beginPath(); wctx.moveTo(p.px, p.py - R*0.18); wctx.lineTo(p.x, p.y - R*0.18); wctx.stroke();
+    }
+    marks++;
+  }
+
+  function pos(e){
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+  }
+  function onDown(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(!work) resize();
+    var p = pos(e);
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    var R = Math.max(8, Math.round(Math.min(W, H) * 0.14));
+    var col = DABS[Math.floor(Math.random() * DABS.length)];
+    ptrs[e.pointerId] = { x:p.x, y:p.y, px:p.x, py:p.y, color: col, R: R };
+    ripples.push({ x:p.x, y:p.y, r: R*0.5, a: 0.6 });
+    dab(p.x, p.y, col, 0.32, R);
+    var now = Date.now();
+    if(now - lastSfx > 180){ lastSfx = now; sfx('slime'); }
+    if(now - lastSay > 6000){
+      lastSay = now;
+      newSeq();
+      showSay('Swirl, swirl! 🍥', '손가락으로 슥슥~ 마블 슬라임을 문질러 봐!');
+    }
+  }
+  function onMove(e){
+    var p = ptrs[e.pointerId]; if(!p) return;
+    var q = pos(e);
+    p.x = q.x; p.y = q.y;
+    var now = Date.now();
+    if(now - lastSfx > 520){ lastSfx = now; sfx('slime'); }
+  }
+  function onUp(e){ delete ptrs[e.pointerId]; }
+
+  function frame(){
+    if(!active) return;
+    raf = requestAnimationFrame(frame);
+    frames++;
+    if(!work) return;
+    // slow re-marbling: base creeps back over the smears
+    wctx.globalAlpha = 0.004;
+    wctx.drawImage(base, 0, 0);
+    wctx.globalAlpha = 1;
+    for(var id in ptrs){
+      var p = ptrs[id];
+      var dx = p.x - p.px, dy = p.y - p.py;
+      if(dx*dx + dy*dy > 0.09){ smudge(p, dx, dy); p.px = p.x; p.py = p.y; }
+    }
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(work, 0, 0);
+    for(var i=ripples.length-1;i>=0;i--){
+      var rp = ripples[i];
+      rp.r += Math.min(W, H) * 0.02 + 0.25; rp.a *= 0.93;
+      if(rp.a < 0.02){ ripples.splice(i, 1); continue; }
+      ctx.strokeStyle = 'rgba(255,255,255,' + rp.a.toFixed(3) + ')';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, 6.2832); ctx.stroke();
+    }
+    for(var k=0;k<sparks.length;k++){
+      var s = sparks[k];
+      s.ph += s.sp; s.x += s.vx; s.y += s.vy;
+      if(s.x < -3) s.x = W + 3; if(s.x > W + 3) s.x = -3;
+      if(s.y < -3) s.y = H + 3; if(s.y > H + 3) s.y = -3;
+      var a = 0.45 + 0.45 * Math.sin(s.ph);
+      ctx.globalAlpha = a < 0 ? 0 : a;
+      ctx.fillStyle = s.c;
+      if(s.star){
+        var r2 = s.s * 1.9;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y - r2); ctx.quadraticCurveTo(s.x, s.y, s.x + r2, s.y);
+        ctx.quadraticCurveTo(s.x, s.y, s.x, s.y + r2); ctx.quadraticCurveTo(s.x, s.y, s.x - r2, s.y);
+        ctx.quadraticCurveTo(s.x, s.y, s.x, s.y - r2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function start(){
+    if(active) return;
+    resize();
+    active = true;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop(){ active = false; if(raf) cancelAnimationFrame(raf); raf = 0; }
+  function resetSwirl(){
+    if(!work) resize();
+    if(!work) return;
+    paintBase();
+    wctx.globalAlpha = 1; wctx.drawImage(base, 0, 0);
+    seedSparks(); ripples = [];
+    sfx('keycap');
+    newSeq();
+    showSay('Marbled again! 🌀', '새로 마블링했어요! 다시 슥슥~ 문질러 봐!');
+  }
+  function debug(){
+    return { active: active, frames: frames, W: W, H: H, marks: marks, ptrs: Object.keys(ptrs).length, sparks: sparks.length };
+  }
+
+  cv.addEventListener('pointerdown', onDown);
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerup', onUp);
+  cv.addEventListener('pointercancel', onUp);
+  $('#slReset').addEventListener('click', resetSwirl);
+  window.addEventListener('resize', function(){ if(active) setTimeout(resize, 60); });
+  window.addEventListener('orientationchange', function(){ if(active) setTimeout(resize, 180); });
+  if(window.ResizeObserver){ try{ new ResizeObserver(function(){ if(active) resize(); }).observe(stage); }catch(e){} }
+
+  return { start: start, stop: stop, reset: resetSwirl, resize: resize, debug: debug };
+})();
+
+/* ---------------- 1) 말랑이 (Canvas 2D soft-body dimple/dent squishy) ---------------- */
+var SQ_WORDS = [
+  ['sq_squishy', 'Squishy!', '쫀득쫀득!'],
+  ['sq_soft', 'So soft!', '말랑말랑~'],
+  ['sq_wiggle', 'Wiggle!', '흔들흔들!'],
+  ['sq_happy', 'Happy!', '행복해!'],
+  ['sq_bouncy', 'Bouncy!', '통통 튀어!']
 ];
 var sqWordTimer = null;
 function sqSay(key, en, ko){
@@ -691,6 +1211,246 @@ function sqSay(key, en, ko){
   showSay(en, ko || '');
 }
 
+var Squishy = (function(){
+  var cv = $('#sqCanvas'), ctx = cv.getContext('2d'), stage = $('#sqStage');
+  var W = 240, H = 240, dpr = 1, R = 82;
+  var active = false, raf = 0;
+  var dents = [];
+  var wobAmp = 0, wobPhase = 0;
+  var lastTs = 0, frames = 0, maxDepth = 0, totalPress = 0;
+  var DMAX_K = 0.34;
+  var pokeN = 0;
+
+  function angDiff(a, b){
+    var d = a - b;
+    while(d > Math.PI) d -= 6.283185307;
+    while(d < -Math.PI) d += 6.283185307;
+    return d;
+  }
+
+  function resize(){
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    if(!sw || !sh) return;
+    var size = Math.round(Math.max(150, Math.min(sw * 0.94, sh * 0.98, 290)));
+    if(size === W && cv.width) return;
+    W = H = size;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    R = W * 0.34;
+  }
+
+  function loc(e){
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+  }
+  function addDent(id, x, y){
+    var cx = W / 2, cy = H / 2;
+    var dx = x - cx, dy = y - cy, d = Math.sqrt(dx*dx + dy*dy);
+    if(d > R * 1.12) return null;                  // 말랑이 몸통을 눌렀을 때만
+    if(d > R * 0.86){ var k = R * 0.86 / d; x = cx + dx*k; y = cy + dy*k; }
+    var dn = { id: id, x: x, y: y, depth: 0, vel: 0, r: R * 0.46, hold: true };
+    dents.push(dn);
+    wobAmp = Math.max(wobAmp, R * 0.028); wobPhase = 0.6;
+    return dn;
+  }
+
+  cv.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(!cv.width) resize();
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    var p = loc(e);
+    var dn = addDent(e.pointerId, p.x, p.y);
+    if(!dn) return;
+    sfx('slime');
+    var w = pick(SQ_WORDS);
+    sqSay(w[0], w[1], w[2]);
+  });
+  cv.addEventListener('pointermove', function(e){
+    var p = loc(e);
+    for(var i=0;i<dents.length;i++){
+      if(dents[i].id === e.pointerId && dents[i].hold){ dents[i].x = p.x; dents[i].y = p.y; }
+    }
+  });
+  function up(e){
+    for(var i=0;i<dents.length;i++){
+      if(dents[i].id === e.pointerId && dents[i].hold){ dents[i].hold = false; }
+    }
+    wobAmp = Math.max(wobAmp, R * 0.02); wobPhase = 0.2;
+  }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+
+  function poke(n){
+    var cx = W / 2, cy = H / 2;
+    if(!cv.width) resize();
+    for(var i=0;i<(n || 1);i++){
+      var a = rnd(0, 6.28), d = rnd(0, R * 0.28);
+      dents.push({ id: 'poke' + (++pokeN), x: cx + Math.cos(a)*d, y: cy + Math.sin(a)*d, depth: 0, vel: 0, r: R * 0.46, hold: true });
+    }
+    wobAmp = Math.max(wobAmp, R * 0.03); wobPhase = 0.3;
+    setTimeout(function(){
+      for(var i=0;i<dents.length;i++){ if(String(dents[i].id).indexOf('poke') === 0) dents[i].hold = false; }
+    }, 280);
+  }
+
+  function tracePath(pts){
+    ctx.beginPath();
+    var n = pts.length;
+    var m0x = (pts[n-1][0] + pts[0][0]) / 2, m0y = (pts[n-1][1] + pts[0][1]) / 2;
+    ctx.moveTo(m0x, m0y);
+    for(var i=0;i<n;i++){
+      var p = pts[i], q = pts[(i+1) % n];
+      ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+    }
+    ctx.closePath();
+  }
+
+  function render(){
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2, g = SQ_COLORS[state.sqColor].g;
+    var N = 72, pts = [], pressSum = 0;
+    for(var d=0; d<dents.length; d++) pressSum += Math.max(0, dents[d].depth);
+    var sq = Math.min(1, pressSum / (R * DMAX_K * 0.9));
+    for(var k=0;k<N;k++){
+      var th = k / N * 6.283185307 - Math.PI;
+      var r = R * (1 + 0.014 * Math.sin(3*th + 0.8));
+      r += wobAmp * Math.cos(2*th + wobPhase) + wobAmp * 0.4 * Math.cos(3*th - wobPhase*0.7);
+      for(var j=0;j<dents.length;j++){
+        var dn = dents[j];
+        var ddx = dn.x - cx, ddy = dn.y - cy;
+        var thd = Math.atan2(ddy, ddx);
+        var delta = angDiff(th, thd);
+        r -= dn.depth * 0.62 * Math.exp(-(delta*delta) / (2 * 0.44 * 0.44));
+        var opp = angDiff(th, thd + Math.PI);
+        r += dn.depth * 0.26 * Math.exp(-(opp*opp) / (2 * 0.9 * 0.9));
+      }
+      if(r < R * 0.45) r = R * 0.45;
+      pts.push([cx + Math.cos(th) * r, cy + Math.sin(th) * r]);
+    }
+
+    // floor shadow
+    ctx.save();
+    var shY = cy + R * (1.02 - sq * 0.03);
+    var sg = ctx.createRadialGradient(cx, shY, 0, cx, shY, R * 1.3);
+    sg.addColorStop(0, 'rgba(170,100,150,' + (0.34 - sq * 0.06).toFixed(3) + ')');
+    sg.addColorStop(0.55, 'rgba(170,100,150,0.15)');
+    sg.addColorStop(1, 'rgba(170,100,150,0)');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.ellipse(cx, shY, R * 1.3, R * 0.21, 0, 0, 6.2832); ctx.fill();
+    ctx.restore();
+
+    // 3-tone pastel blob
+    tracePath(pts);
+    var lg = ctx.createLinearGradient(cx - R*0.75, cy - R*0.8, cx + R*0.75, cy + R*0.85);
+    lg.addColorStop(0, g[0]); lg.addColorStop(0.5, g[1]); lg.addColorStop(1, g[2]);
+    ctx.fillStyle = lg; ctx.fill();
+
+    // inner shading clipped to the blob
+    ctx.save(); tracePath(pts); ctx.clip();
+    var hg = ctx.createRadialGradient(cx - R*0.36, cy - R*0.44, 0, cx - R*0.36, cy - R*0.44, R*1.05);
+    hg.addColorStop(0, 'rgba(255,255,255,0.82)'); hg.addColorStop(0.42, 'rgba(255,255,255,0.26)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hg; ctx.fillRect(cx - R*1.6, cy - R*1.6, R*3.2, R*3.2);
+    var bgd = ctx.createRadialGradient(cx + R*0.46, cy + R*0.52, R*0.05, cx + R*0.46, cy + R*0.52, R*1.18);
+    bgd.addColorStop(0, 'rgba(116,66,124,0.22)'); bgd.addColorStop(1, 'rgba(116,66,124,0)');
+    ctx.fillStyle = bgd; ctx.fillRect(cx - R*1.6, cy - R*1.6, R*3.2, R*3.2);
+    // dents: soft shadow + light-catching rim
+    for(var q=0;q<dents.length;q++){
+      var dn2 = dents[q];
+      var dd = dn2.depth;
+      if(Math.abs(dd) < 0.25) continue;
+      var rr = dn2.r;
+      if(dd > 0){
+        var press = Math.min(1, dd / (R * DMAX_K));
+        var a = 0.12 + 0.32 * press;
+        var dg = ctx.createRadialGradient(dn2.x - dd*0.24, dn2.y - dd*0.24, 0, dn2.x, dn2.y, rr * 1.12);
+        dg.addColorStop(0, 'rgba(108,60,116,' + a.toFixed(3) + ')');
+        dg.addColorStop(0.55, 'rgba(108,60,116,' + (a*0.4).toFixed(3) + ')');
+        dg.addColorStop(1, 'rgba(108,60,116,0)');
+        ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(dn2.x, dn2.y, rr * 1.12, 0, 6.2832); ctx.fill();
+        // light-catching inner wall: small bright crescent on the bottom-right side of the dent
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.24 + 0.3 * press).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(1.4, dd * 0.10); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(dn2.x, dn2.y, rr * 0.8, Math.PI * 0.18, Math.PI * 0.56); ctx.stroke();
+      } else {
+        var bgr = ctx.createRadialGradient(dn2.x - dd*0.3, dn2.y - dd*0.3, 0, dn2.x, dn2.y, rr);
+        bgr.addColorStop(0, 'rgba(255,255,255,0.5)'); bgr.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = bgr; ctx.beginPath(); ctx.arc(dn2.x, dn2.y, rr, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // glossy jelly rim + highlights
+    tracePath(pts);
+    ctx.strokeStyle = 'rgba(255,255,255,0.78)'; ctx.lineWidth = Math.max(2.5, R*0.035); ctx.stroke();
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx - R*0.35, cy - R*0.48, R*0.25, R*0.115, -0.6, 0, 6.2832);
+    ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + R*0.4, cy - R*0.3, R*0.07, R*0.05, 0.6, 0, 6.2832);
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fill();
+    ctx.restore();
+
+    // cute face
+    var fy = cy - R * 0.06;
+    var eyeH = Math.max(2.2, R * 0.125 * (1 - 0.5 * sq));
+    var exx = R * 0.25;
+    ctx.fillStyle = 'rgba(255,255,255,0.96)';
+    ctx.beginPath(); ctx.ellipse(cx - exx, fy, R*0.10, eyeH, 0, 0, 6.2832); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + exx, fy, R*0.10, eyeH, 0, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.96)'; ctx.lineWidth = Math.max(3, R*0.052); ctx.lineCap = 'round';
+    var mw = R * (0.19 + 0.05 * sq);
+    ctx.beginPath();
+    ctx.moveTo(cx - mw, fy + R * 0.25);
+    ctx.quadraticCurveTo(cx, fy + R * 0.25 + R * (0.2 + 0.08 * sq), cx + mw, fy + R * 0.25);
+    ctx.stroke();
+  }
+
+  function step(ts){
+    if(!active) return;
+    raf = requestAnimationFrame(step);
+    var dt = lastTs ? Math.min(48, ts - lastTs) : 16.7;
+    lastTs = ts;
+    var f = dt / 16.7;
+    frames++;
+    var Tmax = R * DMAX_K;
+    for(var i=dents.length-1;i>=0;i--){
+      var dn = dents[i];
+      var target = dn.hold ? Tmax : 0;
+      dn.vel += (target - dn.depth) * 0.24 * f;     // spring
+      dn.vel *= Math.pow(0.80, f);                  // damping → elastic rebound with a little overshoot
+      dn.depth += dn.vel * f;
+      if(dn.depth > Tmax * 1.15){ dn.depth = Tmax * 1.15; dn.vel *= 0.5; }
+      if(dn.depth > maxDepth) maxDepth = dn.depth;
+      if(dn.depth > 0) totalPress += dn.depth;
+      if(!dn.hold && Math.abs(dn.depth) < 0.15 && Math.abs(dn.vel) < 0.06) dents.splice(i, 1);
+    }
+    wobPhase += 0.24 * f;
+    wobAmp *= Math.pow(0.945, f);
+    render();
+  }
+
+  function start(){
+    if(active) return;
+    resize();
+    active = true;
+    lastTs = 0;
+    raf = requestAnimationFrame(step);
+  }
+  function stop(){ active = false; if(raf) cancelAnimationFrame(raf); raf = 0; }
+  function debug(){
+    return {
+      active: active, frames: frames, W: W, H: H, R: Math.round(R * 10) / 10,
+      maxDepth: Math.round(maxDepth * 10) / 10,
+      dents: dents.map(function(d){ return { x: Math.round(d.x), y: Math.round(d.y), depth: Math.round(d.depth * 10) / 10, hold: d.hold }; })
+    };
+  }
+
+  window.addEventListener('resize', function(){ if(active) setTimeout(resize, 60); });
+  window.addEventListener('orientationchange', function(){ if(active) setTimeout(resize, 180); });
+  return { start: start, stop: stop, resize: resize, poke: poke, debug: debug };
+})();
+
 function renderSqColors(){
   var box = $('#sqColors');
   box.innerHTML = '';
@@ -703,21 +1463,11 @@ function renderSqColors(){
     b.addEventListener('click', function(){ selectSqColor(i, true); });
     box.appendChild(b);
   });
-  applySqColor();
-}
-function applySqColor(){
-  var c = SQ_COLORS[state.sqColor];
-  jelly.style.setProperty('--c1', c.g[0]);
-  jelly.style.setProperty('--c2', c.g[1]);
-  jelly.style.setProperty('--c3', c.g[2]);
-  $$('#sqColors .cdot').forEach(function(el, i){ el.classList.toggle('on', i === state.sqColor); });
-  jelly.style.boxShadow = 'inset -8px -10px 18px rgba(160,90,140,.18),inset 8px 10px 16px rgba(255,255,255,.6),0 14px 24px ' + c.ring + '66';
 }
 function selectSqColor(i, speak){
   state.sqColor = i;
-  applySqColor();
-  jelly.style.transform = 'scale(1.14,.84)';
-  setTimeout(function(){ jelly.style.transform = ''; }, 120);
+  $$('#sqColors .cdot').forEach(function(el, j){ el.classList.toggle('on', j === i); });
+  Squishy.poke(1);
   if(speak){
     var c = SQ_COLORS[i];
     sfx('slime');
@@ -726,113 +1476,19 @@ function selectSqColor(i, speak){
     showSay(c.en + '!', c.ko + ' 젤리!');
   }
 }
+$('#sqSqueeze').addEventListener('click', function(){
+  Squishy.poke(2);
+  sfx('slime');
+  var w = pick(SQ_WORDS);
+  sqSay(w[0], w[1], w[2]);
+});
 
-var drag = null, slimeSfxAt = 0;
-var sqStage = $('#sqStage');
-var sqPts = {};      // 누르고 있는 손가락들(포인터 id → 위치) — 한 손·두 손 늘리기 공용
-var pinch = null;    // 두 손가락 늘리기 상태 {d0, max, w}
-
-function sqIds(){ return Object.keys(sqPts); }
-function sqDist(){
-  var ids = sqIds();
-  if(ids.length < 2) return 1;
-  var a = sqPts[ids[0]], b = sqPts[ids[1]];
-  return Math.sqrt((a.x-b.x)*(a.x-b.x) + (a.y-b.y)*(a.y-b.y)) || 1;
-}
-function sqForm(st, dx, rot){
-  st = Math.max(0.8, Math.min(2.1, st));   // 최대 약 2.1배까지 쭈우욱
-  var sy = 1 / Math.sqrt(st);
-  jelly.style.transform = 'translateX(' + ((dx||0) * 0.32).toFixed(2) + 'px) scaleX(' + st.toFixed(3) + ') scaleY(' + sy.toFixed(3) + ')' + (rot ? ' rotate(' + rot.toFixed(2) + 'deg)' : '');
-  return st;
-}
-function sqFeedback(st, holder){
-  if(st > 1.05){
-    var now = Date.now();
-    if(now - slimeSfxAt > 260){ slimeSfxAt = now; sfx('slime'); }
-    if(st > 1.28 && holder.w < 1){ holder.w = 1; sqSay('sq_stretch','Stretch!','쭈우욱 늘려!'); }
-    else if(st > 1.52 && holder.w < 2){ holder.w = 2; sqSay('sq_soft','So soft!','말랑말랑~'); }
-    else if(st > 1.72 && holder.w < 3){ holder.w = 3; sqSay('sq_squishy','Squishy!','쫀득쫀득!'); }
-  }
-}
-function jellyDown(e){
-  if(e.pointerType === 'mouse' && e.button !== 0) return;
-  sqPts[e.pointerId] = {x:e.clientX, y:e.clientY};
-  try{ sqStage.setPointerCapture(e.pointerId); }catch(err){}
-  var ids = sqIds();
-  if(ids.length === 1){
-    // 한 손가락: 말랑이를 잡았을 때만 좌우로 쭈우욱
-    if(e.target === jelly || jelly.contains(e.target)){
-      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, t:Date.now(), max:1, w:0};
-      jelly.classList.add('grab');
-      jelly.style.transition = 'none';
-    }
-  } else if(ids.length === 2){
-    // 두 손가락 핀치: 말랑이만 늘어나고 화면은 절대 확대되지 않음
-    drag = null;
-    jelly.classList.remove('grab');
-    jelly.classList.add('pinch');
-    jelly.style.transition = 'none';
-    pinch = {d0: sqDist(), max:1, w:0, t:Date.now()};
-    sfx('slime');
-  }
-}
-function jellyMove(e){
-  if(!sqPts[e.pointerId]) return;
-  sqPts[e.pointerId].x = e.clientX; sqPts[e.pointerId].y = e.clientY;
-  var ids = sqIds();
-  if(pinch && ids.length >= 2){
-    var st = sqForm(sqDist() / pinch.d0, 0, 0);
-    if(st > pinch.max) pinch.max = st;
-    sqFeedback(st, pinch);
-    return;
-  }
-  if(!drag || drag.id !== e.pointerId) return;
-  var dx = Math.max(-118, Math.min(118, e.clientX - drag.x));
-  var st = sqForm(Math.min(1.72, 1 + Math.abs(dx) / 150), dx, dx * 0.025);
-  if(st > drag.max) drag.max = st;
-  sqFeedback(st, drag);
-}
-function jellyUp(e){
-  if(e && e.pointerId != null && sqPts[e.pointerId]) delete sqPts[e.pointerId];
-  if(pinch && sqIds().length < 2){
-    var p = pinch; pinch = null;
-    jelly.classList.remove('pinch');
-    jelly.style.transition = 'transform .55s cubic-bezier(.2,1.7,.35,1)';
-    jelly.style.transform = '';
-    if(p.max >= 1.28) setTimeout(function(){ sqSay('sq_bouncy','Bouncy!','통통!'); }, 380);
-    drag = null;
-    jelly.classList.remove('grab');
-    return;
-  }
-  if(!drag || (e && e.pointerId != null && drag.id !== e.pointerId)) return;
-  var d = drag; drag = null;
-  jelly.classList.remove('grab');
-  jelly.style.transition = 'transform .55s cubic-bezier(.2,1.7,.35,1)';
-  jelly.style.transform = '';
-  if(d.max < 1.1 && Date.now() - d.t < 600){
-    // tap = squish
-    jelly.style.transition = 'transform .1s ease-out';
-    jelly.style.transform = 'scale(1.16,.8)';
-    setTimeout(function(){ jelly.style.transition = 'transform .55s cubic-bezier(.2,1.7,.35,1)'; jelly.style.transform = ''; }, 110);
-    var w = pick([sqWords[2], sqWords[3], sqWords[4], sqWords[5]]);
-    sfx('slime');
-    sqSay(w[0], w[1], w[2]);
-  } else if(d.max >= 1.28){
-    setTimeout(function(){ sqSay('sq_bouncy','Bouncy!','통통!'); }, 380);
-  }
-}
-sqStage.addEventListener('pointerdown', jellyDown);
-sqStage.addEventListener('pointermove', jellyMove);
-sqStage.addEventListener('pointerup', jellyUp);
-sqStage.addEventListener('pointercancel', jellyUp);
-
-/* 핀치 줌·스크롤 차단: 말랑이 무대에서는 두 손가락으로 벌려도 화면이 커지지 않아요 */
-sqStage.addEventListener('touchstart', function(e){
-  if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
-}, {passive:false});
-sqStage.addEventListener('touchmove', function(e){
-  if(e.cancelable) e.preventDefault();
-}, {passive:false});
+/* 핀치 줌·스크롤 차단: 무대(말랑이·슬라임)에서는 두 손가락으로 벌려도 화면이 커지지 않아요 */
+['#sqStage', '#slimeStage'].forEach(function(sel){
+  var el = $(sel);
+  el.addEventListener('touchstart', function(e){ if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive:false});
+  el.addEventListener('touchmove', function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
+});
 /* 아이폰 사파리 핀치 줌 차단 */
 ['gesturestart','gesturechange','gestureend'].forEach(function(n){
   document.addEventListener(n, function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
@@ -844,15 +1500,6 @@ document.addEventListener('touchstart', function(e){
 document.addEventListener('touchmove', function(e){
   if(e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
 }, {passive:false});
-
-$('#sqSqueeze').addEventListener('click', function(){
-  jelly.style.transition = 'transform .1s ease-out';
-  jelly.style.transform = 'scale(1.18,.78)';
-  setTimeout(function(){ jelly.style.transition = 'transform .6s cubic-bezier(.2,1.7,.35,1)'; jelly.style.transform = ''; }, 110);
-  var w = pick([sqWords[2], sqWords[3], sqWords[4], sqWords[5]]);
-  sfx('slime');
-  sqSay(w[0], w[1], w[2]);
-});
 
 /* ---------------- 2) 키캡 (keycap) ---------------- */
 var KC_DATA = {
@@ -924,89 +1571,95 @@ function buildKeypad(k){
     ex.appendChild(h2);
   }
 }
-$$('#kcTabs .chip').forEach(function(c){ c.addEventListener('click', function(){ buildKeypad(c.dataset.k); }); });
+$$('#kcTabs .chip').forEach(function(c){ c.addEventListener('click', function(){ sfx('keycap'); buildKeypad(c.dataset.k); }); });
 
-/* ---------------- 3) 왁뿌볼 (wax ball) ---------------- */
-var waxBall = $('#waxBall'), shards = $('#shards'), treasure = $('#treasure');
-var curTreasure = null;
-
-function treasureList(){
-  var d = new Date();
-  var dayI = d.getDay(), m = d.getMonth(), dd = d.getDate();
-  var list = [];
-  list.push(function(){
-    return {emoji:'📅', kicker:'오늘의 요일 보물', parts:['q_day','dayis_'+DAY_CODE[dayI]], en:'What day is it today? It\'s '+DAY_FULL[dayI]+'!', ko:'오늘은 '+DAY_KO[dayI]+'요일!'};
-  });
-  list.push(function(){
-    return {emoji:'🗓️', kicker:'오늘의 날짜 보물', parts:['q_date','month_'+MONTH_CODE[m],'ord_'+pad2(dd)], en:'What\'s the date today? It\'s '+MONTH_FULL[m]+' '+ORD[dd]+'!', ko:(m+1)+'월 '+dd+'일!'};
-  });
-  list.push(function(){
-    return {emoji:'⏰', kicker:'오늘의 시간 보물', parts:['q_time'].concat(timeParts(d)), en:'What time is it? '+timeEn(d), ko:'지금 '+timeKo(d)+'!'};
-  });
-  list.push(function(){
-    var w = WX[state.wx];
-    return {emoji:w.emoji, kicker:'오늘의 날씨 보물', parts:['q_wx','wx_'+w.code], en:'How\'s the weather? It\'s '+w.word.toLowerCase()+'!', ko:w.ko+'!'};
-  });
-  // add 3 random letter treasures
-  var letters = shuffle(PHON.slice()).slice(0,3);
-  letters.forEach(function(L){
-    list.push(function(){
-      return {emoji:L.e, kicker:'숨은 글자 보물', parts:['let_'+L.ch, {clip:'word_'+L.ch}], en:L.ch.toUpperCase()+' is for '+L.w+'!', ko:L.ch.toUpperCase()+'는 '+L.w+'로 시작해!'};
-    });
-  });
-  return list;
+/* ---------------- 3) 왁뿌볼 (3-tap crack → native expression treasure) ---------------- */
+var waxBall = $('#waxBall'), shards = $('#shards'), treasure = $('#treasure'), waxHint = $('#waxHint'), waxPop = $('#waxPop');
+var curExpr = null;
+var expDeck = [];
+function nextExpr(){
+  if(!expDeck.length){
+    expDeck = shuffle(EXPR.map(function(_, i){ return i; }));
+    if(expDeck[expDeck.length - 1] === state.expIdx && expDeck.length > 1){   // 같은 카드 연속 방지
+      var t = expDeck[expDeck.length - 1]; expDeck[expDeck.length - 1] = expDeck[0]; expDeck[0] = t;
+    }
+  }
+  return expDeck.pop();
 }
-var treasurePool = treasureList();
-
-function crackWax(){
-  if(state.waxBusy) return;
-  state.waxBusy = true;
-  sfx('wax');
-  newSeq();
-  waxBall.classList.add('gone');
-  var fw = '';
-  for(var i=0;i<14;i++){
-    var s = document.createElement('i');
-    s.className = 'shard';
-    var a = Math.random()*Math.PI*2, dist = rnd(52, 140);
+function makeShards(n){
+  shards.innerHTML = '';
+  for(var i=0;i<n;i++){
+    var s = document.createElement('i'); s.className = 'shard';
+    var a = Math.random()*Math.PI*2, dist = rnd(56, 150);
     s.style.setProperty('--tx', (Math.cos(a)*dist).toFixed(0)+'px');
     s.style.setProperty('--ty', (Math.sin(a)*dist).toFixed(0)+'px');
     s.style.setProperty('--r', (Math.random()*360-180).toFixed(0)+'deg');
     s.style.background = SQ_COLORS[i % 5].g[1];
+    s.style.animationDelay = (Math.random()*0.06).toFixed(2) + 's';
     shards.appendChild(s);
   }
-  setTimeout(function(){
-    shards.innerHTML = '';
-    openTreasure();
-  }, 300);
+}
+function crackWax(){
+  if(state.waxBusy || state.waxCracks >= 3) return;
+  sfx('wax');
+  newSeq();
+  state.waxCracks++;
+  var n = state.waxCracks;
+  waxBall.classList.remove('hit'); void waxBall.offsetWidth; waxBall.classList.add('hit');
+  if(n === 1){
+    waxBall.classList.add('cracked');
+    $('#crackG1').classList.add('show');
+    waxHint.textContent = '🪶 금이 갔어! 한 번 더 톡! (1 / 3)';
+    showSay('Crack!', '금이 갔어요! 한 번 더 톡! (1 / 3)');
+  } else if(n === 2){
+    $('#crackG2').classList.add('show');
+    waxHint.textContent = '🕸️ 거미줄 금! 이제 한 번만 더! (2 / 3)';
+    showSay('Almost there!', '거미줄 금! 이제 한 번만 더 톡! (2 / 3)');
+  } else {
+    state.waxBusy = true;
+    waxPop.classList.remove('on'); void waxPop.offsetWidth; waxPop.classList.add('on');
+    waxBall.classList.add('gone');
+    makeShards(22);
+    showSay('콰사삭!', '와~ 원어민 표현 보물이 나왔어요!');
+    setTimeout(function(){ shards.innerHTML = ''; openTreasure(); }, 340);
+  }
 }
 function openTreasure(){
-  var t = treasurePool[state.treasure % treasurePool.length]();
-  state.treasure++;
-  curTreasure = t;
-  $('#treEmoji').textContent = t.emoji;
-  $('#treKicker').textContent = t.kicker;
-  $('#treEn').textContent = t.en;
-  $('#treKo').textContent = t.ko;
+  var idx = nextExpr();
+  curExpr = EXPR[idx];
+  state.expIdx = idx;
+  state.expSeen++;
+  $('#treEmoji').textContent = curExpr.emoji;
+  $('#treNum').textContent = (idx + 1) + ' / ' + EXPR.length;
+  $('#treEn').textContent = curExpr.en;
+  $('#treKo').textContent = curExpr.ko;
+  $('#treTip').textContent = curExpr.tip;
   treasure.hidden = false;
-  $('#waxHint').style.visibility = 'hidden';
-  runSeq(t.parts, {en:t.en, ko:t.ko});
+  waxHint.style.visibility = 'hidden';
+  runSeq([expKey(idx)], {en: curExpr.en, ko: curExpr.ko});
+  sparks(treasure);
 }
 function replayTreasure(){
-  if(!curTreasure) return;
-  runSeq(curTreasure.parts, {en:curTreasure.en, ko:curTreasure.ko});
+  if(!curExpr) return;
+  runSeq([expKey(state.expIdx)], {en: curExpr.en, ko: curExpr.ko});
 }
 function newWax(){
   treasure.hidden = true;
-  waxBall.classList.remove('gone');
-  $('#waxHint').style.visibility = '';
-  $('#waxHint').textContent = '톡! 깨서 오늘의 영어 보물을 찾아봐!';
-  state.waxBusy = false;
-  curTreasure = null;
-  treasurePool = treasureList();
+  waxBall.classList.remove('gone', 'hit', 'cracked');
+  $('#crackG1').classList.remove('show');
+  $('#crackG2').classList.remove('show');
+  waxPop.classList.remove('on');
+  shards.innerHTML = '';
+  waxHint.style.visibility = '';
+  waxHint.textContent = '톡! 톡! 톡! 세 번 두드려 깨서 원어민 표현 보물을 찾아봐!';
+  state.waxBusy = false; state.waxCracks = 0;
+  curExpr = null;
   newSeq();
+  sfx('bubble');
+  showSay('New wax ball! 🥚', '톡! 톡! 톡! 세 번 두드려 깨 봐!');
 }
 waxBall.addEventListener('click', crackWax);
+waxBall.addEventListener('animationend', function(e){ if(e.animationName === 'waxHit') waxBall.classList.remove('hit'); });
 $('#treAgain').addEventListener('click', replayTreasure);
 $('#treNew').addEventListener('click', newWax);
 
@@ -1174,7 +1827,6 @@ function closeQuiz(){
   quizOpened = false;
   $('#quiz').hidden = true;
   newSeq();
-  if('speechSynthesis' in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
 }
 function askQuiz(){
   var isTue = state.quiz === 0;
@@ -1184,7 +1836,6 @@ function askQuiz(){
   var a = $('#qTue'), b = $('#qThu');
   a.className = 'q-tue'; b.className = 'q-thu';
   a.textContent = 'Tuesday'; b.textContent = 'Thursday';
-  // random order (visual only — labels stay correct)
   var row = $('#qBtns');
   row.style.flexDirection = Math.random() < 0.5 ? 'row' : 'row-reverse';
   newSeq();
@@ -1246,6 +1897,8 @@ $$('#tabs button').forEach(function(b){
     $$('#tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
     $$('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'p-' + t); });
     sfx('keycap');
+    if(t === 'slime'){ Slime.start(); } else { Slime.stop(); }
+    if(t === 'squishy'){ Squishy.start(); } else { Squishy.stop(); }
   });
 });
 
@@ -1255,6 +1908,18 @@ $('#pDate').addEventListener('click', function(){ sfx('keycap'); speakDate(); })
 $('#pTime').addEventListener('click', function(){ sfx('keycap'); speakTime(); });
 $('#bWxIcon').addEventListener('click', cycleWx);
 $('#bWxWord').addEventListener('click', function(){ sfx('keycap'); speakWx(); });
+
+/* warm the most-used full-sentence clips (day / date Q / time Q / weather full) into HTTP+SW cache */
+function warmPack(){
+  var PACK = ['q_day','q_date','q_time','q_wx','itsday_sun','itsday_mon','itsday_tue','itsday_wed','itsday_thu','itsday_fri','itsday_sat',
+              'wxfull_sunny','wxfull_rainy','wxfull_snowy','wxfull_windy','wxfull_hot','wxfull_cool'];
+  PACK.forEach(function(k, i){
+    setTimeout(function(){
+      if(AU.ctx){ loadBuf(k); return; }
+      try{ fetch('voice/' + k + '.mp3').catch(function(){}); }catch(e){}
+    }, i * 110);
+  });
+}
 
 /* ---------------- init ---------------- */
 try{ var savedWx = parseInt(localStorage.getItem('mc_wx') || '0', 10); if(!isNaN(savedWx) && savedWx >= 0 && savedWx < WX.length) state.wx = savedWx; }catch(e){}
@@ -1267,6 +1932,8 @@ renderPh();
 buildPhPick();
 setPhLock(true);
 buildMatch();
+Slime.start();
+setTimeout(warmPack, 1200);
 
 /* debug hook for verification */
 window.__MC = {
@@ -1277,7 +1944,17 @@ window.__MC = {
   get say(){ return {en: $('#sayEn').textContent, ko: $('#sayKo').textContent}; },
   get wx(){ return WX[state.wx]; },
   get realAsmr(){ return window.REAL_ASMR; },
-  get audio(){ return { src: (player.currentSrc || player.src || '').split('/').pop(), readyState: player.readyState, duration: isFinite(player.duration) ? Math.round(player.duration*100)/100 : null, error: player.error ? player.error.code : 0 }; }
+  get expressions(){ return EXPR; },
+  get slime(){ return Slime.debug(); },
+  get squishy(){ return Squishy.debug(); },
+  get wax(){ return { cracks: state.waxCracks, busy: state.waxBusy, expIdx: state.expIdx, seen: state.expSeen, deckLeft: expDeck.length, total: EXPR.length, cur: curExpr ? curExpr.en : null }; },
+  get audio(){ return {
+    src: (AU.last.key || '') + '.mp3', key: AU.last.key, mode: AU.last.mode,
+    readyState: AU.last.mode === 'buffer' ? 4 : (player.readyState || 0),
+    duration: AU.last.dur || (isFinite(player.duration) ? Math.round(player.duration*100)/100 : null),
+    error: AU.last.err || (player.error ? player.error.code : 0),
+    ctx: AU.ctx ? AU.ctx.state : 'none', cached: Object.keys(AU.cache).length
+  }; }
 };
 
 /* service worker */

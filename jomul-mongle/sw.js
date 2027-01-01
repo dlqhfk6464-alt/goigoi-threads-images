@@ -1,8 +1,9 @@
-/* 조물조물 몽글 v2 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v2
+/* 조물조물 몽글 v3 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v3
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
+   - v3: 맨 위 영어 시계·달력 바(/tts coral 0.96) + 띠롱띠롱 효과음 제거(ASMR만) — 외부 /tts 요청은 캐시하지 않음(음성은 메모리 Blob 캐시)
    - 다른 폴더(mongle-town-live 등)·외부 요청은 건드리지 않음(캐시 안 함) */
-const CACHE = 'jomul-mongle-v2';
+const CACHE = 'jomul-mongle-v3';
 const SCOPE = new URL('./', self.location).href;
 const CORE = [
   './', './index.html', './manifest.json',

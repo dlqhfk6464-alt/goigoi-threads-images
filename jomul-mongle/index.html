@@ -5523,7 +5523,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
       sMiss();
       return false;
     }
-    if(btn){ btn.classList.remove("hit"); void btn.offsetWidth; btn.classList.add("hit"); }
+    if(btn){ btn.classList.remove("hit"); void btn.offsetWidth; btn.classList.add("hit"); setTimeout(function(){ btn.classList.remove("hit"); },200); }
     KT.pos++; sClick();
     if(KT.pos>=w.length){ ktDone(); }
     else { ktRender(); }
@@ -5704,7 +5704,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
     var ph=$("phPanel"); if(!ph) return;
     MG.on=true; MG.tok++; MG.locked=false;
     ph.classList.add("mg-on");
-    var chip=$("mgChip"); if(chip){ chip.classList.add("on"); chip.innerHTML='<span class="pem">🔙</span> 3박자 파닉스로 돌아가기'; }
+    var chip=$("mgChip"); if(chip){ chip.classList.add("on"); chip.innerHTML='<span class="pem">◀</span> 3박자 파닉스로 돌아가기'; }
     if(baseHide) baseHide();
     ph.hidden=false;
     stopTT();

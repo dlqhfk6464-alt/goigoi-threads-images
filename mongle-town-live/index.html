@@ -3404,7 +3404,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
         (sum ? '<button class="big" id="all" style="margin-bottom:12px">물고기·벌레·바다 친구 몽땅 팔기 ' + sum + '코인</button>' : "") +
         '<div class="grid">' + L.map(([k, n]) => '<div class="it">' + tImg(k) + TH[k][0] + " " + n + '개<div class="two">' +
           (isEat(k) ? '<button data-e="' + k + '">간식으로 먹기</button>' : "") +
-          (k == "petal" ? '<button data-b="1">꽃다발 만들기</button><button data-m="1">만들기 재료</button>' : "") +
+          (k == "petal" ? '<button data-b="1">꽃다발</button><button data-m="1">만들기</button>' : "") +
           (isSell(k) ? '<button data-s="' + k + '">' + TH[k][2] + "원</button>" : "") +
           "</div></div>").join("") + "</div>";
       const upd = () => { save2(); bagSheet2(); };

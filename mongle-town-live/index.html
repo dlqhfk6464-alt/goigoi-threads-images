@@ -705,6 +705,61 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     });
   };
   AI.stopRec = function () { try { AI._stop && AI._stop(); } catch (e) { } };
+  /* v7.8 — 자연스러운 사람 목소리 TTS: POST /tts → Audio 재생.
+     같은 문장·언어·목소리는 메모리 Blob URL 캐시(재청취 0원, 120자 미만·최대 40개), 새 음성이 오면 이전 소리 pause(). */
+  AI.ttsCache = new Map(); AI.ttsAudio = null; AI.ttsTok = 0; AI.ttsFailUntil = 0; AI.ttsFin = null;
+  AI.stopSpeak = function () {
+    AI.ttsTok++;
+    try { if (AI.ttsAudio) AI.ttsAudio.pause(); } catch (e) { }
+    var f = AI.ttsFin; AI.ttsFin = null;
+    if (f) { try { f("cancelled"); } catch (e) { } }
+  };
+  /* aiSpeak(text, {lang:'en'|'ko'|'en-US'|'ko-KR', voice:'nova'|'echo'|..., speed:0.85}) → Promise<'ok'|'cancelled'|'fail'> */
+  AI.speak = function (text, o) {
+    o = o || {};
+    var s = String(text == null ? "" : text).trim();
+    if (!s) return Promise.resolve("fail");
+    if (!AI.url || Date.now() < AI.ttsFailUntil) return Promise.resolve("fail");
+    var lg = String(o.lang || "en").toLowerCase();
+    var lang = lg.indexOf("ko") === 0 ? "ko" : "en";
+    var voice = o.voice || "nova";
+    var speed = Number(o.speed) > 0 ? Number(o.speed) : (lang === "ko" ? 0.92 : 0.85);
+    var t2 = s.slice(0, 300), key = voice + "|" + lang + "|" + speed + "|" + t2;
+    AI.stopSpeak();                                   /* 이전 TTS 오디오는 확실히 끊고(겹침 방지) */
+    try { if (window.__mgStopClips) window.__mgStopClips(); } catch (e) { }   /* 게임 클립 음성도 끊기 */
+    var my = ++AI.ttsTok;
+    return new Promise(function (resolve) {
+      var done = 0;
+      function fin(r) { if (!done) { done = 1; if (AI.ttsFin === fin) AI.ttsFin = null; resolve(r); } }
+      if (my === AI.ttsTok) AI.ttsFin = fin;
+      function play(url) {
+        if (my !== AI.ttsTok || done) return fin("cancelled");
+        var a;
+        try { a = new Audio(url); } catch (e) { return fin("fail"); }
+        AI.ttsAudio = a;
+        a.onended = function () { if (AI.ttsAudio === a) AI.ttsAudio = null; fin("ok"); };
+        a.onerror = function () { fin("fail"); };
+        setTimeout(function () { if (my === AI.ttsTok && !done) { try { a.pause(); } catch (e) { } fin("ok"); } }, Math.max(1500, Math.min(20000, 600 + t2.length * 130)));
+        try { var p = a.play(); if (p && p.catch) p.catch(function () { fin("fail"); }); } catch (e) { fin("fail"); }
+      }
+      var hit = AI.ttsCache.get(key);
+      if (hit) { AI.ttsCache.delete(key); AI.ttsCache.set(key, hit); return play(hit); }
+      fetch(AI.url + "/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t2, lang: lang, voice: voice, speed: speed }) })
+        .then(function (r) { if (!r.ok) throw new Error("http" + r.status); return r.blob(); })
+        .then(function (b) {
+          if (!b || !b.size) throw new Error("empty");
+          var u = URL.createObjectURL(b);
+          if (t2.length < 120) {
+            AI.ttsCache.set(key, u);
+            while (AI.ttsCache.size > 40) { var k0 = AI.ttsCache.keys().next().value, old = AI.ttsCache.get(k0); AI.ttsCache.delete(k0); if (!AI.ttsAudio || AI.ttsAudio.src !== old) { try { URL.revokeObjectURL(old); } catch (e) { } } }
+          }
+          play(u);
+        })
+        .catch(function () { AI.ttsFailUntil = Date.now() + 20000; fin("fail"); });
+    });
+  };
+  window.aiSpeak = AI.speak;
+  window.aiSpeakStop = AI.stopSpeak;
   window.MGAI = AI;
 })();
 </script>
@@ -2219,7 +2274,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     }
   }, poor2 = function(n) {
     closeSheet2();
-    talk2("코인이 " + n + "개 모자라요", "배고픈 몬스터를 먹이면 코인을 뱉어요. 지금 갈까요?", [["돈 벌러 가기", () => quizMenu2()], ["다음에"]]);
+    talk2("코인이 " + n + "개 모자라요", "퀴즈를 맞히면 코인을 바로 벌 수 있어요! 지금 갈까요?", [["코인 벌러 가기", () => quizMenu2()], ["다음에"]]);
   }, part2 = function(x, y, z, vx, vy, vz, c, l = 1, g = 7) {
     const p = pv[pi];
     Object.assign(p, { l, g, vx, vy, vz });
@@ -3556,7 +3611,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
         if (S.gr == null) setGrade(0);
         snd2("win");
         burst(P.x, P.y + 1.6, P.z, CON, 60, 6);
-        talk2("어서 와요, " + S.name + "!", "배고픈 몬스터를 먹여 돈을 벌고, 내 캐릭터를 예쁘게 꾸며 보세요! 배가 고프면 먹고, 돈을 모으면 펫도 데려올 수 있어요.", [["첫 용돈 벌러 가기", () => quizMenu2()], ["먼저 둘러볼래요"]]);
+        talk2("어서 와요, " + S.name + "!", "퀴즈로 코인을 벌고, 내 캐릭터를 예쁘게 꾸며 보세요! 돈을 모으면 펫도 데려올 수 있어요.", [["첫 용돈 벌러 가기", () => quizMenu2()], ["먼저 둘러볼래요"]]);
       }
     });
     $("sx").classList.toggle("nx", !!first);
@@ -4699,7 +4754,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
         });
         return;
       }
-      b.innerHTML = stuTop2() + '<div class="two2" style="margin-top:10px"><button class="mmb" id="mmb">' + mfSvg2(S.mm.n, 0) + '<span>심술이 변신 수학<small>숫자를 눌러 착하게 바꿔요</small></span></button><button class="mmb b2" id="syb">' + monSvg2("영어") + '<span>영어로 말하기<small>세 번 크게 따라 말해요</small></span></button><button class="mmb b3" id="wrb"><span>✏️ 글쓰기<small>낱말, 문장 띄어쓰기</small></span></button></div><p style="margin:0 0 8px;text-align:center">누구 먼저 먹일까요? 배부르면 코인을 뱉어요! <b style="font-weight:400;color:#d63e76">' + bonusT() + '</b></p><p style="margin:0 0 8px;text-align:center">오늘 한 방울 공부: ' + SUBJ.filter((k) => S.gr || k != "상식").map((k) => k + " " + (S.bc && S.bc.d == today() && S.bc[k] || 0) + "판").join(" · ") + '</p><div class="mp">' + SUBJ.map((k) => '<button data-u="' + k + '" style="background:' + MON[k][2] + '">' + monSvg2(k) + "<b>" + (k == "상식" ? "과학·사회" : k) + "</b><em>" + MON[k][0] + " · 한 입에 " + perQ(k) + "코인</em></button>").join("") + "</div>";
+      b.innerHTML = stuTop2() + '<div class="two2" style="margin-top:10px"><button class="mmb" id="mmb">' + mfSvg2(S.mm.n, 0) + '<span>심술이 변신 수학<small>숫자를 눌러 착하게 바꿔요</small></span></button><button class="mmb b2" id="syb">' + monSvg2("영어") + '<span>영어로 말하기<small>세 번 크게 따라 말해요</small></span></button><button class="mmb b3" id="wrb"><span>✏️ 글쓰기<small>낱말, 문장 띄어쓰기</small></span></button></div><p style="margin:0 0 8px;text-align:center">누구에게 먼저 간식을 줄까요? 배부르면 코인을 받아요! <b style="font-weight:400;color:#d63e76">' + bonusT() + '</b></p><p style="margin:0 0 8px;text-align:center">오늘 한 방울 공부: ' + SUBJ.filter((k) => S.gr || k != "상식").map((k) => k + " " + (S.bc && S.bc.d == today() && S.bc[k] || 0) + "판").join(" · ") + '</p><div class="mp">' + SUBJ.map((k) => '<button data-u="' + k + '" style="background:' + MON[k][2] + '">' + monSvg2(k) + "<b>" + (k == "상식" ? "과학·사회" : k) + "</b><em>" + MON[k][0] + " · 한 입에 " + perQ(k) + "코인</em></button>").join("") + "</div>";
       stuBind2();
       $("mmb").onclick = () => {
         snd2("tap");
@@ -5032,6 +5087,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
       clearInterval(tk);
       try {
         speechSynthesis.cancel();
+        if (window.aiSpeakStop) window.aiSpeakStop();
       } catch {
       }
     });
@@ -6563,6 +6619,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
       });
       try {
         speechSynthesis.cancel();
+        if (window.aiSpeakStop) window.aiSpeakStop();
       } catch {
       }
       nag = 70;
@@ -7210,7 +7267,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
       save2();
       M.className = "ym open burp";
       snd2("win");
-      top.textContent = nm + "가 코인을 뱉었다!";
+      top.textContent = nm + "에게서 코인을 받았어!";
       en.textContent = "+" + got + "코인";
       ko.textContent = "목소리 최고!";
       tn.textContent = bonusT();
@@ -8802,7 +8859,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
         fx2("tk", 0.22, 0.3, 0.75);
         rain(36);
         snd2("win");
-        B.children[0].textContent = nm + "가 코인을 뱉었다!";
+        B.children[0].textContent = nm + "에게서 코인을 받았어!";
         B.children[1].textContent = "+" + got + "코인" + (pf ? " 완벽 보너스!" : "");
         ttl();
         Pl.className = "yr endb";
@@ -9725,6 +9782,12 @@ window.AI_PROXY_URL = AI_PROXY_URL;
       }
     } catch (e) {
     }
+    /* v7.8 — 실시간 기계음 대신 자연스러운 사람 목소리(/tts, nova·영어 0.85). 실패할 때만 기존 speechSynthesis 폴백 */
+    try {
+      if (window.aiSpeak) { window.aiSpeak(String(t), { lang: "en", voice: "nova", speed: 0.85 }).then((r) => { if (r === "fail") sayEn2Old(t); }); return; }
+    } catch (e) { }
+    sayEn2Old(t);
+  }, sayEn2Old = function(t) {
     try {
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
       const S0 = window.speechSynthesis, u = new SpeechSynthesisUtterance(String(t));
@@ -11300,16 +11363,17 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     const fn = npcs.find((n) => n.fol && n.g.visible && tdist(n.x, n.z) < 2.2);
     if (fn && P.spd < 0.1) return [jo(fn.n, "이랑", "랑") + " 이야기", () => chat2(fn)];
     if (P.y < 1 && !car) {
-      for (const o of TRS) if (o.on && tdist(o.x, o.z) < 1.8) return ["쓰레기 줍기", () => trPick2(o)];
+      /* v7.8 — 🧹 마을 깔끔: 쓰레기 줍기·돌 캐기·나무 캐기 버튼 제거(열매 맺은 나무의 '나무 흔들기'는 위에서 그대로 동작) */
       let g = null, bd = 9;
-      for (const o of NAT.concat(trees.filter((t) => t.ready > 0))) {
+      for (const o of NAT) {
+        if (o.m === "wood" || o.m === "stone") continue;
         const d = tdist(o.x, o.z);
         if (d < (o.d || 2.2) && d < bd && (o.cd || 0) < Date.now()) {
           bd = d;
           g = o;
         }
       }
-      if (g) return [GW[g.m || "wood"][0], () => gather2(g)];
+      if (g && g.m && g.m !== "wood" && g.m !== "stone") return [GW[g.m][0], () => gather2(g)];
     }
     if (P.y < 1 && !P.ride && !car && !P.glide && !P.fish && !VIS && (Math.hypot(P.x, P.z) > 45.5 && Math.hypot(P.x, P.z) < 51 && !(Math.abs(P.x - 4) < 3 && P.z > 0) || Math.abs(P.x) > ISL - 24 && Math.hypot(Math.abs(P.x) - ISL, P.z) > 20.5 && Math.abs(P.z) > 3 && Math.abs(P.z) < 24)) return ["🤿 바다 들어가기", seaIn2];
     return null;
@@ -12755,7 +12819,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     if (first) lookSheet2(true);
     else if (!S.seen) {
       S.seen = 1;
-      toast2("배고픈 몬스터가 나타났어요! 돈 벌기를 눌러 보세요", 5e3);
+      toast2("퀴즈로 코인을 바로 벌 수 있어요! 돈 벌기를 눌러 보세요", 5e3);
     }
     if (first) S.seen = 1;
     else if (!S.name || S.name == "주민") setTimeout(() => {
@@ -14950,6 +15014,8 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     solid(x, z, 0.35, 0.35, 1.9);
     return { x, z, k, g, fr, ready: 0, sh: 0 };
   });
+  /* v7.8 — 🧹 마을 깔끔: 돌 캐기·나무 캐기(재료 모으기) 제거. 열매 맺은 나무(나무 흔들기)·꽃·사탕·눈송이는 그대로! */
+  try { for (let i = NAT.length - 1; i >= 0; i--) { const mm = NAT[i] && NAT[i].m; if (mm === "stone" || mm === "wood") NAT.splice(i, 1); } } catch (e) { }
   const FOOD = { latte: ["딸기 라떼", 30], choco: ["코코아", 30], lemon: ["레몬에이드", 35], boba: ["버블티", 40], cake: ["딸기 케이크", 60], mac: ["마카롱", 40], crois: ["크루아상", 45], panc: ["팬케이크", 70], sunda: ["파르페", 80] };
   const cafe = grp(box(7, 2.8, 0.25, "#fff", 0, 1.4, -1.9), box(0.25, 2.8, 3.4, "#fff", -3.4, 1.4, -0.3), box(0.25, 2.8, 3.4, "#fff", 3.4, 1.4, -0.3), box(7, 0.08, 3.8, "#e3c7a4", 0, 0.04, -0.1), rbox0(6.4, 1, 0.8, "#c98f6a", 0, 0.55, 1), rbox0(6.6, 0.1, 1, "#fff6ea", 0, 1.1, 1), ...[-3.4, 3.4].map((x) => box(0.3, 2.9, 0.3, WOOD, x, 1.45, 1.35)), box(7.2, 0.3, 0.3, WOOD, 0, 2.75, 1.35), ...[-2.2, -0.7, 0.8, 2.3].flatMap((x, i) => [box(1.3, 0.08, 0.35, WOOD, x, 1.75, -1.6), ...[0, 1, 2].map((j) => cyl(0.09, 0.07, 0.18, ["#ff9ab8", "#ffffff", "#8fe3cc", "#ffd766"][(i + j) % 4], x - 0.4 + j * 0.4, 1.9, -1.6, 12))]));
   for (const c of cafe.children.slice(0, 3)) c.material = tmat("wall", "#fff1ec", 1.6);
@@ -15255,7 +15321,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   const fresh = () => ({ name: "", look: defLook(), coins: 50, gr: null, st: null, ps: {}, rd: { d: "" }, hun: 80, seen: 0, bag: {}, dex: {}, placed: [{ i: "h0", x: -19.5, z: 8.5, y: 0, r: 0 }, { i: "bed", x: -21, z: 7.5, y: 0, r: 0 }, { i: "rug", x: -19.5, z: 8.5, y: 0, r: 0 }, { i: "lampf", x: -17.5, z: 6.5, y: 0, r: 0 }, { i: "garden", x: -24, z: 14, y: 0, r: 0 }, { i: "tea", x: -14, z: 15, y: 0, r: 0 }], pets: [], pet: null, farm: Array(9).fill(null), q: 0, qp: 0, rq: null, time: 0.36, day: 1, cp: -1, tday: 0, own: {}, cars: {}, car: null, carC: 0, jb: 0, px: {}, qz: 0, love: {}, met: {}, tk: {}, home: {}, fr: [], gv: {}, rs: {}, sc: {}, rv: {}, ph: {}, tp: {}, sk: {}, lp: {}, md: { x: 0, l: {} }, hb: {}, tr: 0, mm: { n: 1, s: {} } });
   const CH = [["1장 두근두근 첫날", 0], ["2장 친구가 생겼어", 5], ["3장 나를 꾸며 봐", 10], ["4장 마을에서 살아보기", 14], ["5장 달려라, 하늘까지", 19]];
   const QS = [
-    ["quiz", 1, "배고픈 몬스터 먹이고 첫 용돈 벌기", 20],
+    ["quiz", 1, "첫 퀴즈로 용돈 벌기", 20],
     ["talk", 1, "분수대 옆 친구에게 인사하기", 10],
     ["fruit", 3, "나무에서 과일 따기", 10],
     ["eat", 1, "배고프니까 과일 먹기", 10],
@@ -15282,7 +15348,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   const RQ = [["quiz", 3, "몬스터 세 마리 배불리기", 30], ["cafe", 1, "친구랑 카페 가기", 10], ["feed", 2, "펫에게 간식 두 번 주기", 10], ["fish", 3, "물고기 3마리 낚기", 10], ["bug", 4, "벌레 4마리 잡기", 10], ["crop", 4, "농작물 4개 거두기", 10], ["tower", 1, "구름 타워 꼭대기 오르기", 10], ["gift", 2, "친구에게 선물 두 번 주기", 10], ["quiz", 2, "몬스터 두 마리 배불리기", 20]];
   const chap = () => S.q >= QS.length ? "매일 할 일" : CH.filter((c) => c[1] <= S.q).pop()[0];
   const curQ = () => S.q < QS.length ? QS[S.q] : RQ[S.rq ?? (S.rq = R() * RQ.length | 0)];
-  const HINT = { eat: "가방을 열고 과일의 먹기를 눌러요.", bedt: "우리 집 침대 옆에서 침대에 눕기를 눌러요.", gift: "친구에게 말을 걸고 선물 주기를 눌러요. 과일이면 충분해요.", cafe: "친구를 초대해서 같이 다닐 때 카페 가자를 눌러 보세요.", drive: "더보기를 누르고 차고를 골라요. 킥보드가 제일 싸요.", job: "더보기를 누르고 알바를 골라요.", feed: "펫 옆에 가만히 서면 펫 돌보기 버튼이 나와요.", quiz: "위쪽 공부를 눌러요. 몬스터가 원하는 음식을 먹이면 코인이 나와요.", shop: "오른쪽 위 꾸미기에서 마음에 드는 걸 눌러 입어 보고 사요.", talk: "분수대 옆에 모찌와 하린이가 있어요. 친구를 톡 누르면 돼요.", fruit: "과일 달린 나무를 톡 눌러요.", fish: "바닷가 모래밭이나 부두 끝으로 가 보세요.", place: "오른쪽 아래 짓기 버튼을 눌러요.", bug: "날아다니는 나비를 톡 눌러요.", plant: "오른쪽 아래 길을 따라가면 갈색 텃밭이 있어요.", flag: "무지개 기둥이 구름 타워예요. 구름을 밟으면 글자가 나와요!", pet: "오른쪽 위 펫을 눌러 골라요. 돈을 꽤 모아야 해요.", crop: "당근이 제일 빨리 자라요. 물을 주면 두 배 빨라요.", block: "짓기의 블록 칸에서 골라요. 블록 위에 블록도 올라가요.", tower: "구름을 밟을 때마다 한자나 영어가 나와요. 떨어져도 깃발로 돌아갈 수 있어요.", ride: "돌고 있는 놀이기구 옆으로 가면 타기 버튼이 나와요. 공짜예요!", invite: "친구에게 말을 걸고 선물을 주면 친해져요. 친한 정도 2부터 초대할 수 있어요.", firework: "폭죽 발사대는 짓기의 마당 칸에 있어요.", shell: "모래밭에 조개가 반짝여요." };
+  const HINT = { eat: "가방을 열고 과일의 먹기를 눌러요.", bedt: "우리 집 침대 옆에서 침대에 눕기를 눌러요.", gift: "친구에게 말을 걸고 선물 주기를 눌러요. 과일이면 충분해요.", cafe: "친구를 초대해서 같이 다닐 때 카페 가자를 눌러 보세요.", drive: "더보기를 누르고 차고를 골라요. 킥보드가 제일 싸요.", job: "더보기를 누르고 알바를 골라요.", feed: "펫 옆에 가만히 서면 펫 돌보기 버튼이 나와요.", quiz: "위쪽 공부를 눌러요. 퀴즈를 맞히면 코인이 나와요.", shop: "오른쪽 위 꾸미기에서 마음에 드는 걸 눌러 입어 보고 사요.", talk: "분수대 옆에 모찌와 하린이가 있어요. 친구를 톡 누르면 돼요.", fruit: "과일 달린 나무를 톡 눌러요.", fish: "바닷가 모래밭이나 부두 끝으로 가 보세요.", place: "오른쪽 아래 짓기 버튼을 눌러요.", bug: "날아다니는 나비를 톡 눌러요.", plant: "오른쪽 아래 길을 따라가면 갈색 텃밭이 있어요.", flag: "무지개 기둥이 구름 타워예요. 구름을 밟으면 글자가 나와요!", pet: "오른쪽 위 펫을 눌러 골라요. 돈을 꽤 모아야 해요.", crop: "당근이 제일 빨리 자라요. 물을 주면 두 배 빨라요.", block: "짓기의 블록 칸에서 골라요. 블록 위에 블록도 올라가요.", tower: "구름을 밟을 때마다 한자나 영어가 나와요. 떨어져도 깃발로 돌아갈 수 있어요.", ride: "돌고 있는 놀이기구 옆으로 가면 타기 버튼이 나와요. 공짜예요!", invite: "친구에게 말을 걸고 선물을 주면 친해져요. 친한 정도 2부터 초대할 수 있어요.", firework: "폭죽 발사대는 짓기의 마당 칸에 있어요.", shell: "모래밭에 조개가 반짝여요." };
   let tt;
   P = { x: 0, y: 0, z: 5, vy: 0, ry: 0, g: null, on: true, ph: 0, spd: 0, buff: 0, glide: false, ride: null, fish: null };
   const umb = new T.Group();
@@ -16398,8 +16464,11 @@ When I arrived, she had already left.|내가 도착했을 때 그녀는 이미 �
     delete VC1[k];
     throw e;
   }));
+  /* v7.8 — 다른 음성(말하기 클립)이 시작되면 사람 목소리 TTS 오디오도 끊어 겹치지 않게 */
+  window.__mgStopClips = () => { try { vq++; vsrc.forEach((q) => { try { q.stop(); } catch (e) { } }); vsrc = []; } catch (e) { } };
   var vPlay = async function(L, n) {
     const vox0 = vox, me = ++vq, t0 = performance.now();
+    try { if (window.aiSpeakStop) window.aiSpeakStop(); } catch (e) { }
     vsrc.forEach((q) => {
       try {
         q.stop();
@@ -16968,11 +17037,12 @@ Thank you for flying with us.||저희 비행기를 타 주셔서 감사합니다
   const TRS = [];
   {
     const K2 = [() => grp(rot(cyl(0.11, 0.11, 0.3, "#ff6b6b", 0, 0.12, 0, 14), 0, 0, PI / 2), rot(cyl(0.112, 0.112, 0.08, "#ffffff", 0, 0.12, 0, 14), 0, 0, PI / 2)), () => grp(sph(0.17, "#f4f1ea", 0, 0.14, 0, 1.1, 0.9, 1), sph(0.1, "#e3ded2", 0.08, 0.2, 0.05)), () => grp(...[0, 1, 2].map((i) => rot(sph(0.07, "#ffd93b", Math.sin(i * 2.1) * 0.13, 0.07, Math.cos(i * 2.1) * 0.13, 1, 0.5, 2.4), 0, i * 2.1, 0)), sph(0.06, "#8a6a3a", 0, 0.13, 0)), () => grp(cyl(0.1, 0.08, 0.32, "#8fd3f4", 0, 0.16, 0, 14), cyl(0.05, 0.05, 0.08, "#3f8dff", 0, 0.36, 0, 10))];
+    /* v7.8 — 🧹 마을 깔끔: 쓰레기 줍기 제거(마을에 메시를 놓지 않고, 다시 나타나지도 않게 cd를 아주 크게) */
     for (let i = 0; i < 8; i++) {
       const g = K2[i % 4]();
       g.scale.setScalar(1.5);
-      sc.add(g);
-      TRS.push({ g, x: 0, z: 0, cd: 0, i, h: 0.4, d: 1.8 });
+      g.visible = false;
+      TRS.push({ g, x: 0, z: 0, cd: 1e9, on: 0, i, h: 0.4, d: 1.8 });
     }
   }
   const GW = { wood: ["나무 캐기", "#b9824f"], stone: ["돌 캐기", "#c3c9d4"], petal: ["꽃 따기", "#ff9fc0"], candy: ["사탕 따기", "#ff7fb8"], snow: ["눈송이 줍기", "#d6efff"] };
@@ -18518,7 +18588,19 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   };
 
   /* ---------------- 영어 소리(천천히) ---------------- */
-  const v6say = (text, lang, rate) => {
+  const v6say = (text, lang, rate, voice) => {
+    if (!text || mute) return;
+    /* v7.8 — 자연스러운 사람 목소리(/tts, nova)로 먼저 재생, 실패할 때만 기존 speechSynthesis 폴백 */
+    try {
+      if (window.aiSpeak) {
+        const ko6 = lang == "ko";
+        window.aiSpeak(String(text), { lang: ko6 ? "ko" : "en", voice: voice || "nova", speed: rate != null ? rate : (ko6 ? 0.92 : (V6.rate || 0.85)) }).then((r) => { if (r === "fail") v6sayOld(text, lang, rate); });
+        return;
+      }
+    } catch (e) { }
+    v6sayOld(text, lang, rate);
+  };
+  const v6sayOld = (text, lang, rate) => {
     if (!text || mute) return;
     try {
       const SS = window.speechSynthesis;
@@ -20116,7 +20198,19 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     else if (k == "bonus") v7play(V7AU.bonus, 0.75);
     else if (k == "eat") { v7play(V7AU.eat[v7eatI++ % V7AU.eat.length], 0.7); }
   };
-  const v7say = (text, lang, rate) => {
+  const v7say = (text, lang, rate, voice) => {
+    if (!text || mute) return;
+    /* v7.8 — 자연스러운 사람 목소리(/tts, nova·영어 0.85·한글 0.92, 캐릭터는 voice로 지정)로 먼저 재생, 실패할 때만 기존 speechSynthesis 폴백 */
+    try {
+      if (window.aiSpeak) {
+        const ko7 = /^ko/i.test(String(lang || ""));
+        window.aiSpeak(String(text), { lang: ko7 ? "ko" : "en", voice: voice || "nova", speed: rate != null ? rate : (ko7 ? 0.92 : 0.85) }).then((r) => { if (r === "fail") v7sayOld(text, lang, rate); });
+        return;
+      }
+    } catch (e) { }
+    v7sayOld(text, lang, rate);
+  };
+  const v7sayOld = (text, lang, rate) => {
     if (!text || mute) return;
     try {
       const SS = window.speechSynthesis;
@@ -20183,6 +20277,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     if (performance.now() - (V7.openAt || 0) < 380) return;
     md.hidden = true; V7.md = 0;
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { }
+    try { if (window.aiSpeakStop) window.aiSpeakStop(); } catch (e) { }
     const f = V7.mdShut; V7.mdShut = null;
     f && f();
   }
@@ -22451,6 +22546,15 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       V7TRAFF.cars.push({ g, th: i ? 2.4 : 0.4, dir, spd, k, cd: 0, on: 1 });
     });
   }
+  /* v7.8 — 소리·배너는 플레이어가 그 자리에 가까이(14 이내) 있고 공부 버블·퀴즈·수다 등 모달이 없을 때만 */
+  const v7quietModal = () => {
+    try {
+      return !$("sheet").hidden || !$("talk").hidden || !!V7.md || !!TKO || !!V7.sb || $("hud").hidden || !!V7.spaceActive || !!V7.home || !!(V7.world && V7.world.c) || !!V7.fly || !!VIS || !!V7.rp && !!V7.rp.on;
+    } catch (e) { return true; }
+  };
+  const v7audibleAt = (x, z, r) => {
+    try { return !v7quietModal() && Math.hypot(P.x - x, P.z - z) < (r || 14); } catch (e) { return false; }
+  };
   const v7trafficSafe = (ko, en) => {
     try {
       let e = $("v7safe");
@@ -22502,10 +22606,13 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       const d2 = Math.hypot(A.g.position.x - B.g.position.x, A.g.position.z - B.g.position.z);
       if (d2 < 2.3) {
         A.dir *= -1; B.dir *= -1; V7TRAFF.pairCd = 5; V7TRAFF.pair++;
-        try { v7honk(); } catch (e) { }
-        try { burst((A.g.position.x + B.g.position.x) / 2, 1.2, (A.g.position.z + B.g.position.z) / 2, ["#fff", "#ffe98a", "#ffd3e8"], 26, 4); } catch (e) { }
-        try { v7ppongAt("우당탕! 쿵! 💥", (A.g.position.x + B.g.position.x) / 2, 2.2, (A.g.position.z + B.g.position.z) / 2); } catch (e) { }
-        v7trafficSafe("🚙 우당탕! 쿵! 앞을 잘 보고 천천히!", "Look ahead and drive slowly!");
+        /* v7.8 — 차끼리 부딪힘은 플레이어가 가까이(14 이내) 있고 모달이 없을 때만 소리·배너 (멀리서는 시각 효과만) */
+        const cx = (A.g.position.x + B.g.position.x) / 2, cz = (A.g.position.z + B.g.position.z) / 2;
+        const audible = v7audibleAt(cx, cz, 14);
+        if (audible) { try { v7honk(); } catch (e) { } }
+        try { burst(cx, 1.2, cz, ["#fff", "#ffe98a", "#ffd3e8"], 26, 4); } catch (e) { }
+        try { v7ppongAt("우당탕! 쿵! 💥", cx, 2.2, cz); } catch (e) { }
+        if (audible) v7trafficSafe("🚙 우당탕! 쿵! 앞을 잘 보고 천천히!", "Look ahead and drive slowly!");
       }
     }
     if (V7TRAFF.cd > 0) V7TRAFF.cd -= dt;
@@ -23732,7 +23839,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       v71Puffs(x, 0.95, z);
       try { v7ppongAt("우당탕! 쿵! 💥", x, 2.7, z); } catch (e) { }
       try { burst(x, 1.1, z, ["#fff", "#ffe98a", "#ffd3e8", "#cfd8e6"], 28, 4); } catch (e) { }
-      try { v7sfx("bonus"); } catch (e) { }
+      try { if (v7audibleAt(x, z, 14)) v7sfx("bonus"); } catch (e) { }
     } catch (e) { }
   }
   function v71CrashTick(t, now, dt) {

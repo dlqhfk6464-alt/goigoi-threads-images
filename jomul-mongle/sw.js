@@ -1,12 +1,13 @@
-/* 조물조물 몽글 v5 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v5
+/* 조물조물 몽글 v6 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v6
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
    - v4: 상·하단 시스템 바 안전 여백(갤럭시 상태바·3버튼 내비게이션) + 콤보 팝업 제거(빠사삭! ASMR만)
      + '🏰 몽글몽글타운 가기' 글씨 버튼(시계·달력 바 아래) — 외부 /tts 요청은 캐시하지 않음(음성은 메모리 Blob 캐시)
    - v5: '섞기' 5종(무지개·딸기 바나나·바다·민트초코·밤하늘 섞기) 연출 순화 — 자잘한 오각형 파편 → 적은 수의 둥근 젤리 구슬,
      어지러운 소용돌이 → 완만한 파스텔 구름/동그란 젤리 돔 (그 밖의 기능·소리·레이아웃은 v4 그대로)
+   - v6: '섞기' 5종(무지개·딸기 바나나·바다·민트초코·밤하늘 섞기) 목록에서 완전 삭제(환공포 제거), 왁뿌 11종·젤리·키캡·뽁뽁이·합치기·낱말·글자와 v4 사항은 그대로
    - 다른 폴더(mongle-town-live 등)·외부 요청은 건드리지 않음(캐시 안 함) */
-const CACHE = 'jomul-mongle-v5';
+const CACHE = 'jomul-mongle-v6';
 const SCOPE = new URL('./', self.location).href;
 const CORE = [
   './', './index.html', './manifest.json',

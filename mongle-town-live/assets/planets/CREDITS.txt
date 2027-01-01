@@ -1,0 +1,10 @@
+NASA public domain planet photos (resized to 480x360 for mongle-town-live).
+mercury.jpg  NASA/JHUAPL/Carnegie — PIA19419 "Unmasking the Secrets of Mercury" (false-color mosaic)
+venus.jpg    NASA/JPL-Caltech — PIA23791 "Venus from Mariner 10"
+earth.jpg    NASA/NOAA — PIA18033 "Earth" (Blue Marble)
+mars.jpg     NASA/ESA/Hubble — PIA01253 "Springtime on Mars: Hubble Best View of the Red Planet"
+jupiter.jpg  NASA/JPL/University of Arizona — PIA02873 "High Resolution Globe of Jupiter" (Cassini)
+saturn.jpg   NASA/JPL — PIA00030 "Saturn With Rhea and Dione True Color" (Voyager)
+uranus.jpg   NASA/JPL-Caltech — PIA18182 "Uranus as seen by NASA Voyager 2"
+neptune.jpg  NASA/JPL — PIA01492 (Voyager 2, Neptune)
+Source: https://images-api.nasa.gov  (NASA Image and Video Library — public domain, credit NASA)

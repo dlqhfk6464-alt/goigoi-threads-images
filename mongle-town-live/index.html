@@ -368,7 +368,9 @@ html:not(.land) .v6opts{grid-template-columns:1fr 1fr}
 /* v7 추가: 세계여행 현지 HUD · 착륙 배너 · 집 꾸미기 버튼 · 전환 페이드 */
 #v7wx{position:absolute;left:50%;top:56px;transform:translateX(-50%);z-index:7;background:linear-gradient(#fff,#fff3dc);border:2px solid #fff;border-radius:18px;padding:6px 14px;font-size:16px;color:#7a3a1a;box-shadow:0 4px 12px rgba(60,40,20,.35);min-height:44px;white-space:nowrap}
 #v7wx[hidden]{display:none!important}
-#v7land{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:8;display:flex;gap:10px;align-items:center;background:linear-gradient(#fffbea,#ffeef6);border:3px solid #fff;border-radius:22px;padding:8px 16px;box-shadow:0 6px 20px rgba(60,30,60,.35);max-width:min(92vw,520px);cursor:pointer}
+#v7land{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:8;display:flex;flex-direction:row;gap:10px;align-items:center;background:linear-gradient(#fffbea,#ffeef6);border:3px solid #fff;border-radius:22px;padding:8px 16px;box-shadow:0 6px 20px rgba(60,30,60,.35);width:max-content;max-width:min(94vw,560px);max-height:112px;overflow:hidden;cursor:pointer;line-height:1.22}
+#v7land>div{flex:0 1 auto;min-width:0}
+#v7land b,#v7land small{white-space:normal;word-break:keep-all}
 #v7land[hidden]{display:none!important}
 #v7land .fl{font-size:40px;line-height:1;flex:none}
 #v7land b{font-weight:400;font-size:24px;color:#a02a68;display:block;line-height:1.15}

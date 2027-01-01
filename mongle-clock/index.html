@@ -1072,7 +1072,9 @@ var Slime = (function(){
       var t = i / steps;
       wctx.drawImage(stamp, p.px - R + dx*t, p.py - R + dy*t);
     }
-    dab(p.x, p.y, p.color, 0.30, R * 1.15);
+    // fresh pastel dab now and then (not every frame, so the colour stays pastel instead of over-saturating)
+    p.acc = (p.acc || 0) + dist;
+    if(p.acc >= R * 0.6){ p.acc = 0; dab(p.x, p.y, p.color, 0.22, R * 1.15); }
     if(dist > 0.8){
       wctx.strokeStyle = 'rgba(255,255,255,0.32)';
       wctx.lineWidth = Math.max(1.2, R * 0.16);

@@ -2,7 +2,7 @@
    - index.html·manifest·아이콘: 네트워크 우선(새 버전을 바로 받음) → 오프라인은 캐시
    - assets/(음성·소리·talkpal.js): 한 번 받으면 캐시 재사용 → 없으면 받아서 저장
    - 다른 폴더(mongle-town, mongle-town-3d ...)와 외부 요청(Firebase 실시간 가족방 RTDB·폰트·CDN)은 건드리지 않음 = 캐시 안 함 */
-const CACHE = 'mongle-town-live-v8-1';
+const CACHE = 'mongle-town-live-v8-2';
 const SCOPE = new URL('./', self.location).href;
 const CORE = ['./', './index.html', './manifest.json?v=4', './favicon.ico?v=4', './icon-192.png?v=4', './icon-512.png?v=4', './icon-maskable-512.png?v=4', './apple-touch-icon.png?v=4',
   './assets/history/dangun.svg', './assets/history/gwanggaeto.svg', './assets/history/eulji.svg', './assets/history/seondeok.svg', './assets/history/jangbogo.svg', './assets/history/wanggeon.svg', './assets/history/taejo.svg', './assets/history/sejong.svg', './assets/history/jangyeong.svg', './assets/history/leeshinsun.svg', './assets/history/heojun.svg', './assets/history/saimdang.svg', './assets/history/jeongyak.svg', './assets/history/kimjeongho.svg', './assets/history/anjunggn.svg', './assets/history/anchangho.svg', './assets/history/yugwansun.svg'];

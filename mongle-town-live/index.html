@@ -3371,8 +3371,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     n.z = n.hz;
     n.y = 0;
     n.g.rotation.y = n.ry;
-    n.so.x = n.x;
-    n.so.z = n.z;
+    if (n.so) { n.so.x = n.x; n.so.z = n.z; } /* v8.3: so 없는 v79s3 친구(외국인 친구 Lucy 등)도 안전하게 */
   }, warp2 = function(x, z) {
     getOff2();
     if (P.swm && P.swm.sea) seaOut2();
@@ -25432,6 +25431,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     const w = n && n.v79walk;
     if (!w) return;
     const talkOpen = $("talk") && !$("talk").hidden;
+    if (n.fol) { n.w = 0; return; } /* v8.3: 🤝 친구랑 노는 중이면 제자리 배회를 멈추고 내 옆을 따라오게 */
     if ((V79S3.talk === n && talkOpen) || !S || $("hud").hidden || V7.spaceActive || V7.fly || (V7.world && V7.world.c)) { n.w = 0; return; }
     if (w.pause > 0) { w.pause -= dt; n.w = 0; return; }
     const dx = w.tx - n.x, dz = w.tz - n.z, q = Math.hypot(dx, dz);
@@ -25587,7 +25587,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     round(0);
   };
   const v79s3TalkLucy = (n) => {
-    const T = "Lucy · 외국인 여행객";
+    const T = ((S && S.buddyNames && S.buddyNames.v79lucy) || "Lucy") + " · 외국인 여행객";
     const bye = () => v79s3Dlg(T, "Thank you! Take it easy!", [["또 봐!"]], { lang: "en", say: "Thank you! Take it easy!" });
     const r2 = () => v79s3Dlg(T, "Thank you! You are so kind. Have a nice day! (고마워요! 정말 친절하네요. 좋은 하루 보내세요!)", [
       ["You too! Take it easy!", bye],
@@ -28262,13 +28262,15 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   }
   function v82OpenPicker() {
     if (!S) return;
+    var v83head = false;
     var rows = V82F.map(function (f) {
-      var k = f[0], nm = v82NameOf(k);
-      return '<div class="v82fr" data-k="' + k + '"><i>' + f[2] + '</i>' +
+      var k = f[0], nm = v82NameOf(k), v83h = "";
+      try { if (!v83head && V83.isEnKey(k)) { v83head = true; v83h = '<div class="v83sec">🌍 외국인 친구 · Hello! 영어로 같이 놀아요</div>'; } } catch (e) { }
+      return v83h + '<div class="v82fr" data-k="' + k + '"><i>' + f[2] + '</i>' +
         '<label class="v82fnw" title="친구 이름 바꾸기"><span aria-hidden="true">✏️</span><input class="v82fn" data-k="' + k + '" maxlength="10" value="' + esc2(nm) + '" aria-label="' + esc2(V82DEF[k]) + ' 이름 바꾸기"></label>' +
         '<button type="button" class="v7btn big2 go" data-k="' + k + '">같이 놀기</button></div>';
     }).join("");
-    v7Modal('<div class="v7dlg"><div class="v7q" style="font-size:22px"><small>🤝 친구랑 놀기</small>누구랑 같이 놀까요?<br><small style="display:block;font-size:13px;margin-top:4px;color:#a06a8a">✏️ 이름을 눌러 원하는 이름으로 바꿔도 돼요! (최대 10자)</small></div>' +
+    v7Modal('<div class="v7dlg"><div class="v7q" style="font-size:22px"><small>🤝 친구랑 놀기</small>누구랑 같이 놀까요?<br><small style="display:block;font-size:13px;margin-top:4px;color:#a06a8a">✏️ 이름을 눌러 원하는 이름으로 바꿔도 돼요! (최대 10자)</small><small style="display:block;font-size:13px;margin-top:2px;color:#2a6a9e">🌍 외국인 친구도 함께 놀아요 — Hello! 함께 놀자!</small></div>' +
       '<div class="v82fl">' + rows + '</div>' +
       '<div class="v7row" style="justify-content:center"><button type="button" class="v7btn" id="v82pClose">닫기</button></div></div>', function (b) {
         var inputs = b.querySelectorAll(".v82fn");
@@ -28323,8 +28325,8 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     try { burst(n.x, 1.3, n.z, ["#fff", "#ffd3e8", "#ffe98a", "#c9f0ff"], 30, 4); } catch (e) { }
     try { v7ppongAt("띠용! ✨", n.x, 2.3, n.z); } catch (e) { }
     try { snd2("win"); } catch (e) { }
-    V82.lastBub = "나 왔어! 같이 놀자~"; V82.lastBubAt = performance.now();
-    try { bub2(n, V82.lastBub, 3200); } catch (e) { }
+    if (V83.isEn(n)) { try { V83.say(n, ["Hi! Let's play!", "안녕! 같이 놀자!"], 3400); } catch (e) { } }
+    else { V82.lastBub = "나 왔어! 같이 놀자~"; V82.lastBubAt = performance.now(); try { bub2(n, V82.lastBub, 3200); } catch (e) { } }
     if (P.glide && P.pg) { try { v82FlyStart(); } catch (e) { } }
     else if (P.swm && P.swm.sea) { try { v82SeaStart(); } catch (e) { } }
     try { toast2(jo(n.n, "이랑", "랑") + " 같이 놀아요! 🪂 패러글라이딩 · 🤿 스노클링도 함께해요", 3600); } catch (e) { }
@@ -28337,7 +28339,8 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     if (!n) { v82BtnSync(); return; }
     if (P.glide || (P.swm && P.swm.sea)) { try { toast2("친구랑 노는 중이에요! 내려온 뒤에 쉬게 해 줄게요", 2400); } catch (e) { } return; }
     if (V82.resting) return;
-    try { bub2(n, "잘 쉬고 올게! 👋", 1300); } catch (e) { }
+    if (V83.isEn(n)) { try { V83.say(n, ["See you later!", "또 보자!"], 1500); } catch (e) { } }
+    else { try { bub2(n, "잘 쉬고 올게! 👋", 1300); } catch (e) { } }
     try { snd2("tap"); } catch (e) { }
     V82.resting = { n: n, t: 0.75 };
   }
@@ -28401,11 +28404,15 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     if (V82.airT == null) V82.airT = 0.8;
     V82.airT -= dt;
     if (V82.airT <= 0) {
-      var lines = ["우와! 하늘 진짜 넓다!", "구름이랑 같이 날아가자~", "하늘에서 마을이 진짜 작아!", "바람이 솔솔~ 기분 좋아!", "우리 사뿐히 내려가자!"];
-      var msg = lines[(V82.airI || 0) % lines.length];
+      if (V83.isEn(fr)) {
+        try { V83.say(fr, V83.flyLines[(V82.airI || 0) % V83.flyLines.length], 3600); } catch (e) { }
+      } else {
+        var lines = ["우와! 하늘 진짜 넓다!", "구름이랑 같이 날아가자~", "하늘에서 마을이 진짜 작아!", "바람이 솔솔~ 기분 좋아!", "우리 사뿐히 내려가자!"];
+        var msg = lines[(V82.airI || 0) % lines.length];
+        V82.lastBub = msg; V82.lastBubAt = performance.now();
+        try { bub2(fr, msg, 3200); } catch (e) { }
+      }
       V82.airI = (V82.airI || 0) + 1;
-      V82.lastBub = msg; V82.lastBubAt = performance.now();
-      try { bub2(fr, msg, 3200); } catch (e) { }
       V82.airT = 7.5;
     }
   }
@@ -28484,11 +28491,15 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     if (V82.seaT == null) V82.seaT = 1.1;
     V82.seaT -= dt;
     if (V82.seaT <= 0) {
-      var lines = ["물고기 진짜 많아!", "바닷속이 꿈나라 같아~", "우와, 저기 반짝이는 거 뭐야?", "같이 헤엄치자~ 헤엄헤엄!", "물속이 시원하고 좋다!"];
-      var msg = lines[(V82.seaI || 0) % lines.length];
+      if (V83.isEn(fr)) {
+        try { V83.say(fr, V83.seaLines[(V82.seaI || 0) % V83.seaLines.length], 3600); } catch (e) { }
+      } else {
+        var lines = ["물고기 진짜 많아!", "바닷속이 꿈나라 같아~", "우와, 저기 반짝이는 거 뭐야?", "같이 헤엄치자~ 헤엄헤엄!", "물속이 시원하고 좋다!"];
+        var msg = lines[(V82.seaI || 0) % lines.length];
+        V82.lastBub = msg; V82.lastBubAt = performance.now();
+        try { bub2(fr, msg, 3200); } catch (e) { }
+      }
       V82.seaI = (V82.seaI || 0) + 1;
-      V82.lastBub = msg; V82.lastBubAt = performance.now();
-      try { bub2(fr, msg, 3200); } catch (e) { }
       V82.seaT = 7.5;
     }
   }
@@ -28505,12 +28516,14 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
 
   /* ---------- 우주·행성에서도 친구가 함께 ---------- */
   function v82SpaceEnter() {
+    try { V83.spaceOn = true; V83.spaceT = 0.7; V83.spaceI = 0; } catch (e) { }
     var fr = null; try { fr = npcs.find(function (n) { return n.fol; }); } catch (e) { }
     if (!fr) return;
     fr.x = P.x + 1.4; fr.z = P.z + 0.6; fr.y = P.y || 0;
     if (fr.g) fr.g.visible = true;
   }
   function v82SpaceExit() {
+    try { V83.spaceOn = false; } catch (e) { }
     var fr = null; try { fr = npcs.find(function (n) { return n.fol; }); } catch (e) { }
     if (!fr) return;
     fr.x = P.x + 1.1; fr.z = P.z + 0.6; fr.y = 0;
@@ -28546,6 +28559,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       }
       if (P.glide && P.pg) v82FlyTick(fr, t, dt);
       else if (P.swm && P.swm.sea) v82SeaTick(fr, t, dt);
+      else if (V7.spaceActive) { try { V83.spaceTick(fr, t, dt); } catch (e) { } }
       else if (fr.g && fr.g.rotation.x) {
         /* 땅으로 돌아오면 기울기 원복 (걸음 자세는 일반 NPC 루프가 다시 그림) */
         if (!V82.resting) { fr.g.rotation.order = "XYZ"; fr.g.rotation.x = 0; fr.g.rotation.z = 0; }
@@ -28623,6 +28637,265 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         px: +(+P.x).toFixed(2), py: +(+P.y).toFixed(2), pz: +(+P.z).toFixed(2), ry: +(+P.ry).toFixed(2)
       };
     }
+  };
+
+
+  /* =====================================================================
+     v8.3 — 🌍 외국인 친구(Lucy · Emma · Leo)도 🤝 친구랑 놀기 · ✏️ 이름 바꾸기
+            · 🪂 패러글라이딩 · 🤿 스노클링 · 🚀 우주 동행 + 영어/한글 말풍선
+     ===================================================================== */
+  var V83 = { spaceOn: false, spaceT: 0, spaceI: 0 };
+  var V83F = {
+    v79lucy: { k: "v79lucy", n: "Lucy", emoji: "🌍" },
+    v83emma: { k: "v83emma", n: "Emma", emoji: "🌂" },
+    v83leo: { k: "v83leo", n: "Leo", emoji: "🦘" }
+  };
+  V83.isEnKey = function (k) { return !!V83F[k]; };
+  V83.isEn = function (n) { return !!(n && (n.v83en || V83F[n.k])); };
+  /* 하늘 · 바닷속 · 우주에서 외국인 친구가 귀엽게 순환하는 영어 한 줄 + 한글 뜻 */
+  V83.flyLines = [
+    ["Look! The sky is so big!", "우와! 하늘 진짜 넓다!"],
+    ["I'm flying with you!", "같이 날고 있어!"],
+    ["The town looks so small!", "마을이 진짜 작아 보여!"],
+    ["The wind feels so nice!", "바람이 솔솔~ 기분 좋아!"],
+    ["Let's land slowly together!", "우리 사뿐히 내려가자!"]
+  ];
+  V83.seaLines = [
+    ["So many fish!", "물고기 진짜 많아!"],
+    ["The sea is blue!", "바다가 정말 파래!"],
+    ["Look! A shiny fish!", "봐! 반짝이는 물고기!"],
+    ["Let's swim together!", "같이 헤엄치자~ 헤엄헤엄!"],
+    ["The water is so cool!", "물속이 시원하고 좋다!"]
+  ];
+  V83.spaceLines = [
+    ["Wow, space!", "우와, 우주다!"],
+    ["Look at all the stars!", "별이 진짜 많다!"],
+    ["Let's jump high!", "높이높이 점프하자!"],
+    ["I can see the Earth!", "저기 지구가 보여!"]
+  ];
+
+  /* ---------- 영어 + 한글 두 줄 말풍선 (bub2 와 같은 BUB 목록을 써서 NPC 머리 위를 따라다님) ---------- */
+  function v83Bub(who, en, ko, ms) {
+    if (!who || !who.g) return;
+    var o = BUB.findIndex(function (b) { return b.w == who; });
+    if (o >= 0) { try { sc.remove(BUB[o].m); } catch (e) { } BUB.splice(o, 1); }
+    var t = canv(512, function (x) {
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      var maxW = 430;
+      function wrap(txt, font) {
+        x.font = font;
+        var L = [""], s = String(txt || "");
+        for (var i = 0; i < s.length; i++) {
+          var c = s[i];
+          if (L[L.length - 1] !== "" && x.measureText(L[L.length - 1] + c).width > maxW) L.push("");
+          L[L.length - 1] += c;
+        }
+        return L;
+      }
+      var fE = '40px Jua, "Noto Sans KR", sans-serif', fK = '40px Jua, "Noto Sans KR", sans-serif';
+      var enL = wrap(en, fE), koL = wrap(ko, fK);
+      var lh = 48, gap = 2;
+      var h = enL.length * lh + gap + koL.length * lh + 30;
+      var w = 0;
+      x.font = fE; enL.forEach(function (l) { w = Math.max(w, x.measureText(l).width); });
+      x.font = fK; koL.forEach(function (l) { w = Math.max(w, x.measureText(l).width); });
+      var hw = Math.min(238, w / 2 + 34), y = 400 - h;
+      x.fillStyle = "#fff";
+      x.strokeStyle = "#8fd0ff";
+      x.lineWidth = 7;
+      x.beginPath();
+      x.moveTo(256 - hw + 30, y);
+      x.arcTo(256 + hw, y, 256 + hw, y + h, 30);
+      x.arcTo(256 + hw, y + h, 256 - hw, y + h, 30);
+      x.lineTo(276, y + h);
+      x.lineTo(256, y + h + 26);
+      x.lineTo(236, y + h);
+      x.arcTo(256 - hw, y + h, 256 - hw, y, 30);
+      x.arcTo(256 - hw, y, 256 + hw, y, 30);
+      x.closePath();
+      x.fill();
+      x.stroke();
+      x.font = fE; x.fillStyle = "#2f56a8";
+      enL.forEach(function (l, i) { x.fillText(l, 256, y + 15 + lh / 2 + i * lh); });
+      x.font = fK; x.fillStyle = "#4a2f4f";
+      var yk = y + 15 + enL.length * lh + gap;
+      koL.forEach(function (l, i) { x.fillText(l, 256, yk + lh / 2 + i * lh); });
+    });
+    var m = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
+    m.scale.setScalar(2.25);
+    m.renderOrder = 9;
+    sc.add(m);
+    BUB.push({ w: who, m: m, e: performance.now() + (ms || 3600) });
+  }
+  V83.say = function (n, pair, ms) {
+    if (!n || !pair) return null;
+    var line = pair[0] + " / " + pair[1];
+    try { V82.lastBub = line; V82.lastBubAt = performance.now(); } catch (e) { }
+    try { v83Bub(n, pair[0], pair[1], ms || 3600); } catch (e) { }
+    return line;
+  };
+
+  /* ---------- 🚀 우주·행성에서 외국인 친구 말풍선 순환 ---------- */
+  V83.spaceTick = function (fr, t, dt) {
+    if (!V83.isEn(fr)) return;
+    if (!V83.spaceOn) { V83.spaceOn = true; V83.spaceT = 0.7; V83.spaceI = 0; }
+    V83.spaceT -= dt;
+    if (V83.spaceT <= 0) {
+      var pair = V83.spaceLines[(V83.spaceI || 0) % V83.spaceLines.length];
+      V83.spaceI = (V83.spaceI || 0) + 1;
+      V83.say(fr, pair, 3600);
+      V83.spaceT = 7.5;
+    }
+  };
+
+  /* ---------- 🌍 외국인 친구 NPC — 기존 Lucy + 새 친구 Emma(런던) · Leo(시드니) ---------- */
+  try {
+    if (npcs && v79s3AddNpc && v79s3PickSpot) {
+      var v83HasEmma = npcs.some(function (n) { return n.k === "v83emma"; });
+      var v83HasLeo = npcs.some(function (n) { return n.k === "v83leo"; });
+      if (!v83HasEmma) {
+        var v83e1 = v79s3PickSpot([[6.4, -1.0], [6.9, -1.6], [7.4, -0.4], [10.2, 3.6], [8.6, -3.4]], 0.9);
+        v79s3AddNpc({
+          k: "v83emma", n: "Emma", walk: 1.6, sp: 0.85,
+          look: { skin: 1, ht: 2, bd: 1, fb: 1, es: 2, hs: 1, hc: 3, ec: 2, lp: 2, lk: 1, top: 9, tc: 1, bt: 3, bc: 6, hat: 0, pin: 0, sh: 2, shc: 4 },
+          x: v83e1[0], z: v83e1[1], ry: 0.8, say: ["Hi! I'm Emma!", "Nice to meet you!"]
+        });
+      }
+      if (!v83HasLeo) {
+        var v83e2 = v79s3PickSpot([[3.8, 3.4], [4.4, 2.6], [2.8, 4.8], [10.8, 0.6], [7.2, 3.6]], 0.9);
+        v79s3AddNpc({
+          k: "v83leo", n: "Leo", walk: 1.7, sp: 0.9,
+          look: { skin: 1, ht: 3, bd: 1, fb: 2, es: 0, hs: 6, hc: 2, ec: 2, lp: 0, lk: 2, top: 3, tc: 3, bt: 5, bc: 1, hat: 0, pin: 0, sh: 1, shc: 2 },
+          x: v83e2[0], z: v83e2[1], ry: -0.9, say: ["G'day! I'm Leo!", "I'm from Sydney!"]
+        });
+      }
+      npcs.forEach(function (n) { if (n && V83F[n.k]) n.v83en = 1; });
+    }
+  } catch (e) { try { console.warn("v83 npc add", e); } catch (e2) { } }
+
+  /* 🤝 친구랑 놀기 목록에 외국인 친구도 추가 (✏️ 이름 바꾸기 · 같이 놀기 그대로) */
+  try {
+    [["v79lucy", "Lucy", "🌍"], ["v83emma", "Emma", "🌂"], ["v83leo", "Leo", "🦘"]].forEach(function (f) {
+      if (!V82F.some(function (x) { return x[0] === f[0]; })) { V82F.push(f); V82DEF[f[0]] = f[1]; }
+    });
+  } catch (e) { }
+
+  /* ---------- 🌍 영어로 대화하기 (Emma · Leo / Lucy 는 기존 여행객 대화 그대로) ---------- */
+  function v83T(n) { return v82NameOf(n.k) + " · 외국인 친구"; }
+  function v83PlayBtn(n) {
+    return ["🤝 같이 놀자! (Let's play!)", function () { try { window.__v82.summon(n.k); } catch (e) { } }];
+  }
+  function v83Eng(n) {
+    if (!n) return;
+    try { V79S3.talk = n; } catch (e) { }
+    if (n.k === "v79lucy") { try { v79s3TalkLucy(n); return; } catch (e) { } }
+    if (n.k === "v83leo") return v83EngLeo(n);
+    return v83EngEmma(n);
+  }
+  function v83EngEmma(n) {
+    var T = v83T(n);
+    var end = function () {
+      v79s3Dlg(T, "Yay! Let's be good friends. Do you want to play together? (좋아! 우리 좋은 친구가 되자. 같이 놀러 갈래?)", [
+        v83PlayBtn(n),
+        ["또 봐!"]
+      ], { lang: "en", say: "Yay! Let's be good friends. Do you want to play together?" });
+    };
+    var rain = function () {
+      v79s3Dlg(T, "Yes! I love rainbows after rain. Let's be friends! (응! 비 온 뒤 무지개를 좋아해. 우리 친구 하자!)", [
+        ["Sure! Let's be friends!", end],
+        ["I like rainbows, too!", end],
+        ["또 봐!"]
+      ], { lang: "en", say: "Yes! I love rainbows after rain. Let's be friends!" });
+    };
+    var town = function () {
+      v79s3Dlg(T, "I'm from London. It rains a lot there! (나는 런던에서 왔어. 거긴 비가 많이 와!)", [
+        ["Really? Do you like rain?", rain],
+        ["Wow, London!", rain],
+        ["또 봐!"]
+      ], { lang: "en", say: "I'm from London. It rains a lot there!" });
+    };
+    v79s3Dlg(T, "Hi! I'm Emma. Nice to meet you! (안녕! 나는 엠마야. 만나서 반가워!)", [
+      ["Nice to meet you, too!", town],
+      ["Hello, Emma!", town],
+      ["또 봐!"]
+    ], { lang: "en", say: "Hi! I'm Emma. Nice to meet you!" });
+  }
+  function v83EngLeo(n) {
+    var T = v83T(n);
+    var end = function () {
+      v79s3Dlg(T, "Then let's go snorkeling together! I can show you fish! (그럼 같이 스노클링 가자! 내가 물고기를 보여 줄게!)", [
+        v83PlayBtn(n),
+        ["또 봐!"]
+      ], { lang: "en", say: "Then let's go snorkeling together! I can show you fish!" });
+    };
+    var sea = function () {
+      v79s3Dlg(T, "Sydney has a big blue sea and a famous Opera House! (시드니에는 크고 파란 바다와 유명한 오페라 하우스가 있어!)", [
+        ["Cool! I love the sea!", end],
+        ["Wow, a big sea!", end],
+        ["또 봐!"]
+      ], { lang: "en", say: "Sydney has a big blue sea and a famous Opera House!" });
+    };
+    v79s3Dlg(T, "G'day! I'm Leo. I'm from Sydney, Australia! (안녕! 나는 레오야. 호주 시드니에서 왔어!)", [
+      ["Hi, Leo! What's Sydney like?", sea],
+      ["G'day, Leo!", sea],
+      ["또 봐!"]
+    ], { lang: "en", say: "G'day! I'm Leo. I'm from Sydney, Australia!" });
+  }
+  /* ---------- 🌍 동행 중 외국인 친구에게 말 걸기: 영어 대화 + 함께 놀기 버튼 ---------- */
+  function v83Hub(n) {
+    var nm = v82NameOf(n.k);
+    try { snd2("get"); } catch (e) { }
+    try { V79S3.talk = n; } catch (e) { }
+    talk2("🌍 " + nm + " · 외국인 친구", "Hi! I'm " + nm + ". Let's play together! (안녕! 나는 " + nm + "야. 같이 놀자!)", [
+      ["💬 영어로 대화하기 (Let's talk!)", function () { try { v83Eng(n); } catch (e) { } }],
+      ["🪂 패러글라이딩 같이 타자!", function () { try { window.__v82.flyWith(n.k); } catch (e) { } }],
+      ["🤿 스노클링 같이 하자!", function () { try { window.__v82.seaWith(n.k); } catch (e) { } }],
+      ["😴 오늘은 여기까지, 안녕! (See you later!)", function () { try { window.__v82.dismiss(); } catch (e) { } }]
+    ]);
+  }
+  try {
+    var v83chat0 = chat2;
+    chat2 = function (n) {
+      try {
+        if (n && V83.isEn(n)) {
+          if (n.fol) return v83Hub(n);
+          if (n.k === "v79lucy") return v83chat0.apply(this, arguments); /* 기존 Lucy 여행객 영어 대화 그대로 */
+          return v83Eng(n);
+        }
+      } catch (e) { }
+      return v83chat0.apply(this, arguments);
+    };
+  } catch (e) { }
+
+  /* ---------- v8.3 CSS ---------- */
+  (function () {
+    try {
+      if (!document.getElementById("v83css")) {
+        var st = document.createElement("style");
+        st.id = "v83css";
+        st.textContent =
+          ".v83sec{margin:3px 0 -1px;padding:4px 8px;border-radius:12px;background:#e6f5ff;color:#226a9e;font-size:13.5px;font-weight:800;text-align:center;line-height:1.25}" +
+          "#v7md .v82fr[data-k=\"v79lucy\"] .v82fnw,#v7md .v82fr[data-k=\"v83emma\"] .v82fnw,#v7md .v82fr[data-k=\"v83leo\"] .v82fnw{background:#f2f9ff;border-color:#bfe2f7}" +
+          "html.land .v83sec{padding:2px 8px;font-size:12px}";
+        document.head.appendChild(st);
+      }
+    } catch (e) { }
+  })();
+
+  window.__v83 = {
+    list: function () { return V82F.map(function (f) { return { k: f[0], n: v82NameOf(f[0]), emoji: f[2], en: V83.isEnKey(f[0]) }; }); },
+    isEn: function (k) { return V83.isEnKey(k); },
+    npcs: function () {
+      return npcs.filter(function (n) { return V83F[n.k]; }).map(function (n) {
+        return { k: n.k, n: n.n, x: +(+n.x).toFixed(2), z: +(+n.z).toFixed(2), hx: +(+n.hx).toFixed(2), hz: +(+n.hz).toFixed(2), fol: !!n.fol, vis: !!(n.g && n.g.visible), walk: !!(n.v79walk), wp: n.v79walk ? +(+n.v79walk.pause).toFixed(2) : null, wtx: n.v79walk ? +(+n.v79walk.tx).toFixed(2) : null, wtz: n.v79walk ? +(+n.v79walk.tz).toFixed(2) : null };
+      });
+    },
+    chat: function (k) { var n = npcs.find(function (x) { return x.k === k; }); if (n) chat2(n); return !!n; },
+    talkText: function () { var e = document.getElementById("talk"); return e && !e.hidden ? e.innerText : ""; },
+    lines: function () { return { fly: V83.flyLines, sea: V83.seaLines, space: V83.spaceLines }; },
+    nextBubble: function () { try { V82.airT = 0.01; V82.seaT = 0.01; V83.spaceT = 0.01; } catch (e) { } return true; },
+    state: function () { return { spaceOn: !!V83.spaceOn, spaceT: +(V83.spaceT || 0).toFixed(2), spaceI: V83.spaceI || 0, lastBub: V82.lastBub || null, bubAge: V82.lastBubAt ? Math.round(performance.now() - V82.lastBubAt) : null }; }
   };
 
   /* ---------- v7.9 end ---------- */

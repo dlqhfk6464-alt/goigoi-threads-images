@@ -27,7 +27,7 @@
        자유 뽁뽁이 3D 판 무대를 칩 바 아래로 내려 겹침 제거, 새 아이콘 세트(?v=2 캐시버스터). 기능·소리 잠금 해제(v9.2)·레이아웃 뼈대는 v9.2 그대로
    - v10: 맨 위 영어 시계·요일·날짜·날씨 바(큐큐=self 목소리 정적 MP3 assets/voice/*.mp3 + 질문→답 문장), 젤리 영어 형용사 45개
      정적 MP3(assets/jelly/*.mp3) 백그라운드 프리로드로 즉시 재생, 키캡 영단어 타자 진짜 타건음(assets/keycap/keycap_1~3.mp3),
-     파닉스 3박자 빠른 템포(220/200ms · playbackRate 1.1~1.12 · self 클립), 합치기 소리(merge/tap/pop/win) 복구, 찰랑오리 삭제.
+     파닉스 3박자 빠른 템포(220/200ms · playbackRate 1.1~1.12 · self 클립), 합치기 소리(merge/tap/pop/win) 복구, 오리 젤리 삭제.
      정적 오디오(assets/)는 캐시 우선(cache-first) · 정상 200 응답만 저장 · 외부(Open-Meteo 날씨·/tts)는 캐시하지 않음 */
 const CACHE = 'jomul-mongle-v10';
 const SCOPE = new URL('./', self.location).href;

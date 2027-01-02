@@ -1,7 +1,7 @@
 // 우리 가족 마을 — 하늘전망대 일직선 힐링 산책(6단계 · 총 420 유닛)의 지형·장식·배경.
 // 출발 소나무 숲길(0~70) → 들꽃·나비 언덕길(70~140) → 폭포 나무다리(140~210) → 호수 낚시터(210~282)
 // → 동네 산책길(282~350) → 구름 위 하늘전망대(350~420).
-// 배경: 실제 숲·폭포·호수·구름 사진 4장(sports/assets/skywalk) ↔ 3D 자연 배경 1탭 전환.
+// 배경: 실제 숲·유채꽃밭·폭포·호수·동네 골목길·구름 사진 6장(sports/assets/skywalk) ↔ 3D 자연 배경 1탭 전환.
 import {T,Lam,M,put,tex,rbox,plain,text3} from './world.js';
 import {G,glow,sky} from './park.js';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,cl=T.MathUtils.clamp;
@@ -20,8 +20,8 @@ export const REST={bench:[-3.4,-119],table:[-4.9,-117.2],tree:[-6.8,-123]};
 export const OVER={x:0,z:-404,y:10.2};                         // 하늘전망대 데크
 export const SKY={s0:352,s1:392,h:10.2};                       // 하늘전망대 계단 오르막
 export const ZONE=[[0,70,'forest'],[70,140,'flower'],[140,210,'bridge'],[210,282,'lake'],[282,350,'village'],[350,LEN+1,'sky']];
-export const PHOTOS=['assets/skywalk/01_forest.jpg','assets/skywalk/02_waterfall.jpg','assets/skywalk/03_lake.jpg','assets/skywalk/04_sky.jpg'];
-const ZP={forest:0,flower:0,bridge:1,lake:2,village:0,sky:3};
+export const PHOTOS=['assets/skywalk/01_forest.jpg','assets/skywalk/05_flower.jpg','assets/skywalk/02_waterfall.jpg','assets/skywalk/03_lake.jpg','assets/skywalk/06_village.jpg','assets/skywalk/04_sky.jpg'];
+const ZP={forest:0,flower:1,bridge:2,lake:3,village:4,sky:5};
 export const photoFor=z=>ZP[z]??0;
 
 export const trLen=()=>LEN;

@@ -1,4 +1,4 @@
-하늘전망대 산책로 — 실제 사진 배경 4장 (모두 Wikimedia Commons CC0 / 퍼블릭 도메인, 상업 이용 가능·출처 표시 불필요)
+하늘전망대 산책로 — 실제 사진 배경 6장 (모두 Wikimedia Commons CC0 / 퍼블릭 도메인, 상업 이용 가능·출처 표시 불필요)
 
 01_forest.jpg    — "Forests in Ganghwa Trail Course 1.jpg" · 촬영 Nt · CC0
                    https://commons.wikimedia.org/wiki/File:Forests_in_Ganghwa_Trail_Course_1.jpg
@@ -8,5 +8,10 @@
                    https://commons.wikimedia.org/wiki/File:%EA%B0%80%EC%9D%80%EC%82%B0_%EA%B0%80%ED%98%9C%EC%84%B1_%EC%A3%BC%EB%B3%80_%EC%9B%90%EA%B2%BD(8).jpg
 04_sky.jpg       — "Cumulus clouds in the sky.jpg" · 촬영 desilia · CC0
                    https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_the_sky.jpg
+05_flower.jpg    — "Field-flowers-yellow-agriculture (24299836676).jpg" · 촬영 www.Pixel.la Free Stock Photos · CC0
+                   https://commons.wikimedia.org/wiki/File:Field-flowers-yellow-agriculture_(24299836676).jpg
+06_village.jpg   — "An Alley in Ganghwa Island.jpg" · 촬영 Nt · CC0
+                   https://commons.wikimedia.org/wiki/File:An_Alley_in_Ganghwa_Island.jpg
 
-가로형 16:9로 잘라 JPEG 150~350KB로 저장(숲 1280×720·폭포 1440×810·호수 1600×900·구름 1600×900).
+가로형 16:9로 잘라 JPEG 150~350KB로 저장(숲 1280×720·폭포 1440×810·호수 1600×900·구름 1600×900·유채꽃밭 1600×900·동네 골목길 1600×900).
+구간 매핑: forest→01_forest · flower→05_flower · bridge→02_waterfall · lake→03_lake · village→06_village · sky→04_sky.

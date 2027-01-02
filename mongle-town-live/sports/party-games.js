@@ -1,5 +1,5 @@
 // party-games.js — 거실운동회 TV 전광판·폰 파티 모드가 함께 쓰는 고정 목록 (2027-01-02)
-// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 29종목, 2027-01-02 장보기 제거·레트로 리듬 체조 추가). 문구가 바뀌면 다시 뽑아 주세요.
+// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 28종목, 2027-01-02 장보기·방탈출 제거·레트로 리듬 체조 추가). 문구가 바뀌면 다시 뽑아 주세요.
 export const RTDB = 'https://mongle-town-family-default-rtdb.asia-southeast1.firebasedatabase.app';
 export const ROOT = 'sports_rooms';
 // 캐릭터 8명 — game.js 의 WHO(이름·색)와 같은 순서 (2027-01-02 서노·옥이 추가, 이후 조망·재망까지 10명)
@@ -20,7 +20,7 @@ export const GAMES = [
   {id: 'school', name: '심야 학교', unit: '점', c: '#1b3a4a', desc: '귀신이 돌아보면 얼음', emoji: '🏫' },
   {id: 'lift', name: '공포 엘리베이터', unit: '점', c: '#5a1420', desc: '문 닫아! 빨리!', emoji: '🛗' },
   {id: 'ghost', name: '폐가 탈출', unit: '점', c: '#2e6b2a', desc: '귀신이 확 달려들어요', emoji: '👻' },
-  {id: 'town', name: '우리 가족 마을', unit: '점', c: '#3fae6a', desc: '느긋하게 산책하고 꾸미기', emoji: '🏘️' },
+  {id: 'town', name: '우리 가족 마을', unit: '점', c: '#3fae6a', desc: '90초 힐링 산책·낚시·꾸미기', emoji: '🏘️' },
   {id: 'dine', name: '맛집', unit: '점', c: '#d9542a', desc: '골라서 냠냠, 다 같이 건배', emoji: '🍽️' },
   {id: 'cafe', name: '카페', unit: '점', c: '#a8683a', desc: '음료 만들어서 한 잔', emoji: '☕' },
   {id: 'movie', name: '영화관', unit: '점', c: '#4a2a8a', desc: '팝콘 먹으며 몬스터 영화', emoji: '🍿' },
@@ -30,7 +30,6 @@ export const GAMES = [
   {id: 'sauna', name: '찜질방', unit: '점', c: '#c2581a', desc: '계란 톡톡, 땀 폭발, 식혜 탑', emoji: '🧖' },
   {id: 'raid', name: '괴물 토벌대', unit: '점', c: '#c4102f', desc: '힘을 합쳐 셋 다 잡아라', emoji: '👹' },
   {id: 'dance', name: '네온 댄스', unit: '점', c: '#a3127e', desc: '화살표에 맞춰 빠르게', emoji: '💃' },
-  {id: 'esc', name: '방탈출', unit: '점', c: '#0f6b78', desc: '네 개의 방을 뚫어라', emoji: '🚪' },
   {id: 'coast', name: '은하 롤러코스터', unit: '점', c: '#7a1fd1', desc: '루프, 회전, 수직 낙하', emoji: '🎢' },
   {id: 'lava', name: '용암 점프맵', unit: '점', c: '#c43a00', desc: '기울이고 폴짝', emoji: '🌋' },
   {id: 'bowl', name: '거실 볼링', unit: '점', c: '#1d4fd0', desc: '팔을 휙 굴려서 스트라이크', emoji: '🎳' },

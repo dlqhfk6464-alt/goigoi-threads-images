@@ -1,4 +1,4 @@
-/* 조물조물 몽글 v9.1 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v9-1
+/* 조물조물 몽글 v9.2 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v9-2
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
    - v4: 상·하단 시스템 바 안전 여백(갤럭시 상태바·3버튼 내비게이션) + 콤보 팝업 제거(빠사삭! ASMR만)
@@ -17,8 +17,12 @@
    - v9.1: 왼쪽 위 '조물조물' 제목·'N번 조물조물' 카운터 글씨를 CSS(visibility)로 숨김(DOM·좌표 유지),
      'y 1초 규칙'→'y 소리 마법', '톡톡 퀴즈'→'소리 맞히기', '정답!'→'딩동! 찾았어!', '최고 점수예요!'→'최고예요!',
      '시험을 ○○○'→'운동회를 ○○○', '선생님이 수학을 ○○○○'→'아빠가 수영을 ○○○○' 등 교과서 냄새 나는 말을 놀이 말로 다듬음 — 기능·동작·레이아웃은 v9 그대로
+   - v9.2: 아이폰 사파리 자동 소리 잠금 해제 핫픽스 — navigator.audioSession.type='playback', 모든 AudioContext 첫 터치(touchstart/pointerdown/click)
+     동기 resume()+1샘플 무음 버퍼 재생, 공용 <audio> 무음 WAV 언락, words.mp3/TTS 재생 함수 state!=='running'이면 resume() 보강.
+     뽁뽁이 모드 칩(#bmBar)·키캡 칩(#ktBar)을 pointer-events:auto·가운데 정렬(z-index 8)로 바꿔 iOS 터치 가로채기 방지, 홀수·짝수 판 z-index 8.
+     기능·소리·레이아웃은 v9.1 그대로
    - 다른 폴더(mongle-town-live 등)·외부 요청은 건드리지 않음(캐시 안 함) */
-const CACHE = 'jomul-mongle-v9-1';
+const CACHE = 'jomul-mongle-v9-2';
 const SCOPE = new URL('./', self.location).href;
 const CORE = [
   './', './index.html', './manifest.json',

@@ -48,7 +48,8 @@ body.partyOn #segN{display:none}
 .pCode input{flex:1;min-width:0;border:0;background:transparent;font:400 36px/1.2 "Black Han Sans",sans-serif;letter-spacing:8px;text-align:center;color:#d6301c;outline:none;padding:4px 0;user-select:text;-webkit-user-select:text}
 #pChars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
 .pch{display:grid;justify-items:center;gap:1px;background:#fff;border:3px solid #ead9b4;border-radius:16px;padding:6px 2px;font-size:13px;font-weight:800;min-height:0}
-.pch i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:25px;background:var(--c);box-shadow:inset 0 -4px 0 #0002}
+.pch i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:25px;background:var(--c);box-shadow:inset 0 -4px 0 #0002;overflow:hidden;padding:3px}
+.pch i img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;display:block;background:#fff}
 .pch[aria-pressed="true"]{border-color:#d6301c;background:#ffe07a}
 .pGuide{margin:8px 0 0!important;background:#2b1a3f;color:#fff;border-radius:12px;padding:8px 10px;font-size:14px;font-weight:800}
 #pMsg{min-height:1.3em;font-size:14px;font-weight:700;margin-top:6px}
@@ -88,7 +89,8 @@ body.partyOn #segN{display:none}
   CHARS.forEach((c, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'pch'; b.dataset.i = String(i); b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<i style="--c:' + c.c + '">' + c.emoji + '</i><b>' + c.name + '</b>';
+    const avaHtml = c.img ? '<img src="' + c.img + '" alt="" decoding="async" onerror="this.parentNode.textContent=\'' + c.emoji + '\'">' : c.emoji;
+    b.innerHTML = '<i style="--c:' + c.c + '">' + avaHtml + '</i><b>' + c.name + '</b>';
     b.onclick = () => { S.sel = i; paintChars(); };
     ch.append(b);
   });

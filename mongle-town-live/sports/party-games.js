@@ -3,13 +3,14 @@
 export const RTDB = 'https://mongle-town-family-default-rtdb.asia-southeast1.firebasedatabase.app';
 export const ROOT = 'sports_rooms';
 // 캐릭터 6명 — game.js 의 WHO(이름·색)와 같은 순서
+// img: 실제 3D 캐릭터 초상화(우리집 꾸미기 모습 그대로, sports/avatars/*.png) / emoji 는 이미지가 안 뜰 때 안전 폴백
 export const CHARS = [
-  { i: 0, name: '대디', c: '#d6301c', emoji: '🧔' },
-  { i: 1, name: '마미', c: '#6a2bd0', emoji: '👩' },
-  { i: 2, name: '다니', c: '#1f55c8', emoji: '👧' },
-  { i: 3, name: '혜니', c: '#c42a7c', emoji: '👧' },
-  { i: 4, name: '하율', c: '#15803f', emoji: '👦' },
-  { i: 5, name: '하린', c: '#b35c00', emoji: '🧒' },
+  { i: 0, name: '대디', c: '#d6301c', emoji: '🧔', img: './avatars/p0.png?v=1' },
+  { i: 1, name: '마미', c: '#6a2bd0', emoji: '👩', img: './avatars/p1.png?v=1' },
+  { i: 2, name: '다니', c: '#1f55c8', emoji: '👧', img: './avatars/p2.png?v=1' },
+  { i: 3, name: '혜니', c: '#c42a7c', emoji: '👧', img: './avatars/p3.png?v=1' },
+  { i: 4, name: '하율', c: '#15803f', emoji: '👦', img: './avatars/p4.png?v=1' },
+  { i: 5, name: '하린', c: '#b35c00', emoji: '🧒', img: './avatars/p5.png?v=1' },
 ];
 export const GAMES = [
   {id: 'school', name: '심야 학교', unit: '점', c: '#1b3a4a', desc: '귀신이 돌아보면 얼음', emoji: '🏫' },

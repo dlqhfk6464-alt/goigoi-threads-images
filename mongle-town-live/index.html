@@ -24,7 +24,7 @@ button{border:0;cursor:pointer;min-height:44px;border-radius:16px;touch-action:m
 button:focus-visible,input:focus-visible{outline:3px solid #6a5cff;outline-offset:2px}
 [hidden]{display:none!important}
 #app{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;transform-origin:0 0}
-#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;z-index:0}
 .big{background:var(--pink);color:#fff;padding:12px 24px;font-size:20px;box-shadow:0 5px 0 #d94a7d}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 #d94a7d}
 .soft{background:#fff;padding:8px 16px;box-shadow:0 3px 0 #ecd3dc}
@@ -582,13 +582,26 @@ html.land #menu #mSport{grid-column:span 4;height:66px}
 #sportsDoor{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#fff;display:block}
 #sportsToast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:100000;width:max-content;max-width:calc(100vw - 24px);background:#fff7e6;color:#2b1a3f;border:3px solid #ffb52e;border-radius:20px;padding:10px 18px;font-weight:800;font-size:17px;line-height:1.3;text-align:center;box-shadow:0 6px 0 rgba(74,47,79,.18),0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;word-break:keep-all}
 #sportsToast.on{opacity:1;transform:translate(-50%,0)}
+</style><style id="v716css">
+/* v7.16 — iOS WebKit(특히 홈 화면 독립 실행)에서 WebGL 캔버스가 오버레이를 덮어 버리는 경우를 막기 위해 #app 자식 겹침 순서를 명시 (기존 순서 그대로 유지) */
+#bmap{z-index:3}#sheet{z-index:4}#talk{z-index:5}#dark{z-index:6}#load{z-index:7}#stg{z-index:8}#v7spx,#v7sph{z-index:9}#v7pb,#v7light{z-index:10}
+html.ios #hud,html.ios #title{-webkit-transform:translateZ(0);transform:translateZ(0)}
+/* v7.16 — 게임 안 가로·세로 전환 버튼(#hudFlip): 위 가족방 오른쪽 빈자리(기존 버튼과 0px 겹침) */
+#hudFlip{position:absolute;left:264px;top:12px;height:32px;display:flex;align-items:center;justify-content:center;gap:3px;min-height:0;padding:0 9px;border-radius:16px;background:rgba(255,250,245,.95);color:#4a2f4f;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 3px 0 rgba(74,47,79,.2),0 4px 12px rgba(40,50,60,.28);z-index:9;cursor:pointer;touch-action:manipulation}
+#hudFlip:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(74,47,79,.2)}
+#hudFlip i{font-style:normal;font-size:15px;line-height:1}
+#hudFlip[hidden]{display:none!important}
+#menu:not([hidden]) ~ #hudFlip{display:none}
+html.land #build:not([hidden]) ~ #hudFlip{left:250px;top:auto;bottom:12px}
+html.land #back:not([hidden]) ~ #hudFlip{left:250px;top:auto;bottom:12px}
+@media (max-width:340px){html:not(.land) #hudFlip{left:auto;right:8px;top:236px}}
 </style></head><body>
 
 <div id="app">
 <canvas id="cv" aria-label="3D 마을 화면"></canvas>
 
 <style>
-#hud{position:fixed;inset:0;pointer-events:none}
+#hud{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #hud>*{pointer-events:auto}
 #top{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:8px;align-items:flex-start;pointer-events:none!important}
 #top>*{pointer-events:auto}
@@ -682,6 +695,7 @@ html:not(.land) #bmap{flex-direction:column}html:not(.land) #bpic{width:min(calc
  <button id="hmb" class="rd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1.500 12H5v9h5v-6h4v6h5v-9h3.500z"/></svg><span>우리 집</span></button><button id="vwb" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M1.500 12S5.500 5 12 5s10.500 7 10.500 7-4 7-10.500 7S1.500 12 1.500 12z"/><circle cx="12" cy="12" r="3"/></svg><span>시점</span></button><button id="emo" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.500 9.500v.5M15.500 9.500v.5M8 14.500q4 4 8 0"/></svg><span>표정</span></button><button id="chb" class="rd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>채팅</span></button><div id="emop" hidden></div><div id="wc" hidden></div><div id="pbar" hidden></div>
  <button id="mShop" class="rd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6V4h8v2h4a2 2 0 0 1 2 2v4h-6v-1h-3v1h-2v-1H8v1H2V8a2 2 0 0 1 2-2zm2 0h4V5.500h-4zM2 13.500h6v1.500h3v-1.500h2V15h3v-1.500h6V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg><span>짓기</span></button>
 <button id="mm" type="button" aria-label="마을 지도 크게 보기"><canvas id="mmc" width="220" height="220"></canvas><span>🗺️ 지도</span></button>
+<button id="hudFlip" type="button" aria-label="가로 화면으로 바꾸기"><i>↔</i>가로</button>
 <div id="v6fit" hidden></div>
 </div>
 
@@ -743,7 +757,7 @@ textarea{font:inherit;color:inherit;width:100%;font-size:16px;padding:10px 14px;
 #talk{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(calc(var(--w)*94),560px);background:var(--card);border-radius:26px;padding:16px 18px;box-shadow:0 6px 0 rgba(74,47,79,.2)}
 #talk b{font-weight:400;color:#d63e76;font-size:19px}#talk p{margin:4px 0 12px;font-size:18px}
 #talk div{display:flex;gap:8px;flex-wrap:wrap}
-#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--h)*7) 16px 28px}
+#title{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--h)*7) 16px 28px;z-index:2}
 #title h1{margin:0;font-weight:400;font-size:clamp(44px,calc(var(--w)*14),84px);line-height:1;color:#fff;text-shadow:0 5px 0 #ff6f9f,0 10px 24px rgba(74,47,79,.35);text-align:center}
 #turn{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;gap:22px;background:#fff3f7;color:#4a2f4f;padding:6px 16px}#turn[hidden]{display:none}#turn svg{height:min(76%,150px)}#turn b{font-size:27px;font-weight:400}#turn p{margin:2px 0 8px;font-size:17px}#turn span{display:flex;gap:10px}#turn button{min-height:44px;font-size:17px;padding:6px 18px}claude-share{background:rgba(255,250,245,.9);border-radius:12px}
 #slots{display:grid;gap:10px;width:min(100%,420px)}
@@ -2184,12 +2198,15 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   }, blk2 = function(c) {
     return grp(box(1, 1, 1, c, 0, 0.5, 0), box(0.8, 0.02, 0.8, "#ffffff", 0, 1, 0));
   }, size2 = function() {
-    ROT = wantLand && innerWidth < innerHeight;
-    const w = W(), h = H(), a = $("app").style;
+    /* v7.16: iOS 홈 화면(독립 실행)은 회전 뒤 window.innerWidth/innerHeight 가 옛 값으로 남을 수 있어 VPSZ()(clientWidth/Height 우선)로 잰다 */
+    const v = VPSZ(), vw = v.w, vh = v.h;
+    ROT = wantLand && vw < vh;
+    const w = ROT ? vh : vw, h = ROT ? vw : vh, a = $("app").style;
     a.width = w + "px";
     a.height = h + "px";
-    a.left = ROT ? innerWidth + "px" : 0;
-    a.transform = ROT ? "rotate(90deg)" : "";
+    a.left = ROT ? vw + "px" : "0px";
+    a.top = "0px";
+    a.transform = ROT ? "rotate(90deg)" : "none";
     const d = document.documentElement;
     d.style.setProperty("--w", w / 100 + "px");
     d.style.setProperty("--h", h / 100 + "px");
@@ -2203,10 +2220,11 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     if (window.__gm) __gm.uniforms.k.value = h * rd.getPixelRatio() / (2 * Math.tan(cam.fov * PI / 360));
   }, turnUI2 = function() {
     const e = document.activeElement, ty = e && /INPUT|TEXTAREA/.test(e.tagName);
-    $("turn").hidden = noTurn || ty || !(innerWidth > innerHeight * 1.6 && innerHeight < 290);
+    const tv = VPSZ();
+    $("turn").hidden = noTurn || ty || !(tv.w > tv.h * 1.6 && tv.h < 290);
     $("full").hidden = !fsOn() || !!document.fullscreenElement;
     $("tFull").hidden = !fsOn();
-    $("flip").hidden = innerWidth > innerHeight;
+    $("flip").hidden = tv.w > tv.h;
   }, maskUpd2 = function() {
     const m = MC.getContext("2d");
     if (!m) return;
@@ -12820,8 +12838,16 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     if (S) mapTick2(t, dt);
     rd.render(sc, cam);
   }, flipT2 = function() {
-    $("flip").hidden = innerWidth > innerHeight;
+    /* v7.16: 첫 화면 #flip 과 게임 안 #hudFlip 문구·표시를 함께 맞춘다 (가로로 누운 실제 기기·데스크톱에서는 둘 다 숨김) */
+    const tv = VPSZ(), landView = tv.w > tv.h;
+    $("flip").hidden = landView;
     $("flip").textContent = wantLand ? "세로 화면으로 하기" : "가로 화면으로 하기";
+    const hf = $("hudFlip");
+    if (hf) {
+      hf.hidden = landView;
+      hf.innerHTML = wantLand ? "<i>↕</i>세로" : "<i>↔</i>가로";
+      hf.setAttribute("aria-label", wantLand ? "세로 화면으로 바꾸기" : "가로 화면으로 바꾸기");
+    }
   }, title2 = function() {
     wbClr2();
     WB.cd = 12;
@@ -13040,7 +13066,25 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     wantLand = localStorage.getItem("mg-land") != "0";
   } catch {
   }
-  const W = () => ROT ? innerHeight : innerWidth, H = () => ROT ? innerWidth : innerHeight, XY = (x, y) => ROT ? [y, innerWidth - x] : [x, y];
+  /* v7.16: ?land=1 / ?land=0 으로 열면 가로·세로를 강제하고 기억한다 */
+  try {
+    const lm = /[?&]land=(0|1)/.exec(location.search || "");
+    if (lm) {
+      wantLand = lm[1] === "1";
+      localStorage.setItem("mg-land", wantLand ? 1 : 0);
+    }
+  } catch {
+  }
+  /* v7.16: iOS 홈 화면(독립 실행)에서 회전 뒤 window.innerWidth/innerHeight 가 옛 값(초상 크기)에 머무는 WebKit 버그 대응.
+     가로·세로 방향이 clientWidth/clientHeight 와 어긋나면 실제 레이아웃 뷰포트 크기를 쓴다. */
+  const VPSZ = () => {
+    const de = document.documentElement;
+    const iw = Math.round(window.innerWidth || 0), ih = Math.round(window.innerHeight || 0);
+    const cw = Math.round(de.clientWidth || 0), ch = Math.round(de.clientHeight || 0);
+    if (cw > 0 && ch > 0 && iw > 0 && ih > 0 && (iw > ih) !== (cw > ch)) return { w: cw, h: ch };
+    return { w: iw || cw, h: ih || ch };
+  };
+  const W = () => { const v = VPSZ(); return ROT ? v.h : v.w; }, H = () => { const v = VPSZ(); return ROT ? v.w : v.h; }, XY = (x, y) => { const v = VPSZ(); return ROT ? [y, v.w - x] : [x, y]; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = (a) => a[R() * a.length | 0];
   const jo = (n, a, b) => {
     const c = n.charCodeAt(n.length - 1);
@@ -14250,6 +14294,73 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   }
   size2();
   turnUI2();
+  /* v7.16: 뷰포트 자가 보정 — iOS 홈 화면(독립 실행)·회전 직후 크기/방향이 늦게 바뀌거나 이벤트가 빠져도 곧바로 다시 맞춘다.
+     · syncNow: 실제 뷰포트 크기·wantLand·#app 크기가 바뀌면 size2/flipT2 재실행 + 오버레이 다시 그리기(uiHeal)
+     · uiHeal: 첫 화면(#title)이 보이는 상태인데 시작 버튼이 화면 밖/0크기면 강제로 다시 배치, #title·#hud 둘 다 숨겨진 빈 화면도 복구 */
+  var __vpSig = "";
+  var uiHeal = function() {
+    try {
+      const ld = $("load");
+      if (ld && !ld.hidden) return;
+      const tv = VPSZ();
+      const t = $("title"), h = $("hud");
+      if (t && !t.hidden) {
+        const r = t.getBoundingClientRect();
+        const bs = [...t.querySelectorAll("#slots button")].filter((b) => b.getBoundingClientRect().width > 0);
+        const seen = bs.some((b) => {
+          const q = b.getBoundingClientRect();
+          return q.width > 8 && q.bottom > 4 && q.top < tv.h - 4 && q.right > 4 && q.left < tv.w - 4;
+        });
+        if (r.width < 8 || r.height < 8 || !seen) {
+          t.style.display = "none";
+          void t.offsetHeight;
+          t.style.display = "";
+          size2();
+          flipT2();
+        }
+      }
+      if (t && h && t.hidden && h.hidden) {
+        /* 시트·대화·지도 같은 모달이 열려 있어 둘 다 숨은 정상 상태는 건드리지 않고, 아무 모달도 없는데 빈 화면일 때만 첫 화면을 되살린다 */
+        const modal = ["sheet", "talk", "bmap", "v6wm", "stg", "v7md"].some((id) => {
+          const e = $(id);
+          return e && !e.hidden;
+        });
+        if (!modal) t.hidden = false;
+      }
+    } catch (e) {
+    }
+  };
+  var syncNow = function() {
+    try {
+      const de = document.documentElement, v = VPSZ(), ap = $("app");
+      const sig = v.w + "x" + v.h + "|" + (wantLand ? 1 : 0) + "|" + Math.round(de.clientWidth) + "x" + Math.round(de.clientHeight) + "|" + (ap ? ap.offsetWidth + "x" + ap.offsetHeight : "");
+      if (sig !== __vpSig) {
+        __vpSig = sig;
+        size2();
+        turnUI2();
+        flipT2();
+      }
+      uiHeal();
+    } catch (e) {
+    }
+  };
+  var syncSoon = function() {
+    [0, 150, 400, 900, 1800, 3200].forEach((d) => setTimeout(syncNow, d));
+  };
+  addEventListener("orientationchange", syncSoon);
+  addEventListener("resize", syncSoon);
+  addEventListener("pageshow", syncSoon);
+  if (window.visualViewport) {
+    visualViewport.addEventListener("resize", syncSoon);
+    visualViewport.addEventListener("scroll", syncSoon);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncSoon();
+  });
+  setInterval(() => {
+    if (!document.hidden) syncNow();
+  }, 1000);
+  syncSoon();
   const SC0 = { x: 4, z: 92 }, ZOO = { x: -84, z: -86 }, LIB = { x: 16, z: 70 }, SPA = { x: 12, z: -92 }, DRM = { x: 82, z: -88 }, SKY = { x: -114, z: 104 }, SKD = { x: -9.5, z: -15.5 }, SHP = [["nail", "네일아트", "#ff7fb0", 3, -86], ["hair", "미용실", "#7a9cff", 12, -99], ["mass", "마사지샵", "#5fc4a4", 23, -90], ["air", "몽글 항공", "#3f8fe0", 21, -77], ["bath", "목욕탕 찜질방", "#d98a52", 0, -75]], CAMP = { x: -7, z: 72 }, HOSP = { x: -16, z: 103 }, POOL = { x: -12, z: 86, hx: 5.4, hz: 7.4 }, GOLF = { x: 21, z: 84 }, ISL = 86, SNOW = [], FLK = [], solids = [], TW = { x: 0, z: -31 }, FARM = { x: 22, z: 12 };
   const GC = document.createElement("canvas"), MC = document.createElement("canvas"), MB = document.createElement("canvas");
   /* v7.6 iPhone Safari 캔버스 null(13872) 핫픽스: GC(땅·잔디 바탕)는 iOS에서 2048→1024(16MB→4MB)로 줄이고, 그린 좌표계(1024 기준)는 그대로라 scale(1)이 된다. getContext("2d")가 null이어도 앱이 죽지 않게 가드. MC·MB는 원래 384라 그대로 둔다. */
@@ -15290,7 +15401,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     const c = TKO && TKO.el.querySelector("style");
     if (!c) return;
     c._o = c._o || c.textContent;
-    const a = $("app"), W2 = a.clientWidth, H2 = a.clientHeight, rot2 = W2 > H2 != innerWidth > innerHeight;
+    const a = $("app"), W2 = a.clientWidth, H2 = a.clientHeight, rot2 = (W2 > H2) !== (VPSZ().w > VPSZ().h);
     const t = rot2 ? c._o.split("@media(max-aspect-ratio:1/1)").join(W2 > H2 ? "@media not all" : "@media all").split("@media(max-height:430px)").join(H2 <= 430 ? "@media all" : "@media not all").replace(/(\d)vw/g, "$1vQ").replace(/(\d)vh/g, "$1vw").replace(/(\d)vQ/g, "$1vh") : c._o;
     if (c.textContent != t) c.textContent = t;
   };
@@ -18563,7 +18674,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   let now = 0, last = 0, stepT = 0, slowT = 0;
   const cT = new T.Vector3(0, 1, 0), cP = new T.Vector3(0, 14, 26);
   const DAY = [new T.Color("#c4ecfb"), new T.Color("#ffc09c"), new T.Color("#36407c")], TOP = [new T.Color("#2f86ea"), new T.Color("#7a78dc"), new T.Color("#0e1440")], SEA = [new T.Color("#3fb4e0"), new T.Color("#23407e")];
-  $("flip").onclick = () => {
+  var flipNow2 = function() {
     wantLand = !wantLand;
     try {
       localStorage.setItem("mg-land", wantLand ? 1 : 0);
@@ -18571,7 +18682,10 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     }
     size2();
     flipT2();
+    syncSoon();
   };
+  $("flip").onclick = flipNow2;
+  if ($("hudFlip")) $("hudFlip").onclick = flipNow2;
   const boot = (d) => {
     let back3 = -1;
     try {
@@ -18587,8 +18701,21 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       setTimeout(() => toast2("하던 곳에서 이어서 해요! 화면을 한 번 누르면 소리가 나요", 3200), 900);
     }
     $("load").hidden = true;
-    if (d && d.S) enter2(d.slot, d.S);
+    if (d && d.S) {
+      try {
+        enter2(d.slot, d.S);
+      } catch (e) {
+        /* v7.16: 입장 중 예외가 나도 #title·#hud 가 둘 다 숨겨진 빈 화면으로 남지 않게 */
+        try {
+          $("title").hidden = false;
+          $("hud").hidden = true;
+        } catch (e2) {
+        }
+      }
+    }
     requestAnimationFrame(frame2);
+    syncSoon();
+    [250, 700, 1500, 2600].forEach((ms) => setTimeout(() => { syncNow(); uiHeal(); }, ms));
   };
   /* v5: 퀴즈 문제 은행 대폭 확장 (한자·영어·국어·상식 — 초등 눈높이, 읽기/뜻 검증) */
   PKQ.kid.국어.push(

@@ -1786,9 +1786,9 @@ window.AI_PROXY_URL = AI_PROXY_URL;
       h.add(sph(0.095, hc, 0, 0.47, -0.09), rot(tor(0.075, 0.035, H2, 0, 0.455, -0.09), 1.2), strand2(H2, [[0.02, 0.42, -0.18], [0.05, 0.2, -0.23], [0.03, 0.05, -0.21]], 0.014));
     }
     if (l.hs == 6) {
-      fall(0.05, 0);
-      side(0.15, 0.03);
-      h.add(strand2(H2, [[0, 0.42, 0], [0.06, 0.47, 0.03], [0.12, 0.45, 0.06]], 0.02));
+      /* v8.5: 옆으로 삐친 옆머리를 없애고 단정하고 귀여운 숏컷으로 */
+      fall(0.055, 0);
+      h.add(sph(0.12, hc, 0, 0.385, -0.015, 1.42, 0.58, 1.22));
     }
     if (l.hs == 7) {
       fall(0.16, 0);
@@ -1822,6 +1822,15 @@ window.AI_PROXY_URL = AI_PROXY_URL;
         const a = -2 + i / 25 * 4, y = 0 - i % 5 * 0.08;
         bk.add(sph(0.05, i % 3 ? hc : H2, Math.sin(a) * (0.235 + i % 2 * 0.03), y, -Math.cos(a) * (0.22 + i % 2 * 0.03), 1, 0.9, 1));
       }
+    }
+    if (l.hs == 11) {
+      /* v8.5: 짧고 깔끔한 아프로페이드 — 옆은 바싹, 위는 둥글고 풍성하게 */
+      fall(0.055, 0);
+      h.add(sph(0.19, hc, 0, 0.37, -0.02, 1.12, 0.74, 1.08));
+      h.add(sph(0.12, H2, 0, 0.445, -0.035, 1.16, 0.62, 1.04));
+      h.add(sph(0.09, hc, -0.14, 0.34, 0, 0.9, 0.95, 0.95));
+      h.add(sph(0.09, hc, 0.14, 0.34, 0, 0.9, 0.95, 0.95));
+      for (const s of [-1, 1]) h.add(sph(0.038, H2, s * 0.203, 0.302, 0.045, 0.42, 1.15, 0.78));
     }
     tipC = null;
     pkHat2(l, h);
@@ -13211,7 +13220,7 @@ window.AI_PROXY_URL = AI_PROXY_URL;
   const SKIN = ["#ffe9de", "#ffdcc8", "#f3c3a2", "#cf9468", "#94623f"], HAIR = ["#2e2430", "#5b3a30", "#8a5a42", "#d9a35f", "#f3d9a0", "#e79ab4", "#8f84c9", "#6fa5c9"], EYE = ["#5a3a2c", "#8a5a34", "#3f7fb8", "#3f9a7c", "#7d62b8", "#c25a80"], UNI = ["#2e3a63", "#f1e6d2", "#7d3448", "#5b4a44", "#8296c6", "#e5a9b9", "#4b6a5b", "#3b3b45"], CLO = ["#ff6f9f", "#ffd04d", "#2fc4a7", "#5aa7ff", "#9b7bff", "#ffffff", "#ff8b4a", "#4a4a63"];
   const LIPC = ["#e8607a", "#ff8f9c", "#d8434f", "#ef8668", "#b65478"];
   const HTV = [1, 0.76, 0.88, 1.12, 1.25], HDV = [1, 0.9, 0.95, 1.02, 1.06], BDV = [1, 0.86, 1.17, 1.3];
-  const OPT = { ht: ["보통 키", "꼬마 키", "작은 키", "큰 키", "아주 큰 키"], bd: ["보통", "날씬", "통통", "듬직"], ls: ["내추럴", "풍성하게", "아래 속눈썹", "고양이 라인", "깔끔하게"], lp: ["살짝 미소", "도톰 하트", "활짝 웃음", "새침한 입", "앵두 입술", "고양이 입"], hs: ["긴 생머리", "웨이브", "양갈래", "포니테일", "단발", "똥머리", "숏컷", "곰돌이 머리", "땋은 머리", "반묶음", "사자 머리"], es: ["맑은 눈", "순한 눈", "웃는 눈", "고양이 눈", "인형 눈"], fb: ["일자 앞머리", "시스루 앞머리", "옆 가르마"], top: ["블레이저", "가디건", "세일러", "후드티", "니트 조끼", "여름 블라우스", "기본 티", "줄무늬 티", "왕큰 맨투맨", "야구 점퍼", "멜빵 옷", "꽃 원피스", "반짝 무대 옷"], bt: ["체크 치마", "바지", "주름치마", "기본 치마", "카고 바지", "반바지", "샤랄라 치마", "통 큰 청바지"], hat: ["없음", "리본", "머리띠", "베레모", "헤드폰", "고양이 머리띠", "배씨댕기", "진주 머리띠", "양머리 수건"], pin: ["없음", "벚꽃 삔", "별 삔", "하트 삔", "진주 삔"], sh: ["로퍼", "운동화", "메리제인", "롱부츠", "별빛 운동화"], tr: ["은하수", "벚꽃잎", "하트", "무지개", "없음"] };
+  const OPT = { ht: ["보통 키", "꼬마 키", "작은 키", "큰 키", "아주 큰 키"], bd: ["보통", "날씬", "통통", "듬직"], ls: ["내추럴", "풍성하게", "아래 속눈썹", "고양이 라인", "깔끔하게"], lp: ["살짝 미소", "도톰 하트", "활짝 웃음", "새침한 입", "앵두 입술", "고양이 입"], hs: ["긴 생머리", "웨이브", "양갈래", "포니테일", "단발", "똥머리", "숏컷", "곰돌이 머리", "땋은 머리", "반묶음", "사자 머리", "아프로 숏컷"], es: ["맑은 눈", "순한 눈", "웃는 눈", "고양이 눈", "인형 눈"], fb: ["일자 앞머리", "시스루 앞머리", "옆 가르마"], top: ["블레이저", "가디건", "세일러", "후드티", "니트 조끼", "여름 블라우스", "기본 티", "줄무늬 티", "왕큰 맨투맨", "야구 점퍼", "멜빵 옷", "꽃 원피스", "반짝 무대 옷"], bt: ["체크 치마", "바지", "주름치마", "기본 치마", "카고 바지", "반바지", "샤랄라 치마", "통 큰 청바지"], hat: ["없음", "리본", "머리띠", "베레모", "헤드폰", "고양이 머리띠", "배씨댕기", "진주 머리띠", "양머리 수건"], pin: ["없음", "벚꽃 삔", "별 삔", "하트 삔", "진주 삔"], sh: ["로퍼", "운동화", "메리제인", "롱부츠", "별빛 운동화"], tr: ["은하수", "벚꽃잎", "하트", "무지개", "없음"] };
   HAIR.push("#ff7fa8", "#7fd8c0", "#c9b8ff", "#ff5a5a", "#e9e6f0");
   UNI.push("#ffffff", "#ffd9e2", "#cfe4ff", "#d8c8f5");
   const NLC = ["", "#ff5f8f", "#d6324f", "#ff9f5a", "#ffd04d", "#5fcf9a", "#4aa3ff", "#a78bfa", "#ffffff", "rainbow"];
@@ -28112,9 +28121,10 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   var V82 = { side: -1, seaSide: 1, popT: 0, popN: null, resting: null, last: "harin" };
   var V82F = [
     ["harin", "하린", "🐰"],
+    ["yuna", "유나", "🐣"],
     ["doyun", "도윤", "🐟"],
     ["ujin", "우진", "🍔"]
-  ];   /* v8.4: 정예 친구 목록 — 한국 3명(하린·도윤·우진) + 외국인 4명(Emma·Maya·Leo·Noah, 아래 v8.4 블록에서 추가) */
+  ];   /* v8.5: 정예 친구 8명(4여4남) — 한국 4명(하린·유나·도윤·우진) + 외국인 4명(Emma·Maya·Leo·Noah, 아래 v8.4 블록에서 추가) */
   var V82DEF = {};
   V82F.forEach(function (f) { V82DEF[f[0]] = f[1]; });
 
@@ -28256,37 +28266,29 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     };
     if (wait > 0) setTimeout(go, wait); else go();
   }
+  /* v8.5: 🤝 친구랑 놀기 — 이름 바꾸기 입력칸 없이 3D 얼굴 카드 8명(4여4남) */
+  var V85FACE = { harin: "harin.png", yuna: "yuna.png", doyun: "doyun.png", ujin: "ujin.png", v83emma: "emma.png", v84maya: "maya.png", v83leo: "leo.png", v84noah: "noah.png" };
+  var V85SUB = { harin: "한국 친구", yuna: "한국 친구", doyun: "한국 친구", ujin: "한국 친구", v83emma: "영국 런던", v84maya: "미국 뉴욕", v83leo: "호주 시드니", v84noah: "캐나다 토론토" };
+  function v85FaceSrc(k) { return "assets/buddies/" + (V85FACE[k] || "harin.png"); }
   function v82OpenPicker() {
     if (!S) return;
     var v83head = false;
     var rows = V82F.map(function (f) {
-      var k = f[0], nm = v82NameOf(k), v83h = "";
-      try { if (!v83head && V83.isEnKey(k)) { v83head = true; v83h = '<div class="v83sec">🌍 외국인 친구 · Hello! 영어로 같이 놀아요</div>'; } } catch (e) { }
-      return v83h + '<div class="v82fr" data-k="' + k + '"><i>' + f[2] + '</i>' +
-        '<label class="v82fnw" title="친구 이름 바꾸기"><span aria-hidden="true">✏️</span><input class="v82fn" data-k="' + k + '" maxlength="10" value="' + esc2(nm) + '" aria-label="' + esc2(V82DEF[k]) + ' 이름 바꾸기"></label>' +
+      var k = f[0], nm = v82NameOf(k), v83h = "", en = false;
+      try { en = V83.isEnKey(k); } catch (e) { }
+      if (!v83head && en) { v83head = true; v83h = '<div class="v83sec">🌍 외국인 친구 · 영어로 같이 놀아요</div>'; }
+      return v83h + '<div class="v82fr' + (en ? " en" : "") + '" data-k="' + k + '">' +
+        '<span class="v82av"><img class="v82face" src="' + v85FaceSrc(k) + '" alt="' + esc2(nm) + ' 얼굴" width="48" height="48"></span>' +
+        '<span class="v82nm"><b>' + esc2(nm) + '</b><small>' + esc2(V85SUB[k] || (en ? "외국인 친구" : "한국 친구")) + '</small></span>' +
         '<button type="button" class="v7btn big2 go" data-k="' + k + '">같이 놀기</button></div>';
     }).join("");
-    v7Modal('<div class="v7dlg"><div class="v7q" style="font-size:22px"><small>🤝 친구랑 놀기</small>누구랑 같이 놀까요?<br><small style="display:block;font-size:13px;margin-top:4px;color:#a06a8a">✏️ 이름을 눌러 원하는 이름으로 바꿔도 돼요! (최대 10자)</small><small style="display:block;font-size:13px;margin-top:2px;color:#2a6a9e">🌍 외국인 친구도 함께 놀아요 — Hello! 함께 놀자!</small></div>' +
+    v7Modal('<div class="v7dlg"><div class="v7q" style="font-size:22px"><small>🤝 친구랑 놀기</small>누구랑 같이 놀까요?<br><small style="display:block;font-size:13px;margin-top:4px;color:#2a6a9e">🌍 외국인 친구도 함께 놀아요 — Hello! 함께 놀자!</small></div>' +
       '<div class="v82fl">' + rows + '</div>' +
       '<div class="v7row" style="justify-content:center"><button type="button" class="v7btn" id="v82pClose">닫기</button></div></div>', function (b) {
-        var inputs = b.querySelectorAll(".v82fn");
-        inputs.forEach(function (inp) {
-          var commit = function () {
-            var k = inp.dataset.k;
-            v82SetName(k, inp.value);
-            var nm = v82NameOf(k);
-            if (inp.value !== nm) inp.value = nm;
-          };
-          inp.addEventListener("change", commit);
-          inp.addEventListener("blur", commit);
-          inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); inp.blur(); } });
-        });
         b.querySelectorAll(".go").forEach(function (btn) {
           btn.onclick = function () {
             try { snd2("tap"); } catch (e) { }
-            var k = btn.dataset.k, inp = b.querySelector('.v82fn[data-k="' + k + '"]');
-            if (inp) { v82SetName(k, inp.value); inp.value = v82NameOf(k); }
-            v82CloseModal(function () { v82Summon(k); });
+            v82CloseModal(function () { v82Summon(btn.dataset.k); });
           };
         });
         var cl = b.querySelector("#v82pClose");
@@ -28583,14 +28585,20 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
           "#menu #mBuddy{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:4px 10px;font-size:17px;font-weight:800;line-height:1.15;background:#ffe3ee;color:#8a2a5a;box-shadow:inset 0 0 0 3px #ff9fc4;border-radius:16px}" +
           "#menu #mBuddy.on{background:#e2f6ff;color:#1f5a7a;box-shadow:inset 0 0 0 3px #8fd8ff}" +
           "html.land #menu #mBuddy{height:54px;font-size:16px}" +
-          ".v82fl{display:grid;gap:7px;width:100%}" +
-          ".v82fr{display:flex;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:5px 7px;box-shadow:0 3px 0 #f0dce4}" +
-          ".v82fr>i{font-style:normal;font-size:24px;line-height:1;flex:none;width:28px;text-align:center}" +
-          ".v82fnw{flex:1;min-width:0;display:flex;align-items:center;gap:3px;background:#fff6fa;border:2px solid #f4cfe0;border-radius:12px;padding:0 6px;font-size:15px;color:#a06a8a}" +
-          ".v82fnw input{flex:1;min-width:0;width:100%;font:inherit;font-size:17px;border:0;background:transparent;color:#4a2f4f;text-align:center;padding:7px 2px;user-select:text;-webkit-user-select:text}" +
+          ".v82fl{display:grid;gap:6px;width:100%;max-height:min(70vh,600px);overflow-y:auto;padding:2px 3px 4px}" +
+          ".v82fr{display:flex;align-items:center;gap:9px;background:#fff;border-radius:18px;padding:5px 8px 5px 6px;box-shadow:0 3px 0 #f0dce4;border:2px solid #ffe8f1}" +
+          ".v82fr.en{background:#f7fbff;border-color:#d9efff;box-shadow:0 3px 0 #dceefa}" +
+          ".v82av{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#ffe4ef,#fff8d9);border:2px solid #fff;box-shadow:0 0 0 2px #ffd7e7}" +
+          ".v82fr.en .v82av{background:linear-gradient(145deg,#dff4ff,#fff6d9);box-shadow:0 0 0 2px #bfe5fb}" +
+          ".v82face{width:100%;height:100%;object-fit:cover;display:block}" +
+          ".v82nm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}" +
+          ".v82nm b{font-size:18px;font-weight:800;color:#4a2f4f;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+          ".v82nm small{font-size:11.5px;color:#a06a8a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}" +
+          ".v82fr.en .v82nm small{color:#4f83a8}" +
           ".v82fr .go{flex:none;min-height:40px;padding:5px 12px;font-size:15px}" +
-          "html.land .v82fr{padding:3px 6px;gap:5px}" +
-          "html.land .v82fnw input{font-size:15px;padding:5px 2px}" +
+          "html.land .v82fl{max-height:48vh}" +
+          "html.land .v82fr{padding:3px 6px;gap:6px}" +
+          "html.land .v82av{width:38px;height:38px}" +
           "html.land .v82fr .go{min-height:34px;padding:4px 10px;font-size:14px}";
         document.head.appendChild(st);
       }
@@ -28638,8 +28646,9 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
 
   /* =====================================================================
      v8.4 — 🌍 외국인 친구 4명(Emma · Maya · Leo · Noah) 실시간 AI 영어 대화
-            · 🤝 친구랑 놀기 · ✏️ 이름 바꾸기 · 🪂 패러글라이딩 · 🤿 스노클링 · 🚀 우주 동행
-            · 영어/한글 두 줄 말풍선 (친구 정예 7명: 한국 3 + 외국인 4)
+            · 🪂 패러글라이딩 · 🤿 스노클링 · 🚀 우주 동행 · 영어/한글 두 줄 말풍선
+     v8.5 — 친구 8명(4여4남, 한국 4 + 외국인 4) · 3D 얼굴 카드 목록(이름 바꾸기 입력칸 제거)
+            · Leo 아프로페이드·짙은 피부 리뉴얼 · Noah 단정한 숏컷
      ===================================================================== */
   var V84 = { cur: null, hist: [], busy: 0, last: null, seq: 0 };
   var V83 = { spaceOn: false, spaceT: 0, spaceI: 0 };
@@ -28794,7 +28803,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         var v83e2 = v79s3PickSpot([[10.4, -3.2], [11.6, -1.6], [9.2, -4.6], [12.6, 1.4], [8.2, -2.4]], 0.9);
         v79s3AddNpc({
           k: "v83leo", n: "Leo", walk: 1.7, sp: 0.9,
-          look: { skin: 3, ht: 3, bd: 1, fb: 2, es: 0, hs: 6, hc: 22, ec: 2, lp: 0, lk: 2, top: 3, tc: 3, bt: 5, bc: 4, hat: 0, pin: 0, sh: 1, shc: 2 },
+          look: { skin: 4, ht: 3, bd: 1, fb: 0, es: 3, hs: 11, hc: 0, ec: 0, lp: 0, lk: 2, top: 7, tc: 14, bt: 1, bc: 7, hat: 0, pin: 0, sh: 1, shc: 1 },
           x: v83e2[0], z: v83e2[1], ry: -0.9, say: ["G'day! I'm Leo!", "I'm from Sydney!"]
         });
       }
@@ -28802,7 +28811,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         var v84e3 = v79s3PickSpot([[-8.6, 7.4], [-7.4, 9.2], [-10.0, 5.8], [-6.4, 11.0], [-9.4, 9.8]], 0.9);
         v79s3AddNpc({
           k: "v84noah", n: "Noah", walk: 1.7, sp: 0.9,
-          look: { skin: 0, ht: 3, bd: 1, fb: 2, es: 0, hs: 6, hc: 2, ec: 2, lp: 0, lk: 0, top: 9, tc: 4, bt: 1, bc: 4, hat: 0, pin: 0, sh: 1, shc: 1 },
+          look: { skin: 0, ht: 3, bd: 1, fb: 2, es: 0, hs: 6, hc: 1, ec: 2, lp: 1, lk: 0, top: 9, tc: 4, bt: 1, bc: 4, hat: 0, pin: 0, sh: 1, shc: 1 },
           x: v84e3[0], z: v84e3[1], ry: 1.2, say: ["Hi! I'm Noah!", "I'm from Toronto!"]
         });
       }
@@ -28810,13 +28819,42 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     }
   } catch (e) { try { console.warn("v83 npc add", e); } catch (e2) { } }
 
-  /* 🤝 친구랑 놀기 목록 — 정예 7명(한국 3 + 외국인 4), ✏️ 이름 바꾸기 · 같이 놀기 그대로 */
+  /* 🤝 친구랑 놀기 목록 — 정예 8명(한국 4 + 외국인 4), 3D 얼굴 카드 + 같이 놀기 */
   try {
     for (var vi = V82F.length - 1; vi >= 0; vi--) { if (V83.isEnKey(V82F[vi][0])) V82F.splice(vi, 1); }
     [["v83emma", "Emma", "🌂"], ["v84maya", "Maya", "🌍"], ["v83leo", "Leo", "🦘"], ["v84noah", "Noah", "🍁"]].forEach(function (f) {
       V82F.push([f[0], f[1], f[2]]); V82DEF[f[0]] = f[1];
     });
   } catch (e) { }
+
+  /* v8.5 — 🤝 친구 얼굴 카드용 3D 썸네일을 실제 캐릭터로 렌더(검증·생성용) */
+  var V85FACET = null;
+  window.__v82.faceThumb = function (k) {
+    try {
+      var n = npcs.find(function (x) { return x.k === k; });
+      if (!n || !n.g) return "";
+      if (!V85FACET) {
+        var r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+        r.setSize(256, 256, false);
+        var ss = new T.Scene(), ll = new T.DirectionalLight("#fff", 0.7);
+        ll.position.set(2, 4, 3);
+        ss.add(new T.HemisphereLight("#ffffff", "#ffe0d0", 0.95), ll);
+        V85FACET = { r: r, s: ss, c: new T.PerspectiveCamera(26, 1, 0.1, 50) };
+      }
+      var g = n.g.clone(true);
+      g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.visible = true;
+      V85FACET.s.add(g);
+      var b = new T.Box3().setFromObject(g), top = b.max.y, h = top - b.min.y;
+      var cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2;
+      var cy = top - h * 0.255;
+      V85FACET.c.position.set(cx, cy + h * 0.012, cz + h * 1.20);
+      V85FACET.c.lookAt(cx, cy, cz);
+      V85FACET.r.render(V85FACET.s, V85FACET.c);
+      var url = V85FACET.r.domElement.toDataURL("image/png");
+      V85FACET.s.remove(g);
+      return url;
+    } catch (e) { return ""; }
+  };
 
   /* ---------- 🌍 외국인 친구 대화: 실시간 AI 자유 대화 창 + 오프라인 3단계 로컬 폴백 ---------- */
   function v83T(n) { return v82NameOf(n.k) + " · 외국인 친구"; }

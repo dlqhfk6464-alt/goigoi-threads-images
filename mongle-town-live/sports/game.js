@@ -28,6 +28,7 @@ import * as P2 from './daily.js';
 import * as P from './pose.js';
 import * as PS from './party-sync.js';
 import { roomUrl, cleanCode, cleanTxt } from './party-games.js';
+import * as BGM from './bgm.js';
 const $=i=>document.getElementById(i),mem={get(k,d){try{return JSON.parse(localStorage.getItem('gs_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('gs_'+k,JSON.stringify(v))}catch{}}};
 // ── 🧩 TV 네 컷(tv4cut.html) 안 원격 칸(remote=1): 카메라(getUserMedia)를 절대 켜지 않고, TV 방에 올라온 내 동작 숫자(mv)만 받아 그 칸 게임을 직접 굴린다
 const RQ=new URLSearchParams(location.search),REMOTE=(RQ.get('remote')==='1'&&cleanCode(RQ.get('room')||'').length===4&&/^[a-z0-9_-]{4,40}$/i.test(RQ.get('pid')||''))?{code:cleanCode(RQ.get('room')),slot:Math.max(0,Math.min(3,+(RQ.get('slot')||0)|0)),pid:RQ.get('pid'),c:Math.max(0,Math.min(LOOK.length-1,+(RQ.get('c')||0)|0)),game:cleanTxt(RQ.get('game')||'',20),mute:RQ.get('mute')==='1',lv:RQ.get('lv')==null?1:Math.max(0,Math.min(2,+(RQ.get('lv')||0)|0))}:null;
@@ -127,7 +128,7 @@ function build(sp,n){
     $('views').append(el);G.v.push(v)}
   lay()}
 const kill=sc=>sc.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(!o.isInstancedMesh&&o.material.map)o.material.map.dispose()}if(o.isInstancedMesh)o.dispose();if(o.isDirectionalLight)o.shadow.dispose()});
-function drop(){for(const v of G.v){v.s.stop?.();kill(v.sc)}G.v=[]}
+function drop(){for(const v of G.v){v.s.stop?.();kill(v.sc)}G.v=[];BGM.stop()}
 function lay(){const r=views();G.v.forEach((v,i)=>{Object.assign(v.el.style,{left:r[i].x+'px',top:r[i].y+'px',width:r[i].w+'px',height:r[i].h+'px'});v.el.classList.toggle('low',r[i].y>0);v.el.classList.toggle('side',r[i].x>0);v.rect=r[i]});
   const two=G.v.length>1;$('clock').style.top=two&&(G.v.length===4||innerWidth<=innerHeight)?(G.v.length===3?'calc(33.3% - 23px)':'calc(50% - 23px)'):'10px'}
 addEventListener('resize',()=>{fit();lay()});
@@ -210,7 +211,7 @@ function tripUI(w){const E=(t,x,c)=>{const e=document.createElement(t);if(x!=nul
 function questUI(w){const E=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};for(let i=0;i<cfg.n;i++){const k=kd(i),l=cfg.grade[k],Q=quest(k,l),d=E('div','','qd'),h=E('h3',WHO[k].name+' · 지금 '+(Q.i+1)+'탄 '+Q.q.n+' ('+Q.done+'/'+Q.total+')');d.append(h);for(const[t,a,b]of[['유치원 알파벳',0,9],['1·2학년 낱말',9,17]]){d.append(E('p',t));const r=E('div','','qr');for(let j=a;j<b;j++){const x=E('button','','qb'+(Q.clear[j]?' ok':'')+(j===Q.i?' on':''));x.append(E('b',Q.clear[j]?'★':String(j+1)),E('span',QUEST[j].n));x.setAttribute('aria-label',(j+1)+'탄 '+QUEST[j].n+(Q.clear[j]?' 깼어요':''));x.onclick=()=>{questTo(k,j);snd('tok');studyUI()};r.append(x)}d.append(r)}w.append(d)}
   w.append(E('p','칸을 누르면 그 탄부터 할 수 있어요. 별은 깬 탄이에요'))}
 function look(){best=[0,0,0,0];P.start(cfg.n);show('how',innerHeight>640);if(innerHeight<=640)show('study',false);show('seeme',true);$('rGo').textContent='바로 시작'}
-$('rGo').onclick=async()=>{wake();
+$('rGo').onclick=async()=>{wake();if(!REMOTE)BGM.begin(G.sp?.id);
   if(cfg.m==='touch'||(camOk&&modelOk))return play();
   $('rGo').disabled=true;try{sessionStorage.setItem('gs_next',G.sp.id)}catch{}
   try{if(!camOk){$('rS').textContent=APP?'카메라 사용을 허용해 주세요.':'카메라 사용을 허용해 주세요. 허용하면 화면이 한 번 새로 열릴 수 있어요.';if(!navigator.mediaDevices)throw Object.assign(new Error(),{name:'NotAllowedError'});await P.openCamera();camOk=true;mem.set('camok',true)}autoCam=false}
@@ -296,7 +297,7 @@ for(const i of['bFull','pFull']){$(i).onclick=full;$(i).hidden=APP||!document.do
 // ── 놀이기구 사진: 그 순간의 캐릭터와 진짜 모습. 앨범은 게임을 나가면 사라짐
 function shotPic(v,label){const p=pr,W=640,H=360;rd.setPixelRatio(1);rd.setSize(W,H,false);shoot(v.sc,{view:v.s.selfie},{x:0,y:0,w:W,h:H},W,H);const a={label,img:$('gl').toDataURL('image/jpeg',.88)};pr=p;fit();shoot(v.sc,v.s,v.rect,innerWidth,innerHeight);
   const f=P.cam.frame;if(cfg.m==='cam'&&P.cam.on&&f.width){const c=document.createElement('canvas'),k=Math.min(1,720/Math.max(f.width,f.height));c.width=f.width*k;c.height=f.height*k;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(f,0,0,c.width,c.height);a.cam=c.toDataURL('image/jpeg',.88)}
-  G.album.push(a);const l=$('flash');l.classList.remove('go');void l.offsetWidth;l.classList.add('go');snd('shot');if(autoPhoto())savePhoto(a.img,phName(a.label))}
+  G.album.push(a);const l=$('flash');l.classList.remove('go','soft');void l.offsetWidth;if(v.s.softFlash)l.classList.add('soft');l.classList.add('go');snd('shot');if(autoPhoto())savePhoto(a.img,phName(a.label))}
 function scream(label){const f=P.cam.frame;if(cfg.m!=='cam'||!P.cam.on||!f.width||G.album.length>=4)return;const c=document.createElement('canvas'),k=Math.min(1,720/Math.max(f.width,f.height));c.width=f.width*k;c.height=f.height*k;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(f,0,0,c.width,c.height);G.album.push({label,cam:c.toDataURL('image/jpeg',.88)})}
 function albumUI(){const w=$('album'),A=G.album||[];w.replaceChildren(...A.map(a=>{const d=document.createElement('figure'),r=document.createElement('div'),t=document.createElement('figcaption');for(const u of[a.img,a.cam])if(u){const i=new Image();i.src=u;i.alt=a.label;i.onclick=()=>{$('bigpic').firstElementChild.src=u;show('bigpic',true)};r.append(i)}t.textContent=a.label;d.append(r,t);return d}));w.hidden=!A.length;$('snap').hidden=!!A.length}
 // ── 📸 찰칵 사진: 기기에만 저장 (외부로 보내지 않음). 준비 화면의 토글로 자동 저장을 켜고 끔 — 기본 OFF, gs_autosave_photo 에 기억
@@ -327,7 +328,7 @@ let stu=null;function snapshot(w){const sc=world(),night=G.sp.park||G.sp.coop,n=
 const HOST=window.parent!==window;function tell(t,o){if(HOST)try{window.parent.postMessage({sports:t,...o},'*')}catch{}}
 if(HOST){$('bOut').onclick=()=>{P.stop();tell('close')};addEventListener('message',e=>{const q=e.source===window.parent&&e.data?.sportsSet,s=q&&SPORTS.find(x=>x.id===q.game);if(!s||G.state!=='home'&&G.state!=='boot')return;wake();show('boot',false);home();ready(s)})}
 // ── 진행
-function play(){G.album=[];show('bigpic',false);const sp=G.sp;drop();build(sp,cfg.n);hudFaces();show('ready',false);show('end',false);show('play',true);show('home',false);show('pip',cfg.m==='cam');$('pip').classList.toggle('zn',!!sp.pick);$('pip').classList.toggle('sm',!!sp.study&&!sp.pick);G.state='count';G.t=0;G.cd=3.6;G.n=-1;G.goalOk=false;G.scT=0;G.rkT=0;ST.length=0;P.center();$('count').textContent='';
+function play(){G.album=[];show('bigpic',false);const sp=G.sp;drop();build(sp,cfg.n);hudFaces();show('ready',false);show('end',false);show('play',true);show('home',false);show('pip',cfg.m==='cam');$('pip').classList.toggle('zn',!!sp.pick);$('pip').classList.toggle('sm',!!sp.study&&!sp.pick);G.state='count';G.t=0;G.cd=3.6;G.n=-1;G.goalOk=false;G.scT=0;G.rkT=0;ST.length=0;P.center();$('count').textContent='';if(!REMOTE)BGM.begin(sp.id);
   try{sessionStorage.removeItem('gs_next');navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch{}}
 function home(){G.state='home';G.back='';show('pals',false);cfg.g=0;cfg.who=[...cfg.pick];cfg.n=cfg.who.length;G.album=[];$('album').replaceChildren();$('eSave').hidden=true;show('bigpic',false);applyFace();paint();drop();P.stop();camOk=false;show('home',true);if(QUIZ)$('peO').hidden=false;show('ready',false);show('play',false);show('end',false);try{sessionStorage.removeItem('gs_next');lock?.release()}catch{}}
 function finish(){G.state='end';show('team',false);const sp=G.sp,S=G.v[0].s,q=sp.coop?null:team(),a=q?q.sum:Math.floor(S.score),fin=S.end?.(),k='fam_'+sp.id+cfg.l+cfg.n,old=mem.get(k,sp.coop?mem.get('best_'+sp.id+cfg.l+cfg.n,0):0);if(a>old)mem.set(k,a);
@@ -384,6 +385,7 @@ function step(dt,now){
   if(G.state==='count'){G.cd-=dt;const n=REMOTE?Math.ceil(G.cd/.45)-1:Math.ceil(G.cd-.6);if(n!==G.n){G.n=n;$('count').textContent=n>0?n:'시작';if(!S_quiet)snd(n>0?'beep':'go');if(n<=0)$('count').style.fontSize='min(26vw,40vh)';else $('count').style.fontSize=''}if(G.cd<=0){P.center();$('count').textContent='';G.state='play';S_quiet=false}}
   const live=G.state==='play',sp=G.sp;
   if(live){G.t+=dt;}
+  if(!REMOTE)BGM.tick(dt,{state:G.state,spId:sp?.id,left:sp&&sp.time!=null?sp.time-G.t:null});
   if(!sp.coop){const q=team(),w=$('team');w.lastChild.textContent=(cfg.n>1?'우리 가족 ':'목표까지 ')+q.sum+' / '+q.goal+sp.unit;w.firstChild.style.width=Math.min(100,q.sum/q.goal*100)+'%';if(live&&q.sum>=q.goal&&!G.goalOk&&!sp.race){G.goalOk=true;for(const v of G.v)v.say('목표 달성');snd('win')}}
   show('team',!sp.coop&&(live||G.state==='count'))
   G.tt=(G.tt||0)+dt;if(live&&cfg.n>1&&!sp.venue&&!(G.rkT>G.t)&&G.t>3){G.rkT=G.t+.4;const by=sp.coop?G.v[0].s.by?.():null,A=cfg.who.map((_,i)=>sp.coop?by?by[i]:act(i):Math.floor(G.v[i].s.score)),rk=A.map((x,i)=>1+A.filter((y,j)=>y>x||!sp.coop&&y===x&&(G.v[j].fin||999)<(G.v[i].fin||999)).length);if(sp.coop){(G.v[0].bub||[]).forEach((b,i)=>{b.w.dataset.r=rk[i]+'등 '+A[i];b.w.classList.toggle('one',rk[i]===1&&A[i]>0)})}else G.v.forEach((v,i)=>{const t=v.el.querySelector('.tag'),x=rk[i]+'등 '+WHO[kd(i)].name;if(t.textContent!==x)t.textContent=x})}
@@ -402,7 +404,7 @@ function step(dt,now){
   if(cfg.m==='cam'&&P.cam.on){mirror($('pip'),G.sp.pick?320:200);if(G.sp.pick)zoneUI($('pip'));if(G.state==='end'){G.endT+=dt;G.hold=G.endT>2&&P.cam.players.some(p=>p&&p.upHeld)?G.hold+dt:0;if(G.hold>1.2)again()}}
 }
 function frame(now){requestAnimationFrame(frame);const d=now-last;last=now;if(window.__stop)return;if(REMOTE&&G.state==='wait'&&now-(RM.waitDraw||0)<300)return;if(REMOTE&&G.state==='wait')RM.waitDraw=now;if(d<200||REMOTE){slow=slow*.97+d*.03;if(slow>34){if(shq){shq=false;slow=16;for(const v of G.v)v.sc.sun.castShadow=false;lobby.sun.castShadow=false}else if(pr>(REMOTE?.7:.9)){pr*=.85;slow=16;fit()}}}step(Math.min(REMOTE?.22:.05,d/1000),now);remScore(now)}
-window.__g={start1,rd,mem:()=>({...rd.info.memory}),LOOK,cast,fing,FACE,G,step,push,P,cfg,play,ready,SPORTS,ST,finish,REC,NET,N,LV,DC,visit,deco,home,SND,eatWave,snd,setAC:a=>ac=a,PS,REMOTE,remInfo:()=>({state:G.state,sp:G.sp?.id||'',score:Math.floor(G.v?.[0]?.s?.score||0),cd:G.cd,n:G.n,rm:RM?{lastStartT:RM.lastStartT,sm:{...RM.sm},leg:RM.leg}:null})};
+window.__g={start1,rd,BGM,mem:()=>({...rd.info.memory}),LOOK,cast,fing,FACE,G,step,push,P,cfg,play,ready,SPORTS,ST,finish,REC,NET,N,LV,DC,visit,deco,home,SND,eatWave,snd,setAC:a=>ac=a,PS,REMOTE,remInfo:()=>({state:G.state,sp:G.sp?.id||'',score:Math.floor(G.v?.[0]?.s?.score||0),cd:G.cd,n:G.n,rm:RM?{lastStartT:RM.lastStartT,sm:{...RM.sm},leg:RM.leg}:null})};
 
 // ── 내 노래: 이 기기 안에만 보관
 const songDB=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('gs_songs',1);o.onupgradeneeded=()=>o.result.createObjectStore('s',{keyPath:'id',autoIncrement:true});o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>{o.result.close();ok(q?.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)}}});
@@ -615,6 +617,7 @@ if(!REMOTE)PS.init({
   }
 });
 let S_auto = '', S_quiet = false;
+BGM.init({toast:t=>toast(t),getSnd:()=>cfg.snd});
 applyFace();remInit();requestAnimationFrame(frame);
 if(HOST&&!REMOTE){$('bOut').hidden=false;tell('ready',{games:SPORTS.map(x=>({id:x.id,name:x.name}))})}
 if(!REMOTE){let k;try{k=sessionStorage.getItem('gs_next')}catch{}const s=SPORTS.find(x=>x.id===k);if(s&&cfg.m==='cam'){show('boot',false);ready(s)}else{G.state='boot';$('boot').querySelector('h1').innerHTML=(QUIZ?['냠냠','퀴즈']:['우당탕','거실 운동회']).map((l,a)=>[...l].map((c,i)=>c===' '?' ':`<span style="--i:${a*3+i}">${c}</span>`).join('')).join('<br>');$('boot').onclick=()=>{if(G.state!=='boot')return;wake();snd('boot');L.forEach(h=>h.hop=1.6);wipe('#f0452f',()=>{show('boot',false);home()})}}}

@@ -1,14 +1,10 @@
-// 놀러 가는 곳: 맛집 + 층간소음 0% 웃긴 운동 둘(웃긴 포즈 따라 하기·학다리 버티기). 실패 없이 약 30초. 멀리 있는 친구도 옆에 같이 나옴
+// 놀러 가는 곳: 층간소음 0% 웃긴 운동 둘(웃긴 포즈 따라 하기·학다리 버티기). 실패 없이 약 30초. 멀리 있는 친구도 옆에 같이 나옴
 import {T,Lam,put,rbox,tex,text3,hero,FACE} from './world.js';
 import {limbs,shape,read} from './funny.js';
 import {G,glow,sky} from './park.js';
-import {FOOD} from './eat.js';
-import {funmon,deal} from './funmon.js';
 import {here} from './net.js';
 import {arms,newA} from './arms.js';
-const cl=T.MathUtils.clamp,lerp=T.MathUtils.lerp,R=Math.random,PI=Math.PI,mix=a=>[...a].sort(()=>R()-.5);
-const food=n=>{const g=new T.Group();FOOD.find(f=>f.n===n).m(g);return g},snd=n=>FOOD.find(f=>f.n===n)?.s||'soft';
-const cyl=(g,c,p,s,r)=>put(g,'c',c,p,s,r),ball=(g,c,p,s)=>put(g,'s',c,p,s);
+const cl=T.MathUtils.clamp,lerp=T.MathUtils.lerp,R=Math.random,PI=Math.PI;
 
 function base(st,e,o){st.hemi.intensity=1.25;st.hemi.color.set(o.sky||0xfff0dc);st.hemi.groundColor.set(o.gr||0xffb27a);st.sun.intensity=1.8;st.background=new T.Color(o.bg||0xffd9a8);const wt=tex(256,256,c=>{c.fillStyle=o.w1;c.fillRect(0,0,256,256);c.fillStyle=o.w2;for(let i=0;i<4;i++)c.fillRect(i*64,0,32,256)},6,1);put(st,new T.PlaneGeometry(34,14),Lam({map:wt}),[0,6,-6]);put(st,new T.PlaneGeometry(34,18),o.fl||0xd9a066,[0,0,1],null,[-PI/2,0,0]);
   const dir=o.dir||1,hs=e.who.map((w,i)=>{const h=hero(w,dir);st.add(h);h.cl=0;h.op=0;h.mu=0;return h}),fr=new Map();
@@ -61,35 +57,25 @@ const pJudge=(r,i)=>{const g=PG[i];
 const pTilt=c=>cl(Math.max(Math.abs(c.lean||0)/.45,Math.abs(c.roll||0)/.2),0,1);
 
 export const PLAY=[
-V({id:'dine',name:'맛집',desc:'골라서 냠냠, 다 같이 건배',c:'#d9542a',
- how:['왼쪽, 위, 오른쪽으로 몸을 움직여 메뉴를 골라요','손뼉을 치면 주문! 음식이 나오면 손을 입으로 올려 냠냠 먹어요','친구랑 연결돼 있으면 옆자리에 친구가 앉아요'],
- make(st,e){const M=mix(['치킨','떡볶이','핫도그','감자칩','오이','젤리']),D=mix(['수박','도넛','마카롱','탕후루']);let a=null,b=null,cur=null,bites=0;const wt=funmon(st,deal('party')[0]);wt.visible=true;wt.scale.setScalar(1.05);wt.position.set(-9,2,-1.5);let wx=-9;const pl=[];
-  const serve=n=>{cur=n;pl.forEach(p=>{p.clear();cyl(p,0xffffff,[0,0,0],[.75,.06,.75]);p.f=food(n);p.f.position.y=.75;p.f.scale.setScalar(.7);p.add(p.f);p.l=1})};
-  const S=base(st,e,{end:'잘 먹고 갑니다',hy:.95,cam:[0,4.2,10.4,0,3.25,0,.5],w1:'#f7d9a8',w2:'#f0c98e',fl:0x9a5a34,bg:0xf0c98e,rows:()=>[['주문한 메뉴',[a,b].filter(Boolean).join(', ')],['냠냠 먹은 횟수',bites+'번']],
-   steps:[{t:'먹고 싶은 메뉴를 골라요',say:'뭐 먹지?',do:'pick',ops:M.slice(0,3).map(n=>({n,m:()=>food(n)})),got:o=>a=o.n},{t:'손뼉 짝짝! 주문이요',say:'주문이요!',do:'clap',n:3,sec:2.2,ok:'네~ 갑니다',hit:()=>e.snd('ding'),in:()=>wx=-3.2},{t:'손을 입으로! 냠냠',say:'맛있겠다',do:'mouth',n:4,sec:2.6,ok:'꺼억~',in:()=>{serve(a);wx=9},hit:(i,k)=>{bites++;e.eat(snd(a),k%5);pl[i]&&(pl[i].l=Math.max(.15,pl[i].l-.09))}},{t:'양손 번쩍! 다 같이 건배',say:'건배!',do:'up',n:3,sec:2.0,ok:'짠!',snap:'건배',hit:()=>e.snd('ding')},{t:'후식도 골라요',say:'후식은?',do:'pick',ops:D.slice(0,3).map(n=>({n,m:()=>food(n)})),got:o=>b=o.n},{t:'후식 냠냠',say:'후식 배는 따로',do:'mouth',n:4,sec:2.8,ok:'배부르다',in:()=>serve(b),snap:'배부른 가족',hit:(i,k)=>{bites++;e.eat(snd(b),k%5);pl[i]&&(pl[i].l=Math.max(.15,pl[i].l-.1))}}],
-   tick:(dt,t,all,s)=>{while(pl.length<all.length){const p=new T.Group();cyl(p,0xffffff,[0,0,0],[.75,.06,.75]);st.add(p);pl.push(p)}pl.forEach((p,i)=>{p.visible=i<all.length;if(!p.visible)return;p.position.set(all[i].position.x,1.48,3.75);if(p.f){p.f.position.y=.12+.5*p.f.scale.x/.7*.9;p.f.scale.setScalar(lerp(p.f.scale.x,.56*p.l,.2));p.f.visible=!!cur}});wt.position.x=lerp(wt.position.x,wx,dt*1.6);wt.position.y=2.05+Math.abs(Math.sin(t*6))*.12;wt.rotation.z=Math.sin(t*6)*.08}});
-  put(st,rbox(13,.35,2,.16),0xb5713c,[0,1.25,3.2]);put(st,'b',0x8a4f28,[0,.6,3.6],[12,1.2,.3]);for(let i=0;i<7;i++){cyl(st,0x3a2a1a,[(i-3)*2.3,8.6,-3],[.02,1.6,.02]);ball(st,G([0xff5a3a,0xffd24a][i%2]),[(i-3)*2.3,7.5,-3],[.5,.6,.5]);glow(st,0xffb05a,[(i-3)*2.3,7.5,-2.6],2.6,.4)}for(const x of[-6,6]){put(st,rbox(3.4,2.4,.15,.15),0x7a3a1c,[x,4.6,-5.8]);put(st,rbox(3,2,.18,.12),0xffffff,[x,4.6,-5.75]);const f=food(FOOD[x>0?0:4].n);f.position.set(x,4.6,-5.4);st.add(f)}return S}}),
-
-
 V({id:'posefun',dirs:0,name:'웃긴 포즈 따라 하기',desc:'알통·T자·영웅 포즈 찰칵! (점프 없음)',c:'#ff5a8a',
  how:['런웨이 무대에 웃긴 포즈가 하나씩 나와요. 4초 안에 시범 인형처럼 따라 하고 잠깐 멈춰요','알통·T자 비행기·만세·영웅 쩍벌·왼무릎×오른팔꿈치·오른무릎×왼팔꿈치·꽃게 집게! 점프는 하나도 없어요','맞히면 찰칵! 플래시가 터지고 20점! 틀려도 다음 포즈가 또 나와요'],
  touch:'포즈가 나오면 화면을 톡! 누르면 그 포즈를 딱 따라 해요',
  make(st,e){
   const n=e.n,lv=cl(e.lv|0,0,2),TH=[.58,.64,.71][lv],HOLD=[.55,.7,.85][lv],PW=3.8,PP=POSE.map(p=>[...p.ar[0],...p.lg[0]]);
   // 무대: 알록달록 런웨이 포토존
-  st.hemi.intensity=1.45;st.hemi.color.set(0xfff2fb);st.hemi.groundColor.set(0xffc4dc);st.sun.intensity=2;st.fog=null;sky(st,'#ffb8de','#ffe4f2','#fff8ea');
-  const flr=tex(256,256,c=>{c.fillStyle='#ffe8f1';c.fillRect(0,0,256,256);for(let i=0;i<10;i++)for(let j=0;j<10;j++){c.fillStyle=(i+j)%2?'#ffd6e8':'#fff2f8';c.fillRect(i*26,j*26,26,26)}},6,6);
+  st.hemi.intensity=1.02;st.hemi.color.set(0xffe2f2);st.hemi.groundColor.set(0xff9cc4);st.sun.intensity=1.5;st.fog=null;sky(st,'#f06fb4','#ff9ed0','#ffd8c4');
+  const flr=tex(256,256,c=>{c.fillStyle='#f6b9d4';c.fillRect(0,0,256,256);for(let i=0;i<10;i++)for(let j=0;j<10;j++){c.fillStyle=(i+j)%2?'#f09cc2':'#ffd0e4';c.fillRect(i*26,j*26,26,26)}},6,6);
   put(st,new T.PlaneGeometry(70,50),Lam({map:flr,roughness:.85}),[0,-.02,0],null,[-PI/2,0,0]);
-  const rwt=tex(64,256,c=>{['#ff8fb8','#ffb36b','#ffe36b','#8fe3a8','#8fd3ff','#c79bff'].forEach((x,i)=>{c.fillStyle=x;c.fillRect(0,i*256/6,64,256/6+1)})},1,5);
+  const rwt=tex(64,256,c=>{['#ff5f9e','#ff8a3d','#ffc41e','#3fc46e','#3fa9f0','#9a63ff'].forEach((x,i)=>{c.fillStyle=x;c.fillRect(0,i*256/6,64,256/6+1)})},1,5);
   put(st,new T.PlaneGeometry(6.2,17),Lam({map:rwt,roughness:.6}),[0,.01,.6],null,[-PI/2,0,0]);
   for(const s of[-1,1]){put(st,'b',0xffffff,[s*3.25,.03,.6],[.22,.06,17]);for(let i=0;i<15;i++)put(st,'s',G([0xff5a8a,0xffd23e,0x35c8ff][i%3]),[s*3.25,.1,8.2-i*1.08],.1)}
-  const rbt=tex(64,256,c=>{['#ff9ac4','#ffb987','#ffe87a','#9be8b0','#9bd8ff','#cba9ff'].forEach((x,i)=>{c.fillStyle=x;c.fillRect(0,i*256/6,64,256/6+1)})},1,1);
+  const rbt=tex(64,256,c=>{['#ff6aa8','#ff9148','#ffd02a','#4fd487','#4fb9f5','#a56bff'].forEach((x,i)=>{c.fillStyle=x;c.fillRect(0,i*256/6,64,256/6+1)})},1,1);
   put(st,new T.PlaneGeometry(12.6,7.2),Lam({map:rbt,roughness:.8}),[0,3.7,-6.9]);
   for(const s of[-1,1]){put(st,rbox(.62,7.6,.62,.16),0xffffff,[s*6.5,3.8,-6.5]);put(st,rbox(.26,6.9,.26,.1),0xffd23e,[s*6.1,3.8,-6.42])}
   put(st,rbox(13.6,.62,.62,.16),0xffffff,[0,7.42,-6.5]);put(st,rbox(12.5,.24,.24,.1),0xffd23e,[0,7.02,-6.42]);
-  const lamps=[-1,1].map(s=>put(st,rbox(1.1,.62,.4,.14),Lam({color:0xffffff,emissive:0xffffff,emissiveIntensity:.25}),[s*4.9,6.45,-6.05]));
-  const lgs=[-1,1].map(s=>glow(st,0xffe9a8,[s*4.9,6.45,-5.8],2.6,.35));
-  const spg=[[-4.4,0xff7ac8],[0,0xffd84a],[4.4,0x5bd6ff]].map(([x,c],i)=>glow(st,c,[x,i===1?4.9:4.2,-4.3],i===1?5:5.2,.26));
+  const lamps=[-1,1].map(s=>put(st,rbox(1.1,.62,.4,.14),Lam({color:0xffffff,emissive:0xffffff,emissiveIntensity:.12}),[s*4.9,6.45,-6.05]));
+  const lgs=[-1,1].map(s=>glow(st,0xffe9a8,[s*4.9,6.45,-5.8],2.6,.2));
+  const spg=[[-4.4,0xff7ac8],[0,0xffd84a],[4.4,0x5bd6ff]].map(([x,c],i)=>glow(st,c,[x,i===1?4.9:4.2,-4.3],i===1?5:5.2,.14));
   for(const s of[-1,1])for(let b=0;b<3;b++){const x=s*(5.4+b*.35),y=4.3+(b%2)*.75,z=-3.2-b*.25;put(st,'s',[0xff5a8a,0xffd23e,0x5bd6ff][b],[x,y,z],[.4,.5,.4]);put(st,'c',0xffffff,[x,y-.8,z],[.015,1.2,.015])}
   for(let row=0;row<3;row++){const y=8.4+row*1.45,z=-5.4-row*.2;put(st,rbox(19.5,.07,.07,.03),0xffffff,[0,y,z]);for(let i=0;i<12;i++){const x=-8.25+i*1.5+(row%2)*.75;put(st,rbox(.46,.46,.06,.02),[0xff5a8a,0xffd23e,0x35c8ff,0xc79bff,0x7be0a8][(i+row)%5],[x,y-.42,z],[1,1,1],[0,0,PI/4])}glow(st,0xfff0c0,[row===1?0:-5.5+row*5.5,y+.2,-5],5.5,.16)}
   const flS=glow(st,0xffffff,[0,3.3,7.6],22,0);
@@ -106,14 +92,17 @@ V({id:'posefun',dirs:0,name:'웃긴 포즈 따라 하기',desc:'알통·T자·�
   {const dx=n===1?2.55:n>2?4.15:3.7,dz=n===1?-1.1:-1.35,sc=n===1?1.3:n>2?1.12:1.22;put(st,new T.CylinderGeometry(1.5,1.5,.12,36),0xffd6e6,[dx,.06,dz]);doll.position.set(dx,.12,dz);doll.scale.setScalar(sc)}
   const hs=e.who.map((w,i)=>{const h=hero(w,1);st.add(h);h.arms.forEach(m=>m.visible=false);h.legs?.forEach(m=>m.visible=false);h.k=limbs(h.b,h.arms[0].material,h.legMat||h.arms[0].material,h.shoe||0x20242f,h.hands);h.v=shape([25,20,25,20,6,0,6,0]);h.roll=0;h.hold=0;h.ok=0;h.doneK=-1;h.hit=-9;h.okArr=[];
     h.ring=glow(st,0xfff27a,[0,0,0],2.6,0);h.pop=text3('찰칵!',.7,{fill:['#ffffff','#ffe45a'],side:'#e0386f',edge:'#2b1a3f',rim:1,depth:.14,layers:4});h.pop.visible=false;h.pop.userData.s=h.pop.scale.x;st.add(h.pop);return h});
-  let ph='intro',pt=0,k=0,snapDone=false,flash=0,hintT=-9;
-  const S={score:0,cam:[0,4.1,10.4,0,3.0,0,.5],bars:{song:0,name:''},done:false,win:true,far:1};
+  let ph='intro',pt=0,k=0,snapDone=false,flash=0,flashQ=0,hintT=-9;
+  const S={score:0,cam:[0,4.1,10.4,0,3.0,0,.5],bars:{song:0,name:''},done:false,win:true,far:1,softFlash:true};
   S.selfie=c=>{c.position.set(0,2.6,n>2?10.8:9);c.lookAt(0,2.2,1.3)};S.hide=()=>true;
   const cue=i=>{k=i;ph='pose';pt=0;snapDone=false;hs.forEach(h=>{h.hold=0;h.doneK=-1;h.hit=-9});signs.forEach((g,j)=>g.visible=j===i);fsign.visible=false;S.bars.name=POSE[i].k;e.say(POSE[i].say);e.snd('woo')};
-  const hitPose=(i,t)=>{const h=hs[i];h.doneK=k;h.hit=t;h.ok++;h.okArr.push(k);S.score+=20;flash=1;
-    if(!snapDone){snapDone=true;if(k===0||k===3||k===6)S.snap=POSE[k].snap;else e.snd('shot');e.say(['찰칵!','따랐다!','완벽해!','포토제닉!'][(k+i)%4])}else e.snd('coin')};
+  const hitPose=(i,t)=>{const h=hs[i];h.doneK=k;h.hit=t;h.ok++;h.okArr.push(k);S.score+=20;
+    const photo=k===0||k===3||k===6;
+    if(!snapDone){snapDone=true;if(photo)S.snap=POSE[k].snap;else e.snd('shot');e.say(['찰칵!','따랐다!','완벽해!','포토제닉!'][(k+i)%4])}else e.snd('coin');
+    // 사진은 플래시가 꺼진 깨끗한 이번 프레임에서 먼저 찍고(shotPic), 화면 플래시는 다음 프레임부터 0.15초만 부드럽게
+    if(photo&&S.snap)flashQ=1;else flash=1;};
   S.tick=(dt,t,cs)=>{
-    const live=cs[0].live;flash=Math.max(0,flash-dt*2.6);
+    const live=cs[0].live;flash=Math.max(0,flash-dt/0.16);if(flashQ){flash=1;flashQ=0;}
     if(live){
       if(ph==='intro'){pt+=dt;if(pt>=1)cue(0)}
       else if(ph==='pose'){
@@ -129,7 +118,7 @@ V({id:'posefun',dirs:0,name:'웃긴 포즈 따라 하기',desc:'알통·T자·�
           }});
         const allDone=hs.every(h=>h.doneK===k);
         if((allDone&&pt>1.35)||pt>=PW){
-          if(k+1>=POSE.length){ph='final';pt=0;signs.forEach(g=>g.visible=false);fsign.visible=true;S.bars.name='다 같이 찰칵!';e.say('다 같이 찰칵!');e.snd('win');S.snap='다 같이 찰칵!';flash=1}
+          if(k+1>=POSE.length){ph='final';pt=0;signs.forEach(g=>g.visible=false);fsign.visible=true;S.bars.name='다 같이 찰칵!';e.say('다 같이 찰칵!');e.snd('win');S.snap='다 같이 찰칵!';flashQ=1}
           else cue(k+1);
         }
       }else if(ph==='final'){pt+=dt;if(pt>1.5)S.done=true}
@@ -141,10 +130,10 @@ V({id:'posefun',dirs:0,name:'웃긴 포즈 따라 하기',desc:'알통·T자·�
     S.bars.song=ph==='intro'?0:ph==='final'?1:cl((k+Math.min(1,pt/PW))/POSE.length,0,1);
     if(ph==='pose'){const sg=signs[k];sg.scale.setScalar(sg.userData.s*(1+Math.max(0,.28-pt)*.5+Math.sin(t*3)*.02))}
     // 플래시와 조명
-    st.sun.intensity=2+flash*2.4;st.hemi.intensity=1.45+flash*1.1;
-    lamps.forEach(m=>m.material.emissiveIntensity=.25+flash*1.7);lgs.forEach(g=>g.material.opacity=.35+flash*.65);
-    spg.forEach((g,j)=>g.material.opacity=.22+Math.sin(t*1.6+j*2)*.05+flash*.3);
-    flS.material.opacity=flash*.5;
+    st.sun.intensity=1.5+flash*1.15;st.hemi.intensity=1.02+flash*.5;
+    lamps.forEach(m=>m.material.emissiveIntensity=.12+flash*.7);lgs.forEach(g=>g.material.opacity=.2+flash*.3);
+    spg.forEach((g,j)=>g.material.opacity=.14+Math.sin(t*1.6+j*2)*.04+flash*.12);
+    flS.material.opacity=flash*.3;
     // 우리 캐릭터
     const spx=n>1?(n>2?2.5:3.0):0;
     cs.forEach((c,i)=>{const h=hs[i];if(!h)return;const x=n===1?-1.5:(i-(n-1)/2)*spx,p=POSE[k],doneNow=ph==='pose'&&h.doneK===k;

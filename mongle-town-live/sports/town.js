@@ -40,8 +40,8 @@ export function place(st,it){const g=new T.Group();DECO[it.k].m(g);g.position.se
 const LOW=new T.SphereGeometry(1,14,9);
 export function bake(st,roots,keep){st.updateMatrixWorld(true);const B=new Map(),v=new V(),n=new V(),nm=new T.Matrix3(),rm=[];for(const r of roots)r.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||m.material.transparent||m.material.map)return;for(let q=m;q;q=q.parent)if(q.userData.live)return;let g=m.geometry;if(g.type==='SphereGeometry'&&!g.parameters.phiStart&&g.parameters.widthSegments>14)g=LOW;const b=B.get(m.material)||{p:[],n:[],i:[]};B.set(m.material,b);const o=b.p.length/3,P=g.attributes.position,N=g.attributes.normal;nm.getNormalMatrix(m.matrixWorld);for(let k=0;k<P.count;k++){v.fromBufferAttribute(P,k).applyMatrix4(m.matrixWorld);n.fromBufferAttribute(N,k).applyMatrix3(nm).normalize();b.p.push(v.x,v.y,v.z);b.n.push(n.x,n.y,n.z)}if(g.index)for(const k of g.index.array)b.i.push(k+o);else for(let k=0;k<P.count;k++)b.i.push(k+o);rm.push(m)});
   for(const m of rm)m.parent.remove(m);for(const[mat,b]of B){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setIndex(b.i);const m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=!mat.isMeshBasicMaterial;st.add(m)}}
-// 들어갈 수 있는 곳: 맛집 · 포토존(웃긴 포즈 따라 하기) · 연못 데크(학다리 버티기)
-export const SHOPS=[['dine','맛집',-19.6,8.5,0xff7a5a],['posefun','포토존',-7.4,20,0xff5a8a],['flamingo','연못 데크',-19.8,-8.8,0xff7aa2]].map(([id,n,x,z,c])=>({id,n,x,z,c,r:Math.atan2(-x,-z)}));
+// 들어갈 수 있는 곳: 포토존(웃긴 포즈 따라 하기) · 연못 데크(학다리 버티기)
+export const SHOPS=[['posefun','포토존',-7.4,20,0xff5a8a],['flamingo','연못 데크',-19.8,-8.8,0xff7aa2]].map(([id,n,x,z,c])=>({id,n,x,z,c,r:Math.atan2(-x,-z)}));
 export function shops(st){for(const s of SHOPS){const g=new T.Group();g.position.set(s.x,0,s.z);g.rotation.y=s.r;st.add(g);const t=text3(s.n,.78,{fill:'#ffffff',side:'#3a2a1a',edge:'#2b1a3f',rim:1,depth:.1,layers:3});t.scale.setScalar(Math.min(1,3.2/t.w));g.add(t);
   if(s.id==='posefun'){                       // 알록달록 포토존: 무지개 프레임 + 런웨이
     put(g,rbox(4.8,.22,3.6,.12),0xfff0f6,[0,.11,0]);put(g,rbox(1.5,.08,2.8,.04),0xff8fb8,[0,.24,.5]);
@@ -50,7 +50,7 @@ export function shops(st){for(const s of SHOPS){const g=new T.Group();g.position
     for(const q of[-1,1]){put(g,rbox(.28,3,.28,.08),0xffffff,[q*1.75,1.5,-1.25]);put(g,'s',G(0xffe14a),[q*1.5,2.55,-1.12],.16)}
     put(g,rbox(3.85,.3,.3,.08),0xffffff,[0,3,-1.25]);
     t.position.set(0,3.62,0);
-  }else if(s.id==='flamingo'){                // 연못가 나무 데크
+  }else{                                      // 연못가 나무 데크 (연못 데크)
     put(g,new T.CircleGeometry(1,24),Lam({color:0x6cc8f0,roughness:.2,emissive:0x2a80b0,emissiveIntensity:.15}),[0,.05,.3],null,[-PI/2,0,0]).scale.set(2.6,1.9,1);
     for(let i=0;i<3;i++)put(g,'b',0xd99a5a,[(i-1)*.72,.2,.8],[.64,.14,2.4]);
     for(const q of[-1,1])put(g,'c',0xa8743c,[q*1.1,.06,1.85],[.09,.5,.09]);
@@ -58,9 +58,6 @@ export function shops(st){for(const s of SHOPS){const g=new T.Group();g.position
     for(const[x,z]of[[-1.5,.1],[1.5,-.4]]){put(g,'c',0x4a9a4a,[x,.55,z],[.04,1,.04]);put(g,'c',0x7a4a2a,[x,1.05,z],[.08,.36,.08])}
     put(g,'s',0xff8ab8,[-1.1,.36,.2],[.26,.2,.2]);
     t.position.set(0,2.15,.9);
-  }else{                                      // 맛집 (기본 가게 건물)
-    put(g,rbox(4.4,3,3,.25),0xfff6e4,[0,1.5,0]);put(g,rbox(4.8,.35,3.4,.14),s.c,[0,3.1,0]);for(let i=0;i<8;i++)put(g,'b',i%2?0xffffff:s.c,[(i-3.5)*.56,2.3,1.85],[.56,.08,.9],[.45,0,0]);put(g,rbox(1.1,1.8,.12,.1),0x8a5a3a,[0,.95,1.52]);for(const q of[-1,1])put(g,rbox(1.05,1.05,.1,.1),0xbdeaff,[q*1.45,1.25,1.52]);put(g,rbox(3.6,1,.25,.2),s.c,[0,3.85,1]);
-    t.position.set(0,3.85,1.2);
   }}}
 
 // ── 상단 안내 배너·걸음 칩 (DOM)
@@ -128,12 +125,19 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
   if(!i){
     const nat=ground(st);W.nat=nat;
     const data=loadTown(),dc=data.items.map(it=>place(st,it));shops(st);
+    // 🎣 낚시터 표지판 — 호수 낚싯다리 입구, 산책길 바로 옆에 크게 (산책 초반에 바로 눈에 띄게)
+    {const g=new T.Group();g.position.set(-23.8,0,-49.9);g.rotation.y=PI/2;st.add(g);
+      for(const q of[-1.5,1.5])put(g,'c',0x8a5a2a,[q,1.3,0],[.15,2.6,.15]);
+      put(g,rbox(4.7,1.85,.2,.16),0xfff0c4,[0,2.85,0]);put(g,rbox(4.86,.22,.3,.08),0xe0386f,[0,3.86,0]);
+      put(g,rbox(4.86,.22,.3,.08),0xe0386f,[0,1.84,0]);
+      const sg=text3('🎣 낚시터',1.25,{fill:['#ffffff','#ffe45a'],side:'#b23a1a',edge:'#3a1a10',rim:1,depth:.12,layers:4});sg.scale.setScalar(Math.min(1,4.3/sg.w));sg.position.set(0,2.82,.16);g.add(sg);}
     for(const d of dc)if(d.tk)d.userData.live=1;
     bake(st,[...st.children].filter(o=>!o.isLight));
     if(n>1)st.sun.castShadow=false;
     for(const d of dc)if(DECO[d.it.k].r>.5&&d.it.k!==5&&d.it.k!==15)nat.solids.push({x:d.position.x,z:d.position.z,r:DECO[d.it.k].r*.82});
     // ── 출발: 산책로 입구
-    const p0=trAt(.6),nx0=-p0.tz,nz0=p0.tx,yaw0=Math.atan2(p0.tx,p0.tz);
+    const S0=96;                                // 산책 출발점: 나무다리 입구 — 걸어서 15초 안팎에 호수 낚시터가 보인다
+    const p0=trAt(S0),nx0=-p0.tz,nz0=p0.tx,yaw0=Math.atan2(p0.tx,p0.tz);
     const hs=e.all.map((k,j)=>{const h=hero(k,1);st.add(h);h.scale.setScalar(.78);h.position.set(p0.x+nx0*(j-(n-1)/2)*1.35,0,p0.z+nz0*(j-(n-1)/2)*1.35);h.hd=yaw0;h.v=0;h.lv=0;h.ph=0;h.stepI=0;h.idleT=0;h.cd=0;h.tail=[];h.cad=effort();h.sc=0;h.steps=0;h.scale0=.78;h.face2=yaw0;return h});
     // ── 꽃(가까이 가면 피어남)
     const fl=[];for(let q=0;q<170;q++){const s=(q*1.48+3)%TL,p=trAt(s),side=q%2?1:-1,lat=q%2?1.55+((q*3)%0.8):2.6+((q*7)%5.4);const x=p.x-p.tz*side*lat,z=p.z+p.tx*side*lat;
@@ -152,10 +156,14 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
     const pop=(x,y,z,c,k=5)=>{for(const s of heart)if(s.l<=0&&k-->0){s.l=1;s.position.set(x+(R()-.5)*.8,y+R()*.4,z+(R()-.5)*.8);s.material.color.set(c)}};
     const drop=[];for(let q=0;q<10;q++){const m=put(st,'s',0xff4a4a,[0,-9,0],.2);m.l=0;drop.push(m)}
     const fish=[0x4aa8ff,0xff9a4a,0xffd84a,0xff7ab0].map(c=>{const g=new T.Group();put(g,'s',c,[0,0,0],[.2,.24,.42]);put(g,'k',c,[0,0,-.5],[.2,.35,.06],[PI/2,0,0]);for(const s of[-1,1])put(g,'s',0x1a1026,[s*.15,.07,.26],.05);st.add(g);g.position.y=-9;g.l=0;return g});
-    // ── 강아지(주인 곁을 따라오는 산책 친구)
-    const dog=makeDog();st.add(dog);dog.position.set(p0.x-1.4,0,p0.z-1.5);dog.hd=yaw0;W.dog=dog;
-    // ── 동네 친구(같이 산책하는 NPC)
-    const fr=hero(5,1);fr.scale.setScalar(.78);fr.position.set(trAt(34).x,0,trAt(34).z);st.add(fr);const fn=text3(LOOK[5].nick,.5,{fill:'#ffffff',side:'#a3286a',edge:'#7a1f52',rim:1,depth:.06,layers:3});fn.position.y=3.5;fn.rotation.y=PI;fr.add(fn);fr.nm=fn;fr.s=34;fr.ph=0;fr.hd=0;W.friend=fr;
+    // ── 강아지: 산책길 옆에 한 마리만 잠깐 나타났다가 반갑게 인사하고 자연스럽게 빠짐 (줄줄이 따라오지 않음)
+    const dog=makeDog();st.add(dog);const dp=trAt(S0+22),dx0=dp.x-dp.tz*1.9,dz0=dp.z+dp.tx*1.9;dog.position.set(dx0,hgt(dx0,dz0),dz0);dog.hd=Math.atan2(-dp.tx,-dp.tz);dog.rotation.y=dog.hd;W.dog=dog;W.dogS={ph:'wait',t0:-9,ax:0,az:0};
+    // ── 지나가는 이웃 1~2명: 산책길을 마주 걸어오다 손 흔들며 "안녕하세요!" 인사
+    const mkNpc=(kind,s0)=>{const g=hero(kind,1);g.scale.setScalar(.78);const q=trAt(s0);g.position.set(q.x,hgt(q.x,q.z),q.z);st.add(g);
+      const nm=text3(LOOK[kind].nick,.5,{fill:'#ffffff',side:'#a3286a',edge:'#7a1f52',rim:1,depth:.06,layers:3});nm.position.y=3.5;nm.rotation.y=PI;g.add(nm);g.nm=nm;
+      const bb=text3('안녕하세요!',.6,{fill:['#ffffff','#fff2a8'],side:'#e0386f',edge:'#2b1a3f',rim:1,depth:.14,layers:4});bb.position.set(0,4.32,.1);bb.visible=false;g.add(bb);g.bub=bb;
+      g.s0=s0;g.sMin=s0-6;g.sMax=s0+6;g.s=s0;g.dir=-1;g.ph=0;g.hd=Math.atan2(-q.tx,-q.tz);g.rotation.y=g.hd;return g};
+    W.npcs=[mkNpc(5,S0+14),mkNpc(8,S0+40)];W.friend=W.npcs[0];
     // ── 낚시 도구
     const rod=put(st,'c',0x8a5a2a,[0,-9,0],[.055,2.7,.055]);rod.visible=false;
     const line=new T.Mesh(new T.CylinderGeometry(.022,.022,1,4),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,fog:false}));line.position.set(0,-9,0);line.visible=false;st.add(line);
@@ -200,9 +208,9 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
       let maxV=0,h0=hs[0],c0=cs[0]||null;
       const live0=!!(c0&&c0.live);
       // ── 낚시 상태 시작 조건
-      if(!F.on&&W.live&&t>10&&t<82&&t>(W.fishCd||0)){const p=h0.position;
-        const nearPier=Math.hypot(p.x-PIER.x,p.z-(PIER.z0-1.6))<3.6&&zoneAt(trNear(p.x,p.z).s)==='lake';
-        const nearS=h0.nearS!=null&&h0.nearS>126&&h0.nearS<141&&h0.nearD<2.8;
+      if(!F.on&&W.live&&t>3&&t<82&&t>(W.fishCd||0)){const p=h0.position;
+        const nearPier=Math.hypot(p.x-PIER.x,p.z-(PIER.z0-1.6))<3.8&&zoneAt(trNear(p.x,p.z).s)==='lake';
+        const nearS=h0.nearS!=null&&h0.nearS>127&&h0.nearS<141&&h0.nearD<3.0;
         if(nearPier||nearS){if(E.cur){E.cur=null;if(nat.raining)nat.setRain(0);}fishStart(t);}}
 
       let lv0=0,v0=0,act0=false,hand0=false,up0=false,idle0=0;
@@ -285,7 +293,7 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
         if(live&&!frozen){
           for(const f2 of fl)if(!f2.on&&Math.hypot(f2.x-x,f2.z-z)<2.25){f2.on=1;cnt.fl++;h.sc+=1;pop(f2.x,f2.y+.8,f2.z,0xffe08a,2);if(cnt.fl%7===1)W.say[j]?.('꽃이 폈다');e.snd('coin');if(j===0&&E.cur&&E.cur.kind==='mission'&&E.cur.m.id==='flower'&&!E.cur.ok){E.cur.prog=E.cur.need;}}
           for(const b of bf)if(!b.own&&Math.hypot(b.position.x-x,b.position.z-z)<2.3){b.own=h;cnt.bf++;h.sc+=3;pop(b.position.x,b.position.y+.2,b.position.z,0xffc83a,4);if(W.say[j]&&j===0)W.say[j]('나비다');e.snd('good');}
-          for(const a of an)if(!a.own&&Math.hypot(a.position.x-x,a.position.z-z)<2.4){a.own=h;cnt.an++;h.tail.push(a);h.sc+=5;pop(a.position.x,h.position.y+1.1,a.position.z,0xff7aa8,6);W.say[j]?.('친구가 됐어요');e.snd('win');}
+          for(const a of an)if(!a.own&&Math.hypot(a.position.x-x,a.position.z-z)<2.4){a.own=h;a.t0=t;const ax=a.position.x-x,az=a.position.z-z,al=Math.hypot(ax,az)||1;a.ax=ax/al+(az/al)*.7;a.az=az/al-(ax/al)*.7;cnt.an++;h.sc+=5;pop(a.position.x,h.position.y+1.1,a.position.z,0xff7aa8,6);W.say[j]?.('친구가 됐어요');e.snd('win');}
           if(h.cd<=0){
             const tr=dc.find(d=>(d.it.k===3||d.it.k===4)&&Math.hypot(d.position.x-x,d.position.z-z)<2.8),pd=Math.hypot(POND[0]-x,POND[1]-z)<POND[2]+1.6;
             if(tr&&act0&&j===0){h.cd=.7;cnt.fr++;for(const m of drop)if(m.l<=0){m.l=1.6;m.position.set(tr.position.x+(R()-.5)*2,2.4,tr.position.z+(R()-.5)*2);m.v=0;m.material=M(tr.it.k===3?0xff4a4a:0xffb8d6);break}h.sc+=3;pop(tr.position.x,2.6,tr.position.z,0xff7aa8,4);W.say[j]?.('과일이 톡');e.snd('coin');}
@@ -330,14 +338,31 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
         else if(b.swarmT>t){const p=b.swT||{x:pos.x,z:pos.z};tx=p.x+Math.cos(b.a*1.4+b.o)*1.8;tz=p.z+Math.sin(b.a*1.4+b.o)*1.8;ty=hgt(p.x,p.z)+1.5+Math.sin(t*2.2+b.o)*.4;}
         else{const nh=!o&&hs.find(h=>Math.hypot(h.position.x-b.position.x,h.position.z-b.position.z)<4.6);if(nh){tx=nh.position.x;tz=nh.position.z;ty=nh.position.y+1.5;}else{b.a+=dt*.55/b.r;tx=b.home.x+Math.cos(b.a+b.o)*b.r;tz=b.home.z+Math.sin(b.a+b.o)*b.r;ty=b.home.y+Math.sin(t*2.2+b.o)*.3;}}
         b.position.x=lerp(b.position.x,tx,.065);b.position.y=lerp(b.position.y,ty,.1);b.position.z=lerp(b.position.z,tz,.065);b.rotation.y=t+b.o;const w=Math.sin(t*16+b.o);b.w.forEach(q=>q.rotation.z=q.s*w);});
-      // 동물
-      an.forEach(a=>{const o=a.own;a.visible=!(o&&F.on);let tx,tz;if(o){const k=o.tail.indexOf(a)+1;tx=o.position.x-Math.sin(o.hd)*(.8+k*.8)+Math.cos(o.hd)*(k%2-.5)*.8;tz=o.position.z-Math.cos(o.hd)*(.8+k*.8)-Math.sin(o.hd)*(k%2-.5)*.8;}
-        else{const nh=hs.find(h=>Math.hypot(h.position.x-a.position.x,h.position.z-a.position.z)<4.6);tx=nh?nh.position.x:a.home.x+Math.sin(t*.4+a.o*2)*1.4;tz=nh?nh.position.z:a.home.z+Math.cos(t*.5+a.o)*1.4;a.nh=!!nh;}
-        const dx=tx-a.position.x,dz=tz-a.position.z,q=Math.hypot(dx,dz);if(q>.15){const s=Math.min(q,(o?5:a.nh?2.2:.8)*dt);a.position.x+=dx/q*s;a.position.z+=dz/q*s;a.rotation.y+=wrap(Math.atan2(dx,dz)-a.rotation.y)*.15;a.position.y=hgt(a.position.x,a.position.z)+Math.abs(Math.sin(t*9+a.o))*.14}else a.position.y=hgt(a.position.x,a.position.z);});
-      // 강아지: 주인 곁에 따라다님
-      {const d=W.dog;if(d){const dx=hh.position.x-Math.sin(hh.hd)*1.5+Math.cos(hh.hd)*.95,dz=hh.position.z-Math.cos(hh.hd)*1.5-Math.sin(hh.hd)*.95;const ddx=dx-d.position.x,ddz=dz-d.position.z,q=Math.hypot(ddx,ddz);const sp=Math.min(q,Math.max(0,hh.v+.6)*dt*1.35+(q>5?q*dt*1.2:0));if(q>.12){d.position.x+=ddx/q*sp;d.position.z+=ddz/q*sp;d.hd=wrap(d.hd+wrap(Math.atan2(ddx,ddz)-d.hd)*Math.min(1,dt*7));d.legPh=(d.legPh||0)+dt*(6+sp*dt*30);}else d.hd=wrap(d.hd+wrap(hh.hd-d.hd)*Math.min(1,dt*3));d.position.y=hgt(d.position.x,d.position.z)+(W.dogHop>0?Math.sin((1-W.dogHop/.5)*PI)*.35:0);if(W.dogHop>0)W.dogHop-=dt;d.rotation.y=d.hd;d.tail.rotation.z=Math.sin(t*14)*.5;d.legs.forEach((m,i2)=>m.position.z=(i2%2?.28:-.28)+Math.sin((d.legPh||0)+i2*PI)*.08);}}
-      // 동네 친구: 산책로를 천천히 걷고, 이벤트 중엔 멈춤
-      {const fr=W.friend;if(fr){const stop=E.cur&&(E.cur.kind==='friend');if(!stop){fr.s+=dt*1.5;const p=trAt(fr.s);fr.position.x=p.x;fr.position.z=p.z;fr.hd=Math.atan2(p.tx,p.tz);fr.ph+=dt*6;}fr.position.y=hgt(fr.position.x,fr.position.z)+Math.abs(Math.sin(fr.ph))*.05;fr.rotation.y=fr.hd;fr.pose({hand:[{x:-.66,y:.8+Math.sin(fr.ph)*.4},{x:.66,y:.8-Math.sin(fr.ph)*.4}],leg:-1},.5);for(let q2=0;q2<2;q2++)fr.lift(q2,Math.max(0,Math.sin(fr.ph+q2*PI))*.5,.5);}}
+      // 동물 친구: 가까이 가면 반갑게 폴짝 인사하고, 잠깐 놀다가 옆으로 총총 빠져나감 (줄줄이 따라오지 않음)
+      an.forEach(a=>{const o=a.own;if(a.gone){a.visible=false;return}a.visible=!(o&&F.on);
+        if(o){const age=t-(a.t0??t);
+          if(age<1.5){a.position.y=hgt(a.position.x,a.position.z)+Math.abs(Math.sin(age*13+a.o))*.2*Math.max(0,1-age/1.6);a.rotation.y+=wrap(Math.atan2(hh.position.x-a.position.x,hh.position.z-a.position.z)-a.rotation.y)*.2;}
+          else{const l=Math.hypot(a.ax,a.az)||1,sp=2.0+(age-1.5)*1.3;a.position.x+=a.ax/l*sp*dt;a.position.z+=a.az/l*sp*dt;a.position.y=hgt(a.position.x,a.position.z)+Math.abs(Math.sin(t*11+a.o))*.1;a.rotation.y=Math.atan2(a.ax/l,a.az/l);if(age>3.3){a.gone=1;a.visible=false;}}
+          return;}
+        const nh=hs.find(h=>Math.hypot(h.position.x-a.position.x,h.position.z-a.position.z)<4.6);const tx=nh?nh.position.x:a.home.x+Math.sin(t*.4+a.o*2)*1.4,tz=nh?nh.position.z:a.home.z+Math.cos(t*.5+a.o)*1.4;a.nh=!!nh;
+        const dx=tx-a.position.x,dz=tz-a.position.z,q=Math.hypot(dx,dz);if(q>.15){const s=Math.min(q,(a.nh?2.2:.8)*dt);a.position.x+=dx/q*s;a.position.z+=dz/q*s;a.rotation.y+=wrap(Math.atan2(dx,dz)-a.rotation.y)*.15;a.position.y=hgt(a.position.x,a.position.z)+Math.abs(Math.sin(t*9+a.o))*.14}else a.position.y=hgt(a.position.x,a.position.z);});
+      // 강아지: 한 마리만 — 가까이 오면 반갑게 폴짝 인사하고, 이내 옆으로 총총 빠져나가 사라짐 (따라오지 않음)
+      {const d=W.dog;if(d){const D=W.dogS||(W.dogS={ph:'wait',t0:-9,ax:0,az:0});
+        if(D.ph==='gone')d.visible=false;
+        else{d.visible=true;const hx=hh.position.x-d.position.x,hz=hh.position.z-d.position.z,dist=Math.hypot(hx,hz);
+          if(D.ph==='wait'){d.hd=wrap(d.hd+wrap(Math.atan2(hx,hz)-d.hd)*Math.min(1,dt*3));d.position.y=hgt(d.position.x,d.position.z)+(W.dogHop>0?Math.sin((1-W.dogHop/.5)*PI)*.35:0);d.legPh=(d.legPh||0)+dt*1.5;
+            if(W.live&&dist<4.8&&t>1){D.ph='hi';D.t0=t;W.dogHop=.5;W.say[0]?.('멍멍! 안녕~');pop(d.position.x,d.position.y+1.3,d.position.z,0xff7aa8,6);e.snd('good');}}
+          else if(D.ph==='hi'){const age=t-D.t0;d.hd=wrap(d.hd+wrap(Math.atan2(hx,hz)-d.hd)*Math.min(1,dt*5));d.position.y=hgt(d.position.x,d.position.z)+Math.abs(Math.sin(age*11))*.15*Math.max(0,1-age/1.7);d.legPh=(d.legPh||0)+dt*8;
+            const ev=W.dir?.cur;if(age>2.6||(ev&&ev.kind==='dog'&&ev.ok)){D.ph='bye';D.t0=t;const q=dist||1;let ax=-hx/q-(hz/q)*.8,az=-hz/q+(hx/q)*.8;const l=Math.hypot(ax,az)||1;D.ax=ax/l;D.az=az/l;}}
+          else if(D.ph==='bye'){const age=t-D.t0;d.position.x+=D.ax*dt*(3.0+age*1.4);d.position.z+=D.az*dt*(3.0+age*1.4);d.position.y=hgt(d.position.x,d.position.z)+Math.abs(Math.sin(age*12))*.12;d.hd=Math.atan2(D.ax,D.az);d.legPh=(d.legPh||0)+dt*15;if(age>1.9){D.ph='gone';d.visible=false;}}
+          if(W.dogHop>0)W.dogHop-=dt;d.rotation.y=d.hd;d.tail.rotation.z=Math.sin(t*14)*.6;d.legs.forEach((m,i2)=>m.position.z=(i2%2?.28:-.28)+Math.sin((d.legPh||0)+i2*PI)*.08);}}}
+      // 지나가는 이웃 1~2명: 산책로를 마주 걸어오고, 가까이 오면 손 흔들며 "안녕하세요!" 말풍선 (이벤트 중엔 멈춤)
+      for(const fr of (W.npcs||[])){const stop=(E.cur&&E.cur.kind==='friend'&&E.cur.npc===fr)||Math.hypot(hh.position.x-fr.position.x,hh.position.z-fr.position.z)<2.6;if(!stop){fr.s+=fr.dir*dt*1.5;if(fr.s<=fr.sMin)fr.dir=1;else if(fr.s>=fr.sMax)fr.dir=-1;const p=trAt(fr.s);fr.position.x=p.x;fr.position.z=p.z;fr.hd=Math.atan2(p.tx*fr.dir,p.tz*fr.dir);fr.ph+=dt*6;}
+        fr.position.y=hgt(fr.position.x,fr.position.z)+Math.abs(Math.sin(fr.ph))*.05;fr.rotation.y=fr.hd;
+        const near=Math.hypot(hh.position.x-fr.position.x,hh.position.z-fr.position.z)<7.5||stop;fr.bub.visible=near;
+        if(near){const wv=Math.sin(t*9+fr.s)*.26;fr.pose({hand:[{x:-1.0,y:-.78+wv},{x:.68,y:.8-Math.sin(fr.ph)*.22}],leg:-1},.5);}
+        else fr.pose({hand:[{x:-.66,y:.8+Math.sin(fr.ph)*.4},{x:.66,y:.8-Math.sin(fr.ph)*.4}],leg:-1},.5);
+        for(let q2=0;q2<2;q2++)fr.lift(q2,Math.max(0,Math.sin(fr.ph+q2*PI))*(near?0:.5),.5);}
       // 하트·방울·옛 물고기·물보라
       heart.forEach(s=>{if(s.l>0){s.l-=dt*.9;s.position.y+=dt*1.1;s.material.opacity=Math.max(0,s.l);if(s.l<=0)s.position.y=-9}});
       drop.forEach(m=>{if(m.l>0){m.l-=dt;m.v-=9*dt;m.position.y=Math.max(.2,m.position.y+m.v*dt);if(m.l<=0)m.position.y=-9}});
@@ -461,13 +486,21 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
     // ── 이벤트 감독
     function director(dt,t,h,zone,stt){
       const E=W.dir,nat=W.nat,cnt=W.cnt;
+      // 지나가는 이웃 1~2명: 손 흔들며 "안녕하세요!" → 플레이어 손 흔들기/하이파이브 보너스 +10점 (일반 미션보다 먼저)
+      const npcHit=()=>{if(E.cd.friend>t||t<=3)return null;for(const np of (W.npcs||[]))if(Math.hypot(np.position.x-h.position.x,np.position.z-h.position.z)<3.2){E.cd.friend=t+20;return{kind:'friend',npc:np,ic:'👋',tx:'지나가는 이웃이 "안녕하세요!" 손을 흔들어요',tip:'손을 높이 들거나 화면을 톡! 하이파이브 보너스 +10점',t:0,dur:6,prog:0,need:.5,ok:0,okT:0,bonus:10,praise:'짝! 안녕하세요! 하이파이브 +10점'};}return null;};
+      const dogHit=()=>{const d=W.dog;if(!d||!d.visible||!W.dogS||W.dogS.ph==='gone'||E.cd.dog>t||t<=2)return null;if(Math.hypot(d.position.x-h.position.x,d.position.z-h.position.z)>=3.4)return null;E.cd.dog=t+30;return{kind:'dog',ic:'🐶',tx:'강아지가 멍멍! 손인사 해 주세요!',tip:'손을 살살 흔들거나 화면을 톡',t:0,dur:6,prog:0,need:.6,ok:0,okT:0,bonus:10,praise:'멍멍! 안녕~ 고마워!'};};
+      // 소나기·기념사진·인사 이벤트가 아닌 낮은 우선순위 이벤트는 지나가는 이웃·강아지 인사에 자리를 내준다
+      if(E.cur&&!['rain','photo','friend','dog'].includes(E.cur.kind)){const fv=npcHit();if(fv){E.cur=fv;E.lastStart=t;}else{const dv=dogHit();if(dv){E.cur=dv;E.lastStart=t;}}}
       if(!E.cur){
+        // 0) 바로 곁을 지나는 이웃·강아지에게 반갑게 인사 먼저
+        const fv=npcHit();if(fv){E.cur=fv;E.lastStart=t;return;}
+        const dv=dogHit();if(dv){E.cur=dv;E.lastStart=t;return;}
         // 1) 소나기: 11초 넘게 조깅 안 했으면
         if(t>13&&t<78&&W.lastJog!=null&&t-W.lastJog>11&&t>(E.cd.rain||0)&&!stt.cur){
           E.cur={kind:'rain',ic:'☔',tx:'비가 와요! 5초만 달려요!!!',tip:'살살 조깅하면 비를 피할 수 있어요 (천천히 해도 괜찮아요)',t:0,dur:10,prog:0,need:3.5,ok:0,okT:0,bonus:25,praise:'비를 피했어요! 🌈',tapOk:false};
           E.lastStart=t;nat.setRain(1);e.snd('warn');return;
         }
-        // 2) 구간·친구 이벤트
+        // 2) 구간 이벤트
         const ev=zoneEvent(t,h,zone,stt);
         if(ev){E.cur=ev;E.lastStart=t;return;}
         // 3) 시간표 힐링 미션
@@ -528,7 +561,7 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
       else if(q.kind==='dog'||q.kind==='duck'||q.kind==='friend'){
         q.prog+=dt*.42;
         if(stt.act0||q.tap)q.prog=1;
-        if(q.prog>=1&&!q.ok){done();if(q.kind==='dog'){W.dogHop=.5;AU.chimeSnd(e.note);}if(q.kind==='duck')AU.quackSnd(e.note);if(q.kind==='friend'){const fr=W.friend;pop(fr.position.x,fr.position.y+2.2,fr.position.z,0xff7aa8,8);}}
+        if(q.prog>=1&&!q.ok){done();if(q.kind==='dog'){W.dogHop=.5;AU.chimeSnd(e.note);}if(q.kind==='duck')AU.quackSnd(e.note);if(q.kind==='friend'){const fr=q.npc||W.friend;pop(fr.position.x,fr.position.y+2.2,fr.position.z,0xff7aa8,8);}}
         else if(q.t>q.dur)expire();
       }
       // 성공/만료 처리
@@ -552,11 +585,10 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
       // 쉼터
       if(zone==='bench'&&Math.hypot(p.x-REST.bench[0],p.z-REST.bench[1])<5&&ok('rest')){cd.rest=t+26;return{kind:'rest',ic:'🌳',tx:'나무 그늘 벤치! 잠깐 멈춰 숨 돌려요',tip:'가만히 서 있으면 돼요',t:0,dur:7,prog:0,need:1.15,ok:0,okT:0,bonus:8,praise:'아~ 시원하다'};}
       // 강아지
-      if(W.dog&&Math.hypot(W.dog.position.x-p.x,W.dog.position.z-p.z)<3.2&&ok('dog')&&t>6){cd.dog=t+30;return{kind:'dog',ic:'🐶',tx:'강아지가 멍멍! 손인사 해 주세요!',tip:'손을 살랑 흔들거나 화면을 톡',t:0,dur:6,prog:0,need:.6,ok:0,okT:0,bonus:10,praise:'멍멍! 안녕~ 고마워!'};}
+      if(W.dog&&W.dog.visible&&W.dogS&&W.dogS.ph!=='gone'&&Math.hypot(W.dog.position.x-p.x,W.dog.position.z-p.z)<3.4&&ok('dog')&&t>2){cd.dog=t+30;return{kind:'dog',ic:'🐶',tx:'강아지가 멍멍! 손인사 해 주세요!',tip:'손을 살랑 흔들거나 화면을 톡',t:0,dur:6,prog:0,need:.6,ok:0,okT:0,bonus:10,praise:'멍멍! 안녕~ 고마워!'};}
       // 오리 (마을 연못·호수)
       if(ok('duck')&&t>8&&(Math.hypot(p.x-POND[0],p.z-POND[1])<8.5||(zone==='lake'&&Math.hypot(p.x-LAKE.x,p.z-LAKE.z)<LAKE.r+6))){cd.duck=t+30;return{kind:'duck',ic:'🦆',tx:'오리들이 안녕~! 손인사 해 볼까요?',tip:'손을 살랑 흔들거나 화면을 톡',t:0,dur:6,prog:0,need:.6,ok:0,okT:0,bonus:10,praise:'꽥꽥! 안녕~'};}
       // 동네 친구
-      if(W.friend&&Math.hypot(W.friend.position.x-p.x,W.friend.position.z-p.z)<2.8&&ok('friend')&&t>5){cd.friend=t+24;return{kind:'friend',ic:'👋',tx:'동네 친구야! 하이파이브!',tip:'손을 높이 들거나 화면을 톡',t:0,dur:6,prog:0,need:.5,ok:0,okT:0,bonus:12,praise:'짝! 하이파이브!'};}
       return null;
     }
     W.fishStart=fishStart;
@@ -583,7 +615,7 @@ export const TOWN=[{id:'town',share:1,walk:1,park:1,mood:'cozy',name:'우리 가
   S.selfie=(cam,a)=>{W.hs.forEach(q=>q.visible=true);const f=h.hd;const gy=h.position.y;cam.position.set(h.position.x+Math.sin(f)*4,gy+2.3,h.position.z+Math.cos(f)*4);cam.lookAt(h.position.x,gy+1.5,h.position.z)};
   S.hide=()=>true;
   S.tick=(dt,t,c)=>{W.cs[i]=c;W.live=c.live;if(i===e.n-1)W.tick(dt,t);S.score=h.sc;if(W.snapNow&&i===0){W.snapNow=0;S.snap=W.snapLabel||'산책 기념사진'}
-    S.dbg=()=>({x:+h.position.x.toFixed(2),z:+h.position.z.toFixed(2),y:+h.position.y.toFixed(2),hd:+h.hd.toFixed(2),v:+h.v.toFixed(2),lv:h.lv,zn:W.zone||'',s:Math.floor(h.nearS||0),ev:W.dir?.cur?(W.dir.cur.kind+':'+(W.dir.cur.m?.id||'')):'',fph:W.F?.on?W.F.phase:'',gauge:+((W.F?.gauge||0).toFixed(2)),...W.cnt})};
+    S.dbg=()=>({x:+h.position.x.toFixed(2),z:+h.position.z.toFixed(2),y:+h.position.y.toFixed(2),hd:+h.hd.toFixed(2),v:+h.v.toFixed(2),lv:h.lv,zn:W.zone||'',s:Math.floor(h.nearS||0),ev:W.dir?.cur?(W.dir.cur.kind+':'+(W.dir.cur.m?.id||'')):'',fph:W.F?.on?W.F.phase:'',gauge:+((W.F?.gauge||0).toFixed(2)),dog:W.dogS?.ph||'',dogOn:W.dog?.visible?1:0,dogs:W.dog?1:0,npcs:(W.npcs||[]).map(f=>({d:+Math.hypot(f.position.x-h.position.x,f.position.z-h.position.z).toFixed(1),bub:!!f.bub.visible})),tail:(W.hs||[]).map(q=>q.tail?.length||0),...W.cnt})};
   // 일찍 나가도 기록은 남김
   const persist=()=>{if(W.paid||!W.hs)return;W.paid=1;const sc=Math.max(0,Math.floor(W.hs.reduce((a,q)=>a+q.sc,0)));if(sc>0){const d=loadTown();d.coins+=sc;saveTown(d);}try{const k='fam_town'+(e.lv??0)+(e.n??1),old=JSON.parse(localStorage.getItem('gs_'+k)||'0')||0;if(sc>old)localStorage.setItem('gs_'+k,JSON.stringify(sc));}catch{}};
   S.end=()=>{if(i===0){persist();W.live=0;removeUI();if(W.nat)W.nat.setRain(0);}const c=W.cnt,g=W.hs.reduce((a,q)=>a+q.sc,0);return{title:'즐거운 산책이었어요',rows:[['피운 꽃',c.fl+'송이'],['친구 된 나비와 동물',(c.bf+c.an)+'마리'],['낚시한 물고기',(c.fi2||0)+'마리'],['미션·활동 성공',(c.mi||0)+'번'],['마을 꾸밀 별','+'+g+'개']]}};

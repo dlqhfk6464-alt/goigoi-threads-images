@@ -565,7 +565,7 @@ body.v9-kt #tip,body.v9-bm #tip,body.v9-kt #say,body.v9-bm #say{opacity:0!import
 #jmDate{background:#f0e9ff;color:#6a4cc8;font-size:14px}
 #jmWx{background:#fff2d2;color:#ad6700;font-size:13px}
 #jmClock button.on{box-shadow:0 0 0 2px currentColor inset}
-#jmSay{position:fixed;z-index:22;left:50%;top:calc(120px + var(--t));transform:translateX(-50%);width:max-content;max-width:min(94vw,430px);padding:7px 15px 8px;border-radius:20px;background:#fffffff7;box-shadow:0 5px 0 #4a214224,inset 0 0 0 3px #fff;text-align:center;pointer-events:none;white-space:normal;animation:jmSayPop .24s cubic-bezier(.2,1.5,.5,1)}
+#jmSay{position:fixed;z-index:22;left:50%;top:calc(120px + var(--t));transform:translateX(-50%);width:max-content;max-width:min(94vw,430px);padding:7px 15px 8px;border-radius:20px;background:#fffffff7;box-shadow:0 5px 0 #4a214224,inset 0 0 0 3px #fff;text-align:center;pointer-events:auto;cursor:pointer;white-space:normal;animation:jmSayPop .24s cubic-bezier(.2,1.5,.5,1)}
 #jmSay[hidden]{display:none!important}
 #jmSay span{display:block;font-size:13.5px;line-height:1.25;color:#2c7fb8}
 #jmSay b{display:block;font-weight:400;font-size:clamp(18px,5.2vw,22px);line-height:1.22;color:#c93f86;letter-spacing:.01em;word-break:keep-all}
@@ -5126,8 +5126,12 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
   }
   function hideSay(){ clearTimeout(sayTimer); sayTimer=0; if(sayEl) sayEl.hidden=true; }
   document.addEventListener("pointerdown",function(e){
-    if(sayEl&&!sayEl.hidden&&!(bar.contains&&bar.contains(e.target))) hideSay();
+    if(!sayEl||sayEl.hidden) return;
+    if(bar.contains&&bar.contains(e.target)) return;
+    if(sayEl.contains&&sayEl.contains(e.target)) return;   /* 말풍선 자체 터치는 click 처리로 */
+    hideSay();
   },true);
+  if(sayEl) sayEl.addEventListener("click",function(e){ e.preventDefault(); e.stopPropagation(); hideSay(); },true);
   document.addEventListener("click",function(e){
     var t=e.target; if(t&&t.closest&&t.closest("#tabs")) hideSay();
   },true);

@@ -13081,8 +13081,9 @@ window.AI_PROXY_URL = AI_PROXY_URL;
     const de = document.documentElement;
     const iw = Math.round(window.innerWidth || 0), ih = Math.round(window.innerHeight || 0);
     const cw = Math.round(de.clientWidth || 0), ch = Math.round(de.clientHeight || 0);
-    if (cw > 0 && ch > 0 && iw > 0 && ih > 0 && (iw > ih) !== (cw > ch)) return { w: cw, h: ch };
-    return { w: iw || cw, h: ih || ch };
+    if (!cw || !ch) return { w: iw || cw, h: ih || ch };
+    if (iw && ih && (iw > ih) !== (cw > ch)) return { w: cw, h: ch }; /* 방향부터 옛 값(초상)이면 실제 레이아웃 뷰포트를 쓴다 */
+    return { w: Math.min(iw || cw, cw), h: Math.min(ih || ch, ch) }; /* 웹뷰가 상태바·노치 밴드만큼 작게 잡힌 경우도 실제 보이는 크기로 */
   };
   const W = () => { const v = VPSZ(); return ROT ? v.h : v.w; }, H = () => { const v = VPSZ(); return ROT ? v.w : v.h; }, XY = (x, y) => { const v = VPSZ(); return ROT ? [y, v.w - x] : [x, y]; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = (a) => a[R() * a.length | 0];

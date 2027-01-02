@@ -40,9 +40,28 @@ export function place(st,it){const g=new T.Group();DECO[it.k].m(g);g.position.se
 const LOW=new T.SphereGeometry(1,14,9);
 export function bake(st,roots,keep){st.updateMatrixWorld(true);const B=new Map(),v=new V(),n=new V(),nm=new T.Matrix3(),rm=[];for(const r of roots)r.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||m.material.transparent||m.material.map)return;for(let q=m;q;q=q.parent)if(q.userData.live)return;let g=m.geometry;if(g.type==='SphereGeometry'&&!g.parameters.phiStart&&g.parameters.widthSegments>14)g=LOW;const b=B.get(m.material)||{p:[],n:[],i:[]};B.set(m.material,b);const o=b.p.length/3,P=g.attributes.position,N=g.attributes.normal;nm.getNormalMatrix(m.matrixWorld);for(let k=0;k<P.count;k++){v.fromBufferAttribute(P,k).applyMatrix4(m.matrixWorld);n.fromBufferAttribute(N,k).applyMatrix3(nm).normalize();b.p.push(v.x,v.y,v.z);b.n.push(n.x,n.y,n.z)}if(g.index)for(const k of g.index.array)b.i.push(k+o);else for(let k=0;k<P.count;k++)b.i.push(k+o);rm.push(m)});
   for(const m of rm)m.parent.remove(m);for(const[mat,b]of B){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setIndex(b.i);const m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=!mat.isMeshBasicMaterial;st.add(m)}}
-// 들어갈 수 있는 가게
-export const SHOPS=[['dine','맛집',-19.6,8.5,0xff7a5a],['cafe','카페',-19.8,-8.8,0xb8763a],['movie','영화관',1.5,-21.4,0x7a4ad0],['cook','요리 교실',-7.4,20,0xff9a2a]].map(([id,n,x,z,c])=>({id,n,x,z,c,r:Math.atan2(-x,-z)}));
-export function shops(st){for(const s of SHOPS){const g=new T.Group();g.position.set(s.x,0,s.z);g.rotation.y=s.r;st.add(g);put(g,rbox(4.4,3,3,.25),0xfff6e4,[0,1.5,0]);put(g,rbox(4.8,.35,3.4,.14),s.c,[0,3.1,0]);for(let i=0;i<8;i++)put(g,'b',i%2?0xffffff:s.c,[(i-3.5)*.56,2.3,1.85],[.56,.08,.9],[.45,0,0]);put(g,rbox(1.1,1.8,.12,.1),0x8a5a3a,[0,.95,1.52]);for(const q of[-1,1])put(g,rbox(1.05,1.05,.1,.1),0xbdeaff,[q*1.45,1.25,1.52]);put(g,rbox(3.6,1,.25,.2),s.c,[0,3.85,1]);const t=text3(s.n,.78,{fill:'#ffffff',side:'#3a2a1a',edge:'#2b1a3f',rim:1,depth:.1,layers:3});t.scale.setScalar(Math.min(1,3.2/t.w));t.position.set(0,3.85,1.2);g.add(t)}}
+// 들어갈 수 있는 곳: 맛집 · 포토존(웃긴 포즈 따라 하기) · 연못 데크(학다리 버티기)
+export const SHOPS=[['dine','맛집',-19.6,8.5,0xff7a5a],['posefun','포토존',-7.4,20,0xff5a8a],['flamingo','연못 데크',-19.8,-8.8,0xff7aa2]].map(([id,n,x,z,c])=>({id,n,x,z,c,r:Math.atan2(-x,-z)}));
+export function shops(st){for(const s of SHOPS){const g=new T.Group();g.position.set(s.x,0,s.z);g.rotation.y=s.r;st.add(g);const t=text3(s.n,.78,{fill:'#ffffff',side:'#3a2a1a',edge:'#2b1a3f',rim:1,depth:.1,layers:3});t.scale.setScalar(Math.min(1,3.2/t.w));g.add(t);
+  if(s.id==='posefun'){                       // 알록달록 포토존: 무지개 프레임 + 런웨이
+    put(g,rbox(4.8,.22,3.6,.12),0xfff0f6,[0,.11,0]);put(g,rbox(1.5,.08,2.8,.04),0xff8fb8,[0,.24,.5]);
+    const rb=tex(32,128,c=>{['#ff9ac4','#ffb987','#ffe87a','#9be8b0','#9bd8ff','#cba9ff'].forEach((x,i)=>{c.fillStyle=x;c.fillRect(0,i*128/6,32,128/6+1)})},1,1);
+    put(g,new T.PlaneGeometry(3.3,2.5),Lam({map:rb,roughness:.8}),[0,1.45,-1.35]);
+    for(const q of[-1,1]){put(g,rbox(.28,3,.28,.08),0xffffff,[q*1.75,1.5,-1.25]);put(g,'s',G(0xffe14a),[q*1.5,2.55,-1.12],.16)}
+    put(g,rbox(3.85,.3,.3,.08),0xffffff,[0,3,-1.25]);
+    t.position.set(0,3.62,0);
+  }else if(s.id==='flamingo'){                // 연못가 나무 데크
+    put(g,new T.CircleGeometry(1,24),Lam({color:0x6cc8f0,roughness:.2,emissive:0x2a80b0,emissiveIntensity:.15}),[0,.05,.3],null,[-PI/2,0,0]).scale.set(2.6,1.9,1);
+    for(let i=0;i<3;i++)put(g,'b',0xd99a5a,[(i-1)*.72,.2,.8],[.64,.14,2.4]);
+    for(const q of[-1,1])put(g,'c',0xa8743c,[q*1.1,.06,1.85],[.09,.5,.09]);
+    put(g,'s',0xff8ab8,[.9,.14,.4],[.42,.34,.54]);put(g,'c',0xff8ab8,[.9,.62,.32],[.07,.5,.07]);put(g,'s',0xff8ab8,[.9,1,.2],[.2,.2,.2]);put(g,'s',0x2b1a3f,[.95,.98,.36],.05);put(g,'c',0xff9a5a,[.9,.3,.42],[.035,.5,.035]);
+    for(const[x,z]of[[-1.5,.1],[1.5,-.4]]){put(g,'c',0x4a9a4a,[x,.55,z],[.04,1,.04]);put(g,'c',0x7a4a2a,[x,1.05,z],[.08,.36,.08])}
+    put(g,'s',0xff8ab8,[-1.1,.36,.2],[.26,.2,.2]);
+    t.position.set(0,2.15,.9);
+  }else{                                      // 맛집 (기본 가게 건물)
+    put(g,rbox(4.4,3,3,.25),0xfff6e4,[0,1.5,0]);put(g,rbox(4.8,.35,3.4,.14),s.c,[0,3.1,0]);for(let i=0;i<8;i++)put(g,'b',i%2?0xffffff:s.c,[(i-3.5)*.56,2.3,1.85],[.56,.08,.9],[.45,0,0]);put(g,rbox(1.1,1.8,.12,.1),0x8a5a3a,[0,.95,1.52]);for(const q of[-1,1])put(g,rbox(1.05,1.05,.1,.1),0xbdeaff,[q*1.45,1.25,1.52]);put(g,rbox(3.6,1,.25,.2),s.c,[0,3.85,1]);
+    t.position.set(0,3.85,1.2);
+  }}}
 
 // ── 상단 안내 배너·걸음 칩 (DOM)
 const CSS=()=>`#twB{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,560px);padding:8px 16px 8px 12px;border-radius:22px;background:linear-gradient(#fffdf6,#fff3d4);border:3px solid #ffd15c;box-shadow:0 5px 0 #c98a00,0 10px 18px #0003;font-family:'Noto Sans KR',sans-serif;color:#2b1a3f;transition:opacity .25s;pointer-events:auto;cursor:pointer}

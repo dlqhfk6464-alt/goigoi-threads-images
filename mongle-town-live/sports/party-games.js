@@ -1,5 +1,5 @@
 // party-games.js — 거실운동회 TV 전광판·폰 파티 모드가 함께 쓰는 고정 목록 (2027-01-02)
-// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 28종목, 2027-01-02 장보기·방탈출 제거·레트로 리듬 체조 추가). 문구가 바뀌면 다시 뽑아 주세요.
+// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 26종목, 2027-01-02 카페·영화관·요리 교실·괴물 토벌대 제거, 웃긴 포즈 따라 하기·학다리 버티기 추가). 문구가 바뀌면 다시 뽑아 주세요.
 export const RTDB = 'https://mongle-town-family-default-rtdb.asia-southeast1.firebasedatabase.app';
 export const ROOT = 'sports_rooms';
 // 캐릭터 8명 — game.js 의 WHO(이름·색)와 같은 순서 (2027-01-02 서노·옥이 추가, 이후 조망·재망까지 10명)
@@ -20,15 +20,13 @@ export const GAMES = [
   {id: 'school', name: '심야 학교', unit: '점', c: '#1b3a4a', desc: '귀신이 돌아보면 얼음', emoji: '🏫' },
   {id: 'lift', name: '공포 엘리베이터', unit: '점', c: '#5a1420', desc: '문 닫아! 빨리!', emoji: '🛗' },
   {id: 'ghost', name: '폐가 탈출', unit: '점', c: '#2e6b2a', desc: '귀신이 확 달려들어요', emoji: '👻' },
-  {id: 'town', name: '우리 가족 마을', unit: '점', c: '#3fae6a', desc: '90초 힐링 산책·낚시·꾸미기', emoji: '🏘️' },
+  {id: 'town', name: '우리 가족 마을', unit: '점', c: '#3fae6a', desc: '90초 힐링 산책! 숲길·꽃밭·낚시·언덕', emoji: '🏘️' },
   {id: 'dine', name: '맛집', unit: '점', c: '#d9542a', desc: '골라서 냠냠, 다 같이 건배', emoji: '🍽️' },
-  {id: 'cafe', name: '카페', unit: '점', c: '#a8683a', desc: '음료 만들어서 한 잔', emoji: '☕' },
-  {id: 'movie', name: '영화관', unit: '점', c: '#4a2a8a', desc: '팝콘 먹으며 몬스터 영화', emoji: '🍿' },
-  {id: 'cook', name: '요리 교실', unit: '점', c: '#e07a1a', desc: '재료 휙휙, 난타, 몬스터 배달', emoji: '🍳' },
+  {id: 'posefun', name: '웃긴 포즈 따라 하기', unit: '점', c: '#ff5a8a', desc: '알통·T자·영웅 포즈 찰칵! (점프 없음)', emoji: '💪' },
+  {id: 'flamingo', name: '학다리 버티기', unit: '점', c: '#ff7aa2', desc: '한 발 들고 양팔 날개 쭉~ (층간소음 0%)', emoji: '🦵' },
   {id: 'funny', name: '웃긴 포즈 댄스', unit: '점', c: '#e0386f', desc: '팔다리 쭉쭉, 찰칵', emoji: '🤪' },
   {id: 'rope', name: '가족 줄넘기', unit: '번', c: '#1f8f6a', desc: '폴짝폴짝 다 같이', emoji: '🤸' },
   {id: 'sauna', name: '찜질방', unit: '점', c: '#c2581a', desc: '계란 톡톡, 땀 폭발, 식혜 탑', emoji: '🧖' },
-  {id: 'raid', name: '괴물 토벌대', unit: '점', c: '#c4102f', desc: '힘을 합쳐 셋 다 잡아라', emoji: '👹' },
   {id: 'dance', name: '네온 댄스', unit: '점', c: '#a3127e', desc: '화살표에 맞춰 빠르게', emoji: '💃' },
   {id: 'coast', name: '은하 롤러코스터', unit: '점', c: '#7a1fd1', desc: '루프, 회전, 수직 낙하', emoji: '🎢' },
   {id: 'lava', name: '용암 점프맵', unit: '점', c: '#c43a00', desc: '기울이고 폴짝', emoji: '🌋' },

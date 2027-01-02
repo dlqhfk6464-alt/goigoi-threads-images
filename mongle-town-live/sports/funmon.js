@@ -3,7 +3,7 @@ import {T,Lam,put,rbox} from './world.js';
 import {G} from './park.js';
 const PI=Math.PI,K=0x1a1026,W=0xffffff;
 export const KIND=['젤리','변기','연필','양말','브로콜리','선인장','햄버거','똥','털북숭이','문어','토스터','치즈','외눈이','아이스크림','삼색 떡','대걸레'];
-export const PACK={school:[2,15,1,14,12,8],lift:[3,10,9,13,0,4],ghost:[6,7,5,11,8,12,4],movie:[0,7,9,6,5,10]};
+export const PACK={school:[2,15,1,14,12,8],lift:[3,10,9,13,0,4],ghost:[6,7,5,11,8,12,4],party:[0,7,9,6,5,10]};
 export const deal=k=>[...PACK[k]].sort(()=>Math.random()-.5);
 export function funmon(rig,q){const g=new T.Group(),R=Math.random,C=[0xff8ac8,0xf4f7fa,0xffc92e,0x5ab8ff,0x5cbf4a,0x3fae5e,0xf0b060,0x9a6234,0x9fd8ff,0xc77dff,0xff6a5a,0xffd23e,0x9dea5a,0xffb8d8,0xffa8c0,0xe8dcc0][q],m=Lam({color:C,emissive:C,emissiveIntensity:.14,roughness:q===8||q===15?.95:.3});g.mat=m;
   const c=(x,o={})=>Lam({color:x,emissive:x,emissiveIntensity:.1,roughness:.35,...o});let ey=.68,ez=.5,es=1,mo=.24,one=q===12,ax=.85;

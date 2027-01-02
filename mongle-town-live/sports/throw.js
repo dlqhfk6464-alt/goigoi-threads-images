@@ -6,7 +6,7 @@ const V=T.Vector3,cl=T.MathUtils.clamp,lerp=T.MathUtils.lerp,R=Math.random,PI=Ma
 // 휘두른 방향. 위로 똑바로면 0, 오른쪽으로 틀어지면 +
 export const angle=w=>cl(Math.atan2(w.dx,Math.max(Math.abs(w.dy),.55))+(w.h===1?.14:w.h===0?-.14:0),-1,1);
 export const GYM2=[
-{id:'bowl',swipe:1,name:'거실 볼링',desc:'팔을 휙 굴려서 스트라이크',c:'#1d4fd0',unit:'점',time:60,cpu:[45,75,115],
+{id:'bowl',swipe:1,name:'거실 볼링',desc:'팔을 휙 굴려서 스트라이크',c:'#1d4fd0',unit:'점',time:30,cpu:[22,38,58],
  how:['팔을 아래에서 앞으로 휙 휘두르면 공이 굴러가요','똑바로 휘두르면 똑바로, 비스듬하면 비스듬하게 가요. 세게 휘두를수록 빨라요','몸을 옆으로 기울이면 서 있는 자리가 바뀌어요'],touch:'손가락으로 위로 휙 튕기세요. 튕긴 방향으로 굴러가요',
  make(st,e){
   const rm=room(st,{wall:'#ffc7d9',wall2:'#ffb0c9',sofa:0x1d4fd0});rm.position.z=-6;const lane=tex(256,512,c=>{c.fillStyle='#f0b878';c.fillRect(0,0,256,512);for(let i=0;i<8;i++){c.fillStyle=['#f4c288','#eab06c','#f7cb96','#e8a862'][i%4];c.fillRect(i*32,0,31,512)}c.fillStyle='#c8412f';for(let i=0;i<5;i++){const y=250+Math.abs(i-2)*26,x=48+i*40;c.beginPath();c.moveTo(x,y-20);c.lineTo(x+9,y+10);c.lineTo(x-9,y+10);c.fill()}});
@@ -33,7 +33,7 @@ export const GYM2=[
     sw=Math.max(0,sw-dt*2);if(sw)h.arm(1,.5,1+Math.sin((1-sw)*PI*.6)*1.7,1.2,.6);cz+=((b?cl(2.2-b.z,0,9.5)*.72:0)-cz)*Math.min(1,dt*4);S.cam[2]=6.8-cz;S.cam[1]=3.7-cz*.1;S.cam[5]=-6-cz*.75;rm.tick(t,dt)};
   return S}},
 
-{id:'golf',swipe:1,name:'거실 골프',desc:'휘두른 만큼 날아가요',c:'#1d8a3a',unit:'점',time:60,cpu:[9,18,30],
+{id:'golf',swipe:1,name:'거실 골프',desc:'휘두른 만큼 날아가요',c:'#1d8a3a',unit:'점',time:30,cpu:[5,10,16],
  how:['몸을 기울여서 하얀 화살표를 깃발 쪽으로 맞추세요','골프채처럼 팔을 크게 휘두르면 공이 날아가요. 세게 휘두르면 멀리, 살살 휘두르면 가까이','한 번에 넣으면 10점, 두 번에 6점, 세 번에 3점이에요'],touch:'화면의 깃발 쪽으로 손가락을 휙 튕기세요. 길게 튕기면 멀리 가요',
  make(st,e){
   const rm=room(st,{wall:'#bfe8ff',wall2:'#a6dcfb',sofa:0xffa62e});rm.position.z=-17;const gt=tex(256,256,c=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#4fc95f':'#43b954';c.fillRect(0,i*32,256,32)}},1,4);put(st,new T.PlaneGeometry(30,34),Lam({map:gt,roughness:.95}),[0,.03,-11],null,[-PI/2,0,0]);

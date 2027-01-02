@@ -3,10 +3,10 @@ import {T,M,Lam,figure,text3,put,rbox,shadow,tex,hero} from './world.js';
 import {G,glow,sky} from './park.js';
 const V=T.Vector3,cl=T.MathUtils.clamp,lerp=T.MathUtils.lerp,R=Math.random,PI=Math.PI;
 const rock=(p,c,pos,s,o={})=>{const m=new T.Mesh(new T.IcosahedronGeometry(1,1),Lam({color:c,roughness:.7,flatShading:true,...o}));m.position.set(...pos);m.scale.set(...(s.length?s:[s,s,s]));m.castShadow=m.receiveShadow=true;p.add(m);return m};
-const BASE=[{n:'용암 골렘',c:0x3b2a35,g:0xff6a1f,hp:46},{n:'심연의 짐승',c:0x17364a,g:0x2dffd0,hp:58},{n:'그림자 마왕',c:0x2b1448,g:0xff2d78,hp:74}];
+const BASE=[{n:'용암 골렘',c:0x3b2a35,g:0xff6a1f,hp:15},{n:'심연의 짐승',c:0x17364a,g:0x2dffd0,hp:19},{n:'그림자 마왕',c:0x2b1448,g:0xff2d78,hp:26}];
 
 export const COOP=[
-{id:'raid',kick:1,coop:1,mood:'fight',name:'괴물 토벌대',desc:'힘을 합쳐 셋 다 잡아라',c:'#c4102f',unit:'점',max:80,
+{id:'raid',kick:1,coop:1,mood:'fight',name:'괴물 토벌대',desc:'힘을 합쳐 셋 다 잡아라',c:'#c4102f',unit:'점',max:30,
  how:['발차기나 주먹으로 에너지탄을 쏴요. 제자리걸음만 해도 나가요. 빛나는 약점 쪽이면 세 배','"앉아" 는 무릎 살짝 굽히기, "막아" 는 한쪽 다리 들고 버티기나 만세','필살기가 다 차면 모두 같이 만세! 모두 동시에 들어야 나가요'],touch:'누르면 공격, 아래로 쓸면 앉기, 위로 쓸면 방패와 필살기예요',
  make(st,e){const BOSS=BASE.map((b,i)=>Math.random()<.5?b:{...b,...[{n:'얼음 거인',c:0x2a4a6a,g:0x8fe8ff},{n:'늪 괴물',c:0x2c4422,g:0xb8ff3a},{n:'번개 폭군',c:0x3a3412,g:0xffe23a}][i]});
   st.hemi.intensity=1.25;st.hemi.color.set(0x9fb4ff);st.hemi.groundColor.set(0xff5a3d);st.sun.intensity=1.5;sky(st,'#0a0620','#3a1250','#ff6a3d');st.fog=new T.Fog(0x3a1250,34,120);
@@ -31,13 +31,13 @@ export const COOP=[
   const sp=[];for(let i=0;i<40;i++){const m=put(st,'b',G(i%2?0xffc52e:0xff5a2a),[0,-9,0],.22);m.l=0;m.v=new V();sp.push(m)}let si=0;const spark=(x,y,z,k,f=7)=>{for(let i=0;i<k;i++){const m=sp[si++%40];m.position.set(x,y,z);m.v.randomDirection().multiplyScalar(f*(.5+R()));m.l=.7}};
   const mul=[1.2,1.7,2.4][e.lv]*(1+.55*(n-1));let k=-1,hp=0,mx=1,ph='in',pt=0,atk=null,next=2.4,an=0,ws=0,wt=0,fl=0,uc=0,ut=0,uS=0,hint=0;
   const S={score:0,cam:[0,4.7,9.6,0,3.7,-6,[.42,.5,.56,.66][n-1]],bars:{hp:1,name:'',team:1,ult:0},life:100,done:false,win:false,shake:0,far:1};
-  const go=i=>{k=i;mk(i);mx=hp=BOSS[i].hp*mul;S.bars.name=BOSS[i].n;ph='in';pt=0;atk=null;next=2.2;e.say(BOSS[i].n+' 등장');e.snd('roar')};
+  const go=i=>{k=i;mk(i);mx=hp=BOSS[i].hp*mul;S.bars.name=BOSS[i].n;ph='in';pt=0;atk=null;next=1.6;e.say(BOSS[i].n+' 등장');e.snd('roar')};
   const hurt=(d,m)=>{S.life-=d*[.8,1,1.25][e.lv];S.shake=.4;e.say(m);e.snd('bad');if(S.life<=0){S.life=70;S.rev=(S.rev||0)+1;S.fresh=1.6;e.say('다시 일어났다');e.snd('ult')}};
   const dmg=(d,x,y)=>{if(ph!=='on')return;hp-=d;fl=1;S.score+=d*10|0;spark(x,y,-6,4);if(hp<=0){ph='die';pt=0;atk=null;weak.visible=false;S.score+=300;e.say(BOSS[k].n+' 격파');e.snd('boom')}};
   go(0);
   S.tick=(dt,t,cs)=>{const c0=cs[0],live=c0.live;pt+=dt;S.shake=Math.max(0,S.shake-dt);fl=Math.max(0,fl-dt*5);
-    if(ph==='in'){B.position.y=lerp(-9,0,Math.min(1,pt/1.5));B.position.x=Math.sin(pt*40)*.12*(pt<1.5);if(pt>1.6)ph='on'}
-    if(ph==='die'){B.position.y=-pt*3.4;B.rotation.z=Math.sin(pt*30)*.06;S.shake=.25;if((pt*12|0)%2)spark((R()-.5)*6,2+R()*4,-6,2,9);if(pt>2.2){B.rotation.z=0;if(k<2){S.life=Math.min(100,S.life+25);go(k+1)}else{S.done=true;S.win=true;S.score+=Math.round(S.life*5);ph='end'}}}
+    if(ph==='in'){B.position.y=lerp(-9,0,Math.min(1,pt/1.0));B.position.x=Math.sin(pt*40)*.12*(pt<1.0);if(pt>1.0)ph='on'}
+    if(ph==='die'){B.position.y=-pt*3.4;B.rotation.z=Math.sin(pt*30)*.06;S.shake=.25;if((pt*12|0)%2)spark((R()-.5)*6,2+R()*4,-6,2,9);if(pt>1.2){B.rotation.z=0;if(k<2){S.life=Math.min(100,S.life+25);go(k+1)}else{S.done=true;S.win=true;S.score+=Math.round(S.life*5);ph='end'}}}
     // 약점
     if(ph==='on'&&live){wt-=dt;if(wt<=0){ws=ws>0?-1:1;wt=2.6}weak.visible=!atk||atk.k!=='beam';weak.position.set(ws*2.5,4.5+Math.sin(t*3)*.5,-5.6);wr.scale.setScalar(1+Math.sin(t*9)*.15)}
     // 영웅들
@@ -53,7 +53,7 @@ export const COOP=[
     if(live&&ph==='on'&&uS<=0){if(!atk&&(next-=dt)<=0){an++;atk=an%2?{k:'beam',t:0,d:1.9}:{k:'rock',t:0,d:2};e.say(atk.k==='beam'?'앉아':'막아');e.snd('warn')}}
     if(atk){atk.t+=dt;const p=atk.t/atk.d;if(atk.k==='beam'){weak.visible=false;parts.h.rotation.x=.25;parts.j.rotation.x=.55;beam.visible=p>.72;beam.position.z=lerp(-5,3.4,(p-.72)/.28);beam.position.y=2.45;}
       else{ball.visible=p>.25;const q=(p-.25)/.75;ball.position.set(0,5+Math.sin(q*PI)*3-q*2.6,lerp(-6,1.2,q));ball.rotation.x+=dt*6;ball.scale.setScalar(.8+q);parts[1].rotation.x=parts[-1].rotation.x=p<.25?-2.2*p*4:lerp(parts[1].rotation.x,0,.12)}
-      if(p>=1){let bad=0,who='';cs.forEach((c,i)=>{if(!heroes[i])return;const ok=atk.k==='beam'?(c.duck||c.wasDuck):c.wasUp||c.upHeld||c.legUp;if(ok){S.score+=40}else{bad++;who=e.names[i];heroes[i].hurt=.6}});if(atk.k==='rock')spark(0,2.4,1,18,9);beam.visible=ball.visible=false;atk=null;next=Math.max(1.8,3.6-k*.6-e.lv*.3);if(bad)hurt(12*bad/ n+(bad===n?4:0),bad<n?(bad===1?who+' 맞았다':bad+'명 맞았다'):'으악');else{e.say(n>2?'모두 성공':n>1?'둘 다 성공':'성공');e.snd('good')}}}
+      if(p>=1){let bad=0,who='';cs.forEach((c,i)=>{if(!heroes[i])return;const ok=atk.k==='beam'?(c.duck||c.wasDuck):c.wasUp||c.upHeld||c.legUp;if(ok){S.score+=40}else{bad++;who=e.names[i];heroes[i].hurt=.6}});if(atk.k==='rock')spark(0,2.4,1,18,9);beam.visible=ball.visible=false;atk=null;next=Math.max(1.2,2.5-k*.4-e.lv*.2);if(bad)hurt(12*bad/ n+(bad===n?4:0),bad<n?(bad===1?who+' 맞았다':bad+'명 맞았다'):'으악');else{e.say(n>2?'모두 성공':n>1?'둘 다 성공':'성공');e.snd('good')}}}
     else{parts.h.rotation.x=Math.sin(t*1.6)*.06;parts.j.rotation.x=.12+Math.abs(Math.sin(t*2.1))*.16;for(const s of[-1,1])parts[s].rotation.x=Math.sin(t*1.7+s)*.16}
     parts.b.rotation.y=Math.sin(t*.8)*.12;parts.b.position.z=-fl*.35;parts.b.scale.setScalar(1+Math.sin(t*2)*.012+fl*.02);parts.gm.color.set(fl>.3?0xffffff:BOSS[k].g);
     for(const m of sp)if(m.l>0){m.l-=dt;m.v.y-=12*dt;m.position.addScaledVector(m.v,dt);m.rotation.x+=dt*9;m.scale.setScalar(.26*Math.max(.01,m.l));if(m.l<=0)m.position.y=-9}

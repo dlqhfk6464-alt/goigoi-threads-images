@@ -11,7 +11,7 @@ function sym(c,k,col,x,y,r,rot=0){if(c.g){const m=put(c.g,solid(k),Lam({color:co
   if(k===0)c.arc(0,0,r*.85,0,7);else if(k===1)c.rect(-r*.75,-r*.75,r*1.5,r*1.5);else if(k===2){c.moveTo(0,-r);c.lineTo(r*.95,r*.75);c.lineTo(-r*.95,r*.75)}
   else if(k===3)for(let i=0;i<10;i++){const a=i/10*2*PI-PI/2,q=i%2?r*.45:r;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}else if(k===4){c.moveTo(r*.25,-r);c.lineTo(-r*.65,r*.15);c.lineTo(-r*.05,r*.15);c.lineTo(-r*.25,r);c.lineTo(r*.65,-r*.2);c.lineTo(r*.05,-r*.2)}
   else{c.arc(0,0,r*.9,.6,5.7);c.arc(r*.45,0,r*.65,5.2,1.1,true)}c.closePath();c.fill();c.restore()}
-export const ESC=[{id:'esc',coop:1,point:1,mood:'spooky',name:'방탈출',desc:'네 개의 방을 뚫어라',c:'#0f6b78',unit:'점',max:999,
+export const ESC=[{id:'esc',coop:1,point:1,mood:'spooky',name:'방탈출',desc:'두 개의 방을 뚫어라',c:'#0f6b78',unit:'점',max:30,
  how:['손을 들면 빛나는 구슬이 따라와요. 답 위에 1초 올려두면 골라져요','기억하기, 계산, 다른 것 찾기, 규칙 찾기, 포즈, 동시에 당기기가 나와요','틀리면 5초가 줄어요. 다 같이 상의하면서 풀어 보세요'],touch:'답을 손가락으로 누르세요. 손잡이 두 개는 차례로 빨리 누르면 돼요',
  make(st,e){
   st.hemi.intensity=.8;st.hemi.color.set(0xbfe4ff);st.hemi.groundColor.set(0x6a4a30);st.sun.intensity=1;st.background=new T.Color(0x0a0f18);st.fog=new T.Fog(0x0a0f18,14,34);
@@ -42,9 +42,9 @@ export const ESC=[{id:'esc',coop:1,point:1,mood:'spooky',name:'방탈출',desc:'
       return{pose:1,q:N>1?(N>2?'모두':'둘 다')+' 석상과 똑같은 포즈로 버티세요':'석상과 똑같은 포즈로 버티세요',ok:()=>0,tick(dt,cs){const p=P[k],ok=cs.every(c=>Math.max(Math.hypot(c.hand[0].x-p[0],c.hand[0].y-p[1]),Math.hypot(c.hand[1].x-p[2],c.hand[1].y-p[3]))<.85)||e.touch&&(cs[0].pts?.length>0);h=ok?h+dt:Math.max(0,h-dt*2);const f=bt.at(-1);f.p=h/1.3;if(h>1.3){h=0;k++;e.snd('good');if(k>=P.length)return 1;bt=[];show()}return 0}}},
     lever(){const mk=s=>card(s*2.55,3.2,1.5,2.3,(c,W,H)=>{c.fillStyle='#24152f';c.fillRect(W*.43,H*.12,W*.14,H*.76);c.fillStyle=s<0?'#e03030':'#2f7fe0';c.beginPath();c.arc(W/2,H*.3,W*.24,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(W*.44,H*.27,W*.06,0,7);c.fill()},s);const a=mk(-1),b=mk(1);card(0,3.2,2.6,1.3,(c,W,H)=>big(c,W,H,'동시에!',62,'#d02040'));let h=0;const last=[-9,-9];return{hold:1,q:N>1?'서로 다른 손잡이를 잡고 같이 버티세요':'양손으로 두 손잡이를 같이 잡고 버티세요',ok:()=>0,tick(dt,cs,t){[a,b].forEach((x,i)=>{if(x.hov)last[i]=t;x.on=t-last[i]<(e.touch?1.8:.25)});h=a.on&&b.on?h+dt:Math.max(0,h-dt);a.p=b.p=h/1.2;return h>1.2?1:0}}}
   };
-  const order=[...mix(['mem','math','odd','pat','pose']).slice(0,3),'lever'];let k=0,ph='in',pt=0,cur=null,wait=0;
+  const order=[...mix(['mem','math','odd','pat','pose']).slice(0,1),'lever'];let k=0,ph='in',pt=0,cur=null,wait=0;
   const cu=[];for(let i=0;i<8;i++){const g=new T.Group(),c=[0xff5a40,0xc77dff,0x3fa0ff,0xff7ac0,0x5fe07a,0xffe14a][e.who[i>>1]??0];put(g,'s',G(c),[0,0,0],.17);put(g,'s',G(0xffffff),[0,0,.05],.1);glow(g,c,[0,0,.1],1.3,.9);g.position.set(0,-3,.75);st.add(g);cu.push(g)}
-  const lim=[110,95,80][lv],S={score:0,cam:[0,3.1,8.2,0,3.15,0,.46],bars:{song:0,name:''},left:lim,done:false,win:false,rooms:0};let pen=0,t1=0;
+  const lim=30,S={score:0,cam:[0,3.1,8.2,0,3.15,0,.46],bars:{song:0,name:''},left:lim,done:false,win:false,rooms:0};let pen=0,t1=0;
   const start=()=>{while(box.children.length)box.remove(box.children[0]);bt=[];cur=PZ[order[k]]();wm.color.set(TH[k%6]);ph='in';pt=0;wait=0};start();
   S.tick=(dt,t,cs)=>{const live=cs[0].live;pt+=dt;if(live){t1+=dt;S.left=Math.max(0,lim-t1-pen);if(S.left<=0&&!S.done){S.done=true;S.win=false}}
     const op=ph==='out'?cl((pt-.35)/.8,0,1):0;dr.forEach(g=>{g.position.set(g.s*(1.35+op*2.5),0,-2.9)});beyond.material.opacity=op*.9;bd.position.y=ph==='in'?lerp(7,0,cl(pt*2,0,1)):ph==='out'?-cl(pt*2.6,0,1)*8:0;S.cam[2]=ph==='out'?8.2-cl((pt-.7)/.9,0,1)**2*10:8.2;S.cam[5]=ph==='out'?-6*cl((pt-.7)/.9,0,1):0;

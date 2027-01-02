@@ -14,18 +14,18 @@ function track(){
   const turn=(d,L,tag)=>{const n=Math.round(L/DS);let was=0;for(let i=1;i<=n;i++){const e=ease(i/n)*d;q.premultiply(q1.setFromAxisAngle(UP,(e-was)*RAD));was=e;add(tag,Math.sin(i/n*PI)*Math.sign(d)*.62)}};
   const cork=(L,tag,dir=1)=>{const n=Math.round(L/DS);for(let i=1;i<=n;i++)add(tag,ease(i/n)*PI*2*dir)};
   const level=()=>{const f=new V(0,0,-1).applyQuaternion(q);q.setFromAxisAngle(UP,Math.atan2(-f.x,-f.z))};
-  go(22,'flat');pitch(38,12,'lift');toY(33,'lift');pitch(-38,12,'top');go(4,'top');pitch(-52,13,'drop');toY(13,'drop');pitch(52,17,'flat');level();
-  go(16,'flat');pitch(360,72,'loop',5);level();go(14,'flat');turn(100,44,'flat');level();
-  go(8,'flat');go(46,'spin');go(8,'flat');turn(80,38,'flat');level();cork(46,'cork');go(14,'flat');
+  go(10,'flat');pitch(38,10,'lift');toY(18,'lift');pitch(-38,10,'top');go(2,'top');pitch(-52,9,'drop');toY(12,'drop');pitch(52,11,'flat');level();
+  go(4,'flat');pitch(360,50,'loop',5);level();go(4,'flat');turn(100,24,'flat');level();
+  go(2,'flat');go(32,'spin');go(2,'flat');turn(80,20,'flat');level();cork(30,'cork');go(4,'flat');
   // 수직 낙하 탑
-  pitch(78,16,'lift');toY(66,'lift');pitch(-78,13,'top');level();go(5,'top');const stop=S.length;go(4,'top');pitch(-90,7,'fall');toY(20,'fall');pitch(90,24,'fall');level();
-  go(12,'flat');turn(95,42,'flat');level();for(let i=0;i<2;i++){pitch(32,9,'flat');pitch(-64,17,'drop');pitch(32,9,'flat');level()}
-  go(8,'flat');pitch(360,66,'loop',-5);level();cork(40,'cork',-1);go(10,'flat');turn(85,40,'flat');level();go(16,'end');const pose=S.length;go(26,'end');
+  pitch(78,10,'lift');toY(26,'lift');pitch(-78,9,'top');level();go(2,'top');const stop=S.length;go(2,'top');pitch(-90,5,'fall');toY(14,'fall');pitch(90,14,'fall');level();
+  go(4,'flat');turn(95,22,'flat');level();pitch(32,7,'flat');pitch(-64,12,'drop');pitch(32,7,'flat');level();
+  go(4,'flat');cork(24,'cork',-1);go(4,'flat');turn(85,20,'flat');level();go(6,'flat');const pose=S.length;go(14,'end');
   let low=1e9;for(const s of S)low=Math.min(low,s.p.y);const up=Math.max(0,3-low);for(const s of S)s.p.y+=up;
   const L=S.length*DS-1;return{S,L,stop:stop*DS,pose:pose*DS,at(d,o){const x=cl(d/DS,0,S.length-1.001),i=x|0,k=x-i,a=S[i],b=S[i+1];o.p.lerpVectors(a.p,b.p,k);o.q.slerpQuaternions(a.q,b.q,k);o.t.lerpVectors(a.t,b.t,k).normalize();o.tag=a.tag;return o}}}
 const fr=()=>({p:new V(),q:new Q(),t:new V(),tag:''});
 
-export const RIDE=[{id:'coast',park:1,coop:1,max:150,mood:'fun',name:'은하 롤러코스터',desc:'루프, 회전, 수직 낙하',c:'#7a1fd1',unit:'점',grab:1,
+export const RIDE=[{id:'coast',park:1,coop:1,max:30,mood:'fun',name:'은하 롤러코스터',desc:'루프, 회전, 수직 낙하',c:'#7a1fd1',unit:'점',grab:1,
  how:['모두 한 차에 타요. 내 앞으로 오는 내 색깔 별에 손을 뻗어 잡으세요','꼭대기에서 멈추면 사진 찍을게요, 포즈! 3, 2, 1, 찰칵 하면 바로 수직으로 뚝 떨어져요','도착해서도 한 장 더 찍어요. 사진은 끝나고 다 같이 봐요'],touch:'손가락으로 끌어서 별을 잡고, 만세는 화면 맨 위로, 숙일 때는 맨 아래로 끌어 주세요',
  make(st,e){
   st.hemi.intensity=1.5;st.hemi.color.set(0xb9a4ff);st.hemi.groundColor.set(0xff5fb0);st.sun.intensity=2.2;const dome=sky(st,'#120638','#4b1690','#ff5fa8');st.fog=new T.Fog(0x4b1690,80,250);
@@ -59,10 +59,10 @@ export const RIDE=[{id:'coast',park:1,coop:1,max:150,mood:'fun',name:'은하 롤
     tr.at(nd,ft);g.position.copy(ft.p);g.quaternion.copy(ft.q);st.add(g);items.push({g,d:nd,beam,big,st5});nd+=beam?24:13+R()*4};
   const reach=(c,i,x,y)=>{let b=9;for(let s=0;s<2;s++)for(const q of c.trail[s])b=Math.min(b,Math.hypot(seat(i)+cl(q.x,-2,2)*.95*SC-x,.02+cl(1.42-q.y*.95,.15,3.1)*SC-y));return b};
   // 멈춤 장면: 시간에 맞춰 말하고 찍기
-  const TOP=[[0,()=>{S.front=9;S.bars.name='사진 찍을게요~ 포즈!';e.say('포즈!');e.snd('woo')}],[2.2,()=>{e.say('3');e.snd('beep')}],[3,()=>{e.say('2');e.snd('beep')}],[3.8,()=>{e.say('1');e.snd('beep')}],[4.6,()=>{S.snap='꼭대기 포즈';S.bars.name='';e.say('찰칵!')}],[5.3,()=>{S.front=0;ex=0}],[5.5,()=>{e.say('꺄아아악');e.snd('scream');hold=null;v=9}]];
-  const POSE=[[0,()=>{S.front=99;S.bars.name='한 장 더! 웃긴 포즈~';e.say('포즈!');e.snd('woo')}],[2.2,()=>{e.say('3');e.snd('beep')}],[3,()=>{e.say('2');e.snd('beep')}],[3.8,()=>{e.say('1');e.snd('beep')}],[4.6,()=>{S.snap='마지막 포즈';S.bars.name='';e.say('찰칵!')}],[6.2,()=>{S.done=true}]];
+  const TOP=[[0,()=>{S.front=9;S.bars.name='사진 찍을게요~ 포즈!';e.say('포즈!');e.snd('woo')}],[1.2,()=>{e.say('3');e.snd('beep')}],[1.7,()=>{e.say('2');e.snd('beep')}],[2.2,()=>{e.say('1');e.snd('beep')}],[2.7,()=>{S.snap='꼭대기 포즈';S.bars.name='';e.say('찰칵!')}],[3.0,()=>{S.front=0;ex=0}],[3.2,()=>{e.say('꺄아아악');e.snd('scream');hold=null;v=9}]];
+  const POSE=[[0,()=>{S.front=99;S.bars.name='한 장 더! 웃긴 포즈~';e.say('포즈!');e.snd('woo')}],[1.2,()=>{e.say('3');e.snd('beep')}],[1.7,()=>{e.say('2');e.snd('beep')}],[2.2,()=>{e.say('1');e.snd('beep')}],[2.7,()=>{S.snap='마지막 포즈';S.bars.name='';e.say('찰칵!')}],[3.6,()=>{S.done=true}]];
   S.tick=(dt,t,cs)=>{const live=cs[0].live;tr.at(d,f);
-    const h=f.p.y;let want=f.tag==='lift'?11:f.tag==='top'?7:f.tag==='fall'?36:f.tag==='spin'?12:f.tag==='end'?9:cl(Math.sqrt(90+22*Math.max(0,36-h))*.86,12,23);
+    const h=f.p.y;let want=(f.tag==='lift'?11:f.tag==='top'?7:f.tag==='fall'?36:f.tag==='spin'?12:f.tag==='end'?9:cl(Math.sqrt(90+22*Math.max(0,36-h))*.86,12,23))*1.25;
     if(!live)want=S.score||t>3?0:3;if(live&&!done1&&d>=tr.stop){done1=1;hold={L:TOP,t:0,i:0}}if(live&&!done2&&d>=tr.pose){done2=1;hold={L:POSE,t:0,i:0}}
     if(hold){hold.t+=dt;want=0;v*=Math.exp(-dt*7);const H=hold;while(hold===H&&H.i<H.L.length&&H.t>=H.L[H.i][0])H.L[H.i++][1]()}
     v+=(want-v)*Math.min(1,dt*(f.tag==='fall'?2.6:1.7));d=Math.min(L-1,d+v*dt);tr.at(d,f);rig.position.copy(f.p);rig.quaternion.slerp(f.q,Math.min(1,dt*20));st.sun.target.position.copy(f.p);st.sun.position.set(f.p.x+4,f.p.y+11,f.p.z+5);

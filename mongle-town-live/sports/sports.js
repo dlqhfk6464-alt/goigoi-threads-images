@@ -9,7 +9,7 @@ export const rug=(st,w,d,c,c2,z=0)=>{const r=put(st,rbox(w,d,.1,1.2),c2,[0,.0,z]
 const ring=(st,c)=>{const m=new T.Mesh(new T.TorusGeometry(1,.06,8,40),new T.MeshBasicMaterial({color:c}));st.add(m);m.visible=false;return m};
 
 export const SPORTS=[
-{id:'swim',name:'욕조 수영',desc:'다리로 첨벙첨벙',c:'#1277c9',unit:'m',race:300,max:60,cpu:[1.9,2.7,3.5],
+{id:'swim',name:'욕조 수영',desc:'다리로 첨벙첨벙',c:'#1277c9',unit:'m',race:120,max:25,cpu:[1.9,2.7,3.5],
  how:['제자리에서 다리를 번갈아 들면 발장구! 팔은 쉬어도 돼요','빨리 움직이면 빨리 가고, 천천히 움직이면 천천히 가요','다리가 화면에 안 나오면 몸을 좌우로 흔들흔들해도 나가요'],touch:'왼쪽 오른쪽을 번갈아 톡톡 누르세요',
  make(st,e){
   const rm=room(st,{wall:'#ffd1dc',wall2:'#ffbccb',sofa:0x6f56d9});
@@ -21,15 +21,15 @@ export const SPORTS=[
   const h=hero(e.kind,1);h.shadow.visible=false;st.add(h);const foam=[];for(let i=0;i<14;i++)foam.push(put(st,'s',0xffffff,[0,-1,0],.12));
   const cad=effort();let v=0,ph=0,msgT=0,fast=0;const S={score:0,cam:[0,3.3,7.2,0,1.25,-1.5]};
   S.tick=(dt,t,c)=>{if(cad.feed(t,c.ev)){ph=1;e.snd('splash')}
-    const ef=c.live?cad.get(t,dt,c):0;v+=(ef*1.35-v)*Math.min(1,dt*4);if(v<.05)v=0;S.score=Math.min(300,S.score+v*dt);
+    const ef=c.live?cad.get(t,dt,c):0;v+=(ef*1.35-v)*Math.min(1,dt*4);if(v<.05)v=0;S.score=Math.min(120,S.score+v*dt);
     const lv=v>5.5?3:v>3.8?2:v>2.2?1:0;if(c.live&&lv&&(lv>fast||t>msgT)){msgT=t+3;e.say(['','쭉쭉','빠르다','초고속'][lv])}fast=lv;if(lv>1)rm.cheer=.3;ph=Math.max(0,ph-dt*3);
     h.pose(c,.6);h.position.y=-.45+Math.sin(t*4)*.07+ph*.12;h.b.rotation.x=.22+ph*.12;h.rotation.z=Math.sin(t*3)*.05;
     S.cam[2]=7.2+Math.min(1.4,v*.2);w.offset.y+=v*dt*.045*3;for(const f of fl){f.position.z-=v*dt;if(f.position.z<-8.4)f.position.z+=20.8}for(const d of dk){d.position.z-=v*dt*.95;d.rotation.y+=dt*.5;if(d.position.z<-8)d.position.z+=17.6}
     foam.forEach((f,i)=>{const a=(t*1.6+i/14)%1,s=i%2?1:-1;f.position.set(s*(.7+a*1.1),.42+Math.sin(a*3.1)*.5*(.25+ph),.3-a*2*(v>.3?1:.2));f.scale.setScalar((.12+v*.035)*(1-a)*cl(v,.15,1))});
-    rm.tick(t,dt);S.done=S.score>=300};
+    rm.tick(t,dt);S.done=S.score>=120};
   return S}},
 
-{id:'box',kick:1,name:'오뚝이 복싱',desc:'빛나는 쪽을 때려요',c:'#d6301c',unit:'점',time:60,cpu:[190,330,480],
+{id:'box',kick:1,name:'오뚝이 복싱',desc:'빛나는 쪽을 때려요',c:'#d6301c',unit:'점',time:25,cpu:[80,140,200],
  how:['오뚝이가 드는 쪽 다리로 발차기! 주먹으로 때려도 돼요','"앉아" 가 나오면 무릎을 살짝 굽혀 앉으세요','연속으로 맞히면 점수가 커져요'],touch:'빛나는 쪽을 누르고, "앉아" 는 아래로 쓸어내리세요',
  make(st,e){
   const rm=room(st,{wall:'#b8ecd8',wall2:'#9fe0c8',sofa:0xffa62e});rug(st,9,9,0xf0452f,0xffd9a0,-1);
@@ -57,7 +57,7 @@ export const SPORTS=[
     rm.tick(t,dt)};
   return S}},
 
-{id:'goal',name:'철벽 골키퍼',desc:'날아오는 공을 막아요',c:'#0c8a4f',unit:'점',time:60,cpu:[9,15,22],
+{id:'goal',name:'철벽 골키퍼',desc:'날아오는 공을 막아요',c:'#0c8a4f',unit:'점',time:30,cpu:[4,6,9],
  how:['공이 올 자리에 노란 동그라미가 떠요','높은 공은 손이나 머리로, 낮은 공은 그쪽 다리를 들어서 막아요','몸을 옆으로 움직이면 골키퍼도 움직여요. 황금 공은 3점이에요'],touch:'노란 동그라미 자리로 손가락을 끌고 가세요',
  make(st,e){
   const rm=room(st,{wall:'#ffe08a',wall2:'#ffd362',sofa:0xf0452f});rug(st,13,16,0x3fc46f,0x2aa457,-3);
@@ -82,7 +82,7 @@ export const SPORTS=[
     bs.position.set(ball.position.x,.09,ball.position.z);bs.visible=ball.position.y>0;rm.tick(t,dt)};
   return S}},
 
-{id:'run',hop:1,name:'쿠션 허들',desc:'제자리 달리기, 폴짝',c:'#6a3fc9',unit:'m',race:300,max:60,cpu:[2.6,3.5,4.4],
+{id:'run',hop:1,name:'쿠션 허들',desc:'제자리 달리기, 폴짝',c:'#6a3fc9',unit:'m',race:125,max:25,cpu:[2.6,3.5,4.4],
  how:['제자리에서 무릎을 번갈아 들면 달려요. 빨리 들수록 빨라요','쿠션 앞에서는 살짝 앉았다 일어나면 점프! 폴짝 뛰거나 만세를 해도 돼요','발은 살살 내려놓으세요. 무릎만 올라가면 돼서 쿵쿵 구르지 않아도 돼요'],touch:'왼쪽 오른쪽을 번갈아 톡톡, 점프는 위로 쓸어올리세요',
  make(st,e){
   const rm=room(st,{wall:'#a9dcff',wall2:'#92cffa',sofa:0x19b39a});
@@ -92,19 +92,19 @@ export const SPORTS=[
   const fin=new T.Group();for(const s of[-2.8,2.8])put(fin,'c',0xffffff,[s,2,0],[.12,4,.12]);const ck=tex(256,64,c=>{for(let i=0;i<16;i++)for(let j=0;j<4;j++){c.fillStyle=(i+j)%2?'#2b1a3f':'#fff';c.fillRect(i*16,j*16,16,16)}});put(fin,'b',Lam({map:ck}),[0,3.6,0],[5.8,1,.1]);st.add(fin);
   const h=hero(e.kind,-1);h.position.z=1;st.add(h);const cad=effort();let v=0,y=0,vy=0,slow=0,jt=-9;const S={score:0,cam:[0,5,6.8,0,1.4,-3.2]};
   S.tick=(dt,t,c)=>{cad.feed(t,c.ev);for(const x of c.ev){if((x==='up'||x==='jump')&&y<=0&&c.live){vy=7.4;jt=t;e.snd('jump')}}
-    const cd=cad.get(t,dt,c);slow=Math.max(0,slow-dt);const want=c.live?cd*1.6*(slow?.25:1):0;if(y<=0||want>v)v+=(want-v)*dt*(slow?8:2.6);S.score=Math.min(300,S.score+v*dt);
+    const cd=cad.get(t,dt,c);slow=Math.max(0,slow-dt);const want=c.live?cd*1.6*(slow?.25:1):0;if(y<=0||want>v)v+=(want-v)*dt*(slow?8:2.6);S.score=Math.min(125,S.score+v*dt);
     vy-=15*dt;y=Math.max(0,y+vy*dt);if(!y)vy=Math.max(vy,0);
     for(const u of cu){const d=u.x-S.score;u.g.visible=d<12.5&&d>-3.5;u.g.position.z=1-d;
       if(!u.ok&&d<=.2){u.ok=1;if(y>.42||t-jt<.25){e.say('넘었다');e.snd('good');rm.cheer=.8}else{u.hit=.01;slow=.9;e.say('우당탕');e.snd('bad')}}
       if(u.hit){u.hit+=dt;u.g.rotation.x=-Math.min(1.6,u.hit*7);u.g.position.x=Math.sin(u.hit*3)*1.2}
       if(!u.w&&d<4.2&&d>1){u.w=1;e.say('폴짝');e.snd('warn')}}
-    fin.position.z=1-(300-S.score);fin.visible=300-S.score<13;f.offset.y+=v*dt*7/23.4;
+    fin.position.z=1-(125-S.score);fin.visible=125-S.score<13;f.offset.y+=v*dt*7/23.4;
     h.position.y=y+Math.abs(Math.sin(t*(3+v*1.5)))*.13*Math.min(1,v);h.b.rotation.z=Math.sin(t*(3+v*1.5))*.09*Math.min(1,v)+(slow?Math.sin(t*30)*.12:0);h.pose(c,.6);for(let i=0;i<2;i++)h.lift(i,y>.1?.7:Math.max(0,Math.sin(t*(3+v*1.5)+i*3.14))*Math.min(1,v*.6),.6);
     if(y>.1)for(let i=0;i<2;i++)h.arm(i,i?.9:-.9,2.9,.2,.5);h.shadow.position.y=.1-y;
-    rm.tick(t,dt);S.done=S.score>=300};
+    rm.tick(t,dt);S.done=S.score>=125};
   return S}},
 
-{id:'bad',kick:1,name:'파리채 배드민턴',desc:'딱 맞춰 휘둘러요',c:'#b3186d',unit:'점',time:60,cpu:[14,22,32],
+{id:'bad',kick:1,name:'파리채 배드민턴',desc:'딱 맞춰 휘둘러요',c:'#b3186d',unit:'점',time:30,cpu:[7,11,16],
  how:['셔틀콕이 다가오면 동그라미가 줄어들어요','동그라미가 딱 맞을 때 팔을 휙! 다리로 제기 차듯 차도 돼요','정확하면 2점, 조금 어긋나면 1점이에요'],touch:'동그라미가 딱 맞을 때 화면을 누르세요',
  make(st,e){
   const rm=room(st,{wall:'#cfc3ff',wall2:'#beb0fa',sofa:0xff8fb3});rug(st,11,16,0x16a394,0xfff1cf,-2.6);
@@ -130,7 +130,7 @@ export const SPORTS=[
     op.pose({hand:[{x:-.9,y:-.2},{x:.9,y:.6}]},.4);ok.rotation.x=os>0?(1-os)*1.4:-.1;op.position.y=os*.3;rm.tick(t,dt)};
   return S}},
 
-{id:'sock',swipe:1,name:'양말 농구',desc:'던지면 쏙, 비뚤면 땡',c:'#b85a00',unit:'점',time:60,cpu:[30,50,75],
+{id:'sock',swipe:1,name:'양말 농구',desc:'던지면 쏙, 비뚤면 땡',c:'#b85a00',unit:'점',time:30,cpu:[15,25,38],
  how:['진짜 던지듯이 팔을 휙 휘두르면 양말이 날아가요. 한 손도 돼요','빨래통 쪽으로 똑바로 던지면 들어가고, 비뚤게 던지면 안 들어가요','연달아 넣으면 한 개에 3점이에요'],touch:'빨래통 쪽으로 손가락을 휙 튕기세요',
  make(st,e){
   const rm=room(st,{wall:'#ffc49b',wall2:'#ffb380',sofa:0x1277c9});rug(st,11,15,0xffd98a,0xf0452f,-2.4);put(st,new T.TorusGeometry(2.2,.05,6,48),0xf0452f,[0,.09,-5.2],null,[1.57,0,0]);

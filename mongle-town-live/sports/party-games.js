@@ -1,5 +1,5 @@
 // party-games.js — 거실운동회 TV 전광판·폰 파티 모드가 함께 쓰는 고정 목록 (2027-01-02)
-// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 29종목). 문구가 바뀌면 다시 뽑아 주세요.
+// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 29종목, 2027-01-02 장보기 제거·레트로 리듬 체조 추가). 문구가 바뀌면 다시 뽑아 주세요.
 export const RTDB = 'https://mongle-town-family-default-rtdb.asia-southeast1.firebasedatabase.app';
 export const ROOT = 'sports_rooms';
 // 캐릭터 8명 — game.js 의 WHO(이름·색)와 같은 순서 (2027-01-02 서노·옥이 추가, 이후 조망·재망까지 10명)
@@ -24,7 +24,6 @@ export const GAMES = [
   {id: 'dine', name: '맛집', unit: '점', c: '#d9542a', desc: '골라서 냠냠, 다 같이 건배', emoji: '🍽️' },
   {id: 'cafe', name: '카페', unit: '점', c: '#a8683a', desc: '음료 만들어서 한 잔', emoji: '☕' },
   {id: 'movie', name: '영화관', unit: '점', c: '#4a2a8a', desc: '팝콘 먹으며 몬스터 영화', emoji: '🍿' },
-  {id: 'mart', name: '장보기', unit: '점', c: '#2a9a5a', desc: '빨리빨리 팔 쭉쭉 담기', emoji: '🛒' },
   {id: 'cook', name: '요리 교실', unit: '점', c: '#e07a1a', desc: '재료 휙휙, 난타, 몬스터 배달', emoji: '🍳' },
   {id: 'funny', name: '웃긴 포즈 댄스', unit: '점', c: '#e0386f', desc: '팔다리 쭉쭉, 찰칵', emoji: '🤪' },
   {id: 'rope', name: '가족 줄넘기', unit: '번', c: '#1f8f6a', desc: '폴짝폴짝 다 같이', emoji: '🤸' },
@@ -42,11 +41,12 @@ export const GAMES = [
   {id: 'run', name: '쿠션 허들', unit: 'm', c: '#6a3fc9', desc: '제자리 달리기, 폴짝', emoji: '🏃' },
   {id: 'bad', name: '파리채 배드민턴', unit: '점', c: '#b3186d', desc: '딱 맞춰 휘둘러요', emoji: '🏸' },
   {id: 'sock', name: '양말 농구', unit: '점', c: '#b85a00', desc: '던지면 쏙, 비뚤면 땡', emoji: '🏀' },
-  // 효도·쉬움 — 할머니·할아버지도 의자에 앉아 편하게 하는 온가족 스트레칭 4종목 (2027-01-02)
-  {id: 'stretch', name: '기지개 쭉쭉!', unit: '점', c: '#e98b3c', desc: '양팔을 천천히 위로, 어깨·등 시원하게', emoji: '🙆' },
-  {id: 'shoulder', name: '어깨 으쓱 둥글', unit: '점', c: '#d96f95', desc: '왼팔·오른팔 번갈아 어깨 풀기', emoji: '🤷' },
-  {id: 'wave', name: '신나는 박수·손인사', unit: '점', c: '#2f9e96', desc: '천천히 흔들며 손인사·박수', emoji: '👋' },
-  {id: 'breath', name: '심호흡 릴랙스', unit: '점', c: '#6f7fd6', desc: '들이마시고 후~ 내쉬는 4·4 호흡', emoji: '😌' },
+  // 효도·쉬움 — 온가족 전신 스트레칭·가벼운 동작 5종목 (2027-01-02 전신 스트레칭 업그레이드 + 레트로 리듬 체조 추가)
+  {id: 'stretch', name: '전신 기지개 인사', unit: '점', c: '#e98b3c', desc: '위로 쭉 기지개, 허리 숙여 인사', emoji: '🙆' },
+  {id: 'shoulder', name: '옆구리·허리·목 살랑 풀기', unit: '점', c: '#d96f95', desc: '목·옆구리·허리·다리 뒤쪽 천천히', emoji: '🙇' },
+  {id: 'wave', name: '팔다리 행진 & 배 트위스트', unit: '점', c: '#2f9e96', desc: '제자리 행진, 몸통 트위스트, 손인사', emoji: '🚶' },
+  {id: 'breath', name: '배 호흡 & 무릎 살짝', unit: '점', c: '#6f7fd6', desc: '4초 들이마시고 4초 내쉬는 배 호흡', emoji: '🧘' },
+  {id: 'retro', name: '레트로 리듬 체조', unit: '점', c: '#d6336c', desc: '한쪽 무릎 굽히고 양팔 톡톡! 추억의 리듬 체조', emoji: '🕺' },
 ];
 
 // 방 번호는 숫자 4자리

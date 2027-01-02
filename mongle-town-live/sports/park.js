@@ -96,7 +96,7 @@ export const PARK=[
     dark+=((ev&&ev.k==='dark'?1:0)-dark)*Math.min(1,dt*(ev&&ev.k==='dark'?9:5));lamp.intensity=[1.5,1,.6][LV]*(19+Math.sin(t*13)*1.6+Math.sin(t*7.3)*2.6-(Math.sin(t*1.9)>.93?9:0))*(1-dark*.97);st.hemi.intensity=.5*(1-dark*.85);fm.forEach(([a,b],i)=>{a.scale.y=.17+Math.sin(t*11+i)*.03;b.scale.setScalar(2.7+Math.sin(t*9+i*2)*.3)});const ex=Math.sin(t*.9)*.05;eyes.forEach(([m,x])=>m.position.x=x+ex)};
   return S}},
 
-{id:'lava',hop:1,park:1,mood:'fun',name:'용암 점프맵',desc:'기울이고 폴짝',c:'#c43a00',unit:'점',time:60,cpu:[170,300,440],lane:1,
+{id:'lava',hop:1,park:1,mood:'fun',name:'용암 점프맵',desc:'기울이고 폴짝',c:'#c43a00',unit:'점',time:30,cpu:[90,165,240],lane:1,
  how:['몸을 왼쪽, 오른쪽으로 기울이면 캐릭터가 따라가요','끊긴 길과 벽은 폴짝! 살짝 앉았다 일어나거나 만세를 해도 점프해요','동전을 많이 먹을수록 좋아요. 빠져도 다시 튀어 올라와요'],touch:'왼쪽, 가운데, 오른쪽을 눌러 옮기고 위로 쓸어올리면 점프해요',
  make(st,e){
   sky(st,'#1fa2ff','#8fe3ff','#ffd9a0');st.fog=new T.Fog(0xffc890,45,120);

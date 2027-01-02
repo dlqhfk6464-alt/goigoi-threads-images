@@ -48,9 +48,9 @@ const taps=(cs,hs,t)=>cs.forEach((c,i)=>{for(const x of c.ev){const k='LDUR'.ind
 
 const readQ=(e,c,w)=>c.c&&(!c.v||e.rq!==c)?(e.rq=c,e.voice(c.k,{})):c.v?e.voice(c.v,{lang:'en-US',rate:.8}):e.study.lv[w]===1&&e.voice(c.q.replace(/ \+ /g,' 더하기 ').replace(/ - /g,' 빼기 ').replace(/ = \?/,'는?').replace(/[("]/g,' ').replace(/\)/g,''),{});
 export const DANCE=[
-{id:'dance',coop:1,dirs:1,mood:'none',name:'네온 댄스',desc:'화살표에 맞춰 빠르게',c:'#a3127e',unit:'점',max:80,
+{id:'dance',coop:1,dirs:1,mood:'none',name:'네온 댄스',desc:'화살표에 맞춰 빠르게',c:'#a3127e',unit:'점',max:30,
  how:['화살표가 위쪽 틀에 겹치는 순간 몸을 움직이세요','← 왼쪽 다리 들기, → 오른쪽 다리 들기, ↑ 손 번쩍, ↓ 앉거나 두 손 모아 아래로. 팔을 옆으로 쭉 뻗어도 돼요','한 번 하고 바로 돌아오세요. 갈수록 빨라져요'],touch:'화면의 왼쪽, 오른쪽, 위, 아래를 박자에 맞춰 누르세요',
- make(st,e){const S=stage(st,e),N=lanes(st,S,e),lv=e.lv,A=[112,134,156][lv],Z=[132,158,184][lv],END=56;let sp=60/A,nb=0,bt=.7,cb=0,ct=.7+sp*4,last=-1,ld=-9;const look=[1.75,1.4,1.1][lv];
+ make(st,e){const S=stage(st,e),N=lanes(st,S,e),lv=e.lv,A=[112,134,156][lv],Z=[132,158,184][lv],END=30;let sp=60/A,nb=0,bt=.7,cb=0,ct=.7+sp*4,last=-1,ld=-9;const look=[1.75,1.4,1.1][lv];
   const spb=t=>60/lerp(A,Z,cl(t/50,0,1));
   S.tick=(dt,t,cs)=>{const live=cs[0].live;if(live)while(bt<t+.12){e.mus(nb,bt-t,sp/4);nb++;bt+=sp/4;if(nb%16===0)sp=spb(bt)}
     // 박자에 맞춰 화살표 놓기: 쉬움 두 박, 보통 한 박, 매운맛은 반 박도

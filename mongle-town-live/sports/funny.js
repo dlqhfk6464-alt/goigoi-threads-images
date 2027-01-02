@@ -33,9 +33,9 @@ const J=[[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28]];
 export function read(p){if(!p)return null;return J.map(([a,b])=>{const u=p[a],w=p[b];if(!u||!w||u.s<.3||w.s<.35||w.y>1.02)return null;const x=w.x-u.x,y=u.y-w.y,n=Math.hypot(x,y);return n<.004?null:[x/n,y/n]})}
 export function match(v,a){let best=0,legs=false;for(const q of[a,flip(a)]){const g=shape(q);let s=0,w=0;v.forEach((d,i)=>{if(!d)return;if(i>3)legs=true;const e=Math.acos(cl(d[0]*g[i][0]+d[1]*g[i][1],-1,1))/D2,k=i>3?1.1:1;s+=k*(1-cl((e-22)/62,0,1));w+=k});if(w>=3)best=Math.max(best,s/w)}return{m:best,legs}}
 
-export const FUNNY=[{id:'funny',coop:1,mood:'none',name:'웃긴 포즈 댄스',desc:'팔다리 쭉쭉, 찰칵',c:'#e0386f',unit:'점',max:150,
+export const FUNNY=[{id:'funny',coop:1,mood:'none',name:'웃긴 포즈 댄스',desc:'팔다리 쭉쭉, 찰칵',c:'#e0386f',unit:'점',max:30,
  how:['"막춤" 이 나오면 아무렇게나 신나게 흔드세요','화면에 웃긴 포즈가 뜨면 팔다리를 쭉쭉 뻗어 따라 하세요. 좌우가 바뀌어도 괜찮아요','틀려도 점수가 나와요. 찰칵 찍힌 사진은 끝나고 다 같이 봐요'],touch:'막춤 때는 마구 누르고, 포즈가 뜨면 한 번 콕 누르세요',
- make(st,e){const S=stage(st,e),n=e.n,sc=n>2?.8:.98,sp=60/122,HOLD=[4.6,3.8,3.1][e.lv],FREE=2.4,N=8,order=[...P].sort(()=>R()-.5).slice(0,N);
+ make(st,e){const S=stage(st,e),n=e.n,sc=n>2?.8:.98,sp=60/122,HOLD=[2.6,2.2,2.0][e.lv],FREE=2.0,N=6,order=[...P].sort(()=>R()-.5).slice(0,N);
   const hs=S.hs.map((h,i)=>{h.scale.setScalar(sc);h.position.x=n===1?-2.5:(i-(n-1)/2)*(n>2?3.05:5.2);h.arms.forEach(m=>m.visible=false);h.legs?.forEach(m=>m.visible=false);h.k=limbs(h.b,h.arms[0].material,h.legMat||h.arms[0].material,h.shoe||0x20242f,h.hands);h.v=shape([40,40,40,40,8,0,8,0,0]);h.roll=0;h.m=0;h.bm=0;h.tap=0;h.sum=0;return h});
   // 화면 속 시범 인형
   const M=new T.Group(),mb=new T.Group();const MS=n===1?1.85:n===2?1.7:1.42;M.position.set(n===1?3.1:0,n===1?3.0:n===2?3.6:4.75,-6.2);M.scale.setScalar(MS);M.add(mb);st.add(M);const y1=Lam({color:0xffe14a,emissive:0xffb000,emissiveIntensity:.35}),y2=Lam({color:0xff4f8f,emissive:0xff2f7a,emissiveIntensity:.35});

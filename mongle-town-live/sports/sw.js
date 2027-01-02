@@ -3,7 +3,7 @@
    - 네트워크 우선: 인터넷이 되면 늘 새 파일을 받는다. 받은 응답은 오프라인 대비로만 남긴다.
    - 오프라인용으로 남기는 것은 페이지(html)·manifest·아이콘 정도만. 큰 동작인식 파일(pose.json·wasm)은 남기지 않는다.
    - 상위 mongle-town-live/sw.js 와 캐시 이름·범위가 겹치지 않는다. */
-const CACHE = 'sports-pwa-v1';
+const CACHE = 'sports-pwa-v2';
 const SCOPE = new URL('./', self.location).href;
 const KEEP = /\.html?$|manifest\.json$|icon-\d+\.png$|\/$/i;
 

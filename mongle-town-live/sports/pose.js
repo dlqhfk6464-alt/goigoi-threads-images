@@ -10,7 +10,8 @@ export const setSolo=(v)=>{SOLOG=!!v; cam.solo=SOLOG};
 export const soloOn=()=>SOLOG;
 // 가운데 밴드(화면 폭의 ±24%) 안에서 가운데에 가까울수록·클수록 높은 점수. 밴드에 아무도 없으면 최근에 쫓던 자리 주변만.
 export function soloPick(ps,asp,s,now){
-  const mid=asp/2,band=asp*.24; let b=null,best=0;
+  if(ps.length===1) return ps[0];   // 화면에 1명만 잡혔으면 위치와 상관없이 그 사람만 따라간다 (세로 화면에서 밴드가 좁아 정가운데서 조금 비껴 서면 놓치던 문제)
+  const mid=asp/2,band=asp*.42; let b=null,best=0;
   for(const o of ps){const dc=Math.abs(o.cx-mid); if(dc>band) continue; const sc=o.size*(1.2-.85*dc/band); if(sc>best){best=sc;b=o}}
   if(!b&&s&&s.x!=null&&now-s.seen<1500){let big=0; for(const o of ps){if(Math.abs(o.cx-s.x)>asp*.11) continue; if(o.size>big){big=o.size;b=o}}}
   return b;

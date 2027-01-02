@@ -42,6 +42,9 @@ nav.btns{display:flex;gap:6px;flex:none}
 .pill.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 2px 0 #fff,0 4px 0 #cbb890}
 .pill.ghost.arm{background:var(--sun);color:#7a3b00;animation:shake .35s ease-in-out 2}
 @keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.pill.go{background:linear-gradient(#3be08f,#12a86c);box-shadow:inset 0 2px 0 #ffffff77,0 4px 0 #0b6b47,0 6px 10px #0002;font-size:clamp(12px,1.05vw,16px);padding:8px 14px;animation:gopulse .85s ease-in-out infinite alternate}
+.pill.go:active{animation:none;transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff77,0 1px 0 #0b6b47}
+@keyframes gopulse{to{transform:scale(1.06)}}
 
 footer{position:fixed;left:50%;bottom:clamp(8px,1.6vh,16px);transform:translateX(-50%);z-index:5;background:#2b1a3fd9;color:#fff;border-radius:99px;padding:8px 18px;font-size:clamp(12px,1.05vw,17px);font-weight:800;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 14px #0003;pointer-events:none}
 footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
@@ -65,6 +68,11 @@ footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
 .big{background:var(--red);color:#fff;border-radius:99px;padding:clamp(8px,1.2vh,14px) clamp(14px,1.5vw,24px);font-size:clamp(15px,1.5vw,23px);font-weight:900;white-space:nowrap;box-shadow:inset 0 3px 0 #ffffff66,0 6px 0 #a82a19,0 10px 14px #0003}
 .big.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 3px 0 #fff,0 6px 0 #cbb890,0 10px 14px #0002}
 #toast{position:fixed;left:50%;bottom:clamp(54px,10vh,96px);transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:16px;padding:10px 22px;font-size:clamp(15px,1.4vw,22px);font-weight:900;z-index:30;box-shadow:0 8px 18px #0005}
+#goCount{position:fixed;inset:0;z-index:18;display:grid;place-items:center;pointer-events:none}
+#goCount b{font:400 clamp(120px,24vw,340px)/1 "Black Han Sans","Noto Sans KR",sans-serif;color:#fff;-webkit-text-stroke:clamp(10px,1.6vw,26px) var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 #0004;animation:gopop .42s cubic-bezier(.3,1.8,.5,1) both}
+#goCount.go b{color:#ffe45a;animation:gogo .6s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes gopop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes gogo{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 @media (max-aspect-ratio:1/1){header{flex-wrap:wrap}.chips{margin-left:0}nav.btns{flex-wrap:wrap}footer{white-space:normal;text-align:center;border-radius:18px;width:92vw}}
 </style></head>
 <body>
@@ -79,6 +87,7 @@ footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
     <span id="net" class="net off"><i></i><span>연결 중…</span></span>
   </div>
   <nav class="btns">
+    <button id="startAllBtn" class="pill go" type="button">🚀 다 같이 시작!</button>
     <button id="pickBtn" class="pill" type="button">🎮 종목 선택</button>
     <button id="resetBtn" class="pill ghost" type="button">🔄 점수 초기화</button>
     <a id="toBoard" class="pill ghost" href="tv.html">📊 점수판 보기</a>
@@ -99,6 +108,7 @@ footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
 </div></div>
 
 <div id="toast" hidden role="status"></div>
+<div id="goCount" hidden aria-hidden="true"><b></b></div>
 
 <script type="module">
 import { CHARS, GAMES, cleanCode, cleanTxt, roomUrl, rankBoard, gameById } from './party-games.js';
@@ -174,11 +184,11 @@ async function boot() {
     const rm = (await r.json()) || {};
     room = (typeof rm === 'object' && rm) ? rm : {};
     const meta = room.meta, now = Date.now();
-    if (!meta || typeof meta !== 'object' || Array.isArray(meta)) { await putMeta({ game: null, reset: now, t: now }); }
+    if (!meta || typeof meta !== 'object' || Array.isArray(meta)) { await putMeta({ game: null, reset: now, start: null, t: now }); }
     else {
       const ps = room.players || {}; let latest = 0;
       for (const id in ps) latest = Math.max(latest, +ps[id]?.t || 0);
-      if (now - latest > 60000 && now - (+meta.reset || 0) > 60000) await putMeta({ game: meta.game || null, reset: now, t: now });
+      if (now - latest > 60000 && now - (+meta.reset || 0) > 60000) await putMeta({ game: meta.game || null, reset: now, start: meta.start || null, t: now });
     }
     setNet(true);
   } catch (e) { setNet(false); }
@@ -572,7 +582,7 @@ function openPicker() {
 }
 async function chooseGame(g) {
   const m = (lastBoard && lastBoard.meta) || {};
-  const meta = { game: g ? { id: g.id, name: g.name, unit: g.unit, emoji: g.emoji } : null, reset: +m.reset || Date.now(), t: Date.now() };
+  const meta = { game: g ? { id: g.id, name: g.name, unit: g.unit, emoji: g.emoji } : null, reset: +m.reset || Date.now(), start: m.start || null, t: Date.now() };
   $('picker').hidden = true;
   try { await putMeta(meta); toast(g ? '오늘의 종목: ' + g.name : '자유 놀이로 해요!'); fetchRoom(); }
   catch (e) { setNet(false); toast('TV 연결을 확인해 주세요'); }
@@ -589,9 +599,46 @@ $('resetBtn').onclick = async () => {
   }
   armT = 0; btn.classList.remove('arm'); btn.textContent = '🔄 점수 초기화';
   const m = (lastBoard && lastBoard.meta) || {};
-  try { await putMeta({ game: m.game || null, reset: Date.now(), t: Date.now() }); toast('점수를 0으로 초기화했어요!'); fetchRoom(); }
+  try { await putMeta({ game: m.game || null, reset: Date.now(), start: m.start || null, t: Date.now() }); toast('점수를 0으로 초기화했어요!'); fetchRoom(); }
   catch (e) { setNet(false); toast('TV 연결을 확인해 주세요'); }
 };
+
+// 🚀 다 같이 시작! — 지금 종목으로 폰 전원이 한 번에 출발 (meta.start 를 새 시각으로 찍으면 폰이 알아서 3-2-1)
+// TV 스피커: 3 · 2 · 1 · 출발! 짧고 경쾌한 카운트다운 비프 (폰 쪽은 조용히 대기해 소리가 겹치지 않음)
+let AC = null, GO_T = [];
+function beep(ac, f, at, dur, type, vol) {
+  const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + at;
+  o.type = type || 'triangle'; o.frequency.setValueAtTime(f, t0);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .16, t0 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .05);
+}
+function startCount() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const ac = AC;
+    beep(ac, 659, 0.00, .15, 'triangle', .2); beep(ac, 659, 0.45, .15, 'triangle', .2); beep(ac, 659, 0.90, .15, 'triangle', .2);
+    [523, 659, 784, 1047].forEach((f, i) => beep(ac, f, 1.35 + i * .04, .5, 'triangle', .13));
+    beep(ac, 1047, 1.35, .75, 'sine', .1);
+    if (window.__tv3d) window.__tv3d.beep = { t: Date.now(), state: AC.state, n: 8 };
+  } catch (e) {}
+  const box = $('goCount'), b = box.firstElementChild;
+  GO_T.forEach(clearTimeout); GO_T = [];
+  [['3', 0, 0], ['2', 450, 0], ['1', 900, 0], ['출발!', 1350, 1]].forEach(([txt, at, go]) => {
+    GO_T.push(setTimeout(() => { box.hidden = false; box.classList.toggle('go', !!go); b.textContent = txt; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }, at));
+  });
+  GO_T.push(setTimeout(() => { box.hidden = true; }, 2450));
+}
+async function startAll() {
+  const cur = lastBoard && lastBoard.cur ? lastBoard.cur : '';
+  if (!cur) { toast('먼저 🎮 종목 선택으로 오늘의 종목을 골라 주세요'); openPicker(); return; }
+  const m = (lastBoard && lastBoard.meta) || {};
+  const meta = { game: m.game || null, reset: +m.reset || Date.now(), start: { g: cur, t: Date.now() }, t: Date.now() };
+  startCount();
+  try { await putMeta(meta); toast('🚀 다 같이 출발! 폰들이 3-2-1 하고 함께 시작해요'); fetchRoom(); }
+  catch (e) { setNet(false); toast('TV 연결을 확인해 주세요'); }
+}
+$('startAllBtn').onclick = startAll;
 
 $('chCode').onclick = () => { $('codeIn').value = code; $('codeBox').hidden = false; $('codeIn').focus(); $('codeIn').select(); };
 $('cCancel').onclick = () => { $('codeBox').hidden = true; };

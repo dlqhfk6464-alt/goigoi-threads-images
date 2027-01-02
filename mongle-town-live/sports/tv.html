@@ -43,6 +43,9 @@ header{display:flex;align-items:center;gap:14px;padding:min(1.4vh,12px) clamp(12
 .big{background:var(--red);color:#fff;border-radius:99px;padding:clamp(8px,1.2vh,14px) clamp(14px,1.5vw,24px);font-size:clamp(15px,1.5vw,23px);font-weight:900;white-space:nowrap;box-shadow:inset 0 3px 0 #ffffff66,0 6px 0 #a82a19,0 10px 14px #0003}
 .big:active{transform:translateY(4px);box-shadow:inset 0 3px 0 #ffffff66,0 1px 0 #a82a19}
 .big.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 3px 0 #fff,0 6px 0 #cbb890,0 10px 14px #0002}
+.big.go{background:linear-gradient(#3be08f,#12a86c);box-shadow:inset 0 3px 0 #ffffff77,0 6px 0 #0b6b47,0 10px 14px #0003;animation:gopulse .85s ease-in-out infinite alternate}
+.big.go:active{animation:none;transform:translateY(4px);box-shadow:inset 0 3px 0 #ffffff77,0 1px 0 #0b6b47}
+@keyframes gopulse{to{transform:scale(1.05)}}
 .big.ghost.arm{background:var(--sun);color:#7a3b00;animation:shake .35s ease-in-out 2}
 @keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 
@@ -110,7 +113,7 @@ header{display:flex;align-items:center;gap:14px;padding:min(1.4vh,12px) clamp(12
   <section id="round" aria-live="polite">
     <div class="gEmoji" id="gEmoji">🎮</div>
     <div class="gInfo"><small>이번 종목</small><h2 id="gName" class="ban">게임을 골라 주세요</h2><p id="gDesc">‘게임 선택’을 눌러 오늘의 종목을 정해요</p></div>
-    <div class="gBtns"><button id="pickBtn" class="big" type="button">🎮 게임 선택</button><button id="resetBtn" class="big ghost" type="button">🔄 점수 초기화</button></div>
+    <div class="gBtns"><button id="startAllBtn" class="big go" type="button">🚀 다 같이 시작!</button><button id="pickBtn" class="big" type="button">🎮 게임 선택</button><button id="resetBtn" class="big ghost" type="button">🔄 점수 초기화</button></div>
   </section>
   <section id="cards" aria-label="참가자"></section>
   <p class="hint">폰에서 <b>우당탕 거실 운동회</b>를 열고 <b>📺 TV랑 같이 하기</b> → 방 번호 <b id="hintCode">----</b>를 넣으세요!</p>
@@ -159,11 +162,11 @@ async function boot() {
     const rm = (await getRoom()) || {};
     const meta = rm.meta, now = Date.now();
     if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
-      await putMeta({ game: null, reset: now, t: now });
+      await putMeta({ game: null, reset: now, start: null, t: now });
     } else {
       const ps = rm.players || {}; let latest = 0;
       for (const id in ps) latest = Math.max(latest, +ps[id]?.t || 0);
-      if (now - latest > 60000 && now - (+meta.reset || 0) > 60000) await putMeta({ game: meta.game || null, reset: now, t: now });
+      if (now - latest > 60000 && now - (+meta.reset || 0) > 60000) await putMeta({ game: meta.game || null, reset: now, start: meta.start || null, t: now });
     }
     booted = true;
   } catch (e) { setNet(false); }
@@ -261,7 +264,7 @@ function openPicker() {
 }
 async function chooseGame(g) {
   const m = (board && board.meta) || {};
-  const meta = { game: g ? { id: g.id, name: g.name, unit: g.unit, emoji: g.emoji } : null, reset: +m.reset || Date.now(), t: Date.now() };
+  const meta = { game: g ? { id: g.id, name: g.name, unit: g.unit, emoji: g.emoji } : null, reset: +m.reset || Date.now(), start: m.start || null, t: Date.now() };
   $('picker').hidden = true;
   try { await putMeta(meta); toast(g ? '오늘의 종목: ' + g.name : '자유 놀이로 해요!'); await poll(); }
   catch (e) { setNet(false); toast('TV 연결을 확인해 주세요'); }
@@ -279,7 +282,17 @@ $('resetBtn').onclick = async () => {
   }
   armT = 0; btn.classList.remove('arm'); btn.textContent = '🔄 점수 초기화';
   const m = (board && board.meta) || {};
-  try { await putMeta({ game: m.game || null, reset: Date.now(), t: Date.now() }); toast('점수를 0으로 초기화했어요!'); await poll(); }
+  try { await putMeta({ game: m.game || null, reset: Date.now(), start: m.start || null, t: Date.now() }); toast('점수를 0으로 초기화했어요!'); await poll(); }
+  catch (e) { setNet(false); toast('TV 연결을 확인해 주세요'); }
+};
+
+// 🚀 다 같이 시작! — 지금 종목으로 폰 전원이 한 번에 출발 (meta.start 를 새 시각으로 찍으면 폰이 알아서 3-2-1)
+$('startAllBtn').onclick = async () => {
+  const b = board, cur = b && b.cur ? b.cur : '';
+  if (!cur) { toast('먼저 🎮 게임 선택으로 오늘의 종목을 골라 주세요'); openPicker(); return; }
+  const m = (b && b.meta) || {};
+  const meta = { game: m.game || null, reset: +m.reset || Date.now(), start: { g: cur, t: Date.now() }, t: Date.now() };
+  try { await putMeta(meta); toast('🚀 다 같이 출발! 폰들이 3-2-1 하고 함께 시작해요'); await poll(); }
   catch (e) { setNet(false); toast('TV 연결을 확인해 주세요'); }
 };
 

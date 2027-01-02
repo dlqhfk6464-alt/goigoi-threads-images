@@ -21,7 +21,7 @@ const S = {
   prev: '', lastReset: 0, lastGame: '', polled: false, tvGame: '', tvName: '', shownGame: '', playGame: '', doneGame: '', lastScore: 0,
   rec: false, recT: 0, act: '', actT: 0,
   pollT: 0, pollBusy: false, pubAt: 0, sig: '', pubBusy: false, fail: 0, status: '',
-  playT0: 0, playG: '', lostT: 0, timer: 0, built: false, dup: ''
+  playT0: 0, playG: '', lostT: 0, timer: 0, built: false, dup: '', startInit: false, lastStart: 0
 };
 
 // ── 실시간 동작 숫자(mv): 카메라 영상·사진은 절대 보내지 않고, 몸 기울기·점프·팔·달리기·웅크림만 0~1 숫자로 TV 3D 무대에 보낸다 ──
@@ -178,7 +178,7 @@ function connect(code, c) {
   if (!S.pid) S.pid = store.get('pid', '') || newPid();
   if (!/^[a-z0-9_-]{6,32}$/.test(S.pid)) S.pid = newPid();
   store.set('pid', S.pid);
-  if (!S.on || changed) { S.joinedAt = Date.now(); S.lastReset = 0; S.lastGame = ''; S.polled = false; S.prev = ''; S.lastScore = 0; S.doneGame = ''; S.rec = false; S.recT = 0; S.act = ''; }
+  if (!S.on || changed) { S.joinedAt = Date.now(); S.lastReset = 0; S.lastGame = ''; S.polled = false; S.prev = ''; S.lastScore = 0; S.doneGame = ''; S.rec = false; S.recT = 0; S.act = ''; S.startInit = false; S.lastStart = 0; }
   S.on = true;
   store.set('party', { code: S.code, c: S.c });
   document.body.classList.add('partyOn');
@@ -233,10 +233,18 @@ async function poll() {
       const was = S.lastReset; S.lastReset = rst;
       if (rst > 0 && was > 0) { S.rec = false; S.recT = 0; S.lastScore = 0; S.doneGame = ''; publishNow(); }
     }
-    // 종목 바뀜: TV가 고른 종목을 기억해 두고, 폰이 첫 화면이면 그 종목 카드로 데려간다 (tick에서)
+    // TV가 고른 종목을 기억해 두고, 폰이 첫 화면이면 그 종목 카드로 데려간다 (tick에서)
     if (gid !== S.lastGame) {
       S.lastGame = gid; S.polled = true; S.tvGame = gid; S.tvName = gid ? cleanTxt(meta.game.name, 16) : '';
       if (!gid) S.shownGame = '';
+    }
+    // 🚀 TV의 '다 같이 시작!' — meta.start 가 새로 갱신되면(이전 t보다 크면) 연결된 폰 전원이 그 종목으로 가서 바로 3-2-1 출발
+    const stM = meta.start && typeof meta.start === 'object' ? meta.start : null;
+    const stT = stM ? (+stM.t || 0) : 0, stG = stM ? cleanTxt(stM.g, 20) : '';
+    if (!S.startInit) { S.startInit = true; S.lastStart = stT; }
+    else if (stT > S.lastStart) {
+      S.lastStart = stT;
+      if (stG) { S.tvGame = stG; S.shownGame = stG; try { if (H && H.autoStart && H.autoStart(stG, true)) { if (H.toast) H.toast('TV에서 🚀 다 같이 시작! 출발~'); } } catch (e) {} }
     }
     // 같은 캐릭터가 이미 다른 폰에?
     let dup = '';

@@ -361,7 +361,7 @@ function step(dt,now){
       $('caps').hidden=!cfg.live;for(let i=0;i<cfg.n;i++){let c=$('caps').children[i];if(!c){c=document.createElement('div');c.append(mkc(120),document.createElement('span'));$('caps').append(c)}const k=kd(i),x=c.firstChild.getContext('2d');c.lastChild.textContent=WHO[k].name;c.style.setProperty('--c',WHO[k].c);if(c.sc!==best[i]){c.sc=best[i];x.fillStyle=best[i]?'#'+SKIN[k].color.getHexString():'#e8dcc4';x.fillRect(0,0,120,120);if(best[i])x.drawImage(FACE[k].image,-4,-4,128,128)}}while($('caps').children.length>cfg.n)$('caps').lastChild.remove();
       if(seen>(got?3:9)+(G.sp.study?3:0))play()}
     return}
-  if(G.state==='count'){G.cd-=dt;const n=Math.ceil(G.cd-.6);if(n!==G.n){G.n=n;$('count').textContent=n>0?n:'시작';snd(n>0?'beep':'go');if(n<=0)$('count').style.fontSize='min(26vw,40vh)';else $('count').style.fontSize=''}if(G.cd<=0){P.center();$('count').textContent='';G.state='play'}}
+  if(G.state==='count'){G.cd-=dt;const n=Math.ceil(G.cd-.6);if(n!==G.n){G.n=n;$('count').textContent=n>0?n:'시작';if(!S_quiet)snd(n>0?'beep':'go');if(n<=0)$('count').style.fontSize='min(26vw,40vh)';else $('count').style.fontSize=''}if(G.cd<=0){P.center();$('count').textContent='';G.state='play';S_quiet=false}}
   const live=G.state==='play',sp=G.sp;
   if(live){G.t+=dt;}
   if(!sp.coop){const q=team(),w=$('team');w.lastChild.textContent=(cfg.n>1?'우리 가족 ':'목표까지 ')+q.sum+' / '+q.goal+sp.unit;w.firstChild.style.width=Math.min(100,q.sum/q.goal*100)+'%';if(live&&q.sum>=q.goal&&!G.goalOk&&!sp.race){G.goalOk=true;for(const v of G.v)v.say('목표 달성');snd('win')}}
@@ -449,7 +449,7 @@ $('dM').onclick=()=>{wake();cfg.m=cfg.m==='cam'?'touch':'cam';snd('tok');segs();
 segs();
 // 게임 고르기: 옆으로 밀어서 가운데 온 것이 선택됨
 let sel=-1;function choose(i,quiet){if(i===sel)return;sel=i;const s=SPORTS[i];SPORTS.forEach((x,k)=>x.b.classList.toggle('on',k===i));$('pick').style.setProperty('--c',s.c);$('gN').textContent=s.name;$('gD').textContent=mw(s.desc);show('sg',QUIZ||s.id==='town');show('rc',APP&&!QUIZ&&s.mood==='dread');$('sgN').textContent=QUIZ?'쌤 메시지':'마을 꾸미기';L.forEach(h=>h.hop=1);mem.set('sel',i);if(!quiet)snd('tok')}
-function start1(s){wake();recWake();snd('ok');G.back='';if(NET.on)N.send({t:'go',id:s.id});wipe(s.c,()=>ready(s))}
+function start1(s){wake();recWake();snd('ok');S_quiet=false;G.back='';if(NET.on)N.send({t:'go',id:s.id});wipe(s.c,()=>ready(s))}
 function wipe(c,f){const w=$('wipe');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return f();w.style.setProperty('--w',c);w.classList.remove('go');void w.offsetWidth;w.classList.add('go');setTimeout(f,360);setTimeout(()=>w.classList.remove('go'),780)}
 SPORTS.forEach((s,i)=>{const b=document.createElement('button');b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.name);b.innerHTML=`<img alt=""><em>${s.study?(s.only==='abc'?'퀘스트':s.only==='trip'?'여행':s.only?'말하기':'퀴즈'):s.mood==='dread'?'공포':s.mood==='cozy'?'힐링':s.coop?'협동':s.park?'놀이공원':'운동회'}</em>`;b.onclick=()=>{wake();if(i===sel)start1(s);else slide(i)};s.b=b;$('cards').append(b)});
 const slide=(i,b='smooth')=>{const s=SPORTS[i].b,c=$('cards');c.scrollTo({left:s.offsetLeft+s.offsetWidth/2-c.clientWidth/2,behavior:b})};
@@ -478,8 +478,29 @@ PS.init({
   camMode: () => cfg.m === 'cam',
   seeing: () => !!(P.cam.players && P.cam.players[0]),
   applyChar: (k, changed) => { cfg.pick = [k]; cfg.who = [k]; cfg.n = 1; cfg.g = 0; cfg.m = 'cam'; segO = false; mem.set('cfg', cfg); if (G.state === 'home' || G.state === 'boot') { try { cast(); segs(); } catch (e) {} } },
-  pickGame: id => { if (G.state !== 'home') return false; const i = SPORTS.findIndex(x => x.id === id); if (i < 0) return false; slide(i); return true; }
+  pickGame: id => { if (G.state !== 'home') return false; const i = SPORTS.findIndex(x => x.id === id); if (i < 0) return false; slide(i); return true; },
+  // TV의 '🚀 다 같이 시작!' — 어느 화면에 있든 그 종목 준비 화면으로 가서 카메라(또는 터치)가 준비되는 대로 바로 3-2-1 카운트다운 시작
+  autoStart: (id, quiet) => {
+    const s = SPORTS.find(x => x.id === id); if (!s) return false;
+    let n = 0;
+    const tick = () => {
+      if (G.sp !== s || S_auto !== id) return;
+      if (G.state === 'play' || G.state === 'count') return;
+      if (G.state === 'ready') {
+        if (cfg.m === 'touch' || (camOk && modelOk)) { try { wake(); } catch (e) {} play(); return; }
+        const b = $('rGo');
+        if (b && !b.disabled && b.textContent === '카메라 켜기') b.click();
+      }
+      if (++n < 120) setTimeout(tick, 250);
+    };
+    S_auto = id; S_quiet = !!quiet;   // TV가 출발을 알렸으면 폰은 3-2-1 소리를 내지 않고 조용히 같은 박에 출발 (TV 스피커 소리와 겹침 방지)
+    try { wake(); } catch (e) {}
+    G.back = '';
+    wipe(s.c, () => { ready(s); setTimeout(tick, 60); });
+    return true;
+  }
 });
+let S_auto = '', S_quiet = false;
 applyFace();requestAnimationFrame(frame);
 if(HOST){$('bOut').hidden=false;tell('ready',{games:SPORTS.map(x=>({id:x.id,name:x.name}))})}
 {let k;try{k=sessionStorage.getItem('gs_next')}catch{}const s=SPORTS.find(x=>x.id===k);if(s&&cfg.m==='cam'){show('boot',false);ready(s)}else{G.state='boot';$('boot').querySelector('h1').innerHTML=(QUIZ?['냠냠','퀴즈']:['우당탕','거실 운동회']).map((l,a)=>[...l].map((c,i)=>c===' '?' ':`<span style="--i:${a*3+i}">${c}</span>`).join('')).join('<br>');$('boot').onclick=()=>{if(G.state!=='boot')return;wake();snd('boot');L.forEach(h=>h.hop=1.6);wipe('#f0452f',()=>{show('boot',false);home()})}}}

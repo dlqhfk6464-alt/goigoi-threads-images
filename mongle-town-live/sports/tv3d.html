@@ -73,7 +73,26 @@ footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
 #goCount.go b{color:#ffe45a;animation:gogo .6s cubic-bezier(.3,1.8,.5,1) both}
 @keyframes gopop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 @keyframes gogo{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
-@media (max-aspect-ratio:1/1){header{flex-wrap:wrap}.chips{margin-left:0}nav.btns{flex-wrap:wrap}footer{white-space:normal;text-align:center;border-radius:18px;width:92vw}}
+@media (max-aspect-ratio:1/1){header{flex-wrap:wrap}.ttl{flex:1 1 100%}.chips{margin-left:0}nav.btns{flex:1 1 100%;flex-wrap:wrap}.pill{padding:6px 9px;font-size:11.5px}footer{white-space:normal;text-align:center;border-radius:18px;width:92vw}}
+/* 좀은 폰 가로 화면 (갤럭시 등 낮은 가로) — 헤더를 슬림하게: 버튼·글씨 축소, 제목‧3D 같이 뛰기‧·연결됨 점만, 종목 이름은 유지 */
+@media (max-height:460px), (orientation:landscape) and (max-width:920px){
+  header{padding:3px 6px 4px;gap:4px}
+  .ttl{gap:4px}.ttl>span{font-size:18px}.ttl small{display:none}.ttl h1{font-size:15px;-webkit-text-stroke:3px var(--ink)}
+  .roomBox{border-radius:11px;padding:2px 4px 2px 7px;gap:4px;box-shadow:0 3px 0 #cbb890}
+  .roomBox small{display:none}#code{font-size:23px;letter-spacing:.02em}.mini{padding:3px 6px;font-size:10px;border-radius:8px}
+  .gameChip{padding:2px 8px 2px 3px;gap:3px}.gameChip i{width:22px;height:22px;font-size:13px}.gameChip b{font-size:12px}
+  .chips{gap:4px;margin-left:auto}.chip{padding:4px 7px;font-size:10.5px}.net{padding:4px 7px;font-size:10.5px}.net span{display:none}
+  nav.btns{gap:4px}.pill{padding:5px 8px;font-size:11px;gap:2px}.pill.go{font-size:11.5px;padding:5px 10px}
+  footer{bottom:3px;padding:4px 12px;font-size:11px}
+  #toast{bottom:40px;padding:6px 14px;font-size:13px}
+}
+@media (max-height:460px), (orientation:landscape) and (max-width:920px){
+  #toBoard .lbl,#fsBtn .lbl{display:none}
+}
+@media (orientation:landscape) and (max-width:760px){
+  .ttl h1{display:none}.gameChip b{display:none}.mini{display:none}
+  .pill{padding:5px 7px;font-size:10.5px}
+}
 </style></head>
 <body>
 <canvas id="gl" aria-label="3D 운동장 무대"></canvas>
@@ -87,10 +106,11 @@ footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
     <span id="net" class="net off"><i></i><span>연결 중…</span></span>
   </div>
   <nav class="btns">
-    <button id="startAllBtn" class="pill go" type="button">🚀 다 같이 시작!</button>
-    <button id="pickBtn" class="pill" type="button">🎮 종목 선택</button>
-    <button id="resetBtn" class="pill ghost" type="button">🔄 점수 초기화</button>
-    <a id="toBoard" class="pill ghost" href="tv.html">📊 점수판 보기</a>
+    <button id="startAllBtn" class="pill go" type="button"><span class="ico">🚀</span><span class="lbl">다 같이 시작!</span></button>
+    <button id="pickBtn" class="pill" type="button"><span class="ico">🎮</span><span class="lbl">종목 선택</span></button>
+    <button id="resetBtn" class="pill ghost" type="button"><span class="ico">🔄</span><span class="lbl">점수 초기화</span></button>
+    <a id="toBoard" class="pill ghost" href="tv.html"><span class="ico">📊</span><span class="lbl">점수판 보기</span></a>
+    <button id="fsBtn" class="pill ghost" type="button" aria-label="전체 화면"><span class="ico">⛶</span><span class="lbl">전체</span></button>
   </nav>
 </header>
 
@@ -551,15 +571,34 @@ function renderHud(board) {
 }
 
 /* ───────────────────────── 크기 · 카메라 ───────────────────────── */
+// 헤더(위)와 안내줄(아래) 사이 공간에 맞춰 카메라를 잡는다: 이름표 맨 위 ~ 캐릭터 발이 화면 안에 정확히 들어오게
+// (낮은 폰 가로 화면에서도 헤더가 이름표를 0px도 가리지 않는다)
 function fit() {
   const W = innerWidth, H = innerHeight, asp = W / H;
   rd.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
   rd.setSize(W, H, false);
-  cam.aspect = asp; cam.near = .1; cam.far = 260;
+  const hr = document.querySelector('header').getBoundingClientRect(), fr = $('hint').getBoundingClientRect();
+  const hb = Math.max(0, Math.min(H * .45, hr.bottom)), fb = Math.max(0, Math.min(H * .3, H - fr.top));
+  const avail = Math.max(90, H - hb - fb - 6);
+  const TOP = 5.42, BOT = -0.12;                       // 이름표 판 맨 위(4.5+0.83+여유) · 발 아래
   const D = asp < 1.1 ? 12.2 * Math.min(1.75, 1.05 / asp) : 12.2;
-  const HH = 3.8, HW = 7.55;
-  cam.fov = 2 * Math.atan(Math.max(HH / D, HW / (D * asp))) * 180 / Math.PI;
-  cam.position.set(0, 3.7, D); cam.lookAt(0, 2.05, 0);
+  let hh = (TOP - BOT) * H / (2 * avail);
+  hh = Math.max(hh, 7.55 / asp);                       // 가로 4레인(±7.55)은 언제나 다 보이게
+  cam.aspect = asp; cam.near = .1; cam.far = 260;
+  cam.fov = 2 * Math.atan(hh / D) * 180 / Math.PI;
+  let lookY = TOP - hh + (hb + 3) / H * 2 * hh;
+  // 세로 화면처럼 아래에 빈 공간이 크게 남으면 그 공간 가운데에 무대를 놓는다
+  const contentPx = (TOP - BOT) * H / (2 * hh);
+  const wantTop = hb + 3 + (asp < 1 ? Math.max(0, (avail - contentPx) / 2) : 0);
+  // 기운 카메라 때문의 작은 오차는 실제 투영으로 몇 번 보정: 이름표 맨 위가 헤더 바로 밑에 오게
+  for (let it = 0; it < 5; it++) {
+    cam.position.set(0, lookY + 1.65, D); cam.lookAt(0, lookY, 0);
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    const py = (1 - new T.Vector3(0, TOP, .15).project(cam).y) / 2 * H;
+    const dy = (wantTop - py) / H * 2 * hh;
+    if (Math.abs(dy) < .004) break;
+    lookY += dy;
+  }
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
 }
 addEventListener('resize', fit);
@@ -591,13 +630,13 @@ $('pickBtn').onclick = () => openPicker();
 $('pClose').onclick = () => { $('picker').hidden = true; };
 
 $('resetBtn').onclick = async () => {
-  const btn = $('resetBtn'), now = Date.now();
+  const btn = $('resetBtn'), lbl = btn.querySelector('.lbl'), now = Date.now();
   if (now - armT > 3500) {
-    armT = now; btn.classList.add('arm'); btn.textContent = '한 번 더 누르면 0점!';
-    setTimeout(() => { if (Date.now() - armT >= 3400) { btn.classList.remove('arm'); btn.textContent = '🔄 점수 초기화'; } }, 3500);
+    armT = now; btn.classList.add('arm'); lbl.textContent = '한 번 더!';
+    setTimeout(() => { if (Date.now() - armT >= 3400) { btn.classList.remove('arm'); lbl.textContent = '점수 초기화'; } }, 3500);
     return;
   }
-  armT = 0; btn.classList.remove('arm'); btn.textContent = '🔄 점수 초기화';
+  armT = 0; btn.classList.remove('arm'); lbl.textContent = '점수 초기화';
   const m = (lastBoard && lastBoard.meta) || {};
   try { await putMeta({ game: m.game || null, reset: Date.now(), start: m.start || null, t: Date.now() }); toast('점수를 0으로 초기화했어요!'); fetchRoom(); }
   catch (e) { setNet(false); toast('TV 연결을 확인해 주세요'); }
@@ -653,6 +692,19 @@ $('cOk').onclick = async () => {
 };
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('picker').hidden = true; $('codeBox').hidden = true; } });
 
+// ⛶ 전체 화면 — 크롬 상하 주소창을 한 번에 숨김 (전체 화면을 못 쓰는 브라우저에서는 버튼 숨김)
+{
+  const fb = $('fsBtn');
+  if (!document.documentElement.requestFullscreen) fb.hidden = true;
+  fb.onclick = () => {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else document.documentElement.requestFullscreen?.().catch(() => toast('여기서는 전체 화면이 안 돼요'));
+    } catch (e) { toast('여기서는 전체 화면이 안 돼요'); }
+  };
+  document.addEventListener('fullscreenchange', () => { fb.querySelector('.lbl').textContent = document.fullscreenElement ? '나가기' : '전체'; fb.setAttribute('aria-label', document.fullscreenElement ? '전체 화면 나가기' : '전체 화면'); });
+}
+
 /* ───────────────────────── 시작 ───────────────────────── */
 let last = performance.now(), T0 = 0;
 function frame(now) {
@@ -670,12 +722,14 @@ setInterval(() => {
   if (es && es.readyState === 2) connectStream();                    // 끊긴 스트림 다시 열기
   if (Date.now() - lastEvent > 1200 && !pollBusy) fetchRoom();      // 안전망: 1초마다 한 번 확인
 }, 1000);
-document.fonts?.ready?.then(() => { slots.forEach((s) => { s.plateSig = '~'; }); }).catch(() => {});
+document.fonts?.ready?.then(() => { slots.forEach((s) => { s.plateSig = '~'; }); fit(); }).catch(() => {});
+setTimeout(fit, 60);
 requestAnimationFrame(frame);
 
 // 검증·디버그용
 window.__tv3d = {
   code: () => code, room: () => room, board: () => lastBoard,
+  fits: () => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, header: Math.round(document.querySelector('header').getBoundingClientRect().bottom), plateTop: slots.map((s) => Math.round((1 - new T.Vector3(s.lx, 4.5 + .83, .15).project(cam).y) / 2 * innerHeight)), feet: Math.round((1 - new T.Vector3(0, .02, CHAR_Z).project(cam).y) / 2 * innerHeight), footerTop: Math.round($('hint').getBoundingClientRect().top), btns: [...document.querySelectorAll('header button, header a')].map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.right), Math.round(r.bottom)] }) }),
   snap: () => slots.map((s) => ({ lane: s.i, pid: s.pid, kind: s.kind, has: !!(s.data), name: s.data ? s.data.name : '', y: s.h ? +s.h.position.y.toFixed(3) : null, x: s.h ? +s.h.position.x.toFixed(3) : null, sm: { ...s.sm }, plate: s.plateSig, bub: s.bub.sp.visible ? s.bubAct : '' }))
 };
 </script>

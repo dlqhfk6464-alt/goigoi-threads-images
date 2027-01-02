@@ -1,4 +1,4 @@
-/* 조물조물 몽글 v10 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v10
+/* 조물조물 몽글 v11 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v11
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
    - v4: 상·하단 시스템 바 안전 여백(갤럭시 상태바·3버튼 내비게이션) + 콤보 팝업 제거(빠사삭! ASMR만)
@@ -28,8 +28,12 @@
    - v10: 맨 위 영어 시계·요일·날짜·날씨 바(큐큐=self 목소리 정적 MP3 assets/voice/*.mp3 + 질문→답 문장), 젤리 영어 형용사 45개
      정적 MP3(assets/jelly/*.mp3) 백그라운드 프리로드로 즉시 재생, 키캡 영단어 타자 진짜 타건음(assets/keycap/keycap_1~3.mp3),
      파닉스 3박자 빠른 템포(220/200ms · playbackRate 1.1~1.12 · self 클립), 합치기 소리(merge/tap/pop/win) 복구, 오리 젤리 삭제.
-     정적 오디오(assets/)는 캐시 우선(cache-first) · 정상 200 응답만 저장 · 외부(Open-Meteo 날씨·/tts)는 캐시하지 않음 */
-const CACHE = 'jomul-mongle-v10';
+     정적 오디오(assets/)는 캐시 우선(cache-first) · 정상 200 응답만 저장 · 외부(Open-Meteo 날씨·/tts)는 캐시하지 않음
+   - v11: 왁뿌 깨짐 연출에서 자잘한 껍질 조각(속왁뿌 130칩·겉왁뿌 140칩)을 모두 없애고 큼직하고 매끄러운 파스텔 5조각이 '톡!' 바깥으로 벌어지며 0.35초 안에 사라지게 변경
+     · 시계·요일·날짜·날씨는 질문(q_time·q_day·q_date·q_wx) 먼저 → 0.18초 쉼 → 답(wx_*.mp3 포함) 순서로 재생,
+       화면에 Q./A. 한글·영어 말풍선 표시 · '몽글몽글타운 가기' 아래로 3D 무대를 내려 왁뿌 겹침 0
+     · 파닉스 3번째 단어 클립 26개를 더 또렷한 목소리로 새로 뽑고, Sound 칸에 한글 소리 가이드(크!)·C 1줄 힌트·3칸 글씨 한 단계 확대 */
+const CACHE = 'jomul-mongle-v11';
 const SCOPE = new URL('./', self.location).href;
 const ASSET_PREFIX = SCOPE + 'assets/';
 const CORE = [

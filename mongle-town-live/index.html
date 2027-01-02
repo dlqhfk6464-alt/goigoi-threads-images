@@ -21103,13 +21103,14 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   V6FIT.space = { n: "우주복", e: "🚀", lk: V6CFIT.space.lk };
   const v7KeepFit = () => !!V7.spaceActive || !!(V7.world && V7.world.c) || !!V7.hisKeep;
   const v7SpaceMode = () => !!V7.spaceActive;
-  const v7grav = () => V7.spaceActive ? 19 * 0.35 : 19;
-  const v7jumpV = (v) => V7.spaceActive ? v * 1.45 : v;
+  const v7grav = () => V7.spaceActive ? 19 * ((window.__v8GravMul && window.__v8GravMul()) || 0.35) : 19;
+  const v7jumpV = (v) => V7.spaceActive ? v * ((window.__v8JumpMul && window.__v8JumpMul()) || 1.45) : v;
   const v7lim = (x, z) => V7.spaceActive ? Math.hypot(x - V7SP.x, z - V7SP.z) < V7SP.r - 1.2 : (landOK(x, z) && (typeof v7CurbOK === "function" ? v7CurbOK(x, z) : true));
   function v7SpaceSky() {
     try {
-      sc.background.set("#050818");
-      sc.fog.color.set("#050818");
+      var v8sky = (window.__v8Sky && window.__v8Sky()) || "#050818";
+      sc.background.set(v8sky);
+      sc.fog.color.set(v8sky);
       sc.fog.near = 130; sc.fog.far = 400;
       sky.visible = false; cloudG.visible = false;
       if (stars) stars.material.opacity = 0;
@@ -21173,10 +21174,13 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       '<div class="v79tmi">' + v6esc(tmi) + '</div>' +
       '<div class="v7fact"><b>✨ 재미있는 사실</b>' + v6esc(o.f) + '</div>' +
       '<div class="v79star">' + (got ? "⭐ 별을 모은 천체예요!" : "달에 가서 이 행성을 직접 터치하면 ⭐를 모아요!") + ' · 사진: NASA (퍼블릭 도메인)</div>' +
-      '<div class="v7row" style="justify-content:center"><button type="button" class="v7btn big2" id="v7orbS">🔊 다시 듣기</button><button type="button" class="v7btn" id="v7orbX">계속 탐험! 🚀</button></div></div>',
+      '<div class="v7row" style="justify-content:center"><button type="button" class="v7btn big2" id="v7orbS">🔊 다시 듣기</button><button type="button" class="v7btn" id="v7orbX">계속 탐험! 🚀</button></div>' +
+      (o.id !== "iss" ? '<button type="button" class="v7btn big2" id="v8plGo" style="width:100%;margin-top:4px">' + (o.id === "moon" ? "🚀 달로 출발!" : "🚀 " + v6esc(o.n) + "으로 출발!") + '</button>' : '') + '</div>',
       (b) => {
         b.querySelector("#v7orbS").onclick = () => { try { snd2("tap"); } catch (e) { } try { v7say(sayTxt, "ko-KR"); } catch (e) { } };
         b.querySelector("#v7orbX").onclick = () => { try { snd2("tap"); } catch (e) { } v7ModalClose(); };
+        const v8go = b.querySelector("#v8plGo");
+        if (v8go) v8go.onclick = () => { try { snd2("tap"); } catch (e) { } try { window.__v8 && window.__v8.land(o.id); } catch (e) { } };
       });
   }
   function v7collect(o) {
@@ -26934,19 +26938,34 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       if (!S || !v8PinOK(pin)) return res({ ok: false, err: "bad_pin" });
       const n = v8PinName(name || S.name);
       if (!n) return res({ ok: false, err: "bad_name" });
-      const body = JSON.stringify({ n: String(S.name || n), pin: String(pin), t: Date.now(), v: 8, S: S });
+      /* v8.0 — Firebase RTDB 는 빈 객체({})를 저장하지 않으므로, 저장 상태는 JSON 문자열(j)로 통째 보관 */
+      const body = JSON.stringify({ n: String(S.name || n), pin: String(pin), t: Date.now(), v: 8, j: JSON.stringify(S) });
       fetch(v8CloudUrl(n, pin), { method: "PUT", headers: { "Content-Type": "text/plain" }, body, cache: "no-store" })
         .then((r) => { V8M.cloud = { ok: r.ok, st: r.status, at: Date.now(), room: v8RoomKey(n, pin), bytes: body.length }; res({ ok: r.ok, status: r.status }); })
         .catch((e) => { V8M.cloud = { ok: false, err: String(e) }; res({ ok: false, err: String(e) }); });
     } catch (e) { res({ ok: false, err: String(e) }); }
   });
+  const v8CloudParse = (j) => {
+    try {
+      if (!j) return null;
+      let o = null;
+      if (typeof j.j === "string") { try { o = JSON.parse(j.j); } catch (e) { o = null; } }
+      if (!o && j.S && typeof j.S === "object") o = j.S;   /* 이전 형식 호환 */
+      if (!o || typeof o !== "object") return null;
+      /* 혹시 빠진 기본 칸은 fresh()로 채워 넣는다 */
+      let base = null; try { base = fresh(); } catch (e) { }
+      if (base) for (const k in base) { if (o[k] === undefined) o[k] = base[k]; }
+      if (!o.st || typeof o.st !== "object") { try { o.st = Object.assign({}, GRADE[Math.min(4, o.gr || 0)][1]); } catch (e) { } }
+      return o;
+    } catch (e) { return null; }
+  };
   const v8CloudGet = (name, pin) => new Promise((res) => {
     try {
       const n = v8PinName(name);
       if (!n || !v8PinOK(pin)) return res(null);
       fetch(v8CloudUrl(n, pin), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
-        .then((j) => { const ok = !!(j && j.S); V8M.cloudGet = { ok: ok, room: v8RoomKey(n, pin) }; res(ok ? j : null); })
+        .then((j) => { const o = v8CloudParse(j); V8M.cloudGet = { ok: !!o, room: v8RoomKey(n, pin) }; res(o ? { S: o, j: j } : null); })
         .catch((e) => { V8M.cloudGet = { ok: false, err: String(e) }; res(null); });
     } catch (e) { res(null); }
   });
@@ -27469,6 +27488,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     try {
       const dt = V8M.lastT ? Math.min(0.5, Math.max(0, (ms - V8M.lastT) / 1000)) : 0;
       V8M.lastT = ms;
+      try { if (window.__v8PlTick) window.__v8PlTick(ms); } catch (e) { }
       if (!S || V8M.autoDone) return;
       if (V8M.open) return;
       let d = "";
@@ -27862,6 +27882,219 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     badge: () => { const b = $("v7wx"); if (!b) return null; const c = getComputedStyle(b); return { hidden: b.hidden, display: c.display, text: b.textContent, z: c.zIndex }; },
     data: { en11: V8EN11, chips: V8AI_CHIPS, sum: V8_SUM, stories: V8_STORIES, mind: V8MIND, slots: V8SLOTS, course: V8COURSE, khg: V7KHG[0].qs.length }
   };
+
+  /* ---------- (10) 🪐 행성 착륙 무대 — 수성·금성·지구·화성·목성·토성·천왕성·해왕성 ----------
+     행성 카드의 '🚀 ○○으로 출발!' 버튼 → 그 행성 무대로 착륙.
+     행성마다 하늘·바닥 색/무늬, 중력 느낌(수성·화성 가벼움, 목성 무거움), 장식(토성 고리·목성 줄무늬 등)을 다르게.
+     반짝이는 탐험 포인트 4개를 터치하면 짧은 특징 + NASA 사진 + 사람 목소리로 들려준다. */
+  const V8PL = {
+    mercury: { id: "mercury", n: "수성", e: "☿️", sky: "#170f0b", ground: "#b8a28c", pat: "crater", gMul: 0.30, jMul: 1.60, hemi: "#ffe6cc", sunC: "#fff0d8", sunI: 1.05,
+      env: "수성은 하루가 58일! 낮엔 뜨겁고 밤엔 얼어붙어요. 가벼워서 점프가 훨씬 높아요!",
+      facts: ["수성은 태양계에서 제일 작은 행성이에요. 달보다 조금 클 뿐이에요!", "수성의 낮은 430도 냄비처럼 뜨겁고, 밤은 영하 180도 얼음처럼 차가워요!", "수성 표면에는 달처럼 구덩이(크레이터)가 가득해요!", "수성은 태양에 제일 가까워서 88일 만에 태양을 한 바퀴 돌아요!"] },
+    venus: { id: "venus", n: "금성", e: "♀️", sky: "#3a2412", ground: "#e0b05a", pat: "swirl", gMul: 0.60, jMul: 1.15, hemi: "#ffe0b0", sunC: "#ffd890", sunI: 1.0,
+      env: "금성은 해가 서쪽에서 떠요! 두꺼운 구름 이불 때문에 아주 뜨거워요.",
+      facts: ["금성은 해가 서쪽에서 떠요! 하루가 243일이나 걸려요.", "두꺼운 구름 이불 때문에 태양계에서 제일 뜨거워요! 460도나 돼요.", "밤하늘에서 달 다음으로 제일 밝게 빛나는 행성이에요!", "금성은 지구와 크기가 쌍둥이처럼 비슷해요."] },
+    earth: { id: "earth", n: "지구", e: "🌍", sky: "#0c3a6a", ground: "#3a9b62", pat: "earth", gMul: 0.62, jMul: 1.12, hemi: "#d8f0ff", sunC: "#fff6e0", sunI: 1.0,
+      env: "지구는 물과 공기가 있는 우리 집! 생명이 사는 유일한 행성이에요.",
+      facts: ["지구는 하루에 한 번 팽이처럼 돌아요. 그래서 낮과 밤이 생겨요!", "지구 표면의 70%는 바다예요. 우주에서 보면 파란 구슬 같아요.", "지구는 1년에 한 번 태양 둘레를 한 바퀴 돌아요.", "달이 지구를 돌면서 바다의 밀물과 썰물을 만든답니다."] },
+    mars: { id: "mars", n: "화성", e: "🔴", sky: "#3a1210", ground: "#c65a3a", pat: "dune", gMul: 0.34, jMul: 1.50, hemi: "#ffd0b8", sunC: "#ffd0b0", sunI: 1.0,
+      env: "화성은 붉은 사막 행성! 흙에 철이 많아 빨개요. 점프가 가벼워요!",
+      facts: ["화성은 흙에 철이 많아서 빨간색이에요. 붉은 사막 행성!", "에베레스트보다 2.5배나 높은 올림푸스산이 있어요!", "화성에는 작은 달이 두 개 있어요. 포보스와 데이모스!", "화성의 하루는 지구와 비슷하게 24시간 40분이에요."] },
+    jupiter: { id: "jupiter", n: "목성", e: "🪐", sky: "#2a1c12", ground: "#d8b48a", pat: "bands", gMul: 0.85, jMul: 0.90, hemi: "#ffe8cc", sunC: "#ffe4b8", sunI: 0.92,
+      env: "목성은 태양계에서 제일 큰 행성! 아주 무거워서 점프가 느려요.",
+      facts: ["목성은 태양계에서 제일 큰 행성! 지구가 1,300개나 들어가요.", "빨간 점 대적점은 수백 년째 부는 거대한 태풍이에요!", "목성에는 줄무늬 구름이 있어요. 가스가 빙글빙글 돌며 만든대요.", "목성은 달을 95개 넘게 데리고 있어요!"] },
+    saturn: { id: "saturn", n: "토성", e: "🪐", sky: "#2a2210", ground: "#e6d08a", pat: "bands", gMul: 0.55, jMul: 1.20, hemi: "#fff0c8", sunC: "#ffeab0", sunI: 1.0, ring: 1,
+      env: "토성은 황금빛 고리 행성! 물에 둥둥 뜰 만큼 가벼워요.",
+      facts: ["물에 둥둥 뜰 만큼 가벼운 고리 행성! 물만 있으면 둥둥 떠요.", "토성의 고리는 얼음과 돌 조각 수십억 개가 모인 거예요!", "토성은 태양계에서 두 번째로 큰 행성이에요.", "토성은 달을 100개 넘게 데리고 있어요."] },
+    uranus: { id: "uranus", n: "천왕성", e: "🧊", sky: "#0e2a32", ground: "#9fe3e0", pat: "ice", gMul: 0.45, jMul: 1.35, hemi: "#c8f4ff", sunC: "#d8f8ff", sunI: 0.95,
+      env: "천왕성은 옆으로 누워서 굴러 다니는 얼음 공! 아주 차가워요.",
+      facts: ["천왕성은 옆으로 누워서 굴러 다녀요! 한 바퀴에 84년이 걸려요.", "천왕성은 망원경으로 처음 발견된 행성이에요!", "천왕성은 아주 차가운 얼음과 가스로 되어 있어요.", "천왕성은 1781년에 윌리엄 허셜이 처음 찾아냈어요."] },
+    neptune: { id: "neptune", n: "해왕성", e: "💙", sky: "#081a3a", ground: "#3f6fd0", pat: "wind", gMul: 0.50, jMul: 1.28, hemi: "#b8d0ff", sunC: "#cfe0ff", sunI: 0.95,
+      env: "해왕성은 짙은 파란 바람 별! 시속 2,000km 바람이 불어요.",
+      facts: ["해왕성은 계산으로 위치를 먼저 찾아낸 행성이에요!", "비행기보다 빠른 시속 2,000km 바람이 불어요!", "해왕성은 태양에서 제일 먼 아주 차가운 행성이에요.", "해왕성에도 달이 16개 넘게 있어요. 제일 큰 달은 트리톤!"] }
+  };
+  V8M.pl = null; V8M.planet = null;
+  const V8PL_OFF = [[-7.5, 4.5], [6.5, 5.5], [-3.5, 10.5], [7.5, -2.5]];
+  let v8plG = null, v8plOrbs = [], v8plAnim = [];
+  const v8PlClearGroup = () => { try { if (v8plG) { while (v8plG.children.length) v8plG.remove(v8plG.children[0]); } } catch (e) { } v8plOrbs = []; v8plAnim = []; };
+  const v8PlTex = (P0) => canv(512, (x) => {
+    const W2 = 512;
+    x.fillStyle = P0.ground; x.fillRect(0, 0, W2, W2);
+    if (P0.pat === "crater") { for (let i = 0; i < 46; i++) { const cx = R() * W2, cy = R() * W2, r = 10 + R() * 34; x.fillStyle = "rgba(90,70,55,.28)"; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.strokeStyle = "rgba(255,240,225,.5)"; x.lineWidth = 3; x.stroke(); } }
+    else if (P0.pat === "swirl") { for (let i = 0; i < 30; i++) { x.fillStyle = i % 2 ? "rgba(255,240,190,.35)" : "rgba(180,110,40,.3)"; x.beginPath(); x.ellipse(R() * W2, R() * W2, 30 + R() * 60, 10 + R() * 22, R() * 3, 0, 7); x.fill(); } }
+    else if (P0.pat === "earth") { x.fillStyle = "#2f7fe0"; x.fillRect(0, 0, W2, W2); for (let i = 0; i < 22; i++) { x.fillStyle = i % 3 ? "#4fbf6a" : "#7fd68a"; x.beginPath(); x.ellipse(R() * W2, R() * W2, 26 + R() * 50, 18 + R() * 40, R() * 3, 0, 7); x.fill(); } for (let i = 0; i < 12; i++) { x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.ellipse(R() * W2, R() * W2, 30 + R() * 50, 8 + R() * 14, R() * 3, 0, 7); x.fill(); } }
+    else if (P0.pat === "dune") { for (let i = 0; i < 30; i++) { x.fillStyle = i % 2 ? "rgba(120,40,20,.3)" : "rgba(255,160,110,.28)"; x.beginPath(); x.ellipse(R() * W2, R() * W2, 40 + R() * 80, 8 + R() * 16, 0.4, 0, 7); x.fill(); } }
+    else if (P0.pat === "bands") {
+      const CS = P0.id === "jupiter" ? ["#e8c9a0", "#c99a6a", "#f0dcc0", "#b57b52", "#e6c090", "#d0a87a"] : ["#f0dc9a", "#d9bd6a", "#f7e8b8", "#c9a95a", "#e9d08a"];
+      for (let i = 0; i < 14; i++) { x.fillStyle = CS[i % CS.length]; x.globalAlpha = 0.55; x.fillRect(0, i * (W2 / 13) + (R() * 8 | 0), W2, W2 / 13 + 4); }
+      x.globalAlpha = 0.5; x.fillStyle = P0.id === "jupiter" ? "#c0503a" : "rgba(255,255,255,.5)";
+      x.beginPath(); x.ellipse(W2 * 0.68, W2 * 0.42, 34, 22, 0, 0, 7); x.fill(); x.globalAlpha = 1;
+    }
+    else if (P0.pat === "ice") { for (let i = 0; i < 16; i++) { x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(0, i * (W2 / 15), W2, 5 + R() * 8); } for (let i = 0; i < 12; i++) { x.strokeStyle = "rgba(120,200,220,.45)"; x.lineWidth = 3; x.beginPath(); x.moveTo(R() * W2, R() * W2); x.lineTo(R() * W2, R() * W2); x.stroke(); } }
+    else { for (let i = 0; i < 26; i++) { x.strokeStyle = "rgba(200,225,255,.35)"; x.lineWidth = 3 + R() * 3; x.beginPath(); const yy = R() * W2; x.moveTo(0, yy); x.bezierCurveTo(W2 * 0.3, yy - 20 + R() * 40, W2 * 0.6, yy + 20 - R() * 40, W2, yy); x.stroke(); } }
+  });
+  const v8PlFound = (id) => { try { const v = v8sv(); v.pl = v.pl || {}; if (!Array.isArray(v.pl[id]) || v.pl[id].length < 4) v.pl[id] = [0, 0, 0, 0]; return v.pl[id]; } catch (e) { return [0, 0, 0, 0]; } };
+  const v8PlBuild = (P0) => {
+    if (!v8plG) { v8plG = new T.Group(); v8plG.position.set(V7SP.x, 0, V7SP.z); v8plG.visible = false; sc.add(v8plG); }
+    v8PlClearGroup();
+    const fl = new T.Mesh(new T.CircleGeometry(V7SP.r + 0.5, 64), new T.MeshLambertMaterial({ map: v8PlTex(P0) }));
+    fl.rotation.x = -PI / 2; fl.position.y = 0.05; v8plG.add(fl);
+    const rim = new T.Mesh(new T.TorusGeometry(V7SP.r + 0.5, 0.5, 8, 64), new T.MeshLambertMaterial({ color: P0.ground }));
+    rim.rotation.x = PI / 2; rim.position.y = 0.1; v8plG.add(rim);
+    /* 행성별 장식 */
+    if (P0.ring) {
+      const rg = new T.Mesh(new T.TorusGeometry(34, 1.8, 10, 64), new T.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0.85, fog: false }));
+      rg.position.set(0, 22, -30); rg.rotation.x = 1.15; v8plG.add(rg);
+      const rg2 = new T.Mesh(new T.TorusGeometry(27, 1.1, 8, 56), new T.MeshBasicMaterial({ color: "#fff4cc", transparent: true, opacity: 0.7, fog: false }));
+      rg2.position.set(0, 22, -30); rg2.rotation.x = 1.15; v8plG.add(rg2);
+    }
+    if (P0.id === "jupiter") {
+      const jtx = canv(512, (x) => { const CS = ["#e8c9a0", "#c99a6a", "#f0dcc0", "#b57b52"]; for (let i = 0; i < 12; i++) { x.fillStyle = CS[i % 4]; x.fillRect(0, i * 43, 512, 44); } x.fillStyle = "#c0503a"; x.beginPath(); x.ellipse(360, 270, 46, 28, 0, 0, 7); x.fill(); });
+      const jp = new T.Mesh(new T.SphereGeometry(17, 32, 24), new T.MeshBasicMaterial({ map: jtx, fog: false }));
+      jp.position.set(-2, 32, -52); v8plG.add(jp);
+      v8plAnim.push({ fn: (t) => { jp.rotation.y = t * 0.15; } });
+    }
+    if (P0.id === "mercury") { const su = new T.Mesh(new T.SphereGeometry(10, 24, 16), new T.MeshBasicMaterial({ color: "#fff2b0", fog: false })); su.position.set(-44, 62, -62); v8plG.add(su); }
+    const freeAt = (x, z) => { if (Math.hypot(x - 0, z - 12) < 4.6) return false; for (const o of V8PL_OFF) if (Math.hypot(x - o[0], z - o[1]) < 3.0) return false; return true; };
+    if (P0.id === "mars") { for (let i = 0; i < 9; i++) { let px = 0, pz = 0, ok2 = false; for (let k = 0; k < 12 && !ok2; k++) { const a = R() * 6.28, d = 5 + R() * 14; px = Math.cos(a) * d; pz = Math.sin(a) * d; ok2 = freeAt(px, pz); } if (!ok2) continue; const c = new T.Mesh(new T.ConeGeometry(1.0 + R() * 1.1, 1.2 + R() * 1.8, 7), new T.MeshLambertMaterial({ color: i % 2 ? "#a8432a" : "#8a3520" })); c.position.set(px, 0.6, pz); v8plG.add(c); } }
+    if (P0.id === "uranus") { for (let i = 0; i < 8; i++) { let px = 0, pz = 0, ok2 = false; for (let k = 0; k < 12 && !ok2; k++) { const a = R() * 6.28, d = 5 + R() * 14; px = Math.cos(a) * d; pz = Math.sin(a) * d; ok2 = freeAt(px, pz); } if (!ok2) continue; const ic = new T.Mesh(new T.OctahedronGeometry(0.55 + R() * 0.55), new T.MeshLambertMaterial({ color: "#bff0ff", emissive: "#4aa0b0", emissiveIntensity: 0.35 })); ic.position.set(px, 1.0 + R() * 0.8, pz); v8plG.add(ic); } }
+    if (P0.id === "neptune" || P0.id === "venus") {
+      for (let i = 0; i < 14; i++) {
+        const w = new T.Mesh(new T.BoxGeometry(2.4 + R() * 1.8, 0.06, 0.06), new T.MeshBasicMaterial({ color: P0.id === "neptune" ? "#cfe2ff" : "#fff3d0", transparent: true, opacity: 0.65, fog: false }));
+        const yy = 2 + R() * 10, zz = -10 - R() * 14, sp = 4 + R() * 4, ph = R() * 40;
+        w.position.set(-24, yy, zz); v8plG.add(w);
+        v8plAnim.push({ fn: (t) => { w.position.x = ((t * sp + ph) % 48) - 24; } });
+      }
+    }
+    /* 반짝이는 탐험 포인트 4개 */
+    const fnd = v8PlFound(P0.id);
+    for (let i = 0; i < 4; i++) {
+      const ox = V8PL_OFF[i][0], oz = V8PL_OFF[i][1];
+      const g = new T.Group(); g.position.set(ox, 1.15, oz);
+      const core = new T.Mesh(new T.SphereGeometry(0.36, 14, 10), new T.MeshBasicMaterial({ color: "#fff7c2" })); g.add(core);
+      const halo = new T.Mesh(new T.SphereGeometry(0.62, 14, 10), new T.MeshBasicMaterial({ color: "#ffe27a", transparent: true, opacity: 0.3, depthWrite: false })); g.add(halo);
+      const ring = new T.Mesh(new T.TorusGeometry(0.78, 0.05, 6, 20), new T.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.85 })); ring.rotation.x = PI / 2.2; g.add(ring);
+      let tg = null; try { tg = tagS2("✨ " + (i + 1), "#7a5a00"); tg.position.set(0, 1.2, 0); tg.scale.setScalar(1.05); g.add(tg); } catch (e) { }
+      v8plG.add(g);
+      const o = { i: i, g: g, x: V7SP.x + ox, z: V7SP.z + oz, got: !!fnd[i] };
+      if (o.got) g.visible = false;
+      v8plOrbs.push(o);
+    }
+  };
+  const v8MdHide = () => {
+    try { const md = $("v7md"); if (md && !md.hidden) { md.hidden = true; V7.md = 0; V7.mdShut = null; document.body.classList.remove("mgdlg"); } } catch (e) { }
+    try { if (window.aiSpeakStop) window.aiSpeakStop(); } catch (e) { }
+  };
+  const v8PlHud = (force) => {
+    try {
+      const h = $("v7sph"); if (!h || !V8M.planet) return;
+      const P0 = V8PL[V8M.planet]; if (!P0) return;
+      const f = v8PlFound(V8M.planet).filter(Boolean).length;
+      const jt = P0.gMul >= 0.8 ? "점프가 무거워요!" : P0.gMul <= 0.36 ? "점프가 아주 가벼워요!" : "점프는 둥둥!";
+      const txt = P0.e + " " + P0.n + " · 반짝이 " + f + "/4 · " + jt;
+      if (force || h.textContent !== txt) h.textContent = txt;
+    } catch (e) { }
+  };
+  const v8PlCollect = (o) => {
+    try {
+      const P0 = V8PL[V8M.planet]; if (!P0 || o.got) return;
+      o.got = true; if (o.g) o.g.visible = false;
+      const fnd = v8PlFound(P0.id); fnd[o.i] = 1;
+      try { v7S().space[P0.id] = 1; } catch (e) { }
+      try { v7add(3); } catch (e) { }
+      try { snd2("win"); } catch (e) { }
+      try { v7sfx("bonus"); } catch (e) { }
+      const found = fnd.filter(Boolean).length;
+      if (found >= 4) { try { v7add(5); } catch (e) { } }
+      try { save2(); } catch (e) { }
+      const txt = P0.n + " 탐험 포인트! " + P0.facts[o.i];
+      try { v7say(txt, "ko-KR", 0.94, "nova"); } catch (e) { }
+      try {
+        v7Modal('<div class="v7dlg"><div class="v7q" style="font-size:24px"><small>🪐 ' + v6esc(P0.n) + ' 탐험 포인트 ' + found + ' / 4</small>' + P0.e + ' ' + v6esc(P0.n) + '</div>' +
+          '<img class="v79plimg" alt="' + v6esc(P0.n) + ' NASA 사진" src="assets/planets/' + P0.id + '.jpg">' +
+          '<div class="v79tmi">' + v6esc(P0.facts[o.i]) + '</div>' +
+          '<div class="v79star">' + (found >= 4 ? "🎉 " + v6esc(P0.n) + " 탐험 포인트를 다 찾았어요! 보물 +5코인" : "반짝이는 탐험 포인트 " + found + " / 4 · 다 찾으면 보물 +5코인!") + ' · 사진: NASA (퍼블릭 도메인)</div>' +
+          '<div class="v7row" style="justify-content:center"><button type="button" class="v7btn big2" id="v8pcS">🔊 다시 듣기</button><button type="button" class="v7btn" id="v8pcX">계속 탐험! 🚀</button></div></div>', (b) => {
+          const sb = b.querySelector("#v8pcS"); if (sb) sb.onclick = () => { try { snd2("tap"); } catch (e) { } try { v7say(txt, "ko-KR", 0.94, "nova"); } catch (e) { } };
+          const xb = b.querySelector("#v8pcX"); if (xb) xb.onclick = () => { try { snd2("tap"); } catch (e) { } v7ModalClose(); };
+        });
+      } catch (e) { }
+      v8PlHud(true);
+    } catch (e) { if (!V8M.err) V8M.err = String(e && e.stack || e); }
+  };
+  const v8PlanetClear = () => { V8M.planet = null; V8M.pl = null; try { if (v8plG) v8plG.visible = false; } catch (e) { } };
+  const v8PlanetApply = (pid) => {
+    try {
+      const P0 = V8PL[pid]; if (!P0) return false;
+      V8M.planet = pid; V8M.pl = P0;
+      v8PlBuild(P0);
+      if (v8plG) v8plG.visible = true;
+      try { Object.assign(P, { x: V7SP.x, z: V7SP.z + 12, y: 0, vy: 0, on: true, ry: PI }); cy = 0; cp = 0.34; cP.set(P.x, 3.6, P.z + 8); cT.set(P.x, 1.4, P.z); } catch (e) { }
+      V8M.planetAt = performance.now();
+      v8PlHud(true);
+      try { toast2(P0.e + " " + P0.n + "에 착륙! 반짝이는 탐험 포인트 4개를 찾아봐!", 3600); } catch (e) { }
+      try { v7say(P0.n + "에 도착했어요! 반짝이는 탐험 포인트를 찾아보세요!", "ko-KR", 0.94, "nova"); } catch (e) { }
+      try { save2(); } catch (e) { }
+      return true;
+    } catch (e) { V8M.err = String(e && e.stack || e); return false; }
+  };
+  const v8Land = (pid) => {
+    try {
+      if (!S) return false;
+      try { if ($("sheet") && !$("sheet").hidden) closeSheet2(); } catch (e) { }
+      v8MdHide();
+      if (pid === "moon" || !pid) {
+        v8PlanetClear();
+        if (!V7.spaceActive) { try { v7SpaceEnter(); } catch (e) { } }
+        try { v7spaceHud(); } catch (e) { }
+        try { cy = 0; cp = 0.34; } catch (e) { }
+        return true;
+      }
+      if (!V8PL[pid]) return false;
+      if (!V7.spaceActive) { try { v7SpaceEnter(); } catch (e) { } }
+      V8M.planet = null; try { if (v8plG) v8plG.visible = false; } catch (e) { }
+      const v8go = () => { try { v8PlanetApply(pid); } catch (e) { V8M.err = String(e && e.stack || e); } };
+      setTimeout(v8go, 140);
+      setTimeout(() => { try { if (V8M.planet !== pid) v8go(); } catch (e) { } }, 600);
+      return true;
+    } catch (e) { V8M.err = String(e && e.stack || e); return false; }
+  };
+  window.__v8GravMul = () => { const P0 = V8M.planet && V8PL[V8M.planet]; return P0 ? P0.gMul : 0; };
+  window.__v8JumpMul = () => { const P0 = V8M.planet && V8PL[V8M.planet]; return P0 ? P0.jMul : 0; };
+  window.__v8Sky = () => { const P0 = V8M.planet && V8PL[V8M.planet]; return P0 ? P0.sky : null; };
+  window.__v8PlTick = (ms) => {
+    try {
+      if (!V8M.planet || !V7.spaceActive) return;
+      const P0 = V8PL[V8M.planet]; if (!P0) return;
+      const t = ms / 1000;
+      try { hemi.color.set(P0.hemi || "#fff2dd"); hemi.intensity = 0.88; sun.color.set(P0.sunC || "#fff0d0"); sun.intensity = P0.sunI || 1.0; } catch (e) { }
+      for (const o of v8plOrbs) { if (!o.g || o.got) continue; o.g.rotation.y = t * 0.9; o.g.position.y = 1.15 + Math.sin(t * 2 + o.i) * 0.12; }
+      for (const a of v8plAnim) { try { a.fn(t); } catch (e) { } }
+      v8PlHud(false);
+      if (V8M.open) return;
+      if (!$("v7md").hidden) return;
+      for (const o of v8plOrbs) {
+        if (o.got) continue;
+        if (Math.hypot(P.x - o.x, P.z - o.z) < 1.75 && Math.abs(P.y || 0) < 2.4) { v8PlCollect(o); break; }
+      }
+    } catch (e) { if (!V8M.err) V8M.err = String(e && e.stack || e); }
+  };
+  try { const v8SpExit0 = v7SpaceExit; v7SpaceExit = function () { try { v8PlanetClear(); } catch (e) { } return v8SpExit0.apply(this, arguments); }; } catch (e) { }
+  try {
+    Object.assign(window.__v8, {
+      land: (pid) => v8Land(pid),
+      planet: () => {
+        const P0 = V8M.planet ? V8PL[V8M.planet] : null;
+        return { id: V8M.planet, n: P0 ? P0.n : null, space: !!V7.spaceActive, gMul: P0 ? P0.gMul : null, jMul: P0 ? P0.jMul : null,
+          bg: (() => { try { return "#" + sc.background.getHexString(); } catch (e) { return null; } })(),
+          orbs: v8plOrbs.map((o) => ({ i: o.i, x: +o.x.toFixed(1), z: +o.z.toFixed(1), got: o.got, vis: !!(o.g && o.g.visible) })),
+          found: V8M.planet ? v8PlFound(V8M.planet).filter(Boolean).length : 0,
+          hud: $("v7sph") ? $("v7sph").textContent : null, spxHidden: $("v7spx") ? $("v7spx").hidden : null, grpVis: !!(v8plG && v8plG.visible) };
+      },
+      planets: Object.keys(V8PL),
+      orbCard: (id) => { try { const o = V7ORB.find((x) => x.id === (id || "jupiter")); if (!o) return false; v7OrbCard(o); return true; } catch (e) { return String(e); } }
+    });
+  } catch (e) { }
 
   /* ---------- v7.9 end ---------- */
   const hot = window.claude && window.claude.hot;

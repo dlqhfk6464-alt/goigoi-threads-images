@@ -91,8 +91,16 @@ footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
 }
 @media (orientation:landscape) and (max-width:760px){
   .ttl h1{display:none}.gameChip b{display:none}.mini{display:none}
+  #to4cut .lbl{display:none}
   .pill{padding:5px 7px;font-size:10.5px}
 }
+/* 네 컷 게임 버튼이 늘어도 좁은 TV·태블릿 가로에서 헤더가 한 줄로 유지되게 */
+@media (max-width:1400px){ header{gap:6px} .ttl h1{font-size:clamp(18px,1.85vw,26px)} }
+@media (max-width:1180px){
+  .ttl small{display:none}.ttl>span{font-size:20px}.ttl h1{font-size:15px;-webkit-text-stroke:3px var(--ink)}
+  .pill{padding:5px 8px;font-size:11px}.chip,.net{padding:5px 8px;font-size:11px}.gameChip b{font-size:13px}
+}
+@media (max-width:1060px){ .ttl{display:none} }
 </style></head>
 <body>
 <canvas id="gl" aria-label="3D 운동장 무대"></canvas>
@@ -109,7 +117,8 @@ footer b{background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px}
     <button id="startAllBtn" class="pill go" type="button"><span class="ico">🚀</span><span class="lbl">다 같이 시작!</span></button>
     <button id="pickBtn" class="pill" type="button"><span class="ico">🎮</span><span class="lbl">종목 선택</span></button>
     <button id="resetBtn" class="pill ghost" type="button"><span class="ico">🔄</span><span class="lbl">점수 초기화</span></button>
-    <a id="toBoard" class="pill ghost" href="tv.html"><span class="ico">📊</span><span class="lbl">점수판 보기</span></a>
+    <a id="to4cut" class="pill ghost" href="tv4cut.html"><span class="ico">🧩</span><span class="lbl">네 컷 게임</span></a>
+    <a id="toBoard" class="pill ghost" href="tv.html"><span class="ico">📊</span><span class="lbl">점수판</span></a>
     <button id="fsBtn" class="pill ghost" type="button" aria-label="전체 화면"><span class="ico">⛶</span><span class="lbl">전체</span></button>
   </nav>
 </header>
@@ -217,6 +226,7 @@ async function boot() {
 function renderCode() {
   $('code').textContent = code; $('hintCode').textContent = code;
   $('toBoard').href = 'tv.html?code=' + code;
+  $('to4cut').href = 'tv4cut.html?code=' + code;
   document.title = '🏃 ' + code + ' · 거실 운동회 3D 같이 뛰기';
 }
 

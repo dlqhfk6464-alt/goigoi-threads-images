@@ -25,8 +25,8 @@ const S = {
 };
 
 // ── 실시간 동작 숫자(mv): 카메라 영상·사진은 절대 보내지 않고, 몸 기울기·점프·팔·달리기·웅크림만 0~1 숫자로 TV 3D 무대에 보낸다 ──
-const MV0 = { x: 0, j: 0, aL: 0, aR: 0, run: 0, cr: 0, d: 0 };
-const mS = { src: null, srcT: 0, jT: 0, runT: 0 };
+const MV0 = { x: 0, j: 0, aL: 0, aR: 0, run: 0, cr: 0, d: 0, lg: -1, sw: 0 };
+const mS = { src: null, srcT: 0, jT: 0, runT: 0, leg: 0, legT: 0, swT: 0 };
 const cl01 = (v) => { v = +v || 0; return v < 0 ? 0 : v > 1 ? 1 : v; };
 const cl11 = (v) => { v = +v || 0; return v < -1 ? -1 : v > 1 ? 1 : v; };
 const q2 = (v) => Math.round(v * 100) / 100;
@@ -51,7 +51,10 @@ function sampleMv(now) {
   // 동작 신호(점프·탭)로 잠깐 솟는 펄스 — 터치 모드에서도 점프·달리기·팔 흔들기가 보이게
   if (mS.jT) { const p = 1 - (now - mS.jT) / 420; if (p > 0) o.j = Math.max(o.j, Math.sin(Math.min(1, p) * Math.PI)); }
   if (mS.runT) { const p = 1 - (now - mS.runT) / 520; if (p > 0) { const v = Math.sin(Math.min(1, p) * Math.PI); o.run = Math.max(o.run, v); if (!s) { o.d = Math.max(o.d, v * 0.7); o.aL = Math.max(o.aL, v * 0.6); o.aR = Math.max(o.aR, v * 0.6); } } }
-  return { x: q2(o.x), j: q2(o.j), aL: q2(o.aL), aR: q2(o.aR), run: q2(o.run), cr: o.cr ? 1 : 0, d: q2(o.d) };
+  // lg: 방금 든 다리/민 주먹 쪽(0 왼쪽·1 오른쪽, 없으면 -1) · sw: 방금 휘두름(0|1) — TV 네 컷 원격 칸이 어느 쪽 동작인지 알 수 있게
+  o.lg = (mS.legT && now - mS.legT < 450) ? mS.leg : -1;
+  o.sw = (mS.swT && now - mS.swT < 330) ? 1 : 0;
+  return { x: q2(o.x), j: q2(o.j), aL: q2(o.aL), aR: q2(o.aR), run: q2(o.run), cr: o.cr ? 1 : 0, d: q2(o.d), lg: o.lg, sw: o.sw };
 }
 
 export const isActive = () => S.on;
@@ -273,7 +276,7 @@ function payload(now, v) {
   return o;
 }
 
-const sigOf = (o) => { const m = o.mv || {}; return [o.n, o.c, o.sc, o.g, o.st, o.act, o.rec, m.x, m.j, m.aL, m.aR, m.run, m.cr, m.d].join('|'); };
+const sigOf = (o) => { const m = o.mv || {}; return [o.n, o.c, o.sc, o.g, o.st, o.act, o.rec, m.x, m.j, m.aL, m.aR, m.run, m.cr, m.d, m.lg, m.sw].join('|'); };
 // 보내는 중이면 false를 돌려주고 sig를 바꾸지 않는다 → 다음 tick(0.3초 뒤)에 다시 보낸다
 function send(o) {
   if (!S.on || S.pubBusy) return false;
@@ -354,6 +357,8 @@ export function ctl(c) {
     const k = Array.isArray(e) ? e[0] : e;
     if (k === 'jump' || k === 'hop') mS.jT = now;
     if (k === 'pump' || k === 'leg0' || k === 'leg1' || k === 'bob' || k === 'whip' || k === 'swing') mS.runT = now;
+    if (k === 'leg0' || k === 'leg1' || k === 'punch0' || k === 'punch1') { mS.leg = /1$/.test(k) ? 1 : 0; mS.legT = now; }
+    if (k === 'swing' || k === 'whip') mS.swT = now;
   }
   const e = c.ev[c.ev.length - 1];
   const k = Array.isArray(e) ? e[0] : e;

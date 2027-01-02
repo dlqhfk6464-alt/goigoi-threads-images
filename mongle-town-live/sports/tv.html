@@ -30,6 +30,9 @@ header{display:flex;align-items:center;gap:14px;padding:min(1.4vh,12px) clamp(12
 .net.off{background:#7a2a1a}.net.off i{background:#ffb347;box-shadow:0 0 0 3px #ffb34744;animation:blink 1s steps(2) infinite}
 .go3d{flex:none;background:linear-gradient(#ff8a5c,#f0452f);color:#fff;border-radius:99px;padding:10px 15px;font-size:clamp(12px,.98vw,15px);font-weight:900;white-space:nowrap;text-decoration:none;box-shadow:inset 0 3px 0 #ffffff55,0 5px 0 #a82a19,0 8px 12px #0002}
 .go3d:active{transform:translateY(3px);box-shadow:inset 0 3px 0 #ffffff55,0 1px 0 #a82a19}
+.go3d.g4{background:linear-gradient(#9474ff,#7046d8);box-shadow:inset 0 3px 0 #ffffff55,0 5px 0 #4c2c9e,0 8px 12px #0002}
+.go3d.g4:active{box-shadow:inset 0 3px 0 #ffffff55,0 1px 0 #4c2c9e}
+@media (max-width:980px){header{gap:6px;padding:6px 8px 0}.ttl small{display:none}.ttl>span{font-size:24px}.ttl h1{font-size:clamp(18px,2.7vw,26px);-webkit-text-stroke:4px var(--ink)}.roomBox{padding:3px 6px 3px 10px;gap:6px;border-radius:14px;box-shadow:0 4px 0 #cbb890}.roomBox small{display:none}#code{font-size:clamp(26px,3vw,34px)}.mini{padding:5px 8px;font-size:11px;border-radius:10px}.net{padding:5px 9px;font-size:11px}.go3d{padding:6px 9px;font-size:11px;box-shadow:inset 0 2px 0 #ffffff55,0 4px 0 #a82a19}}
 @keyframes blink{50%{opacity:.25}}
 
 /* ── 이번 종목 */
@@ -107,6 +110,7 @@ header{display:flex;align-items:center;gap:14px;padding:min(1.4vh,12px) clamp(12
   <div class="ttl"><span>📺</span><div><small>우당탕 거실 운동회</small><h1 class="ban">우리집 전광판</h1></div></div>
   <div class="roomBox"><small>방 번호</small><b id="code">----</b><button id="chCode" class="mini" type="button">번호 바꾸기</button></div>
   <div id="net" class="net off"><i></i><span>연결 중…</span></div>
+  <a id="to4cut" class="go3d g4" href="tv4cut.html">🧩 네 컷 게임</a>
   <a id="to3d" class="go3d" href="tv3d.html">🏃 3D 같이 뛰기 화면</a>
 </header>
 <main style="display:flex;flex-direction:column;flex:1;min-height:0">
@@ -184,7 +188,7 @@ async function poll() {
 }
 
 // ── 그리기
-function renderCode() { $('code').textContent = code; $('hintCode').textContent = code; $('to3d').href = 'tv3d.html?code=' + code; document.title = '📺 ' + code + ' · 우당탕 거실 운동회 전광판'; }
+function renderCode() { $('code').textContent = code; $('hintCode').textContent = code; $('to3d').href = 'tv3d.html?code=' + code; $('to4cut').href = 'tv4cut.html?code=' + code; document.title = '📺 ' + code + ' · 우당탕 거실 운동회 전광판'; }
 
 function renderRound() {
   const b = board, cur = b && b.cur ? b.cur : '';

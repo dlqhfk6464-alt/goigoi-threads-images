@@ -19,7 +19,7 @@ export const GAME_SONG = { stretch: 'knees', shoulder: 'miryang', wave: 'banmal'
 const WALK = { id: 'walk', file: 'bgm/healing_walk_bgm.mp3', name: '우리 가족 마을 힐링 산책', vol: .45, lines: null };
 const BY = Object.fromEntries(TROT.map(s => [s.id, s])); BY.walk = WALK;
 const TROT_ORDER = TROT.map(s => s.id);
-const FADE_IN = 5.5, FADE_OUT = 6.5;       // 초당 부피 변화(작을수록 천천히)
+const FADE_IN = 6.5, FADE_OUT = 6.5;       // 초당 부피 변화(작을수록 천천히)
 const TROT_TAIL = 1.3;                    // 트로트 게임 끝나기 이만큼 전부터 자연스럽게 볼륨을 줄인다
 
 let toast = () => {}, getSnd = () => true;
@@ -113,7 +113,7 @@ export function tick(dt, info) {
   }
   const ending = st === 'end' || (mode === 'trot' && live && info && info.left != null && info.left < TROT_TAIL);
   const tgt = (on && (st === 'count' || live) && !ending) ? cur.vol : 0;
-  if (vol < .002 && tgt > 0) vol = tgt * .2;   // 첫 프레임에 바로 들리게(0에서 멈춰 있지 않게)
+  if (vol < .002 && tgt > 0) vol = tgt * .45;   // 첫 프레임에 바로 들리게(0에서 멈춰 있지 않게)
   vol += (tgt - vol) * Math.min(1, dt * (tgt > vol ? FADE_IN : FADE_OUT));
   if (vol < .002) vol = 0;
   try { a.volume = Math.max(0, Math.min(1, vol)); } catch { }

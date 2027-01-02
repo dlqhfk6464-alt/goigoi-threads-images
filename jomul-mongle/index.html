@@ -4,10 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="조물조물 몽글 — 찰랑 3D 젤리 8종(영어 형용사 45개 말풍선!), 빠직빠직 깨는 왁뿌 11종(깨면 질문·답 보물 카드 142장이 짠!), 키캡으로 영단어 타자·뽁뽁이 왼쪽/오른쪽·홀수/짝수·합치기, 낱말 젤리와 글자 슬라임, 3박자 파닉스와 발음 마법(자음·모음, 매직 e, a/an, y 소리 마법). 맨 위 영어 시계·달력 바를 누르면 원어민 발음으로 시간과 날짜를 읽어 주고, 소리는 진짜 녹음 ASMR과 사람 목소리로 들려요.">
 <meta name="theme-color" content="#ffd6e4">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json?v=2">
+<link rel="icon" href="./favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="./icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -389,18 +390,23 @@ footer{position:fixed;z-index:3;left:0;right:0;bottom:0;transition:opacity .25s}
 .v9pill:active{transform:translateY(2px);box-shadow:0 1px 0 #e6c7d9}
 .v9pill.on{background:linear-gradient(180deg,#fff,#e2f5ff);color:#1c74a8;box-shadow:0 0 0 2px #b7e2ff,0 3px 0 #9fd3f5}
 .v9pill .pem,.pem{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-style:normal;font-weight:400}
-#ktBar,#bmBar{position:fixed;z-index:8;left:50%;transform:translateX(-50%);top:calc(168px + var(--t));display:flex;justify-content:center;align-items:center;gap:6px;padding:0 0 4px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;pointer-events:auto;touch-action:manipulation;-webkit-overflow-scrolling:touch}
+/* v9.3: 칩 바를 #town 바로 아래 전체폭 가운데 정렬(z-index 20) — iOS WebKit에서 left:50%+width:auto(축소맞춤)에 overflow-x:auto가 겹쳐 폭이 0으로 붙어 안 보이던 문제 제거 */
+#ktBar,#bmBar{position:fixed;z-index:20;left:0;right:0;top:calc(168px + var(--t));display:flex;justify-content:center;align-items:center;gap:6px;padding:0 8px 4px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;touch-action:manipulation;-webkit-overflow-scrolling:touch}
 #ktBar[hidden],#bmBar[hidden]{display:none!important}
 #ktBar button,#bmBar button{pointer-events:auto;touch-action:manipulation}
 #bmBar{overflow-x:auto;scrollbar-width:none}
 #bmBar::-webkit-scrollbar{display:none}
+#ktBar .v9pill,#bmBar .v9pill{flex:none}
 #bmBar .v9pill{flex:none;padding:0 10px;font-size:12.5px}
+@media (max-width:350px){#bmBar{gap:4px;padding:0 4px 4px}#bmBar .v9pill{padding:0 7px;font-size:11.5px}}
 body.v9-kt #gl,body.v9-bm #gl{visibility:hidden!important}
+/* v9.3: 자유 뽁뽁이 3D 판 무대(y0=#cnt.bottom+4)를 칩 바 아래에서 시작하도록 숨김 #cnt(카운터)를 내림 — 세로 화면 전용(가로 모드는 본체 규칙이 따로 있음) */
+@media (orientation:portrait){body.v93-bubfree #cnt{margin-top:147px}}
 body.v9-kt #shelf,body.v9-bm #shelf{display:none!important}
 body.v9-kt #tip,body.v9-bm #tip,body.v9-kt #say,body.v9-bm #say{opacity:0!important}
 
 /* 키캡 영단어 타자 */
-#ktPanel{position:fixed;z-index:8;left:0;right:0;top:calc(214px + var(--t));bottom:calc(83px + var(--d));display:flex;flex-direction:column;align-items:center;padding:0 12px;pointer-events:auto;touch-action:pan-y;overflow-y:auto;scrollbar-width:none}
+#ktPanel{position:fixed;z-index:20;left:0;right:0;top:calc(214px + var(--t));bottom:calc(83px + var(--d));display:flex;flex-direction:column;align-items:center;padding:0 12px;pointer-events:auto;touch-action:pan-y;overflow-y:auto;scrollbar-width:none}
 #ktPanel[hidden]{display:none!important}
 #ktPanel::-webkit-scrollbar{display:none}
 .kt-word{flex:none;width:100%;max-width:460px;background:rgba(255,255,255,.96);border:3px solid #fff;border-radius:24px;box-shadow:0 8px 18px rgba(190,130,170,.22);padding:9px 12px 10px;text-align:center}
@@ -430,7 +436,7 @@ body.v9-kt #tip,body.v9-bm #tip,body.v9-kt #say,body.v9-bm #say{opacity:0!import
 @keyframes ktbad{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 
 /* 뽁뽁이 놀이 (왼쪽·오른쪽 / 홀수·짝수) */
-#bmPanel{position:fixed;z-index:8;left:0;right:0;top:calc(214px + var(--t));bottom:calc(83px + var(--d));display:flex;flex-direction:column;padding:0 12px;pointer-events:auto;touch-action:manipulation}
+#bmPanel{position:fixed;z-index:20;left:0;right:0;top:calc(214px + var(--t));bottom:calc(83px + var(--d));display:flex;flex-direction:column;padding:0 12px;pointer-events:auto;touch-action:manipulation}
 #bmPanel[hidden]{display:none!important}
 .bm-head{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.95);border:3px solid #fff;border-radius:22px;box-shadow:0 6px 14px #be8caa26;padding:7px 10px 8px}
 .bm-msg{font-weight:400;font-size:clamp(20px,5.8vw,26px);color:#c93f86;line-height:1.15;white-space:nowrap}
@@ -530,7 +536,7 @@ body.v9-kt #tip,body.v9-bm #tip,body.v9-kt #say,body.v9-bm #say{opacity:0!import
   .mg-card{padding:6px 9px 7px}
 }
 @media (orientation:landscape) and (max-height:560px){
-  #ktBar,#bmBar{top:calc(92px + var(--t));max-width:calc(100vw - 108px)}
+  #ktBar,#bmBar{top:calc(92px + var(--t));left:104px;right:92px}
   #bmBar .v9pill{min-height:34px;font-size:11.5px}
   #ktPanel,#bmPanel{top:calc(136px + var(--t));bottom:8px;left:0;right:92px;padding:0 10px}
   .kt-word{padding:6px 10px}
@@ -5399,6 +5405,8 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
    · 키캡 탭: '⌨️ 영단어 타자' 토글 → 실제 QWERTY 미니 키캡으로 기초 영단어 50개 타이핑.
      누를 다음 키만 은은하게 반짝, 완성하면 원어민 /tts(coral)로 "단어! 한글 뜻!" 낭독.
    · 뽁뽁이 탭: '↔️ 왼쪽·오른쪽' / '🔢 홀수·짝수' 모드 칩(자유 뽁뽁이는 그대로).
+   · v9.3: 왼쪽·오른쪽 / 홀수·짝수에서 버블을 터뜨릴 때 나던 '삐빅' 전자음(480Hz·760Hz)을
+     자유 뽁뽁이와 같은 진짜 '톡! 뽁!' 소리(고역 노이즈 버스트 + 420→120Hz 피치 드롭)로 교체.
    · 젤리 탭: 말랑 누를 때마다 45개 영어 형용사(촉감·맛/온도·모양/빛·기분)를 '영어 · 한글 뜻' 세트로 말풍선 표시 + /tts(coral, 캐시 재사용).
    · 파닉스 탭: '✨ 발음 마법' 칩 → 자음 vs 모음 5총사 · 매직 e · a vs an · y 소리 마법 + 소리 맞히기.
    소리는 Worker /tts(coral) 메모리 캐시 재사용(기계음 speechSynthesis 안 씀). 기존 v8 기능·DOM·모듈은 건드리지 않고 얹기만 함. */
@@ -5544,7 +5552,41 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
   function sClick(){ tone(920,0.05,"triangle",0.05); }
   function sMiss(){ tone(220,0.11,"sine",0.045); }
   function sWin(){ tone(660,0.1,"sine",0.06); tone(880,0.12,"sine",0.06,0.1); tone(1180,0.18,"sine",0.055,0.22); }
-  function sPop(){ tone(480,0.07,"triangle",0.07); tone(760,0.05,"sine",0.04,0.02); }
+  /* v9.3 뽁뽁이 팝 — 자유 뽁뽁이(Oe.bub)와 같은 진짜 소리: 고역 노이즈 버스트('톡!') + 피치 드롭('뽁!')
+     기존 480Hz 삼각파 · 760Hz 사인파 '삐빅' 전자음은 제거. 누를 때마다 0.85~1.25배로 살짝 달라짐. */
+  function sPop(){
+    var c=ac9(); if(!c) return;
+    try{ if(c.state!=="running"){ c.resume(); } }catch(e){}
+    try{
+      var t0=c.currentTime+0.001, k=0.85+Math.random()*0.4;
+      if(!sPop._nb||sPop._sr!==c.sampleRate){
+        var nb=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*0.12)),c.sampleRate), ch=nb.getChannelData(0);
+        for(var i=0;i<ch.length;i++) ch[i]=Math.random()*2-1;
+        sPop._nb=nb; sPop._sr=c.sampleRate;
+      }
+      /* 1) 노이즈 버스트 — 하이패스 1.5k→3.2kHz 로 30ms 스윕, 6ms 어택 · 30ms 감쇠 */
+      var ns=c.createBufferSource(); ns.buffer=sPop._nb;
+      var hp=c.createBiquadFilter(); hp.type="highpass"; hp.Q.value=1;
+      hp.frequency.setValueAtTime(1500*k,t0);
+      hp.frequency.exponentialRampToValueAtTime(3200*k,t0+0.03);
+      var ng=c.createGain();
+      ng.gain.setValueAtTime(0.0001,t0);
+      ng.gain.exponentialRampToValueAtTime(0.5,t0+0.006);
+      ng.gain.exponentialRampToValueAtTime(0.0001,t0+0.03);
+      ns.connect(hp); hp.connect(ng); ng.connect(c.destination);
+      ns.start(t0,Math.random()*0.02,0.08);
+      /* 2) 피치 드롭 — 420→120Hz 사인파로 '뽁' 하고 터지는 공기 탄성 */
+      var o=c.createOscillator(), og=c.createGain();
+      o.type="sine";
+      o.frequency.setValueAtTime(420*k,t0);
+      o.frequency.exponentialRampToValueAtTime(120*k,t0+0.05);
+      og.gain.setValueAtTime(0.0001,t0);
+      og.gain.exponentialRampToValueAtTime(0.34,t0+0.006);
+      og.gain.exponentialRampToValueAtTime(0.0001,t0+0.05);
+      o.connect(og); og.connect(c.destination);
+      o.start(t0); o.stop(t0+0.07);
+    }catch(e){}
+  }
 
   /* ── v8 훅 감싸기 (파닉스/질문·답 패널과 모드 전환을 알아채기) ── */
   var jmX=window.__jmX,baseHide=null,baseShow=null;
@@ -5751,12 +5793,14 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
       BM.open=false; BM.won=false;
       if(panel) panel.hidden=true;
       document.body.classList.remove("v9-bm");
+      stageSync();
       return;
     }
     BM.open=true; document.body.classList.add("v9-bm");
     if(panel) panel.hidden=false;
     BM.target=null;
     bmNewRound();
+    stageSync();
   }
   function closeBM(){
     if(BM.timer){ clearTimeout(BM.timer); BM.timer=0; }
@@ -5765,6 +5809,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
     var panel=$("bmPanel"); if(panel) panel.hidden=true;
     document.body.classList.remove("v9-bm");
     stopTT();
+    stageSync();
   }
   function bmTap(btn){
     if(!btn||!BM.open||BM.won||btn.classList.contains("pop")) return;
@@ -5904,6 +5949,14 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
     if(e==="ph"){ if(row) row.hidden=false; }
     else { if(row) row.hidden=true; }
   }
+  /* ── v9.3: 자유 뽁뽁이 3D 판(무대)을 칩 바 아래에서 시작하게 함 ──
+     본체는 무대 y0 = #cnt 아랫선 + 4 로 3D 판을 맞추므로, 자유 뽁뽁이일 때 #cnt를 내려(세로 CSS)
+     판이 #town·칩 바와 겹치지 않게 하고, resize를 쳐서 본체 nr()가 새 무대로 다시 배치하게 한다. */
+  function stageSync(){
+    var free = (curMode()==="bub") && BM.mode==="free" && !BM.open;
+    document.body.classList.toggle("v93-bubfree", !!free);
+    try{ window.dispatchEvent(new Event("resize")); }catch(e){}
+  }
   function onModeChange(){
     var m=curMode(); modeNow=m;
     var kb=$("ktBar"),bb=$("bmBar");
@@ -5913,6 +5966,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
     else { if(bb) bb.hidden=false; }
     if(m!=="jel"){ jlHide(); stopTT(); }
     if(m==="ph"){ var row=$("mgChipRow"); if(row) row.hidden=false; }
+    stageSync();
   }
 
   /* ── 초기화 ── */

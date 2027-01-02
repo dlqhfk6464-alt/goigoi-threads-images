@@ -1,4 +1,4 @@
-/* 조물조물 몽글 v9.2 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v9-2
+/* 조물조물 몽글 v9.3 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v9-3
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
    - v4: 상·하단 시스템 바 안전 여백(갤럭시 상태바·3버튼 내비게이션) + 콤보 팝업 제거(빠사삭! ASMR만)
@@ -21,12 +21,16 @@
      동기 resume()+1샘플 무음 버퍼 재생, 공용 <audio> 무음 WAV 언락, words.mp3/TTS 재생 함수 state!=='running'이면 resume() 보강.
      뽁뽁이 모드 칩(#bmBar)·키캡 칩(#ktBar)을 pointer-events:auto·가운데 정렬(z-index 8)로 바꿔 iOS 터치 가로채기 방지, 홀수·짝수 판 z-index 8.
      기능·소리·레이아웃은 v9.1 그대로
+   - v9.3: 뽁뽁이 왼쪽·오른쪽 / 홀수·짝수에서 버블이 터질 때 나던 '삐빅' 전자음(sPop: 480Hz·760Hz triangle/sine)을
+     자유 뽁뽁이의 진짜 '톡! 뽁!' 소리(하이패스 노이즈 버스트 1.5k→3.2kHz 30ms + 420→120Hz 피치 드롭 50ms)로 교체.
+     + #bmBar/#ktBar를 #town 바로 아래 전체폭·가운데·z-index 20으로 재배치(iOS WebKit 폭 0 붕괴 수정),
+       자유 뽁뽁이 3D 판 무대를 칩 바 아래로 내려 겹침 제거, 새 아이콘 세트(?v=2 캐시버스터). 기능·소리 잠금 해제(v9.2)·레이아웃 뼈대는 v9.2 그대로
    - 다른 폴더(mongle-town-live 등)·외부 요청은 건드리지 않음(캐시 안 함) */
-const CACHE = 'jomul-mongle-v9-2';
+const CACHE = 'jomul-mongle-v9-3';
 const SCOPE = new URL('./', self.location).href;
 const CORE = [
-  './', './index.html', './manifest.json',
-  './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico'
+  './', './index.html', './manifest.json', './manifest.json?v=2',
+  './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png?v=2', './apple-touch-icon.png?v=2', './favicon.ico?v=2'
 ];
 
 self.addEventListener('install', (e) => {

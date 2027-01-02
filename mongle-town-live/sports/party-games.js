@@ -1,5 +1,5 @@
 // party-games.js — 거실운동회 TV 전광판·폰 파티 모드가 함께 쓰는 고정 목록 (2027-01-02)
-// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 25종목). 문구가 바뀌면 다시 뽑아 주세요.
+// 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 29종목). 문구가 바뀌면 다시 뽑아 주세요.
 export const RTDB = 'https://mongle-town-family-default-rtdb.asia-southeast1.firebasedatabase.app';
 export const ROOT = 'sports_rooms';
 // 캐릭터 8명 — game.js 의 WHO(이름·색)와 같은 순서 (2027-01-02 서노·옥이 추가, 이후 조망·재망까지 10명)
@@ -42,6 +42,11 @@ export const GAMES = [
   {id: 'run', name: '쿠션 허들', unit: 'm', c: '#6a3fc9', desc: '제자리 달리기, 폴짝', emoji: '🏃' },
   {id: 'bad', name: '파리채 배드민턴', unit: '점', c: '#b3186d', desc: '딱 맞춰 휘둘러요', emoji: '🏸' },
   {id: 'sock', name: '양말 농구', unit: '점', c: '#b85a00', desc: '던지면 쏙, 비뚤면 땡', emoji: '🏀' },
+  // 효도·쉬움 — 할머니·할아버지도 의자에 앉아 편하게 하는 온가족 스트레칭 4종목 (2027-01-02)
+  {id: 'stretch', name: '기지개 쭉쭉!', unit: '점', c: '#e98b3c', desc: '양팔을 천천히 위로, 어깨·등 시원하게', emoji: '🙆' },
+  {id: 'shoulder', name: '어깨 으쓱 둥글', unit: '점', c: '#d96f95', desc: '왼팔·오른팔 번갈아 어깨 풀기', emoji: '🤷' },
+  {id: 'wave', name: '신나는 박수·손인사', unit: '점', c: '#2f9e96', desc: '천천히 흔들며 손인사·박수', emoji: '👋' },
+  {id: 'breath', name: '심호흡 릴랙스', unit: '점', c: '#6f7fd6', desc: '들이마시고 후~ 내쉬는 4·4 호흡', emoji: '😌' },
 ];
 
 // 방 번호는 숫자 4자리

@@ -3,6 +3,10 @@
 <title>우당탕 거실 운동회</title>
 <meta name="claude:search" content="휴대폰이나 노트북 카메라로 몸을 움직여 하는 가족 모션 게임. 히어로 캐릭터가 거실에서 수영, 복싱, 골키퍼, 허들, 배드민턴, 양말 농구 여덟 종목(볼링, 골프 포함)을 겨루고, 롤러코스터, 폐가 탈출, 용암 점프맵, 다 같이 괴물 토벌, 화살표 리듬 댄스, 몸으로 답을 고르는 공부 댄스도 한다. 사진으로 캐릭터 얼굴을 바꿀 수 있다. 첫 화면은 가정용 게임기처럼 네모난 게임 그림을 옆으로 넘겨 고른다. 한 명부터 네 명까지 하고, 카메라가 없으면 화면 터치로 한다. 밝은 3D 장난감 느낌의 스포츠 파티 게임.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffb25c">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2b1a3f;--paper:#fff7e6;--red:#f0452f;--sun:#ffc52e;--mint:#19b39a;--line:#2b1a3f}
@@ -221,4 +225,5 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:2px}
 </div></div>
 <div id="draw" class="sheet" hidden><div class="box"><h2 id="drT"></h2><div class="seg" id="drB"></div><div id="drM"><canvas id="drC" width="512" height="512"></canvas><img id="drP" alt="내 캐릭터"></div><div id="drK"></div><div class="drr" id="drW"></div><div class="drr" id="drU"></div><div id="drS"></div><div class="btns"><button class="sub" id="drX">그림 없애기</button><button class="cta" id="drO">완성</button></div></div></div>
 <script type="module" src="./game.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})})}</script>
 </body></html>

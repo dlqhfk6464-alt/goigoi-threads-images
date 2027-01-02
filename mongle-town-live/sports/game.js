@@ -2,7 +2,8 @@ import {initDraw,DRAWN} from './draw.js';
 import {T,M,Lam,text3,put,hero,room,rbox,FACE,SKIN,SKIN0,STYLE,LOOK} from './world.js';
 import {SPORTS as GYM1} from './sports.js';
 import {GYM2} from './throw.js';
-const GYM=[...GYM2,...GYM1];
+import {STRETCH} from './stretch.js';
+const GYM=[...GYM2,...GYM1,...STRETCH];
 import {PARK as PK} from './park.js';
 import {RIDE} from './ride.js';
 const PARK=[...RIDE,...PK];
@@ -151,7 +152,7 @@ function control(v,t){
   if(cfg.m==='cam'){if(REMOTE)RM.step();const p=REMOTE?RM.player():P.cam.players[v.i],e=REMOTE?RM.take():P.take(v.i);v.l.hidden=!!p||G.state!=='play';if(p){c.ev=e;for(let h=0;h<2;h++){c.hand[h].x=p.hand[h].x;c.hand[h].y=p.hand[h].y}c.duck=p.duck;c.lean=p.lean;c.rise=p.rise;c.upHeld=p.upHeld;c.energy=p.energy;c.whip=p.whip;c.leg=p.leg;c.legUp=p.leg>=0&&p.legT>350;c.legs=p.legs;c.roll=p.roll;c.move=p.move;c.pts3=p.pts;c.yaw=p.yaw;c.U=p.U}else{c.duck=false;c.upHeld=false;c.energy=0;c.leg=-1;c.legUp=false;c.move=0;c.pts3=null;c.yaw=0}
     if(G.sp.study&&v.q?.length){c.ev=[...c.ev,...v.q];v.q=[]}tally(v.i,c);const sp=G.sp;c.legAt??=[-9,-9];for(const x of[...c.ev]){const h=x==='leg0'?0:x==='leg1'?1:-1;if(h<0)continue;c.legAt[h]=t;if(sp.kick){c.kickT=t;c.ev.push(sp.id==='bad'?'swing':'punch'+h)}}
     if(sp.hop&&c.duck&&!c.dk0)c.ev.push('jump');c.dk0=c.duck}
-  else{if(G.sp.point){for(const[k,u]of fingUp)if(performance.now()-u>220){fing.delete(k);fingUp.delete(k)}c.pts=[...fing.values()]}const q=v.touch,id=G.sp.id;c.whip=q.whip;c.ev=v.q||[];v.q=[];c.duck=t<q.duck||!!q.low;c.lean=q.lean||0;if(G.sp.walk)c.move=q.hold?5:0;c.upHeld=!!q.high||t<(q.upT||0);c.energy=0;
+  else{if(G.sp.point){for(const[k,u]of fingUp)if(performance.now()-u>220){fing.delete(k);fingUp.delete(k)}c.pts=[...fing.values()]}const q=v.touch,id=G.sp.id;c.whip=q.whip;c.ev=v.q||[];v.q=[];c.tapSide=c.ev.includes('pump')?q.side:-1;c.duck=t<q.duck||!!q.low;c.lean=q.lean||0;if(G.sp.walk)c.move=q.hold?5:0;c.upHeld=!!q.high||t<(q.upT||0);c.energy=0;
     if(id==='goal'||G.sp.grab)for(let h=0;h<2;h++){c.hand[h].x=q.x+(h?.2:-.2);c.hand[h].y=q.y}
     else{q.ph=Math.max(0,q.ph-.045);const s=Math.sin(q.ph*3.14);for(let h=0;h<2;h++){c.hand[h].x=(h?1:-1)*.8;c.hand[h].y=.75-(q.side===h?s*1.2:0)}}}
   if(c.upHeld)c.ut=t;c.wasUp=t-(c.ut??-9)<.6;if(c.duck)c.dt=t;c.wasDuck=t-(c.dt??-9)<.7;
@@ -456,7 +457,7 @@ segs();
 let sel=-1;function choose(i,quiet){if(i===sel)return;sel=i;const s=SPORTS[i];SPORTS.forEach((x,k)=>x.b.classList.toggle('on',k===i));$('pick').style.setProperty('--c',s.c);$('gN').textContent=s.name;$('gD').textContent=mw(s.desc);show('sg',QUIZ||s.id==='town');show('rc',APP&&!QUIZ&&s.mood==='dread');$('sgN').textContent=QUIZ?'쌤 메시지':'마을 꾸미기';L.forEach(h=>h.hop=1);mem.set('sel',i);if(!quiet)snd('tok')}
 function start1(s){wake();recWake();snd('ok');S_quiet=false;G.back='';if(NET.on)N.send({t:'go',id:s.id});wipe(s.c,()=>ready(s))}
 function wipe(c,f){const w=$('wipe');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return f();w.style.setProperty('--w',c);w.classList.remove('go');void w.offsetWidth;w.classList.add('go');setTimeout(f,360);setTimeout(()=>w.classList.remove('go'),780)}
-SPORTS.forEach((s,i)=>{const b=document.createElement('button');b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.name);b.innerHTML=`<img alt=""><em>${s.study?(s.only==='abc'?'퀘스트':s.only==='trip'?'여행':s.only?'말하기':'퀴즈'):s.mood==='dread'?'공포':s.mood==='cozy'?'힐링':s.coop?'협동':s.park?'놀이공원':'운동회'}</em>`;b.onclick=()=>{wake();if(i===sel)start1(s);else slide(i)};s.b=b;$('cards').append(b)});
+SPORTS.forEach((s,i)=>{const b=document.createElement('button');b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.name);b.innerHTML=`<img alt=""><em>${s.tag?s.tag:s.study?(s.only==='abc'?'퀘스트':s.only==='trip'?'여행':s.only?'말하기':'퀴즈'):s.mood==='dread'?'공포':s.mood==='cozy'?'힐링':s.coop?'협동':s.park?'놀이공원':'운동회'}</em>`;b.onclick=()=>{wake();if(i===sel)start1(s);else slide(i)};s.b=b;$('cards').append(b)});
 const slide=(i,b='smooth')=>{const s=SPORTS[i].b,c=$('cards');c.scrollTo({left:s.offsetLeft+s.offsetWidth/2-c.clientWidth/2,behavior:b})};
 $('cards').addEventListener('scroll',()=>{const c=$('cards');if(!c.clientWidth)return;const m=c.scrollLeft+c.clientWidth/2;let k=0,d=1e9;SPORTS.forEach((s,i)=>{const q=Math.abs(s.b.offsetLeft+s.b.offsetWidth/2-m);if(q<d){d=q;k=i}});choose(k);tilt()},{passive:true});
 function tilt(){const c=$('cards'),m=c.scrollLeft+c.clientWidth/2;SPORTS.forEach(s=>{const d=Math.max(-2.5,Math.min(2.5,(s.b.offsetLeft+s.b.offsetWidth/2-m)/(s.b.offsetWidth+16))),a=Math.min(1,Math.abs(d));s.b.style.transform=`perspective(700px) translateZ(${26-a*70}px) rotateY(${-d*17}deg)`})}

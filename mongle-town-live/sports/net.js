@@ -21,8 +21,8 @@ const lanEv=(...a)=>window.lanEv(...a);
 const B=()=>LAN,KEYS=['main','sub','hair','hc','hat','top','back'];
 export const NET={on:false,host:false,id:'',name:'',code:'',peers:new Map(),friends:[],ask:[],ev:()=>{},me:()=>[],srv:'',ok:()=>!!window.RTCPeerConnection};
 const parse=s=>{try{const o=JSON.parse(s);return o&&typeof o==='object'?o:null}catch{return null}};
-const look=a=>(Array.isArray(a)?a:[]).slice(0,2).map(x=>{const L={nick:txt(x?.n,6)||'친구'};for(const k of KEYS)L[k]=num(x?.l?.[k],0,0xffffff)|0;L.hair%=5;L.hat%=13;L.top%=11;L.back%=10;return L});
-const slot=()=>{const u=new Set();for(const p of NET.peers.values())for(const a of p.av)u.add(a.k);for(let k=6;k<10;k++)if(!u.has(k))return k;return-1};
+const look=a=>(Array.isArray(a)?a:[]).slice(0,2).map(x=>{const L={nick:txt(x?.n,6)||'친구'};for(const k of KEYS)L[k]=num(x?.l?.[k],0,0xffffff)|0;L.hair%=8;L.hat%=13;L.top%=11;L.back%=10;return L});
+const slot=()=>{const u=new Set();for(const p of NET.peers.values())for(const a of p.av)u.add(a.k);for(let k=LOOK.length;k<LOOK.length+6;k++)if(!u.has(k))return k;return-1};
 function addPeer(id,o){let p=NET.peers.get(id);if(!p){if(NET.peers.size>=3)return null;p={id,av:[],n:txt(o.n,8)||'친구',s:{},t:performance.now(),act:0};NET.peers.set(id,p)}
   const L=look(o.a);while(p.av.length>L.length)p.av.pop();L.forEach((l,i)=>{let a=p.av[i];if(!a){const k=slot();if(k<0)return;a=p.av[i]={k,st:null};SKIN[k]??=new T.MeshStandardMaterial({color:SKIN0,roughness:.62});FACE[k]=null;p.av[i]=a}LOOK[a.k]=l});p.av=p.av.filter(Boolean);return p}
 const out=(o,to='*',not='')=>{try{B()?.send(to,JSON.stringify(o),not)}catch{}};

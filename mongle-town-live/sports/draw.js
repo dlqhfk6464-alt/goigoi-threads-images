@@ -8,7 +8,7 @@ export function initDraw(o){const{mem,snd,shoot1,wear,done,name}=o;let k=0,tab='
   const has=(k,z)=>!!DRAWN[k]?.[z];
   // 그린 그림을 캐릭터에 입힘
   const apply=k=>{const d=DRAWN[k]||{};if(d.f){d.tf??=tex(d.f);d.tf.needsUpdate=true;wear(k,{t:d.tf,skin:SKIN[k].color.clone().set(SKIN0)})}for(const z of['a','b'])if(d[z]){const q='t'+z;d[q]??=tex(d[z]);d[q].needsUpdate=true}SHIRT[k]=d.a||d.b?{a:d.a&&d.ta,b:d.b&&d.tb}:null};
-  const load=()=>Promise.all([0,1,2,3,4,5].flatMap(k=>TAB.map(([z])=>new Promise(r=>{const u=mem.get('dr'+z+k,null);if(!u)return r();const im=new Image();im.onload=()=>{const c=mk();c.getContext('2d').drawImage(im,0,0,N,N);(DRAWN[k]??={})[z]=c;r()};im.onerror=()=>r();im.src=u})))).then(()=>{for(let k=0;k<4;k++)if(DRAWN[k])apply(k)});
+  const load=()=>Promise.all([0,1,2,3,4,5,6,7,8,9].flatMap(k=>TAB.map(([z])=>new Promise(r=>{const u=mem.get('dr'+z+k,null);if(!u)return r();const im=new Image();im.onload=()=>{const c=mk();c.getContext('2d').drawImage(im,0,0,N,N);(DRAWN[k]??={})[z]=c;r()};im.onerror=()=>r();im.src=u})))).then(()=>{for(const k in DRAWN)if(DRAWN[k])apply(+k)});
   const cur=()=>(DRAWN[k]??={})[tab]??=mk(),x=()=>cur().getContext('2d');
   const hex=n=>'#'+n.toString(16).padStart(6,'0');
   const paint=()=>{const c=$('drC'),g=c.getContext('2d'),S=c.width;g.clearRect(0,0,S,S);g.fillStyle=tab==='f'?hex(SKIN0):hex(LOOK[k].main);g.beginPath();if(tab==='f')g.ellipse(S/2,S/2,S*.497,S*.497,0,0,7);else g.roundRect?g.roundRect(0,0,S,S,S*.12):g.rect(0,0,S,S);g.fill();

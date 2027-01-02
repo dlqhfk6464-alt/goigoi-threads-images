@@ -19,9 +19,9 @@ export function tex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas')
 
 const UP=new T.Vector3(0,1,0),A=new T.Vector3(),B=new T.Vector3();
 // kind 0 = 물범, 1 = 펭귄. dir 1 = 정면, -1 = 뒷모습
-export const SKIN0=0xf3c7a0,SKIN=[0,1,2,3,4,5].map(()=>new T.MeshStandardMaterial({color:0xf3c7a0,roughness:.62}));   // 사람마다 피부색을 얼굴 사진에 맞춤
-export const SHIRT=Array(6).fill(null),FACE=Array(6).fill(null),STYLE={cool:true};
-export const LOOK=[{nick:'대디',main:0xe0252c,sub:0xffb000,hair:0,hc:0x2b1a14,hat:1,top:0,back:1},{nick:'마미',main:0x7a35e8,sub:0xffc52e,hair:1,hc:0x6b3a1e,hat:0,top:5,back:2},{nick:'다니',main:0x1f6bff,sub:0x22e0ff,hair:4,hc:0x2b1a14,hat:3,top:1,back:6},{nick:'혜니',main:0xff5fae,sub:0x18c5c0,hair:2,hc:0x2b1a14,hat:2,top:4,back:3},{nick:'하율',main:0x1faf5a,sub:0xffe14a,hair:0,hc:0x3a2416,hat:0,top:1,back:4},{nick:'하린',main:0xffa51f,sub:0x7ad8ff,hair:2,hc:0x4a2a18,hat:0,top:4,back:2}];
+export const SKIN0=0xf3c7a0,SKIN=[0,1,2,3,4,5,6,7,8,9].map(()=>new T.MeshStandardMaterial({color:0xf3c7a0,roughness:.62}));   // 사람마다 피부색을 얼굴 사진에 맞춤
+export const SHIRT=Array(10).fill(null),FACE=Array(10).fill(null),STYLE={cool:true};
+export const LOOK=[{nick:'대디',main:0xe0252c,sub:0xffb000,hair:0,hc:0x2b1a14,hat:1,top:0,back:1},{nick:'마미',main:0x7a35e8,sub:0xffc52e,hair:1,hc:0x6b3a1e,hat:0,top:5,back:2},{nick:'다니',main:0x1f6bff,sub:0x22e0ff,hair:4,hc:0x2b1a14,hat:3,top:1,back:6},{nick:'혜니',main:0xff5fae,sub:0x18c5c0,hair:2,hc:0x2b1a14,hat:2,top:4,back:3},{nick:'하율',main:0x1faf5a,sub:0xffe14a,hair:0,hc:0x3a2416,hat:0,top:1,back:4},{nick:'하린',main:0xffa51f,sub:0x7ad8ff,hair:2,hc:0x4a2a18,hat:0,top:4,back:2},{nick:'서노',main:0x0d9488,sub:0xfde047,hair:3,hc:0x2a2320,hat:11,top:9,back:8},{nick:'옥이',main:0xc026d3,sub:0xfef08a,hair:5,hc:0x3a2416,hat:0,top:3,back:0},{nick:'조망',main:0x4338ca,sub:0xfbbf24,hair:6,hc:0x1b1b2f,hat:4,top:2,back:5},{nick:'재망',main:0x65a30d,sub:0xfef08a,hair:7,hc:0x4a2a18,hat:6,top:8,back:0}];
 // 얼굴 사진이 볼록하게 붙는 판
 const flat=(()=>{const g=new T.SphereGeometry(1,36,14,0,Math.PI*2,0,1.15);g.rotateX(Math.PI/2);const p=g.attributes.position,u=g.attributes.uv,m=Math.sin(1.15);for(let i=0;i<p.count;i++){const x=p.getX(i)/m,y=p.getY(i)/m;u.setXY(i,.5+x/2,.5+y/2);p.setXYZ(i,x*.485,y*.47,(p.getZ(i)-Math.cos(1.15))*.13)}g.computeVertexNormals();return g})();
 // 입체 사람 모형
@@ -40,7 +40,7 @@ export function text3(str,size,o={}){const g=new T.Group(),F=128,c=document.crea
 const faceGeo=new T.SphereGeometry(1.045,30,24,Math.PI/2-.92,1.84,.72,1.72);
 export function hero(kind,dir=1){
   const g=new T.Group(),b=new T.Group();g.add(b);g.shadow=shadow(g,.95);
-  const seal=kind%2===0,skin=seal?0xeef1f6:0x2f4a8c,belly=seal?0xffffff:0xfff4df,band=[0xf0452f,0xffc52e,0x35b84b,0xff5fae][kind];
+  const seal=kind%2===0,skin=seal?0xeef1f6:0x2f4a8c,belly=seal?0xffffff:0xfff4df,band=[0xf0452f,0xffc52e,0x35b84b,0xff5fae][kind%4];
   put(b,'s',skin,[0,.95,0],[.72,.86,.62]);put(b,'s',belly,[0,.9,.13],[.57,.74,.54]);
   const hd=new T.Group();hd.position.y=1.98;b.add(hd);const h=new T.Group();hd.add(h);
   put(hd,'s',skin,[0,0,0],[.74,.66,.68]);
@@ -77,6 +77,10 @@ export function hero(kind,dir=1){
     else if(hr===2)for(const s of S2){put(hd,'s',A2,[s*.62,.18,-.22],.13);put(hd,'s',H,[s*.82,-.05,-.22],[.22,.3,.22]);put(hd,'s',H,[s*.86,-.42,-.22],[.16,.34,.16])}
     else if(hr===3){put(hd,'s',H,[0,.82,-.22],.33);put(hd,new T.TorusGeometry(.22,.07,8,20),A2,[0,.6,-.2],null,[Math.PI/2,0,0])}
     else if(hr===4&&K.hat!==1)for(let i=0;i<7;i++)put(hd,'k',H,[(i-3)*.16,.72-Math.abs(i-3)*.05,(i%2)*.25-.2],[.15,.5,.15],[-.3,0,-(i-3)*.22]);
+    else if(hr===5){bx(hd,1.14,.94,.34,H,[0,-.1,-.34],.16);for(const s of S2)bx(hd,.16,.72,.58,H,[s*.52,-.1,-.06],.07)}   // 단발 보브
+    else if(hr===6&&K.hat!==1){put(hd,'s',H,[.2,.6,.14],[.46,.28,.34],[0,0,-.32]);put(hd,'s',H,[-.3,.44,.12],[.26,.2,.26],[0,0,.2]);put(hd,'s',H,[.44,.38,.22],[.2,.17,.2])}   // 옆으로 넘긴 가르마
+    else if(hr===7)for(let i=0;i<10;i++){const a=i/10*Math.PI*2;put(hd,'s',H,[Math.cos(a)*.46,.44+Math.sin(a)*.26,-.15+Math.sin(a)*.24],[.235,.235,.235])}   // 곱슬
+    if(hr===7)put(hd,'s',H,[0,.62,-.14],[.31,.26,.31]);
     // 모자
     const ht=K.hat;
     if(ht===1){bx(hd,1.1,.42,.98,A1,[0,.42,-.03],.2);bx(hd,1.1,.8,.4,A1,[0,.08,-.34],.16);put(hd,'b',nm,[0,.3,.49],[.92,.07,.04]);bx(hd,.16,.34,.9,A2,[0,.68,-.08],.06);for(const s of S2){put(hd,'c',dk,[s*.58,.02,0],[.2,.14,.2],[0,0,Math.PI/2]);put(hd,'c',nm,[s*.66,.02,0],[.1,.03,.1],[0,0,Math.PI/2]);put(hd,'k',A2,[s*.6,.5,-.1],[.09,.5,.09],[0,0,-s*.3])}put(hd,'b',nm,[0,.1,-.56],[.5,.06,.02])}

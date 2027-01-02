@@ -2,7 +2,7 @@
 // 게임 목록은 sports/*.js 의 SPORTS 정의에서 뽑아 만든 것(공부용 제외 25종목). 문구가 바뀌면 다시 뽑아 주세요.
 export const RTDB = 'https://mongle-town-family-default-rtdb.asia-southeast1.firebasedatabase.app';
 export const ROOT = 'sports_rooms';
-// 캐릭터 6명 — game.js 의 WHO(이름·색)와 같은 순서
+// 캐릭터 8명 — game.js 의 WHO(이름·색)와 같은 순서 (2027-01-02 서노·옥이 추가, 이후 조망·재망까지 10명)
 // img: 실제 3D 캐릭터 초상화(우리집 꾸미기 모습 그대로, sports/avatars/*.png) / emoji 는 이미지가 안 뜰 때 안전 폴백
 export const CHARS = [
   { i: 0, name: '대디', c: '#d6301c', emoji: '🧔', img: './avatars/p0.png?v=1' },
@@ -11,6 +11,10 @@ export const CHARS = [
   { i: 3, name: '혜니', c: '#c42a7c', emoji: '👧', img: './avatars/p3.png?v=1' },
   { i: 4, name: '하율', c: '#15803f', emoji: '👦', img: './avatars/p4.png?v=1' },
   { i: 5, name: '하린', c: '#b35c00', emoji: '🧒', img: './avatars/p5.png?v=1' },
+  { i: 6, name: '서노', c: '#0d9488', emoji: '🧑', img: './avatars/p6.png?v=1' },
+  { i: 7, name: '옥이', c: '#c026d3', emoji: '👩‍🦰', img: './avatars/p7.png?v=1' },
+  { i: 8, name: '조망', c: '#3b32b8', emoji: '👨', img: './avatars/p8.png?v=1' },
+  { i: 9, name: '재망', c: '#4d7c0f', emoji: '🧑‍🦱', img: './avatars/p9.png?v=1' },
 ];
 export const GAMES = [
   {id: 'school', name: '심야 학교', unit: '점', c: '#1b3a4a', desc: '귀신이 돌아보면 얼음', emoji: '🏫' },
@@ -67,7 +71,7 @@ export function rankBoard(room, now) {
     const sc = Math.max(0, Math.min(999999, Math.floor(+p.sc || 0)));
     const valid = t >= base && (cur ? g === cur : sc > 0);
     list.push({
-      id, name: cleanTxt(p.n, 8) || '친구', c: Math.max(0, Math.min(5, p.c | 0)),
+      id, name: cleanTxt(p.n, 8) || '친구', c: Math.max(0, Math.min(CHARS.length - 1, p.c | 0)),
       sc, g, st: cleanTxt(p.st, 8) || 'idle', act: cleanTxt(p.act, 4), actT: +p.actT || 0,
       rec: !!p.rec && (+p.recT || 0) > base && now - (+p.recT || 0) < REC_MS, recT: +p.recT || 0,
       jt: +p.jt || t, t, fresh, valid, rank: 0

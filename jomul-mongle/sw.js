@@ -1,4 +1,4 @@
-/* 조물조물 몽글 v11 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v11
+/* 조물조물 몽글 v12 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v12
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
    - v4: 상·하단 시스템 바 안전 여백(갤럭시 상태바·3버튼 내비게이션) + 콤보 팝업 제거(빠사삭! ASMR만)
@@ -32,8 +32,10 @@
    - v11: 왁뿌 깨짐 연출에서 자잘한 껍질 조각(속왁뿌 130칩·겉왁뿌 140칩)을 모두 없애고 큼직하고 매끄러운 파스텔 5조각이 '톡!' 바깥으로 벌어지며 0.35초 안에 사라지게 변경
      · 시계·요일·날짜·날씨는 질문(q_time·q_day·q_date·q_wx) 먼저 → 0.18초 쉼 → 답(wx_*.mp3 포함) 순서로 재생,
        화면에 Q./A. 한글·영어 말풍선 표시 · '몽글몽글타운 가기' 아래로 3D 무대를 내려 왁뿌 겹침 0
-     · 파닉스 3번째 단어 클립 26개를 더 또렷한 목소리로 새로 뽑고, Sound 칸에 한글 소리 가이드(크!)·C 1줄 힌트·3칸 글씨 한 단계 확대 */
-const CACHE = 'jomul-mongle-v11';
+     · 파닉스 3번째 단어 클립 26개를 더 또렷한 목소리로 새로 뽑고, Sound 칸에 한글 소리 가이드(크!)·C 1줄 힌트·3칸 글씨 한 단계 확대
+   - v12: 왁뿌 깨짐 효과음(wax.mp3)을 보라님이 고른 '무거운 A'(heavy_A_thick_wax_02 — 다크초콜릿 02 클립을 0.68배로 묵직하게 늘려
+     두껍고 무거운 우지직!으로 다듬은 1.544초) 구간으로 새로 구움 — big 5·small 8·crumb 8·open 2 + 기존 젤리 squ 5(15.5초). 그 밖의 기능·소리는 v11 그대로 */
+const CACHE = 'jomul-mongle-v12';
 const SCOPE = new URL('./', self.location).href;
 const ASSET_PREFIX = SCOPE + 'assets/';
 const CORE = [

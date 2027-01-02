@@ -24,10 +24,41 @@ const S = {
   playT0: 0, playG: '', lostT: 0, timer: 0, built: false, dup: ''
 };
 
+// ── 실시간 동작 숫자(mv): 카메라 영상·사진은 절대 보내지 않고, 몸 기울기·점프·팔·달리기·웅크림만 0~1 숫자로 TV 3D 무대에 보낸다 ──
+const MV0 = { x: 0, j: 0, aL: 0, aR: 0, run: 0, cr: 0, d: 0 };
+const mS = { src: null, srcT: 0, jT: 0, runT: 0 };
+const cl01 = (v) => { v = +v || 0; return v < 0 ? 0 : v > 1 ? 1 : v; };
+const cl11 = (v) => { v = +v || 0; return v < -1 ? -1 : v > 1 ? 1 : v; };
+const q2 = (v) => Math.round(v * 100) / 100;
+// 손 위치(어깨 기준, 화면 아래가 +) → 팔 든 정도 0(내림)~1(머리 위)
+const armUp = (y) => cl01((0.67 - 0.95 * (y == null ? 0.9 : y)) / 2.1);
+
+function sampleMv(now) {
+  let s = null;
+  if (mS.src && now - mS.srcT < 450) s = mS.src;                                                   // 게임 조작(ctl) 값
+  else if (POSE.cam && POSE.cam.on && POSE.cam.players && POSE.cam.players[0]) s = POSE.cam.players[0]; // 준비 화면 등 카메라만 켜진 때
+  const o = { ...MV0 };
+  if (s) {
+    o.x = cl11(s.lean);
+    const h = s.hand || [];
+    o.aL = armUp(h[0] ? h[0].y : 0.9);
+    o.aR = armUp(h[1] ? h[1].y : 0.9);
+    o.run = cl01(Math.max((s.move || 0) / 3.2, (s.energy || 0) / 9, s.leg >= 0 ? 0.55 : 0));
+    o.cr = s.duck ? 1 : 0;
+    o.d = cl01((s.move || 0) / 5.5);
+    if (typeof s.rise === 'number') o.j = cl01(s.rise / 0.5);
+  }
+  // 동작 신호(점프·탭)로 잠깐 솟는 펄스 — 터치 모드에서도 점프·달리기·팔 흔들기가 보이게
+  if (mS.jT) { const p = 1 - (now - mS.jT) / 420; if (p > 0) o.j = Math.max(o.j, Math.sin(Math.min(1, p) * Math.PI)); }
+  if (mS.runT) { const p = 1 - (now - mS.runT) / 520; if (p > 0) { const v = Math.sin(Math.min(1, p) * Math.PI); o.run = Math.max(o.run, v); if (!s) { o.d = Math.max(o.d, v * 0.7); o.aL = Math.max(o.aL, v * 0.6); o.aR = Math.max(o.aR, v * 0.6); } } }
+  return { x: q2(o.x), j: q2(o.j), aL: q2(o.aL), aR: q2(o.aR), run: q2(o.run), cr: o.cr ? 1 : 0, d: q2(o.d) };
+}
+
 export const isActive = () => S.on;
 export const isSolo = () => S.on;
+export const motion = () => sampleMv(Date.now());
 export function state() {
-  return { on: S.on, code: S.code, c: S.c, pid: S.pid, score: S.lastScore, game: S.doneGame, st: S.prev, rec: S.rec, act: S.act, status: S.status, fail: S.fail };
+  return { on: S.on, code: S.code, c: S.c, pid: S.pid, score: S.lastScore, game: S.doneGame, st: S.prev, rec: S.rec, act: S.act, status: S.status, fail: S.fail, mv: sampleMv(Date.now()) };
 }
 
 // ───────────────────────── 화면(버튼·시트·안내) ─────────────────────────
@@ -157,7 +188,7 @@ function connect(code, c) {
   S.status = 'join';
   publishNow();
   poll();
-  if (!S.timer) S.timer = setInterval(tick, 300);
+  if (!S.timer) S.timer = setInterval(tick, 120);   // 0.12초마다: 바뀐 동작 숫자(mv)만 골라 보냄, 그 외에는 그대로
   const box = $('party');
   if (changed) { $('pQuit').hidden = false; msg('TV 방 ' + S.code + '에 다시 연결했어요.', 'ok'); box.hidden = true; }
   else { box.hidden = true; }
@@ -230,10 +261,11 @@ function payload(now, v) {
   o.act = S.act && now - S.actT < 2500 ? S.act : '';
   if (o.act) o.actT = S.actT;
   o.rec = S.rec ? 1 : 0; o.recT = S.rec ? S.recT : 0;
+  const mv = sampleMv(now); mv.ts = now; o.mv = mv;
   return o;
 }
 
-const sigOf = (o) => [o.n, o.c, o.sc, o.g, o.st, o.act, o.rec].join('|');
+const sigOf = (o) => { const m = o.mv || {}; return [o.n, o.c, o.sc, o.g, o.st, o.act, o.rec, m.x, m.j, m.aL, m.aR, m.run, m.cr, m.d].join('|'); };
 // 보내는 중이면 false를 돌려주고 sig를 바꾸지 않는다 → 다음 tick(0.3초 뒤)에 다시 보낸다
 function send(o) {
   if (!S.on || S.pubBusy) return false;
@@ -304,13 +336,21 @@ function tick() {
 let btnT = 0;
 function updateBtnThrottled(now) { if (now - btnT > 1500) { btnT = now; updateBtn(); } }
 
-// 게임 루프가 매 프레임 불러 준다 (동작 이벤트 → 이모지)
+// 게임 루프가 매 프레임 불러 준다 (동작 이벤트 → 이모지 · 실시간 동작 숫자)
 export function ctl(c) {
-  if (!S.on || !c || !c.ev || !c.ev.length) return;
+  if (!S.on || !c) return;
+  const now = Date.now();
+  mS.src = c; mS.srcT = now;
+  if (!c.ev || !c.ev.length) return;
+  for (const e of c.ev) {
+    const k = Array.isArray(e) ? e[0] : e;
+    if (k === 'jump' || k === 'hop') mS.jT = now;
+    if (k === 'pump' || k === 'leg0' || k === 'leg1' || k === 'bob' || k === 'whip' || k === 'swing') mS.runT = now;
+  }
   const e = c.ev[c.ev.length - 1];
   const k = Array.isArray(e) ? e[0] : e;
   const em = EV[k] || '✨';
-  S.act = em; S.actT = Date.now();
+  S.act = em; S.actT = now;
 }
 
 // ───────────────────────── 시작 ─────────────────────────

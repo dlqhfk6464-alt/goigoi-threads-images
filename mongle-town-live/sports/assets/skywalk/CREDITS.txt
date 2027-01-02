@@ -10,8 +10,8 @@
                    https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_the_sky.jpg
 05_flower.jpg    — "Field-flowers-yellow-agriculture (24299836676).jpg" · 촬영 www.Pixel.la Free Stock Photos · CC0
                    https://commons.wikimedia.org/wiki/File:Field-flowers-yellow-agriculture_(24299836676).jpg
-06_village.jpg   — "An Alley in Ganghwa Island.jpg" · 촬영 Nt · CC0
-                   https://commons.wikimedia.org/wiki/File:An_Alley_in_Ganghwa_Island.jpg
+06_village.jpg   — "Tree-avenue-1639411.jpg" (Avenue) · 촬영 ValentinaLJ (Pixabay) · CC0
+                   https://commons.wikimedia.org/wiki/File:Tree-avenue-1639411.jpg
 
-가로형 16:9로 잘라 JPEG 150~350KB로 저장(숲 1280×720·폭포 1440×810·호수 1600×900·구름 1600×900·유채꽃밭 1600×900·동네 골목길 1600×900).
+가로형 16:9로 잘라 JPEG 150~350KB로 저장(숲 1280×720·폭포 1440×810·호수 1600×900·구름 1600×900·유채꽃밭 1600×900·가로수 산책길 1600×900).
 구간 매핑: forest→01_forest · flower→05_flower · bridge→02_waterfall · lake→03_lake · village→06_village · sky→04_sky.

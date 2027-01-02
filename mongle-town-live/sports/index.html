@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>우당탕 거실 운동회</title>
-<meta name="claude:search" content="휴대폰이나 노트북 카메라로 몸을 움직여 하는 가족 모션 게임. 히어로 캐릭터가 거실에서 수영, 복싱, 골키퍼, 허들, 배드민턴, 양말 농구 여덟 종목(볼링, 골프 포함)을 겨루고, 롤러코스터, 폐가 탈출, 용암 점프맵, 화살표 리듬 댄스, 몸으로 답을 고르는 공부 댄스, 웃긴 포즈 따라 하기와 학다리 버티기도 한다. 사진으로 캐릭터 얼굴을 바꿀 수 있다. 첫 화면은 가정용 게임기처럼 네모난 게임 그림을 옆으로 넘겨 고른다. 한 명부터 네 명까지 하고, 카메라가 없으면 화면 터치로 한다. 밝은 3D 장난감 느낌의 스포츠 파티 게임.">
+<meta name="claude:search" content="휴대폰이나 노트북 카메라로 몸을 움직여 하는 가족 모션 게임. 히어로 캐릭터가 거실에서 수영, 복싱, 골키퍼, 허들, 배드민턴, 양말 농구 여덟 종목(볼링, 골프 포함)을 겨루고, 롤러코스터, 폐가 탈출, 용암 점프맵, 화살표 리듬 댄스, 몸으로 답을 고르는 공부 댄스, 웃긴 포즈 따라 하기와 학다리 버티기도 한다. 사진으로 캐릭터 얼굴을 바꿀 수 있다. 첫 화면에는 효도·트로트 체조, 힐링 산책, 스포츠·대결, 공포·특별판 네 개의 큰 버튼이 있고, 손가락 터치와 몸으로 하기를 나란한 두 버튼으로 고른다. 한 명부터 네 명까지 하고, 카메라가 없으면 화면 터치로 한다. 밝은 3D 장난감 느낌의 스포츠 파티 게임.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="theme-color" content="#ffb25c">
 <link rel="manifest" href="./manifest.json">
@@ -70,14 +70,75 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:2px}
 #bOut{position:fixed;z-index:8;right:12px;top:calc(74px + env(safe-area-inset-top,0px));background:var(--ink);color:#fff;border-radius:18px;padding:9px 16px;font-size:16px}
 #toast{position:fixed;left:50%;top:92px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font-size:15px;width:max-content;max-width:88vw;text-align:center;z-index:9;pointer-events:none}
 </style>
+<style>
+/* v8: 4개 큰 카테고리 홈 + 나란히 2버튼 모드 선택 */
+#menu{flex:1;min-height:0;pointer-events:auto;display:flex;flex-direction:column;padding:10px 12px 6px}
+#cats{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.catBtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:28px;background:var(--c);color:#fff;overflow:hidden;box-shadow:inset 0 3px 0 #ffffff80,0 7px 0 #00000040,0 10px 14px #0003;min-height:104px}
+.catBtn::before{content:"";position:absolute;left:-20%;right:-20%;top:-45%;height:75%;background:radial-gradient(#ffffff40,#fff0 70%);pointer-events:none}
+.catBtn i{position:relative;font-style:normal;font-size:clamp(40px,13vw,66px);line-height:1.05}
+.catBtn b{position:relative;font:400 clamp(19px,5.6vw,26px)/1.14 "Black Han Sans","Noto Sans KR",sans-serif;text-align:center;word-break:keep-all;text-shadow:0 2px 0 #0006}
+.catBtn small{position:relative;font-size:12.5px;font-weight:700;background:#ffffff2b;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.catBtn:active{transform:translateY(5px);box-shadow:inset 0 3px 0 #ffffff80,0 2px 0 #00000040}
+#catView{flex:1;min-height:0;display:flex;flex-direction:column}
+#catHead{flex:none;display:flex;align-items:center;gap:8px;padding:0 2px 8px}
+#catBack{flex:none;min-height:40px;padding:9px 14px;border-radius:99px;background:#fff;font:800 14px/1 "Noto Sans KR",sans-serif;white-space:nowrap;box-shadow:inset 0 2px 0 #fff,0 4px 0 #cbb890}
+#catBack:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #cbb890}
+#catName{font:400 clamp(17px,4.8vw,24px)/1.1 "Black Han Sans","Noto Sans KR",sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start;padding:3px 2px 12px}
+.gcard{position:relative;display:block;border-radius:20px;overflow:hidden;padding:0;background:#ffe3a3;aspect-ratio:1.42;box-shadow:0 5px 0 #0000003d,0 8px 10px #0000002e}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
+.gcard img[src]{opacity:1}
+.gcard em{position:absolute;left:6px;top:6px;background:#ffffffe6;border-radius:9px;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;color:var(--ink)}
+.gcard .gn{position:absolute;left:0;right:0;bottom:0;padding:24px 6px 7px;background:linear-gradient(#0000,#2b1a3fee 62%);color:#fff;font:400 15.5px/1.14 "Black Han Sans","Noto Sans KR",sans-serif;text-align:center;word-break:keep-all}
+.gcard.on{outline:5px solid var(--c);outline-offset:-2px}
+.gcard.on::after{content:"✓";position:absolute;right:7px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:900 15px/26px "Noto Sans KR",sans-serif;text-align:center;box-shadow:0 2px 0 #0004}
+#deck{padding-top:10px}
+#pick{padding:0 14px 10px;gap:8px;min-height:52px}
+#pick h2{font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pick p{font-size:12.5px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#go{flex:none;font-size:18px;padding:11px 22px}
+#modeRow{display:flex;gap:10px;width:100%;max-width:680px;margin:0 auto;padding:0 12px 10px}
+.modeBtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:58px;padding:8px 4px;border-radius:18px;background:#e7dcc6;color:#6f6250;border:3px solid #d8c8a8;font:800 16px/1.1 "Noto Sans KR",sans-serif;letter-spacing:-.03em;white-space:nowrap;box-shadow:inset 0 2px 0 #ffffff70,0 4px 0 #bda87e}
+.modeBtn i{font-style:normal;font-size:24px;line-height:1}
+.modeBtn[aria-pressed=true]{background:linear-gradient(#ffe36a,#ffc61f);color:#2b1a3f;border-color:#a86a00;box-shadow:inset 0 2px 0 #ffffffc0,0 5px 0 #c98a00,0 8px 10px #0003;transform:translateY(-2px)}
+.modeBtn[aria-pressed=true]::after{content:"✓";width:22px;height:22px;border-radius:50%;background:#2b1a3f;color:#fff;font:900 14px/22px "Noto Sans KR",sans-serif;flex:none}
+.modeBtn:active{transform:translateY(3px)}
+@media(min-aspect-ratio:1/1){
+  #cats{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;gap:10px}
+  .catBtn b{font-size:18px}.catBtn i{font-size:36px}.catBtn small{display:none}
+  #grid{grid-template-columns:repeat(4,1fr)}
+  #modeRow{padding-bottom:8px}.modeBtn{min-height:46px;font-size:14px}
+  #pick{min-height:46px;padding-bottom:6px}#pick h2{font-size:19px}
+  #menu{padding:6px 12px 4px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  #cats{gap:8px}.catBtn{min-height:0;border-radius:20px}.catBtn b{font-size:15px}.catBtn i{font-size:28px}
+  #menu{padding:4px 10px 2px}
+  #catHead{padding-bottom:4px}#catBack{min-height:34px;padding:7px 11px;font-size:13px}
+  #grid{gap:6px}.gcard .gn{font-size:12.5px;padding:16px 4px 4px}
+  #deck{padding-top:5px}.modeBtn{min-height:40px;font-size:13px}.modeBtn i{font-size:19px}
+  #pick{min-height:40px}#pick h2{font-size:17px}#pick p{display:none}#go{padding:7px 18px;font-size:15px}
+  #dock button{min-height:0;width:58px}
+}
+</style>
 <section id="home" hidden><button id="bOut" hidden aria-label="나가기">✕ 나가기</button><button id="peO" hidden aria-label="내 펫"><img id="peB" alt=""><span id="peS"></span></button>
   <div id="bar1"><div id="segN" aria-label="누가 할까요"></div><claude-share></claude-share></div>
+  <div id="menu">
+    <div id="cats" aria-label="무엇을 할까요?"></div>
+    <div id="catView" hidden>
+      <div id="catHead"><button id="catBack" type="button">← 전체 메뉴</button><h2 id="catName"></h2></div>
+      <div id="grid" aria-label="종목 고르기"></div>
+    </div>
+  </div>
   <div id="deck">
-    <div id="pick"><div><h2 id="gN"></h2><p id="gD"></p></div><button id="rc" hidden>목소리 녹음</button><button id="sg" hidden><span id="sgN">노래 넣기</span></button><button id="go">시작</button></div>
-    <div id="cards"></div>
+    <div id="pick" hidden><div><h2 id="gN"></h2><p id="gD"></p></div><button id="rc" hidden>목소리 녹음</button><button id="sg" hidden><span id="sgN">노래 넣기</span></button><button id="go">시작</button></div>
+    <div id="modeRow" role="group" aria-label="노는 방법">
+      <button id="mTouch" class="modeBtn" type="button" aria-pressed="false"><i>👆</i><span>손가락 터치</span></button>
+      <button id="mCam" class="modeBtn" type="button" aria-pressed="false"><i>📷</i><span>몸으로 하기</span></button>
+    </div>
     <div id="dock">
       <button id="bFace" class="hot"><i><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 4 9l3 6 3-1v13h12V14l3 1 3-6-7-4c-1 3-9 3-10 0z"/></svg></i>꾸미기</button>
-      <button id="dM"><i></i><span></span></button>
       <button id="dL"><i></i><span></span></button>
       <button id="dF"><i></i><span></span></button>
       <button id="dN"><i><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="5"/><circle cx="22" cy="12" r="4"/><path d="M3 27c0-6 3-9 8-9s8 3 8 9M22 19c5 0 7 3 7 8"/></svg></i><span>친구</span></button>
@@ -188,7 +249,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:2px}
 #deco{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;z-index:4}#deco[hidden]{display:none}#deco button{pointer-events:auto}#dcT{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 0}#dcC{background:#fff;border-radius:99px;padding:8px 16px;font:400 20px "Black Han Sans";color:#d98a00}#dcM{flex:1;min-width:150px;background:#fffdf8e8;border-radius:16px;padding:8px 14px;font-size:15px;font-weight:700}#dcT button{padding:8px 16px;font-size:15px;border-radius:99px}#dcL{pointer-events:auto;display:flex;gap:8px;overflow-x:auto;padding:12px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#0003)}#dcL button{flex:none;background:#fff;border-radius:16px;padding:10px 16px;font-size:15px;font-weight:800;display:grid;gap:2px;box-shadow:0 4px 0 #0003}#dcL small{font-size:13px;color:#d98a00}#dcL button:disabled{opacity:.45}#dcL button[aria-pressed=true]{outline:4px solid #ffc52e}#clock[hidden]{display:none}#eye{position:fixed;right:10px;bottom:12px;z-index:3;background:#fff;color:#2b1a3f;border-radius:99px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #0004}.s-lift .bub canvas{width:clamp(74px,19vmin,170px)}.s-ghost .msg,.s-lift .msg{top:auto;bottom:16%}.s-lift .raid b{font-size:clamp(20px,5vmin,40px)}@media(min-aspect-ratio:1/1){.s-lift .raid{width:38%}}.s-eat .msg,.s-abc .msg,.s-rope .msg,.s-sauna .msg{top:auto;bottom:4%}#study .seg{flex-wrap:wrap}#study .seg button{flex:1 0 22%}
 #album div{position:relative}#album img:nth-child(2){position:absolute;inset:0;width:100%}#album img:first-child:not(:only-child){position:absolute;right:4px;bottom:4px;width:44%;height:46%;flex:none;z-index:1;border:2px solid #fff}
 </style>
-<div id="ready" class="sheet" hidden><div class="box"><h2 id="rT"></h2><button class="sub" id="rM" style="width:100%;margin:2px 0 8px"></button><button class="sub" id="rPh" style="width:100%;margin:0 0 8px"></button><div id="rP" class="seg" hidden><button></button><button></button></div><canvas id="seeme" hidden></canvas><div id="study" hidden></div><div id="caps" hidden></div><p id="rW" hidden></p><div id="how"></div>
+<div id="ready" class="sheet" hidden><div class="box"><h2 id="rT"></h2><button class="sub" id="rM" style="width:100%;margin:2px 0 8px"></button><button class="sub" id="rPh" style="width:100%;margin:0 0 8px"></button><button class="sub" id="rDeco" hidden style="width:100%;margin:0 0 8px">🏡 마을 꾸미기</button><div id="rP" class="seg" hidden><button></button><button></button></div><canvas id="seeme" hidden></canvas><div id="study" hidden></div><div id="caps" hidden></div><p id="rW" hidden></p><div id="how"></div>
   <p id="rS" style="margin-top:12px"></p><div id="bar" hidden><i></i></div>
   <div class="btns"><button class="sub" id="rBack">뒤로</button><button class="cta" id="rGo">시작</button></div></div></div>
 <div id="songs" class="sheet" hidden><div class="box"><h2>우리 집 목소리</h2><p id="sE">직접 녹음하면 게임이 그 목소리로 말해요. 아빠 목소리로 하면 제일 웃겨요. 녹음은 이 휴대폰에만 남아요.</p><div id="sL"></div><p id="sM"></p>

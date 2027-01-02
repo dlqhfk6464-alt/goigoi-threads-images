@@ -4,6 +4,17 @@
 let lmCpu=false,lm=null, video=null, stream=null, lastT=-1, lastRun=0, slots=[], want=1, poses=2;
 const fr=document.createElement('canvas'), fx=fr.getContext('2d'), sm=document.createElement('canvas'), sx=sm.getContext('2d');
 export const cam={frame:fr,seq:0,on:false,players:[null,null,null,null],video:null,ms:0};
+// TV랑 같이 하기(세로 1명 전담): 켜 두면 한 화면에서 '화면 가운데 + 가장 큰' 사람 딱 1명만 따라간다.
+let SOLOG=false;
+export const setSolo=(v)=>{SOLOG=!!v; cam.solo=SOLOG};
+export const soloOn=()=>SOLOG;
+// 가운데 밴드(화면 폭의 ±24%) 안에서 가운데에 가까울수록·클수록 높은 점수. 밴드에 아무도 없으면 최근에 쫓던 자리 주변만.
+export function soloPick(ps,asp,s,now){
+  const mid=asp/2,band=asp*.24; let b=null,best=0;
+  for(const o of ps){const dc=Math.abs(o.cx-mid); if(dc>band) continue; const sc=o.size*(1.2-.85*dc/band); if(sc>best){best=sc;b=o}}
+  if(!b&&s&&s.x!=null&&now-s.seen<1500){let big=0; for(const o of ps){if(Math.abs(o.cx-s.x)>asp*.11) continue; if(o.size>big){big=o.size;b=o}}}
+  return b;
+}
 
 async function grab(url,onp,base,span){
   const r=await fetch(url); if(!r.ok) throw new Error('load '+url);
@@ -49,7 +60,7 @@ export function tick(now){
   ps=ps.filter((o,i)=>!ps.some((q,j)=>j<i&&Math.abs(q.cx-o.cx)<.08));
   if(want===1){
     let b=null; const s=slots[0];
-    for(const o of ps) if(!b||score(o,s,now)>score(b,s,now)) b=o;
+    if(SOLOG) b=soloPick(ps,asp,s,now); else for(const o of ps) if(!b||score(o,s,now)>score(b,s,now)) b=o;
     feed(0,b,now);
   }else{
     ps.sort((a,b)=>b.size-a.size); ps=ps.slice(0,want).sort((a,b)=>a.cx-b.cx);

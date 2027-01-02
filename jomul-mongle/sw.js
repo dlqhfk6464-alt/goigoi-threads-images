@@ -1,4 +1,4 @@
-/* 조물조물 몽글 v9.3 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v9-3
+/* 조물조물 몽글 v10 (jomul-mongle) 서비스 워커 — 캐시 이름 jomul-mongle-v10
    - 새 판은 index.html 파일 하나(약 1.9MB) 안에 그림·글꼴·3D·소리(wax.mp3)·낱말 목소리(words.mp3)가 모두 들어 있음
    - 그래서 캐시하는 것은 이 앱 폴더의 페이지와 PWA 파일(index.html, manifest.json, 아이콘 5종)뿐
    - v4: 상·하단 시스템 바 안전 여백(갤럭시 상태바·3버튼 내비게이션) + 콤보 팝업 제거(빠사삭! ASMR만)
@@ -25,12 +25,17 @@
      자유 뽁뽁이의 진짜 '톡! 뽁!' 소리(하이패스 노이즈 버스트 1.5k→3.2kHz 30ms + 420→120Hz 피치 드롭 50ms)로 교체.
      + #bmBar/#ktBar를 #town 바로 아래 전체폭·가운데·z-index 20으로 재배치(iOS WebKit 폭 0 붕괴 수정),
        자유 뽁뽁이 3D 판 무대를 칩 바 아래로 내려 겹침 제거, 새 아이콘 세트(?v=2 캐시버스터). 기능·소리 잠금 해제(v9.2)·레이아웃 뼈대는 v9.2 그대로
-   - 다른 폴더(mongle-town-live 등)·외부 요청은 건드리지 않음(캐시 안 함) */
-const CACHE = 'jomul-mongle-v9-3';
+   - v10: 맨 위 영어 시계·요일·날짜·날씨 바(큐큐=self 목소리 정적 MP3 assets/voice/*.mp3 + 질문→답 문장), 젤리 영어 형용사 45개
+     정적 MP3(assets/jelly/*.mp3) 백그라운드 프리로드로 즉시 재생, 키캡 영단어 타자 진짜 타건음(assets/keycap/keycap_1~3.mp3),
+     파닉스 3박자 빠른 템포(220/200ms · playbackRate 1.1~1.12 · self 클립), 합치기 소리(merge/tap/pop/win) 복구, 찰랑오리 삭제.
+     정적 오디오(assets/)는 캐시 우선(cache-first) · 정상 200 응답만 저장 · 외부(Open-Meteo 날씨·/tts)는 캐시하지 않음 */
+const CACHE = 'jomul-mongle-v10';
 const SCOPE = new URL('./', self.location).href;
+const ASSET_PREFIX = SCOPE + 'assets/';
 const CORE = [
   './', './index.html', './manifest.json', './manifest.json?v=2',
-  './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png?v=2', './apple-touch-icon.png?v=2', './favicon.ico?v=2'
+  './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png?v=2', './apple-touch-icon.png?v=2', './favicon.ico?v=2',
+  './assets/voice/q_time.mp3', './assets/voice/q_day.mp3', './assets/voice/q_date.mp3', './assets/voice/q_wx.mp3'
 ];
 
 self.addEventListener('install', (e) => {
@@ -71,11 +76,25 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // v10: 정적 오디오(assets/voice·assets/jelly·assets/keycap) — 캐시 있으면 그대로(즉시), 없으면 받아서 정상 200만 저장
+  if (req.url.startsWith(ASSET_PREFIX)) {
+    e.respondWith(
+      caches.match(req).then((hit) => {
+        if (hit) return hit;
+        return fetch(req).then((res) => {
+          if (res && res.ok && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
   // manifest·아이콘: 캐시 먼저 보여주고 뒤에서 새것으로 갱신
   e.respondWith(
     caches.match(req).then((hit) => {
       const net = fetch(req).then((res) => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        if (res && res.ok && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
       }).catch(() => hit);
       return hit || net;

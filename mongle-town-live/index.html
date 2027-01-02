@@ -25411,11 +25411,11 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       look: { ht: 1, bd: 3, fb: 1, es: 2, hs: 3, hc: 11, ec: 5, top: 2, tc: 1, bt: 7, bc: 2, hat: 2, pin: 0, sh: 1, shc: 0 },
       x: h3[0], z: h3[1], ry: 2.3, say: ["우와, 진짜? 몇 초 만에 헤엄쳤어?"]
     });
-    const h4 = v79s3PickSpot([[5.2, -2.3], [5.6, -2.6], [4.8, -2.0], [10.5, 2.2], [8.0, 0.2]], 0.9);
-    V79S3_N.lucy = v79s3AddNpc({
-      k: "v79lucy", n: "Lucy", kind: "lucy", walk: 1.8, sp: 0.9,
-      look: { skin: 1, ht: 3, bd: 1, fb: 2, es: 3, hs: 2, hc: 4, ec: 1, lp: 2, lk: 2, top: 8, tc: 4, bt: 5, bc: 4, hat: 0, pin: 0, sh: 2, shc: 1 },
-      x: h4[0], z: h4[1], ry: -1.4, say: ["Excuse me!"]
+    const h4 = v79s3PickSpot([[-8.6, -9.4], [-11.4, -13.6], [-7.6, -6.8], [10.5, 2.2], [8.0, 0.2]], 0.9);
+    V79S3_N.maya = v79s3AddNpc({
+      k: "v84maya", n: "Maya", kind: "maya", walk: 1.8, sp: 0.9,
+      look: { skin: 4, ht: 2, bd: 1, fb: 0, es: 4, hs: 2, hc: 0, ec: 0, lp: 2, lk: 0, top: 11, tc: 5, bt: 6, bc: 2, hat: 0, pin: 0, sh: 2, shc: 3 },
+      x: h4[0], z: h4[1], ry: -1.4, say: ["Hi! I'm Maya!", "I'm from New York!"]
     });
   } catch (e) { try { console.warn("v79s3 npc add", e); } catch (e2) { } }
 
@@ -25611,7 +25611,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     if (n.k === "v79hae") return v79s3TalkHae(n);
     if (n.k === "v79na") return v79s3TalkNa(n);
     if (n.k === "v79ping") return v79s3TalkPing(n);
-    if (n.k === "v79lucy") return v79s3TalkLucy(n);
+    if (n.k === "v84maya") return v83Eng(n);
   };
   try {
     const v79s3Chat0 = chat2;
@@ -25702,13 +25702,13 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     { en: "Have a nice day!", ko: "좋은 하루 보내세요!" }
   ];
   const V79S3_ENQ = [
-    { who: "Lucy", en: "Excuse me! Do you know where the cafe is?", ko: "실례해요! 카페가 어디인지 아세요?",
+    { who: "Maya", en: "Excuse me! Do you know where the cafe is?", ko: "실례해요! 카페가 어디인지 아세요?",
       opts: [
         { en: "Sure! Go straight.", ko: "물론이죠! 쭉 가세요.", ok: 1, fb: "딱! 길을 알려 줄 때는 'Sure! Go straight.'" },
         { en: "Excuse me!", ko: "실례해요!", ok: 0, fb: "'Excuse me!'는 말을 걸 때 쓰는 말이에요. 길을 알려 줄 말을 골라 봐요." },
         { en: "Take it easy!", ko: "천천히 해!", ok: 0, fb: "'Take it easy!'는 '천천히 해!'라는 뜻이에요." }
       ] },
-    { who: "Lucy", en: "Thank you! Have a nice day!", ko: "고마워요! 좋은 하루 보내세요!",
+    { who: "Maya", en: "Thank you! Have a nice day!", ko: "고마워요! 좋은 하루 보내세요!",
       opts: [
         { en: "You too! Take it easy!", ko: "너도 좋은 하루 보내! 천천히 해!", ok: 1, fb: "딱! 'You too!' + 'Take it easy!' 아주 자연스러워요." },
         { en: "Excuse me!", ko: "실례해요!", ok: 0, fb: "인사에는 'You too! Take it easy!'로 답해 봐요." },
@@ -25949,11 +25949,11 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     if (st.picked != null) { const o = Q.opts[st.picked]; fb = '<div class="v793fb' + (o.ok ? "" : " no") + '">' + v6esc(o.fb) + '</div>'; }
     const opts = Q.opts.map((o, k) => '<button type="button" class="v793opt' + (st.picked === k ? (o.ok ? " ok" : " no") : "") + '" data-v793eq="' + k + '"' + (st.picked != null ? " disabled" : "") + '><b>' + v6esc(o.en) + '</b><small>' + v6esc(o.ko) + '</small></button>').join("");
     b.innerHTML = '<div class="v793wrap">' + phrases +
-      '<div class="v7bar"><span class="v7tag">🌍 외국인 여행객 Lucy</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_ENQ.length + '</span></div>' +
-      '<div class="v793card"><div class="v793who"><span class="v793av">🌍</span><div><b>Lucy</b><small>외국인 여행객</small></div></div><div class="v793bub en"><b>' + v6esc(Q.en) + '</b><small>' + v6esc(Q.ko) + '</small></div></div>' +
+      '<div class="v7bar"><span class="v7tag">🌍 외국인 여행객 Maya</span><span class="v7tag">' + (st.i + 1) + ' / ' + V79S3_ENQ.length + '</span></div>' +
+      '<div class="v793card"><div class="v793who"><span class="v793av">🌍</span><div><b>Maya</b><small>외국인 여행객</small></div></div><div class="v793bub en"><b>' + v6esc(Q.en) + '</b><small>' + v6esc(Q.ko) + '</small></div></div>' +
       '<div class="v793q"><small>영어로 대답해 보기</small>뭐라고 말할까요?</div>' +
       '<div class="v793choice">' + opts + '</div>' + fb +
-      '<div class="v7row"><button type="button" class="v7btn" id="v793eqSay">🔊 Lucy 말 다시 듣기</button>' +
+      '<div class="v7row"><button type="button" class="v7btn" id="v793eqSay">🔊 Maya 말 다시 듣기</button>' +
       (st.picked != null && Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793eqNext">' + (st.i + 1 < V79S3_ENQ.length ? "➡ 다음 대화" : "🎉 다 했어요!") + '</button>' : "") +
       (st.picked != null && !Q.opts[st.picked].ok ? '<button type="button" class="v7btn big2" id="v793eqRetry">🔄 다시 말해 보기</button>' : "") + '</div></div>';
     bindPhrase();
@@ -28112,13 +28112,9 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
   var V82 = { side: -1, seaSide: 1, popT: 0, popN: null, resting: null, last: "harin" };
   var V82F = [
     ["harin", "하린", "🐰"],
-    ["yuna", "유나", "🐣"],
     ["doyun", "도윤", "🐟"],
-    ["sea", "세아", "🌊"],
-    ["kong", "콩이", "🫘"],
-    ["ujin", "우진", "🍔"],
-    ["taeo", "태오", "🐮"]
-  ];
+    ["ujin", "우진", "🍔"]
+  ];   /* v8.4: 정예 친구 목록 — 한국 3명(하린·도윤·우진) + 외국인 4명(Emma·Maya·Leo·Noah, 아래 v8.4 블록에서 추가) */
   var V82DEF = {};
   V82F.forEach(function (f) { V82DEF[f[0]] = f[1]; });
 
@@ -28641,14 +28637,44 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
 
 
   /* =====================================================================
-     v8.3 — 🌍 외국인 친구(Lucy · Emma · Leo)도 🤝 친구랑 놀기 · ✏️ 이름 바꾸기
-            · 🪂 패러글라이딩 · 🤿 스노클링 · 🚀 우주 동행 + 영어/한글 말풍선
+     v8.4 — 🌍 외국인 친구 4명(Emma · Maya · Leo · Noah) 실시간 AI 영어 대화
+            · 🤝 친구랑 놀기 · ✏️ 이름 바꾸기 · 🪂 패러글라이딩 · 🤿 스노클링 · 🚀 우주 동행
+            · 영어/한글 두 줄 말풍선 (친구 정예 7명: 한국 3 + 외국인 4)
      ===================================================================== */
+  var V84 = { cur: null, hist: [], busy: 0, last: null, seq: 0 };
   var V83 = { spaceOn: false, spaceT: 0, spaceI: 0 };
   var V83F = {
-    v79lucy: { k: "v79lucy", n: "Lucy", emoji: "🌍" },
     v83emma: { k: "v83emma", n: "Emma", emoji: "🌂" },
-    v83leo: { k: "v83leo", n: "Leo", emoji: "🦘" }
+    v84maya: { k: "v84maya", n: "Maya", emoji: "🌍" },
+    v83leo: { k: "v83leo", n: "Leo", emoji: "🦘" },
+    v84noah: { k: "v84noah", n: "Noah", emoji: "🍁" }
+  };
+  /* 외국인 친구 4명 설정 — persona(영어 지시문: 앞에 붙여도 400자 제한 안에 들어가게 짧게) · /tts 목소리 · 첫인사 · 시작 문장 */
+  var V84P = {
+    v83emma: {
+      n: "Emma", city: "런던", flag: "🇬🇧", e: "🌂", voice: "shimmer",
+      persona: "Emma, a cheerful 9-year-old girl from London who loves rainbows and playing in the rain",
+      hello: ["Hi! I'm Emma. Nice to meet you!", "안녕! 나는 엠마야. 만나서 반가워!"],
+      chips: ["Hi, Emma!", "What do you like to eat?", "Do you like rain?", "Let's play together!"]
+    },
+    v84maya: {
+      n: "Maya", city: "뉴욕", flag: "🇺🇸", e: "🌍", voice: "coral",
+      persona: "Maya, a bright 9-year-old girl from New York City who loves dancing, pizza and big yellow taxis",
+      hello: ["Hi! I'm Maya. I'm from New York!", "안녕! 나는 마야야. 뉴욕에서 왔어!"],
+      chips: ["Hi, Maya!", "What do you like to eat?", "Do you like dancing?", "Let's play together!"]
+    },
+    v83leo: {
+      n: "Leo", city: "시드니", flag: "🇦🇺", e: "🦘", voice: "echo",
+      persona: "Leo, a friendly 10-year-old boy from Sydney, Australia who loves kangaroos, swimming and the beach",
+      hello: ["G'day! I'm Leo. I'm from Sydney!", "안녕! 나는 레오야. 시드니에서 왔어!"],
+      chips: ["Hi, Leo!", "What's Sydney like?", "Do you like swimming?", "Let's go to the beach!"]
+    },
+    v84noah: {
+      n: "Noah", city: "토론토", flag: "🇨🇦", e: "🍁", voice: "fable",
+      persona: "Noah, a kind 9-year-old boy from Toronto, Canada who loves maple leaves, ice hockey and snow",
+      hello: ["Hi! I'm Noah. I'm from Toronto!", "안녕! 나는 노아야. 토론토에서 왔어!"],
+      chips: ["Hi, Noah!", "What's Toronto like?", "Do you like snow?", "Do you play ice hockey?"]
+    }
   };
   V83.isEnKey = function (k) { return !!V83F[k]; };
   V83.isEn = function (n) { return !!(n && (n.v83en || V83F[n.k])); };
@@ -28749,98 +28775,235 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     }
   };
 
-  /* ---------- 🌍 외국인 친구 NPC — 기존 Lucy + 새 친구 Emma(런던) · Leo(시드니) ---------- */
+  /* ---------- 🌍 외국인 친구 NPC — Emma(런던) · Maya(뉴욕) · Leo(시드니) · Noah(토론토)
+     마을 곳곳에 각자 흩어져 제자리 반경을 자연스럽게 배회한다(한곳에 모으는 로직 없음). ---------- */
   try {
     if (npcs && v79s3AddNpc && v79s3PickSpot) {
       var v83HasEmma = npcs.some(function (n) { return n.k === "v83emma"; });
       var v83HasLeo = npcs.some(function (n) { return n.k === "v83leo"; });
+      var v84HasNoah = npcs.some(function (n) { return n.k === "v84noah"; });
       if (!v83HasEmma) {
-        var v83e1 = v79s3PickSpot([[6.4, -1.0], [6.9, -1.6], [7.4, -0.4], [10.2, 3.6], [8.6, -3.4]], 0.9);
+        var v83e1 = v79s3PickSpot([[7.2, 9.4], [8.6, 10.8], [5.4, 8.6], [9.6, 7.6], [6.4, 6.2]], 0.9);
         v79s3AddNpc({
           k: "v83emma", n: "Emma", walk: 1.6, sp: 0.85,
-          look: { skin: 1, ht: 2, bd: 1, fb: 1, es: 2, hs: 1, hc: 3, ec: 2, lp: 2, lk: 1, top: 9, tc: 1, bt: 3, bc: 6, hat: 0, pin: 0, sh: 2, shc: 4 },
+          look: { skin: 0, ht: 2, bd: 1, fb: 1, es: 2, hs: 1, hc: 4, ec: 2, lp: 2, lk: 1, top: 9, tc: 1, bt: 3, bc: 6, hat: 0, pin: 0, sh: 2, shc: 4 },
           x: v83e1[0], z: v83e1[1], ry: 0.8, say: ["Hi! I'm Emma!", "Nice to meet you!"]
         });
       }
       if (!v83HasLeo) {
-        var v83e2 = v79s3PickSpot([[3.8, 3.4], [4.4, 2.6], [2.8, 4.8], [10.8, 0.6], [7.2, 3.6]], 0.9);
+        var v83e2 = v79s3PickSpot([[10.4, -3.2], [11.6, -1.6], [9.2, -4.6], [12.6, 1.4], [8.2, -2.4]], 0.9);
         v79s3AddNpc({
           k: "v83leo", n: "Leo", walk: 1.7, sp: 0.9,
-          look: { skin: 1, ht: 3, bd: 1, fb: 2, es: 0, hs: 6, hc: 2, ec: 2, lp: 0, lk: 2, top: 3, tc: 3, bt: 5, bc: 1, hat: 0, pin: 0, sh: 1, shc: 2 },
+          look: { skin: 3, ht: 3, bd: 1, fb: 2, es: 0, hs: 6, hc: 22, ec: 2, lp: 0, lk: 2, top: 3, tc: 3, bt: 5, bc: 4, hat: 0, pin: 0, sh: 1, shc: 2 },
           x: v83e2[0], z: v83e2[1], ry: -0.9, say: ["G'day! I'm Leo!", "I'm from Sydney!"]
+        });
+      }
+      if (!v84HasNoah) {
+        var v84e3 = v79s3PickSpot([[-8.6, 7.4], [-7.4, 9.2], [-10.0, 5.8], [-6.4, 11.0], [-9.4, 9.8]], 0.9);
+        v79s3AddNpc({
+          k: "v84noah", n: "Noah", walk: 1.7, sp: 0.9,
+          look: { skin: 0, ht: 3, bd: 1, fb: 2, es: 0, hs: 6, hc: 2, ec: 2, lp: 0, lk: 0, top: 9, tc: 4, bt: 1, bc: 4, hat: 0, pin: 0, sh: 1, shc: 1 },
+          x: v84e3[0], z: v84e3[1], ry: 1.2, say: ["Hi! I'm Noah!", "I'm from Toronto!"]
         });
       }
       npcs.forEach(function (n) { if (n && V83F[n.k]) n.v83en = 1; });
     }
   } catch (e) { try { console.warn("v83 npc add", e); } catch (e2) { } }
 
-  /* 🤝 친구랑 놀기 목록에 외국인 친구도 추가 (✏️ 이름 바꾸기 · 같이 놀기 그대로) */
+  /* 🤝 친구랑 놀기 목록 — 정예 7명(한국 3 + 외국인 4), ✏️ 이름 바꾸기 · 같이 놀기 그대로 */
   try {
-    [["v79lucy", "Lucy", "🌍"], ["v83emma", "Emma", "🌂"], ["v83leo", "Leo", "🦘"]].forEach(function (f) {
-      if (!V82F.some(function (x) { return x[0] === f[0]; })) { V82F.push(f); V82DEF[f[0]] = f[1]; }
+    for (var vi = V82F.length - 1; vi >= 0; vi--) { if (V83.isEnKey(V82F[vi][0])) V82F.splice(vi, 1); }
+    [["v83emma", "Emma", "🌂"], ["v84maya", "Maya", "🌍"], ["v83leo", "Leo", "🦘"], ["v84noah", "Noah", "🍁"]].forEach(function (f) {
+      V82F.push([f[0], f[1], f[2]]); V82DEF[f[0]] = f[1];
     });
   } catch (e) { }
 
-  /* ---------- 🌍 영어로 대화하기 (Emma · Leo / Lucy 는 기존 여행객 대화 그대로) ---------- */
+  /* ---------- 🌍 외국인 친구 대화: 실시간 AI 자유 대화 창 + 오프라인 3단계 로컬 폴백 ---------- */
   function v83T(n) { return v82NameOf(n.k) + " · 외국인 친구"; }
   function v83PlayBtn(n) {
     return ["🤝 같이 놀자! (Let's play!)", function () { try { window.__v82.summon(n.k); } catch (e) { } }];
   }
+  function v83Local(n) {
+    if (!n) return;
+    var T = v83T(n), id = n.k;
+    var play = v83PlayBtn(n);
+    var endTxt = "Yay! Let's be good friends. Do you want to play together? (좋아! 우리 좋은 친구가 되자. 같이 놀러 갈래?)";
+    var end = function () { v79s3Dlg(T, endTxt, [play, ["또 봐!"]], { lang: "en", say: "Yay! Let's be good friends. Do you want to play together?" }); };
+    var first, second, third;
+    if (id === "v83emma") {
+      first = ["Hi! I'm Emma. Nice to meet you! (안녕! 나는 엠마야. 만나서 반가워!)", ["Nice to meet you, too!", function () { second(); }], ["Hello, Emma!", function () { second(); }], ["또 봐!"]];
+      second = function () { v79s3Dlg(T, "I'm from London. It rains a lot there! (나는 런던에서 왔어. 거긴 비가 많이 와!)", [["Really? Do you like rain?", function () { third(); }], ["Wow, London!", function () { third(); }], ["또 봐!"]], { lang: "en", say: "I'm from London. It rains a lot there!" }); };
+      third = function () { v79s3Dlg(T, "Yes! I love rainbows after rain. Let's be friends! (응! 비 온 뒤 무지개를 좋아해. 우리 친구 하자!)", [["Sure! Let's be friends!", end], ["I like rainbows, too!", end], ["또 봐!"]], { lang: "en", say: "Yes! I love rainbows after rain. Let's be friends!" }); };
+    } else if (id === "v84maya") {
+      first = ["Hi! I'm Maya. I'm from New York City! (안녕! 나는 마야야. 뉴욕에서 왔어!)", ["Wow, New York!", function () { second(); }], ["Hi, Maya!", function () { second(); }], ["또 봐!"]];
+      second = function () { v79s3Dlg(T, "New York has big yellow taxis and tall buildings! (뉴욕에는 커다란 노란 택시와 높은 빌딩이 있어!)", [["Cool! I love pizza!", function () { third(); }], ["Wow, tall buildings!", function () { third(); }], ["또 봐!"]], { lang: "en", say: "New York has big yellow taxis and tall buildings!" }); };
+      third = function () { v79s3Dlg(T, "Yes! I love dancing and pizza. Let's be friends! (응! 나는 춤추기랑 피자를 좋아해. 우리 친구 하자!)", [["Sure! Let's be friends!", end], ["I like pizza, too!", end], ["또 봐!"]], { lang: "en", say: "Yes! I love dancing and pizza. Let's be friends!" }); };
+    } else if (id === "v84noah") {
+      first = ["Hi! I'm Noah. I'm from Toronto, Canada! (안녕! 나는 노아야. 캐나다 토론토에서 왔어!)", ["Wow, Canada!", function () { second(); }], ["Hi, Noah!", function () { second(); }], ["또 봐!"]];
+      second = function () { v79s3Dlg(T, "Toronto has lots of maple trees and snow in winter! (토론토에는 단풍나무가 많고 겨울에는 눈이 와!)", [["Cool! I love snow!", function () { third(); }], ["Wow, maple trees!", function () { third(); }], ["또 봐!"]], { lang: "en", say: "Toronto has lots of maple trees and snow in winter!" }); };
+      third = function () { v79s3Dlg(T, "Yes! Let's build a snowman and play ice hockey together! (응! 같이 눈사람도 만들고 아이스하키도 하자!)", [play, ["또 봐!"]], { lang: "en", say: "Yes! Let's build a snowman and play ice hockey together!" }); };
+    } else {
+      first = ["G'day! I'm Leo. I'm from Sydney, Australia! (안녕! 나는 레오야. 호주 시드니에서 왔어!)", ["Hi, Leo! What's Sydney like?", function () { second(); }], ["G'day, Leo!", function () { second(); }], ["또 봐!"]];
+      second = function () { v79s3Dlg(T, "Sydney has a big blue sea and a famous Opera House! (시드니에는 크고 파란 바다와 유명한 오페라 하우스가 있어!)", [["Cool! I love the sea!", function () { third(); }], ["Wow, a big sea!", function () { third(); }], ["또 봐!"]], { lang: "en", say: "Sydney has a big blue sea and a famous Opera House!" }); };
+      third = function () { v79s3Dlg(T, "Then let's go snorkeling together! I can show you fish! (그럼 같이 스노클링 가자! 내가 물고기를 보여 줄게!)", [play, ["또 봐!"]], { lang: "en", say: "Then let's go snorkeling together! I can show you fish!" }); };
+    }
+    v79s3Dlg(T, first[0], [first[1], first[2], first[3]], { lang: "en", say: first[0].split(" (")[0] });
+  }
+
+  /* ---------- 실시간 AI 영어 대화 창 (window.AI /chat · /tts · /stt + 로컬 폴백) ---------- */
+  function v84AiOn() {
+    try {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+      var A = window.MGAI;
+      if (!A || !A.chat || !A.ok) return false;
+      return !!A.ok();
+    } catch (e) { return false; }
+  }
+  function v84Speak(n, en) {
+    try {
+      var P0 = (n && V84P[n.k]) || {};
+      var voice = P0.voice || "nova";
+      var s = String(en == null ? "" : en).trim();
+      if (!s) return;
+      if (window.aiSpeak) {
+        window.aiSpeak(s, { lang: "en", voice: voice, speed: 0.85 }).then(function (r) {
+          if (r === "fail") { try { v7sayOld(s, "en-US", 0.85); } catch (e) { } }
+        });
+      } else if (typeof v7sayOld === "function") v7sayOld(s, "en-US", 0.85);
+    } catch (e) { }
+  }
+  function v84Close() {
+    V84.cur = null; V84.busy = 0; V84.seq = (V84.seq || 0) + 1;
+    try { v8Close(); } catch (e) { }
+  }
+  function v84Push(who, en, ko, fix, tip) {
+    var log = document.getElementById("v84log"); if (!log) return null;
+    var d = document.createElement("div"); d.className = "v84m " + (who === "me" ? "me" : "bot");
+    if (who === "me") {
+      d.innerHTML = '<div class="v84bub me">' + v8e(en) + '</div>';
+    } else {
+      d.innerHTML = '<div class="v84bub bot"><div class="v84en">' + v8e(en) + '</div>' +
+        (ko ? '<div class="v84ko">' + v8e(ko) + '</div>' : '') +
+        (fix ? '<div class="v84fix">✏️ ' + v8e(fix) + '</div>' : '') +
+        (tip ? '<div class="v84tip">💡 ' + v8e(tip) + '</div>' : '') +
+        '<button type="button" class="v84spk" aria-label="다시 듣기">🔊</button></div>';
+      var sb = d.querySelector(".v84spk");
+      if (sb) sb.onclick = function () { try { snd2("tap"); } catch (e) { } if (V84.cur) v84Speak(V84.cur, en); };
+    }
+    log.appendChild(d);
+    try { log.scrollTop = log.scrollHeight; } catch (e) { }
+    return d;
+  }
+  var V84TIPS = [
+    "큰 소리로 따라 말해 봐!",
+    "What about you? 로 되물어 봐!",
+    "틀려도 괜찮아! 다시 말하면 돼 😊",
+    "영어로 2~3마디만 이어 말해 봐!"
+  ];
+  function v84Tip(t) { return V84TIPS[String(t || "").length % V84TIPS.length]; }
+  function v84Open(n) {
+    var P0 = V84P[n.k]; if (!P0) { v83Local(n); return; }
+    var nm = v82NameOf(n.k);
+    V84.cur = n; V84.hist = []; V84.busy = 0; V84.last = null; V84.seq = (V84.seq || 0) + 1;
+    var chips = (P0.chips || []).map(function (c, i) { return '<button type="button" class="v84chip" data-v84chip="' + i + '">' + v8e(c) + '</button>'; }).join("");
+    var html = '<div class="v8c v84c" role="dialog" aria-label="' + v8e(nm) + ' 영어 대화">' +
+      '<button type="button" class="v8x" id="v84x" aria-label="닫기">✕</button>' +
+      '<h4>' + P0.e + ' ' + v8e(nm) + ' <small>' + P0.flag + ' ' + v8e(P0.city) + '</small></h4>' +
+      '<div class="sub">영어로 자유롭게 이야기해요! 글로 적거나 🎤로 말해 봐요</div>' +
+      '<div class="v84log" id="v84log"></div>' +
+      '<div class="v84row"><input class="v8in v84in" id="v84in" maxlength="120" placeholder="여기에 영어로 적어 봐!" aria-label="영어로 할 말" autocomplete="off"><button type="button" class="v8btn v84mic" id="v84mic" aria-label="마이크로 말하기">🎤</button></div>' +
+      '<div class="v8row"><button type="button" class="v8btn big" id="v84send">보내기</button><button type="button" class="v8btn" id="v84hear">🔊 다시 듣기</button></div>' +
+      '<div class="v84chips">' + chips + '</div>' +
+      '<div class="v8row v84act">' +
+      '<button type="button" class="v8btn" id="v84play">🤝 같이 놀자!</button>' +
+      '<button type="button" class="v8btn" id="v84fly">🪂 패러글라이딩</button>' +
+      '<button type="button" class="v8btn" id="v84sea">🤿 스노클링</button>' +
+      '<button type="button" class="v8btn" id="v84bye">😴 See you later!</button>' +
+      '</div></div>';
+    v8Open(html, function (w) {
+      var inp = w.querySelector("#v84in"), mb = w.querySelector("#v84mic");
+      w.querySelector("#v84x").onclick = function () { try { snd2("tap"); } catch (e) { } v84Close(); };
+      w.querySelector("#v84send").onclick = function () { try { snd2("tap"); } catch (e) { } v84Send(n, inp.value); };
+      if (inp) inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); v84Send(n, inp.value); } });
+      w.querySelector("#v84hear").onclick = function () { try { snd2("tap"); } catch (e) { } if (V84.last && V84.last.en) v84Speak(n, V84.last.en); else v84Speak(n, P0.hello[0]); };
+      if (mb) mb.onclick = function () {
+        try { snd2("tap"); } catch (e) { }
+        try {
+          if (!window.MGAI || !window.MGAI.record) { try { toast2("이 기기에서는 마이크를 쓸 수 없어요. 글로 적어 주세요!", 2200); } catch (e) { } return; }
+          mb.textContent = "👂"; mb.disabled = true;
+          window.MGAI.record({ maxMs: 5000 }).then(function (res) {
+            mb.textContent = "🎤"; mb.disabled = false;
+            if (res && res.a && res.a[0]) { var tx = String(res.a[0]).trim(); if (inp) inp.value = tx; v84Send(n, tx); }
+            else { try { toast2("잘 안 들렸어요. 다시 말하거나 글로 적어 봐!", 2200); } catch (e) { } }
+          });
+        } catch (e) { if (mb) { mb.textContent = "🎤"; mb.disabled = false; } }
+      };
+      w.querySelectorAll("[data-v84chip]").forEach(function (b) {
+        b.onclick = function () {
+          try { snd2("tap"); } catch (e) { }
+          var c = (P0.chips || [])[+b.dataset.v84chip];
+          if (c) { if (inp) inp.value = c; v84Send(n, c); }
+        };
+      });
+      w.querySelector("#v84play").onclick = function () { try { snd2("tap"); } catch (e) { } v84Close(); try { window.__v82.summon(n.k); } catch (e) { } };
+      w.querySelector("#v84fly").onclick = function () { try { snd2("tap"); } catch (e) { } var k0 = n.k; v84Close(); try { window.__v82.flyWith(k0); } catch (e) { } };
+      w.querySelector("#v84sea").onclick = function () { try { snd2("tap"); } catch (e) { } var k0 = n.k; v84Close(); try { window.__v82.seaWith(k0); } catch (e) { } };
+      w.querySelector("#v84bye").onclick = function () { try { snd2("tap"); } catch (e) { } v84Bye(n); };
+      v84Push("bot", P0.hello[0], P0.hello[1], "", "");
+      try { V83.say(n, P0.hello, 3200); } catch (e) { }
+      v84Speak(n, P0.hello[0]);
+    });
+  }
+  function v84Bye(n) {
+    var wasFol = !!(n && n.fol);
+    v84Close();
+    if (wasFol) { try { window.__v82.dismiss(); } catch (e) { } }
+    else {
+      try { V83.say(n, ["See you later!", "또 보자!"], 2200); } catch (e) { }
+      try { toast2(v82NameOf(n.k) + "랑 다음에 또 만나요! 👋", 2200); } catch (e) { }
+    }
+  }
+  function v84Send(n, raw) {
+    if (!n || V84.cur !== n || V84.busy) return;
+    var t = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim().slice(0, 120);
+    if (!t) { try { toast2("영어로 한마디 적어 봐!", 1600); } catch (e) { } return; }
+    var P0 = V84P[n.k]; if (!P0) return;
+    var inp = document.getElementById("v84in"); if (inp) inp.value = "";
+    v84Push("me", t, "", "", "");
+    var wait = v84Push("bot", "…", "생각 중이에요", "", "");
+    if (wait) wait.classList.add("wait");
+    V84.busy = 1;
+    var seq = V84.seq;
+    var prompt = "[You are " + P0.persona + ". Always answer as " + P0.n + " in 1-2 short, warm, easy English sentences.] Child says: " + t;
+    var hist = V84.hist.slice(-6);
+    var done = function (r) {
+      if (V84.seq !== seq) return;
+      V84.busy = 0;
+      if (wait && wait.parentNode) wait.parentNode.removeChild(wait);
+      if (!r || !r.reply) { v84Close(); v83Local(n); return; }   /* 오프라인·API 오류 → 기존 3단계 로컬 대사로 조용히 */
+      var en = String(r.reply), ko = String(r.ko || ""), fix = String(r.fix || ""), tip = String(r.tip || "");
+      if (!tip) tip = fix ? "고쳐 쓴 문장을 소리 내어 따라 말해 봐!" : v84Tip(t);
+      V84.last = { en: en, ko: ko };
+      V84.hist.push({ role: "user", content: t });
+      V84.hist.push({ role: "assistant", content: en });
+      if (V84.hist.length > 12) V84.hist = V84.hist.slice(-12);
+      v84Push("bot", en, ko, fix, tip);
+      try { V83.say(n, [en, ko], 3400); } catch (e) { }
+      v84Speak(n, en);
+    };
+    var pr = null;
+    try { pr = window.MGAI.chat(prompt, hist); } catch (e) { pr = null; }
+    if (!pr || !pr.then) { done(null); return; }
+    pr.then(function (r) { done(r); }).catch(function () { done(null); });
+  }
+
+  /* ---------- 🌍 대화 진입: 외국인 친구를 톡 누르면(또는 💬 영어로 대화하기) 실시간 AI 대화 창 ---------- */
   function v83Eng(n) {
     if (!n) return;
     try { V79S3.talk = n; } catch (e) { }
-    if (n.k === "v79lucy") { try { v79s3TalkLucy(n); return; } catch (e) { } }
-    if (n.k === "v83leo") return v83EngLeo(n);
-    return v83EngEmma(n);
-  }
-  function v83EngEmma(n) {
-    var T = v83T(n);
-    var end = function () {
-      v79s3Dlg(T, "Yay! Let's be good friends. Do you want to play together? (좋아! 우리 좋은 친구가 되자. 같이 놀러 갈래?)", [
-        v83PlayBtn(n),
-        ["또 봐!"]
-      ], { lang: "en", say: "Yay! Let's be good friends. Do you want to play together?" });
-    };
-    var rain = function () {
-      v79s3Dlg(T, "Yes! I love rainbows after rain. Let's be friends! (응! 비 온 뒤 무지개를 좋아해. 우리 친구 하자!)", [
-        ["Sure! Let's be friends!", end],
-        ["I like rainbows, too!", end],
-        ["또 봐!"]
-      ], { lang: "en", say: "Yes! I love rainbows after rain. Let's be friends!" });
-    };
-    var town = function () {
-      v79s3Dlg(T, "I'm from London. It rains a lot there! (나는 런던에서 왔어. 거긴 비가 많이 와!)", [
-        ["Really? Do you like rain?", rain],
-        ["Wow, London!", rain],
-        ["또 봐!"]
-      ], { lang: "en", say: "I'm from London. It rains a lot there!" });
-    };
-    v79s3Dlg(T, "Hi! I'm Emma. Nice to meet you! (안녕! 나는 엠마야. 만나서 반가워!)", [
-      ["Nice to meet you, too!", town],
-      ["Hello, Emma!", town],
-      ["또 봐!"]
-    ], { lang: "en", say: "Hi! I'm Emma. Nice to meet you!" });
-  }
-  function v83EngLeo(n) {
-    var T = v83T(n);
-    var end = function () {
-      v79s3Dlg(T, "Then let's go snorkeling together! I can show you fish! (그럼 같이 스노클링 가자! 내가 물고기를 보여 줄게!)", [
-        v83PlayBtn(n),
-        ["또 봐!"]
-      ], { lang: "en", say: "Then let's go snorkeling together! I can show you fish!" });
-    };
-    var sea = function () {
-      v79s3Dlg(T, "Sydney has a big blue sea and a famous Opera House! (시드니에는 크고 파란 바다와 유명한 오페라 하우스가 있어!)", [
-        ["Cool! I love the sea!", end],
-        ["Wow, a big sea!", end],
-        ["또 봐!"]
-      ], { lang: "en", say: "Sydney has a big blue sea and a famous Opera House!" });
-    };
-    v79s3Dlg(T, "G'day! I'm Leo. I'm from Sydney, Australia! (안녕! 나는 레오야. 호주 시드니에서 왔어!)", [
-      ["Hi, Leo! What's Sydney like?", sea],
-      ["G'day, Leo!", sea],
-      ["또 봐!"]
-    ], { lang: "en", say: "G'day! I'm Leo. I'm from Sydney, Australia!" });
+    if (!V84P[n.k]) return v83Local(n);
+    if (!v84AiOn()) return v83Local(n);   /* 오프라인·서버 오류 → 기존 3단계 대사 */
+    v84Open(n);
   }
   /* ---------- 🌍 동행 중 외국인 친구에게 말 걸기: 영어 대화 + 함께 놀기 버튼 ---------- */
   function v83Hub(n) {
@@ -28860,7 +29023,6 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
       try {
         if (n && V83.isEn(n)) {
           if (n.fol) return v83Hub(n);
-          if (n.k === "v79lucy") return v83chat0.apply(this, arguments); /* 기존 Lucy 여행객 영어 대화 그대로 */
           return v83Eng(n);
         }
       } catch (e) { }
@@ -28868,7 +29030,7 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     };
   } catch (e) { }
 
-  /* ---------- v8.3 CSS ---------- */
+  /* ---------- v8.4 CSS ---------- */
   (function () {
     try {
       if (!document.getElementById("v83css")) {
@@ -28876,8 +29038,28 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
         st.id = "v83css";
         st.textContent =
           ".v83sec{margin:3px 0 -1px;padding:4px 8px;border-radius:12px;background:#e6f5ff;color:#226a9e;font-size:13.5px;font-weight:800;text-align:center;line-height:1.25}" +
-          "#v7md .v82fr[data-k=\"v79lucy\"] .v82fnw,#v7md .v82fr[data-k=\"v83emma\"] .v82fnw,#v7md .v82fr[data-k=\"v83leo\"] .v82fnw{background:#f2f9ff;border-color:#bfe2f7}" +
-          "html.land .v83sec{padding:2px 8px;font-size:12px}";
+          "#v7md .v82fr[data-k=\"v83emma\"] .v82fnw,#v7md .v82fr[data-k=\"v84maya\"] .v82fnw,#v7md .v82fr[data-k=\"v83leo\"] .v82fnw,#v7md .v82fr[data-k=\"v84noah\"] .v82fnw{background:#f2f9ff;border-color:#bfe2f7}" +
+          "html.land .v83sec{padding:2px 8px;font-size:12px}" +
+          ".v84c{max-width:392px;gap:6px;padding-bottom:12px}" +
+          ".v84c h4 small{font-size:13px;color:#8a6a80;font-weight:500}" +
+          ".v84log{max-height:36vh;min-height:92px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px;text-align:left;background:#fbf7f2;border-radius:16px}" +
+          ".v84m{display:flex}" +
+          ".v84m.me{justify-content:flex-end}" +
+          ".v84bub{position:relative;max-width:90%;border-radius:16px;padding:8px 11px;font-size:15px;line-height:1.35;word-break:break-word}" +
+          ".v84bub.me{background:#ff9fc0;color:#fff;border-bottom-right-radius:6px;font-weight:600}" +
+          ".v84bub.bot{background:#eef6ff;border:2px solid #cfe6ff;color:#22456b;border-bottom-left-radius:6px;padding-right:40px;min-width:96px}" +
+          ".v84en{font-size:18px;font-weight:700;color:#1f5f9c;line-height:1.3;word-break:break-word}" +
+          ".v84ko{font-size:14px;color:#4a2f4f;margin-top:3px}" +
+          ".v84fix{font-size:13.5px;color:#1f6a54;margin-top:4px;background:#e9fbf0;border-radius:10px;padding:3px 7px}" +
+          ".v84tip{font-size:13px;color:#a05a00;margin-top:4px;font-weight:600}" +
+          ".v84spk{position:absolute;right:5px;top:5px;border:0;background:#fff;border-radius:50%;width:30px;height:30px;font-size:14px;box-shadow:0 2px 0 #cfe0f0}" +
+          ".v84row{display:flex;gap:7px;align-items:center}" +
+          ".v84in{flex:1;min-width:0;font-size:16px;padding:9px 11px}" +
+          ".v84mic{flex:none;padding:8px 11px;font-size:18px}" +
+          ".v84chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}" +
+          ".v84chip{border:0;border-radius:14px;background:#fff;padding:7px 10px;font-size:13.5px;color:#2f5a8a;box-shadow:0 3px 0 rgba(74,47,79,.12);font-family:inherit}" +
+          ".v84act .v8btn{padding:8px 10px;font-size:14px}" +
+          ".v84m.wait .v84en{color:#93a4b8}";
         document.head.appendChild(st);
       }
     } catch (e) { }
@@ -28895,7 +29077,17 @@ treasure|보물 상자|오래전에 가라앉은 배에는 보물상자가 잠�
     talkText: function () { var e = document.getElementById("talk"); return e && !e.hidden ? e.innerText : ""; },
     lines: function () { return { fly: V83.flyLines, sea: V83.seaLines, space: V83.spaceLines }; },
     nextBubble: function () { try { V82.airT = 0.01; V82.seaT = 0.01; V83.spaceT = 0.01; } catch (e) { } return true; },
-    state: function () { return { spaceOn: !!V83.spaceOn, spaceT: +(V83.spaceT || 0).toFixed(2), spaceI: V83.spaceI || 0, lastBub: V82.lastBub || null, bubAge: V82.lastBubAt ? Math.round(performance.now() - V82.lastBubAt) : null }; }
+    state: function () { return { spaceOn: !!V83.spaceOn, spaceT: +(V83.spaceT || 0).toFixed(2), spaceI: V83.spaceI || 0, lastBub: V82.lastBub || null, bubAge: V82.lastBubAt ? Math.round(performance.now() - V82.lastBubAt) : null }; },
+    personas: function () { var o = {}; Object.keys(V84P).forEach(function (k) { o[k] = { n: V84P[k].n, city: V84P[k].city, voice: V84P[k].voice }; }); return o; },
+    ai: {
+      open: function (k) { var n = npcs.find(function (x) { return x.k === k; }); if (!n) return false; try { V79S3.talk = n; } catch (e) { } v83Eng(n); return true; },
+      close: function () { v84Close(); return true; },
+      send: function (t) { var n = V84.cur; if (!n) return false; v84Send(n, t); return true; },
+      state: function () {
+        var w = document.getElementById("v8w"), lg = document.getElementById("v84log");
+        return { open: !!(w && !w.hidden && w.querySelector(".v84c")), friend: V84.cur ? V84.cur.k : null, name: V84.cur ? v82NameOf(V84.cur.k) : null, busy: !!V84.busy, hist: V84.hist.slice(), last: V84.last, logText: lg ? lg.innerText : "", voice: (V84.cur && V84P[V84.cur.k]) ? V84P[V84.cur.k].voice : null, aiOk: !!(window.MGAI && window.MGAI.ok && window.MGAI.ok()) };
+      }
+    }
   };
 
   /* ---------- v7.9 end ---------- */
